@@ -19,17 +19,18 @@ from pathlib import Path
 from ..types import Example, MemoryUnit
 from .base import register
 
-_DATA = Path(__file__).resolve().parents[2] / "data" / "lme_raw" / "longmemeval_oracle.json"
+_DIR = Path(__file__).resolve().parents[2] / "data" / "lme_raw"
 
 
 def _session_text(session: list[dict]) -> str:
     return "\n".join(f"{t['role']}: {t['content']}" for t in session)
 
 
-def _load(only_ku: bool) -> list[Example]:
-    if not _DATA.exists():
-        raise FileNotFoundError(f"{_DATA} not found — download longmemeval_oracle first")
-    raw = json.loads(_DATA.read_text(encoding="utf-8"))
+def _load(only_ku: bool, split: str = "oracle") -> list[Example]:
+    path = _DIR / f"longmemeval_{split}.json"
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found — run `python3 eval/fetch_lme.py {split}`")
+    raw = json.loads(path.read_text(encoding="utf-8"))
     examples = []
     for item in raw:
         qt = item.get("question_type", "")
@@ -58,4 +59,12 @@ def _load(only_ku: bool) -> list[Example]:
 
 @register("lme_ku")
 def lme_ku() -> list[Example]:
-    return _load(only_ku=True)
+    """Oracle: only the 2 evidence sessions per question (no drowning)."""
+    return _load(only_ku=True, split="oracle")
+
+
+@register("lme_ku_s")
+def lme_ku_s() -> list[Example]:
+    """LongMemEval-S: full haystack (~30-50 sessions), evidence buried among
+    distractors — the drowning regime on real non-templated data."""
+    return _load(only_ku=True, split="s")

@@ -328,9 +328,68 @@ há "N. sujeito relação de objeto" pra cortar) — só o resolver semântico (
 + canonicalização) tem chance nesse regime, mas medi-lo precisa do haystack
 completo pra ter o que resolver.
 
+## Estágio 2 — o afogamento volta (LongMemEval-S) e o `scene_query` de verdade
+
+### 2a. Afogamento em dado real recupera o ganho da recência
+
+`datasets/lme.py` passou a carregar o **LongMemEval-S** (`lme_ku_s`): haystack
+completo, **~50 sessões / ~123k tokens por pergunta**, 2 de evidência afogadas
+entre ~48 distratoras. É o teste que a etapa anterior apontou como decisivo.
+
+Primeiro, a recuperação (sem LLM, judge-free) — ela **não** é o gargalo nem
+afogada: `bm25 recall@1=0.949 recall@5=1.000 MRR=0.971` (grep@1=0.885,
+vector@1=0.410). Lexical acha a evidência quase sempre, mesmo a 123k tokens.
+
+Leitor 14b, estreitando 50→5 sessões e depois lendo (knowledge-update, n=78):
+
+| condição | LME oracle (2 sessões) | **LME-S (afogado, top-5 de ~50)** |
+|---|---|---|
+| `topk` (ordem de score) | 0.590 | **0.462** |
+| `topk_rec` (cronológico + "o recente vence") | 0.577 (sem ganho) | **0.577** (+0.115) |
+
+**A recência volta a pagar — e recupera o nível do oracle.** No oracle limpo
+(2 sessões) ordenar por recência não muda nada. Com o afogamento de volta, o
+`topk_rec` dá **+0.115** sobre o `topk` e reencontra 0.577 ≈ oracle 0.59. Ou
+seja: a "Correção 2" (validade na leitura) é **provada em dado conversacional
+real**, e a dependência-de-regime que a etapa anterior diagnosticou está agora
+confirmada nos dois sentidos — sem afogamento não ajuda; com afogamento, ajuda.
+
+### 2b. `scene_query`: indexar DENTRO da cena (judge-free E reader-free)
+
+Até aqui a cena era só **pós-filtro** de um top-k do BM25. `scene/query.py` +
+`eval/scene_query.py` fazem o caminho de verdade do diagrama WARMTH: a query
+mapeia para um **slot** `(subject, relation)` e devolve `slot.current`
+**direto** — validade resolvida no índice, sem leitor pra desempatar, sem top-k.
+Métrica: o fato retornado contém o gold? (mesma base para BM25 top-1, então são
+comparáveis). `None` = abstenção (nenhum slot casou) — contada como erro, nunca
+um erro silencioso.
+
+MAB FactConsolidation (extração de triplas 14b, cacheada):
+
+| método | 6k conflito (n=74) | 32k conflito (n=66) | 32k stable | abstenção |
+|---|---|---|---|---|
+| `top1:bm25` | 0.811 | 0.773 | 0.941 | 0.000 |
+| **`scene-query`** | **0.865** | **0.833** | **1.000** | 0.000 (32k) |
+| `scene+fallback` | 0.865 | 0.833 | 1.000 | 0.000 |
+
+O scene-query **nunca perde** para o top-1 lexical e ganha mais em escala (mais
+distratores → o top-1 do BM25 erra mais; o índice de cena é imune ao volume,
+vai direto ao slot). No 32k resolve **todas** as queries (0 abstenção) e domina
+conflito **e** stable.
+
+**Ressalva honesta (o número que não infla):** bootstrap pareado, o delta
+scene−top1 é **consistentemente positivo mas não-significativo** — 6k conflito
++0.054 `CI[-0.068,+0.189]`, 32k conflito +0.061 `CI[-0.061,+0.182]`. Direção
+certa nos dois tamanhos e nas duas categorias, mas n≤100 (e perguntas correlacionadas
+pelo pool compartilhado) não cravam significância. Para provar de verdade
+precisaria de mais linhas de contexto do MAB. O **mecanismo** funciona; a
+**força estatística** ainda não está lá.
+
 ## Próximos passos (da spec)
 
+- **Estágio 2 (resta):** `scene_query` com extração no lado da query em dado
+  conversacional (LongMemEval-S) — aí o "gate" da query vira o risco real; e
+  buscar mais linhas do MAB para dar poder estatístico ao ganho já medido.
 - **Estágio 0.5:** provedor de LLM real → full-context e acurácia E2E; embedder real.
 - **Estágio 1:** resolução de entidade de verdade (+ medir E1b isolado).
-- **Estágio 2:** `scene_query` real; ablação E1 (go/no-go).
 - Depois: invalidação contestada (E3), esquema induzido, campo de ativação.

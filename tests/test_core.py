@@ -113,6 +113,30 @@ def test_scene_canonicalizes_and_resolves():
     assert len(sc.conflicts()) == 1
 
 
+def test_scene_query_returns_current_value():
+    from scene_memory.scene.query import resolve_query_heuristic
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+    units = [
+        MemoryUnit(id="a", text="goaltender is associated with the sport of ice hockey.", ts=1),
+        MemoryUnit(id="b", text="goaltender is associated with the sport of pesäpallo.", ts=9),
+        MemoryUnit(id="c", text="rugby union was created in the country of India.", ts=3),
+    ]
+    triples = {
+        "a": ("goaltender", "is associated with the sport of", "ice hockey"),
+        "b": ("goaltender", "associated with the sport of", "pesäpallo"),
+        "c": ("rugby union", "was created in the country of", "India"),
+    }
+    sc = Scene.from_triples(units, triples)
+    # query names the subject -> resolves to its slot -> returns the CURRENT (newest) unit
+    slot = resolve_query_heuristic(sc, "Which sport is goaltender associated with?")
+    assert slot is not None and slot.current.unit.id == "b"   # newest, not stale 'a'
+    slot2 = resolve_query_heuristic(sc, "Which country was rugby union created in?")
+    assert slot2 is not None and slot2.current.unit.id == "c"
+    # a subject not in the scene -> abstain (None), never a silent wrong slot
+    assert resolve_query_heuristic(sc, "What is the capital of France?") is None
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):
