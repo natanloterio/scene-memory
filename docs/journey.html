@@ -211,8 +211,8 @@
 
 <div class="verdict">
   <div class="wrap">
-    <div class="stat"><span class="n warm">0,615</span><span class="l">scene-reader: lê a cena comprimida e <b>supera o leitor cheio</b></span></div>
-    <div class="stat"><span class="n warm">16×</span><span class="l">menos entrada (~556 vs ~9000 palavras) com +0,102 de acurácia</span></div>
+    <div class="stat"><span class="n warm">0,615</span><span class="l">scene-reader: <b>iguala um leitor forte</b> lendo a cena comprimida</span></div>
+    <div class="stat"><span class="n warm">16×</span><span class="l">menos entrada (~556 vs ~9000 palavras) — nivela o leitor barato ao forte</span></div>
     <div class="stat"><span class="n cool">+11,5<span style="font-size:.6em">pts</span></span><span class="l">resolução na leitura vs baseline ingênuo (conversa real)</span></div>
     <div class="stat"><span class="n">0,513</span><span class="l">caminho sem leitor nenhum (~89% do leitor)</span></div>
   </div>
@@ -357,16 +357,16 @@
       <div class="rows">
         <div class="row"><span class="k">cena estrutural<small>sem leitor</small></span><div class="track"><div class="fill dim" style="width:51.3%"><span class="v">0,513</span></div></div></div>
         <div class="row"><span class="k">sessões cruas<small>gemma · ~9000 pal.</small></span><div class="track"><div class="fill base" style="width:51.3%"><span class="v">0,513</span></div></div></div>
-        <div class="row"><span class="k">sessões cruas<small>qwen · topk_rec</small></span><div class="track"><div class="fill base" style="width:57.7%"><span class="v">0,577</span></div></div></div>
+        <div class="row"><span class="k">sessões cruas<small>qwen-14b · ~9000 pal.</small></span><div class="track"><div class="fill base" style="width:61.5%"><span class="v">0,615</span></div></div></div>
         <div class="row"><span class="k">cena comprimida<small>gemma · ~556 pal.</small></span><div class="track"><div class="fill ours" style="width:61.5%"><span class="v">0,615</span></div></div></div>
       </div>
       <div class="axis"><span>0</span><span>0,5</span><span>1,0</span></div>
       <div class="legend"><span><i class="sw ours"></i>lê a cena</span><span><i class="sw base"></i>lê texto cru</span><span><i class="sw dim"></i>sem leitor</span></div>
-      <p class="sub" style="margin-top:.9rem">Ler a cena deconflitada bate ler as 5 sessões cruas por <strong>+0,102 no mesmo modelo</strong>, e supera o melhor leitor cru — a <strong>16× menos entrada</strong>. A cena tira o ruído que confunde o leitor no texto bruto, e como gera texto livre, <strong>quebra o teto inextraível</strong> (contagem 0,658, valor 0,575). Mostrar o histórico completo resolve de graça as perguntas sobre estado anterior.</p>
+      <p class="sub" style="margin-top:.9rem">Ler a cena deconflitada faz o gemma pular de 0,513 (texto cru) para <strong>0,615</strong> — mesmo modelo, +0,102, a <strong>16× menos entrada</strong>. Isso <strong>iguala</strong> um leitor cru mais forte (qwen-14b, 0,615) usando uma fração do input. Como gera texto livre, <strong>quebra o teto inextraível</strong> (contagem 0,658, valor 0,575), e o histórico completo resolve de graça as perguntas sobre estado anterior.</p>
     </figure>
     <div class="callout">
-      <p class="h">a resposta ao "consertar query→slot"</p>
-      <p style="margin:0">A resolução vencedora <strong>não é escolher um slot</strong> — é um leitor barato sobre a cena comprimida. Fica um caminho <strong>sem leitor</strong> (0,513, custo-zero de inferência) e um <strong>scene-reader</strong> (0,615, acurácia máxima). A cena provou seu valor duas vezes: resolve validade <em>e</em> comprime o ruído.</p>
+      <p class="h">a resposta ao "consertar query→slot" — e uma ressalva honesta</p>
+      <p style="margin:0">A resolução vencedora <strong>não é escolher um slot</strong> — é um leitor barato sobre a cena comprimida: caminho <strong>sem leitor</strong> (0,513, custo-zero) ou <strong>scene-reader</strong> (0,615). A cena <strong>iguala</strong> um leitor forte a 16× menos entrada — não o <em>bate</em>. E o fallback pra recuperar os casos que a cena erra <strong>não vale</strong>: o union oráculo sobe a 0,731 (leitores complementares), mas só se sabe quem acertou <em>lendo o cru</em> — um ensemble-juiz realizável pega só +0,026 a 2-3× o custo. Deixado pra trás.</p>
     </div>
   </section>
 

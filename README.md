@@ -21,8 +21,11 @@ Testado em dois regimes, contra baselines duros (full-context + busca lexical):
 | Conversa real · cena pura · só **contagem** | — | 0.632 | ≈ leitor |
 
 † mesmo modelo (gemma4:12b) lendo as 5 sessões cruas (~9000 palavras); o
-scene-reader lê a cena comprimida (~556 palavras) e ainda supera o melhor leitor
-cru (qwen, 0.577).
+scene-reader lê a cena comprimida (~556 palavras). Ressalva honesta: um leitor cru
+*mais forte* (qwen2.5-coder:14b, prompt limpo) também chega a 0.615 — a cena
+**iguala** um leitor forte a 16× menos entrada, e supera o *mesmo modelo* no cru
+(+0.102). O ganho é "nivela um leitor barato ao forte, com muito menos entrada",
+não "bate todo leitor cru".
 
 **Veredito:** a camada de cena vence de duas formas. (1) Como **camada de leitura**,
 resolve validade e supera o baseline ingênuo (+11.5 pts, iguala o oracle). (2) Como
@@ -626,16 +629,24 @@ Medido, mesmo modelo (gemma4:12b), mesma evidência (top-5), só muda a represen
 | leitor lê… | entrada | acurácia |
 |---|---|---|
 | cena estrutural (sem leitor) | — | 0.513 |
-| **sessões cruas** (gemma) | ~9000 pal. | 0.513 |
-| sessões cruas (qwen, `topk_rec`) | ~9000 pal. | 0.577 |
+| **sessões cruas** (gemma, mesmo modelo) | ~9000 pal. | 0.513 |
+| sessões cruas (qwen-14b, prompt limpo) | ~9000 pal. | 0.615 |
 | **cena comprimida** (gemma) | **~556 pal.** | **0.615** |
 
-**A cena não é só um índice — é uma compressão que deixa o leitor melhor.** Ler a
-cena deconflitada/agrupada/ordenada bate ler as 5 sessões cruas por **+0.102 com o
-mesmo modelo**, e supera até o melhor leitor cru — a 16× menos entrada. A cena tira
-o ruído que confunde o leitor no texto bruto; e como gera texto livre, **quebra o
-teto inextraível** (count 0.658, value 0.575). Mostrar o histórico completo (não só
-`current`) resolve de graça as perguntas sobre estado *anterior* (forgetting-aware).
+**A cena é uma compressão que nivela um leitor barato a um forte.** Ler a cena
+deconflitada/agrupada/ordenada faz o gemma pular de 0.513 (lendo o texto cru) para
+**0.615** — mesmo modelo, +0.102, e **16× menos entrada**. Isso **iguala** um leitor
+cru mais forte (qwen-14b, 0.615) usando uma fração do input: a cena tira o ruído que
+confunde o leitor no texto bruto. Como gera texto livre, **quebra o teto inextraível**
+(count 0.658, value 0.575); e mostrar o histórico completo (não só `current`) resolve
+de graça as perguntas sobre estado *anterior* (forgetting-aware).
+
+Ressalva honesta: a cena **não bate** um leitor forte no cru — ela o **iguala** a
+16× menos entrada. E o fallback para recuperar os casos que a cena erra **não vale**:
+o union oráculo (scene-reader OU qwen-14b-cru) sobe a 0.731 (+0.115, os leitores são
+complementares), mas capturar isso exige um seletor que só sabe quem acertou **lendo
+o cru** — não há oráculo barato. Um ensemble juiz realizável pega só +0.026 (0.641)
+a 2-3× o custo; deixado pra trás.
 
 Isto é a melhor resposta ao "consertar query→slot": a resolução vencedora não é
 escolher um slot — é um leitor barato sobre a cena comprimida. Fica um caminho
