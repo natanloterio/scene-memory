@@ -166,6 +166,37 @@ def cmd_scene_query(args: argparse.Namespace) -> None:
         print(f"\nwrote {args.out}")
 
 
+def cmd_scene_query_conv(args: argparse.Namespace) -> None:
+    """Conversational scene-query on LongMemEval: retrieve -> extract per-session
+    facts -> resolve query to a slot -> slot.current. Reader-free, judge-free."""
+    from dataclasses import asdict
+
+    from .eval.scene_query import eval_scene_query_conv
+    from .reader.clients import make_client
+
+    exs = datasets.load(args.dataset)
+    if args.limit:
+        exs = exs[:args.limit]
+    client = make_client(args.resolver_model)
+    print(f"scene-query-conv: dataset={args.dataset} n={len(exs)} k={args.k} "
+          f"extractor={client.name}")
+    print("  extracting per-session facts (cached, first run is slow)...\n")
+    scene_r, top_r = eval_scene_query_conv(exs, client, retriever_name=args.retriever,
+                                           k=args.k, progress=not args.quiet)
+    print()
+    for r in (top_r, scene_r):
+        c = r.by_kind.get("count", {})
+        v = r.by_kind.get("value", {})
+        print(f"  {r.method:12s} session={r.session_acc:.3f} obj={r.obj_acc:.3f} "
+              f"abstain={r.abstain:.3f} | count(n={c.get('n',0)}) sess={c.get('session',0):.3f} "
+              f"obj={c.get('obj',0):.3f} | value(n={v.get('n',0)}) sess={v.get('session',0):.3f} "
+              f"obj={v.get('obj',0):.3f}")
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump([asdict(scene_r), asdict(top_r)], f, ensure_ascii=False, indent=2)
+        print(f"\nwrote {args.out}")
+
+
 def cmd_list(_: argparse.Namespace) -> None:
     print("datasets: ", ", ".join(datasets.available()))
     print("retrievers:", ", ".join(retrieve.available()))
@@ -219,6 +250,16 @@ def main() -> None:
     q.add_argument("--quiet", action="store_true")
     q.add_argument("--out", default=None)
     q.set_defaults(func=cmd_scene_query)
+
+    qc = sub.add_parser("scene-query-conv", help="conversational scene-query (LongMemEval, reader-free)")
+    qc.add_argument("--dataset", default="lme_ku_s")
+    qc.add_argument("--retriever", default="bm25")
+    qc.add_argument("--resolver-model", default="ollama:qwen2.5-coder:14b")
+    qc.add_argument("--k", type=int, default=5)
+    qc.add_argument("--limit", type=int, default=None)
+    qc.add_argument("--quiet", action="store_true")
+    qc.add_argument("--out", default=None)
+    qc.set_defaults(func=cmd_scene_query_conv)
 
     ls = sub.add_parser("list", help="list datasets and retrievers")
     ls.set_defaults(func=cmd_list)

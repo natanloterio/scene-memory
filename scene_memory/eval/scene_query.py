@@ -18,13 +18,21 @@ validity beats lexical ranking at returning what is CURRENTLY true.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
-from ..eval.e2e import substring_match
+from ..eval.e2e import substring_match, substring_match_relaxed
 from ..retrieve.base import make as make_retriever
 from ..scene.query import resolve_query_heuristic, resolve_query_llm
 from ..scene.scene import Scene
+from ..scene.session_facts import extract_session_facts
 from ..types import Example, MemoryUnit
+
+_AGG = re.compile(r"\bhow many\b|\bhow much\b|\bnumber of\b|\btotal\b", re.I)
+
+
+def _kind(query: str) -> str:
+    return "count" if _AGG.search(query) else "value"
 
 
 @dataclass
@@ -93,6 +101,68 @@ def eval_scene_query(examples: list[Example], triples: dict, client=None,
                 abstain = False           # the hybrid answered via fallback
         rows.append((ex.category, _contains(cur, ex.gold_answer or "", matcher), abstain))
     return _aggregate(method, rows)
+
+
+@dataclass
+class ConvResult:
+    method: str
+    n: int
+    session_acc: float      # returned session contains gold
+    obj_acc: float          # extracted current OBJECT matches gold (stricter)
+    abstain: float
+    by_kind: dict           # "count"/"value" -> {"session":.., "obj":.., "abstain":.., "n":..}
+
+
+def eval_scene_query_conv(examples: list[Example], client, retriever_name: str = "bm25",
+                          k: int = 5, matcher=substring_match_relaxed,
+                          progress: bool = True) -> tuple[ConvResult, ConvResult]:
+    """Conversational scene-query (reader-free) vs retrieve-top-1, head to head.
+
+    For each question: retrieve top-k SESSIONS, extract user-facts from each
+    (query-agnostic, cached), build a multi-slot scene, resolve the query to a
+    slot, and take slot.current. Two judge-free scores:
+      - session_acc: does the returned session contain the gold answer?
+      - obj_acc: does the extracted current OBJECT match gold? (purely
+        structural — no reader, no session text — the strongest claim)
+    Baseline top1 gets session_acc on the same basis (obj_acc N/A -> session).
+    Segmented count vs value ("how many/much" is a count-update).
+    """
+    ret = make_retriever(retriever_name)
+    srows, trows = [], []
+    for i, ex in enumerate(examples):
+        ranked = ret.retrieve(ex.units, ex.query, k)
+        by_id = {u.id: u for u in ex.units}
+        top = [by_id[r.unit_id] for r in ranked]
+        facts = extract_session_facts(top, client, cache_key=ex.id, progress=False)
+        scene = Scene.from_multi(top, facts)
+        slot = resolve_query_heuristic(scene, ex.query)
+        cur = slot.current if slot and slot.current else None
+        gold = ex.gold_answer or ""
+        srows.append((_kind(ex.query),
+                      bool(cur) and matcher(cur.unit.text, gold),
+                      bool(cur) and matcher(cur.obj, gold),
+                      slot is None))
+        t1 = top[0] if top else None
+        trows.append((_kind(ex.query), bool(t1) and matcher(t1.text, gold), False, False))
+        if progress and (i + 1) % 10 == 0:
+            print(f"    scene-query-conv {i+1}/{len(examples)}")
+
+    def agg(method, rows):
+        kinds = sorted({k for k, *_ in rows})
+        by_kind = {}
+        for kd in kinds:
+            sub = [(s, o, a) for k, s, o, a in rows if k == kd]
+            n = len(sub)
+            by_kind[kd] = {"session": sum(s for s, _, _ in sub) / n,
+                           "obj": sum(o for _, o, _ in sub) / n,
+                           "abstain": sum(a for _, _, a in sub) / n, "n": n}
+        n = len(rows)
+        return ConvResult(method, n,
+                          sum(s for _, s, _, _ in rows) / n,
+                          sum(o for _, _, o, _ in rows) / n,
+                          sum(a for _, _, _, a in rows) / n, by_kind)
+
+    return agg("scene-query", srows), agg("top1:bm25", trows)
 
 
 def eval_retrieve_top1(examples: list[Example], retriever_name: str = "bm25",

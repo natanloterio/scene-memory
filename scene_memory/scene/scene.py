@@ -74,6 +74,25 @@ class Scene:
             sc._unit_slot[u.id] = key
         return sc
 
+    @classmethod
+    def from_multi(cls, units: list[MemoryUnit],
+                   unit_triples: dict[str, list[tuple[str, str, str]]]) -> "Scene":
+        """Build from MANY triples per unit — a conversational session asserts
+        several facts, each populating its own slot. A unit can therefore appear
+        in multiple slots; `_unit_slot` keeps the first (for slot_of)."""
+        sc = cls()
+        for u in units:
+            for t in unit_triples.get(u.id, []):
+                s, r, o = t
+                key = canon.slot_key(s, r)
+                slot = sc.slots.get(key)
+                if slot is None:
+                    slot = Slot(subject=s, relation=r, key=key)
+                    sc.slots[key] = slot
+                slot.values.append(SlotValue(obj=o, unit=u))
+                sc._unit_slot.setdefault(u.id, key)
+        return sc
+
     def slot_of(self, unit: MemoryUnit) -> str:
         return self._unit_slot.get(unit.id, "")
 

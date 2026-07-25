@@ -28,6 +28,14 @@ from .scene import Scene, Slot
 
 _TOK = re.compile(r"\w+", re.UNICODE)
 
+# question words + first-person carry no slot identity on the query side
+_QUERY_STOP = canon._STOP | {
+    "how", "many", "much", "what", "which", "where", "when", "who", "whom",
+    "whose", "why", "do", "does", "did", "have", "has", "had", "my", "i", "me",
+    "mine", "we", "us", "our", "number", "total", "currently", "now", "recent",
+    "recently", "last", "get", "got", "my", "so", "far",
+}
+
 _Q_SYS = ("Extract the (subject, relation) the question ASKS ABOUT. The relation "
           "is the predicate without the answer. Output ONE JSON object: "
           '{"s":"subject","r":"relation"}. No other text.')
@@ -37,25 +45,39 @@ def _content_tokens(text: str) -> set[str]:
     return {t for t in _TOK.findall(text.lower()) if t not in canon._STOP}
 
 
-def resolve_query_heuristic(scene: Scene, query: str) -> Slot | None:
-    """Slot whose subject is named in the query, best relation-token overlap.
+def _query_tokens(query: str) -> set[str]:
+    return {t for t in _TOK.findall(query.lower()) if t not in _QUERY_STOP}
 
-    Subject match is strict (all subject tokens present in the query); among
-    subject-matching slots, rank by (relation overlap, subject specificity,
-    recency of the current value). None if no subject matches — abstain.
+
+def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> Slot | None:
+    """Match the query to a slot by RELATION-token overlap against the raw query.
+
+    The slot subject is often "user" (first person), which never appears
+    literally in the question — so we key on relation-token overlap, not subject
+    presence. A NAMED (non-"user") subject, though, must be mentioned in the
+    query (so "Where did Rachel move" won't hijack a "user" slot). Rank by
+    (overlap count, overlap fraction of the relation, recency). None if nothing
+    clears `min_overlap` — abstain, never a silent wrong slot.
     """
-    q = _content_tokens(query)
+    q = _query_tokens(query)
     if not q:
         return None
     best: Slot | None = None
     best_score: tuple | None = None
     for slot in scene.slots.values():
-        subj_tok = _content_tokens(slot.subject) if slot.subject else set()
-        if not subj_tok or not subj_tok <= q:
-            continue                       # subject must be named in the query
-        rel_overlap = len(canon.canon_relation(slot.relation) & q)
+        rel = canon.canon_relation(slot.relation)
+        overlap = len(rel & q)
+        subj_tok = _content_tokens(canon.canon_subject(slot.subject)) - {"user"}
+        named = bool(subj_tok)
+        if named:
+            if not subj_tok <= q:          # named subject must be FULLY in the query
+                continue                   # (disambiguates many same-relation slots)
+        else:
+            if overlap < min_overlap:      # a "user" slot needs a relation signal
+                continue
         cur = slot.current
-        score = (rel_overlap, len(subj_tok), cur.unit.ts if cur else -1)
+        # prefer a named-subject match, then relation overlap, then recency
+        score = (named, overlap, overlap / max(1, len(rel)), cur.unit.ts if cur else -1)
         if best_score is None or score > best_score:
             best_score, best = score, slot
     return best

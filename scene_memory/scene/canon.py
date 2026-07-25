@@ -19,9 +19,17 @@ _STOP = {
 _TOK = re.compile(r"\w+", re.UNICODE)
 
 
+# first-person references collapse to a single speaker identity ("user"), so a
+# fact the user states ("I've tried four…") and a question the user asks about
+# themselves ("how many have I…") land on the same subject.
+_FIRST_PERSON = {"i", "me", "my", "mine", "myself", "we", "us", "our", "ours"}
+
+
 def canon_subject(subject: str) -> str:
     s = subject.strip().lower()
     s = re.sub(r"^(the|a|an)\s+", "", s)
+    if s in _FIRST_PERSON:
+        return "user"
     return s
 
 

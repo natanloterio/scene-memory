@@ -385,11 +385,58 @@ pelo pool compartilhado) não cravam significância. Para provar de verdade
 precisaria de mais linhas de contexto do MAB. O **mecanismo** funciona; a
 **força estatística** ainda não está lá.
 
+### 2c. `scene_query` em conversa real — o "gate" é o teto (go/no-go)
+
+O teste que a spec marcou como decisão: indexar DENTRO da cena em dado
+conversacional. Pipeline (`scene/session_facts.py`, `Scene.from_multi`,
+`resolve_query_heuristic` unificado, `eval_scene_query_conv`): recupera top-5
+sessões → extrai fatos do usuário de cada uma (query-agnóstico, 14b, cacheado) →
+monta cena multi-slot → mapeia a pergunta a um slot por overlap de relação →
+devolve `slot.current`. **Reader-free E judge-free.**
+
+Descoberta que simplifica: as perguntas "how many" **não são agregação** — são
+updates de um valor numérico ("I've tried **three**… [depois] **four**"), então
+o mesmo `slot.current` resolve contagem e valor.
+
+LongMemEval-S, 78 KU (reader-free):
+
+| resultado | n | frac |
+|---|---|---|
+| **FULL OK** — obj extraído bate o gold, sem leitor | 23 | **0.295** |
+| sessão certa, valor errado (gate de extração) | 19 | 0.244 |
+| slot errado (gate de resolução) | 27 | 0.346 |
+| abstenção (terceiros sem slot) | 9 | 0.115 |
+
+`scene-query session=0.538 obj=0.295` vs `bm25 top-1 session=0.513`.
+
+**O go/no-go, honesto:**
+
+- **~30% resolve puramente pela estrutura** — extrai, mapeia, devolve o valor
+  atual, zero leitor, zero contexto. Isso é real e não-trivial.
+- **Mas não bate o baseline com leitor** (`topk_rec`=0.577, §2a). O gargalo agora
+  é o **gate de extração+resolução**, exatamente o risco da spec §9: slot errado
+  (0.35) + valor errado (0.24) = ~59%. Muitos "valor errado" são o **update
+  perdido** (devolveu "three" bikes em vez de "four"; "6 months" em vez de "9"):
+  a extração não capturou o fato mais novo, então `slot.current` ficou no velho.
+- Como *seletor de sessão*, a cena empata com o BM25 top-1 (0.538 vs 0.513) e
+  fica muito abaixo do recall@5=1.000 — focar em 1 sessão perderia recall.
+
+**Conclusão que delimita a tese:** o valor da camada de cena depende do regime da
+*extração*, não só do afogamento. Em fatos limpos/templados (MAB) o índice
+estrutural **vence** o lexical no conflito. Em conversa fiada, a extração de
+triplas perde fidelidade demais e o índice estrutural **não** alcança um leitor
+sobre as sessões recuperadas. O ganho robusto nos dois regimes é a **validade na
+leitura** (`topk_rec`, mantendo as sessões e sinalizando recência: +0.115), não a
+cena como respondedor autônomo. Melhorar o gate (extração/resolução) é o que
+moveria o número reader-free de 0.30 pra cima — é o próximo alvo concreto.
+
 ## Próximos passos (da spec)
 
-- **Estágio 2 (resta):** `scene_query` com extração no lado da query em dado
-  conversacional (LongMemEval-S) — aí o "gate" da query vira o risco real; e
-  buscar mais linhas do MAB para dar poder estatístico ao ganho já medido.
+- **Gate de extração (o teto do §2c):** extração melhor de triplas conversacionais
+  (modelo maior/prompt melhor, ou re-extração focada na sessão já recuperada) para
+  subir o `obj_acc` reader-free de 0.30; resolver terceiros (slots com sujeito
+  nomeado além de "user").
+- **Poder estatístico no MAB:** mais linhas de contexto para cravar o ganho
+  já medido do `scene_query` (hoje CI toca 0, §2b).
 - **Estágio 0.5:** provedor de LLM real → full-context e acurácia E2E; embedder real.
-- **Estágio 1:** resolução de entidade de verdade (+ medir E1b isolado).
 - Depois: invalidação contestada (E3), esquema induzido, campo de ativação.

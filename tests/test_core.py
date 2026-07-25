@@ -137,6 +137,32 @@ def test_scene_query_returns_current_value():
     assert resolve_query_heuristic(sc, "What is the capital of France?") is None
 
 
+def test_scene_multi_and_count_update_resolves():
+    from scene_memory.scene.query import resolve_query_heuristic
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+    # conversational sessions: a session asserts several facts (multi-triple),
+    # and a COUNT is just a value that gets updated (three -> four).
+    units = [
+        MemoryUnit(id="s0", text="... I've tried three Korean restaurants ...", ts=10),
+        MemoryUnit(id="s1", text="... my 5K best time is 27:12 ...", ts=19),
+        MemoryUnit(id="s2", text="... I've tried four Korean restaurants ... best time 25:50 ...", ts=40),
+    ]
+    unit_triples = {
+        "s0": [("user", "korean restaurants tried", "three")],
+        "s1": [("user", "5k best time", "27:12")],
+        "s2": [("user", "korean restaurants tried", "four"), ("user", "5k best time", "25:50")],
+    }
+    sc = Scene.from_multi(units, unit_triples)
+    # one unit populated two slots; the count-update collapsed to one slot
+    assert sc.slots["user|korean+restaurants+tried"].current.obj == "four"   # newest
+    # query maps to the slot by relation overlap (subject "user" not in query)
+    slot = resolve_query_heuristic(sc, "How many Korean restaurants have I tried?")
+    assert slot is not None and slot.current.obj == "four"
+    slot2 = resolve_query_heuristic(sc, "What is my 5K best time?")
+    assert slot2 is not None and slot2.current.obj == "25:50"
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):
