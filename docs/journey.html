@@ -1,0 +1,467 @@
+<title>A camada de cena — a jornada</title>
+<style>
+  :root{
+    /* neutrals: cool graphite with a faint warm bias toward the ember accent */
+    --paper:#eceef0; --paper-2:#e3e6e9; --card:#f6f7f8;
+    --ink:#1a1f24; --ink-soft:#454d55; --ink-faint:#727b84;
+    --line:#d3d8dd; --line-soft:#dfe3e7;
+    /* thesis colors: warm = valid/current/ours ; cool = stale/baseline */
+    --warm:#c8632f; --warm-soft:#e08a52; --warm-bg:#f3ddcf;
+    --cool:#2f7386; --cool-soft:#5b98a8; --cool-bg:#d5e3e7;
+    --danger:#a8352f;
+    --track:#dde1e5;
+    --shadow:0 1px 2px rgba(20,25,30,.06),0 8px 26px -14px rgba(20,25,30,.28);
+    --f-disp:"Helvetica Neue",-apple-system,"Segoe UI",system-ui,sans-serif;
+    --f-body:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --f-mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,monospace;
+    --maxw:44rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0f1418; --paper-2:#0b0f12; --card:#171d22;
+      --ink:#e7ebee; --ink-soft:#b0b8bf; --ink-faint:#7d868e;
+      --line:#28313a; --line-soft:#1e262d;
+      --warm:#e8894f; --warm-soft:#c76f38; --warm-bg:#2a1c12;
+      --cool:#5aa7bd; --cool-soft:#3d7f92; --cool-bg:#12242a;
+      --danger:#e06b62; --track:#222b33;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 34px -18px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#eceef0; --paper-2:#e3e6e9; --card:#f6f7f8;
+    --ink:#1a1f24; --ink-soft:#454d55; --ink-faint:#727b84;
+    --line:#d3d8dd; --line-soft:#dfe3e7;
+    --warm:#c8632f; --warm-soft:#e08a52; --warm-bg:#f3ddcf;
+    --cool:#2f7386; --cool-soft:#5b98a8; --cool-bg:#d5e3e7;
+    --danger:#a8352f; --track:#dde1e5;
+    --shadow:0 1px 2px rgba(20,25,30,.06),0 8px 26px -14px rgba(20,25,30,.28);
+  }
+  :root[data-theme="dark"]{
+    --paper:#0f1418; --paper-2:#0b0f12; --card:#171d22;
+    --ink:#e7ebee; --ink-soft:#b0b8bf; --ink-faint:#7d868e;
+    --line:#28313a; --line-soft:#1e262d;
+    --warm:#e8894f; --warm-soft:#c76f38; --warm-bg:#2a1c12;
+    --cool:#5aa7bd; --cool-soft:#3d7f92; --cool-bg:#12242a;
+    --danger:#e06b62; --track:#222b33;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 34px -18px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--f-body);font-size:18px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.25rem}
+
+  /* ---- hero ---- */
+  header.hero{
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(120% 80% at 82% -10%, var(--warm-bg) 0%, transparent 55%),
+      radial-gradient(90% 70% at 8% 0%, var(--cool-bg) 0%, transparent 50%);
+  }
+  .hero .wrap{padding:clamp(3rem,8vw,5.5rem) 1.25rem clamp(2rem,5vw,3rem)}
+  .eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--warm);margin:0 0 1.1rem}
+  h1{
+    font-family:var(--f-disp);font-weight:800;letter-spacing:-.028em;line-height:1.02;
+    font-size:clamp(2.5rem,8vw,4.3rem);margin:0;text-wrap:balance;color:var(--ink);
+  }
+  h1 .thin{font-weight:300;color:var(--ink-soft);display:block;font-size:.5em;letter-spacing:-.01em;margin-top:.5rem}
+  .lede{font-size:clamp(1.06rem,2.5vw,1.28rem);color:var(--ink-soft);max-width:34rem;margin:1.6rem 0 0;text-wrap:pretty}
+  .meta{font-family:var(--f-mono);font-size:.76rem;color:var(--ink-faint);margin-top:1.8rem;display:flex;gap:1.2rem;flex-wrap:wrap}
+  .meta b{color:var(--ink-soft);font-weight:600}
+
+  /* ---- verdict strip ---- */
+  .verdict{background:var(--paper-2);border-bottom:1px solid var(--line)}
+  .verdict .wrap{padding:1.75rem 1.25rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1.1rem}
+  .stat{display:flex;flex-direction:column;gap:.15rem}
+  .stat .n{font-family:var(--f-disp);font-weight:800;font-size:1.9rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+  .stat .n.warm{color:var(--warm)}.stat .n.cool{color:var(--cool)}
+  .stat .l{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;color:var(--ink-faint);text-transform:uppercase;line-height:1.35}
+
+  /* ---- sections / timeline ---- */
+  main .wrap{padding:0 1.25rem}
+  section{padding:clamp(2.4rem,6vw,3.8rem) 0;border-bottom:1px solid var(--line-soft)}
+  .stage-tag{
+    display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-mono);
+    font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .9rem
+  }
+  .stage-tag .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--warm)}
+  .stage-tag .num{color:var(--warm);font-weight:700}
+  h2{font-family:var(--f-disp);font-weight:750;letter-spacing:-.02em;font-size:clamp(1.5rem,4vw,2rem);line-height:1.1;margin:.2rem 0 1rem;text-wrap:balance}
+  h3{font-family:var(--f-disp);font-weight:700;font-size:1.12rem;letter-spacing:-.01em;margin:2rem 0 .6rem}
+  p{margin:0 0 1.05rem;max-width:38rem}
+  strong{font-weight:700;color:var(--ink)}
+  a{color:var(--warm);text-decoration-thickness:1px;text-underline-offset:2px}
+  .callout{
+    border-left:3px solid var(--warm);background:var(--card);padding:1rem 1.15rem;border-radius:0 8px 8px 0;
+    margin:1.4rem 0;box-shadow:var(--shadow);font-size:.97rem
+  }
+  .callout.cool{border-left-color:var(--cool)}
+  .callout .h{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .35rem}
+
+  /* ---- charts ---- */
+  figure.chart{margin:1.8rem 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.25rem 1.25rem 1rem;box-shadow:var(--shadow);overflow:hidden}
+  figure.chart figcaption{font-family:var(--f-disp);font-weight:700;font-size:1rem;margin-bottom:.2rem;letter-spacing:-.01em}
+  .chart .sub{font-size:.83rem;color:var(--ink-faint);margin:0 0 1.1rem;max-width:none}
+  .rows{position:relative;--labw:8.2rem}
+  .row{display:grid;grid-template-columns:var(--labw) 1fr;align-items:center;gap:.7rem;margin:.42rem 0;position:relative;z-index:2}
+  .row .k{font-family:var(--f-mono);font-size:.74rem;color:var(--ink-soft);text-align:right;line-height:1.15}
+  .row .k small{display:block;color:var(--ink-faint);font-size:.66rem}
+  .track{position:relative;height:1.7rem;background:var(--track);border-radius:5px;overflow:hidden}
+  .fill{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;min-width:2.6rem;
+    transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .fill .v{font-family:var(--f-mono);font-size:.76rem;font-weight:600;color:#fff;padding-right:.5rem;font-variant-numeric:tabular-nums}
+  .fill.ours{background:linear-gradient(90deg,var(--warm-soft),var(--warm))}
+  .fill.base{background:linear-gradient(90deg,var(--cool-soft),var(--cool))}
+  .fill.dim{background:var(--ink-faint);opacity:.55}
+  .fill.danger{background:linear-gradient(90deg,#c9564d,var(--danger))}
+  .fill.step{background:linear-gradient(90deg,var(--warm-soft),var(--warm))}
+  .refs{position:absolute;left:calc(var(--labw) + .7rem);right:0;top:-.2rem;bottom:-.2rem;pointer-events:none;z-index:3}
+  .ref{position:absolute;top:1.2rem;bottom:0;border-left:2px dashed var(--ink-soft);opacity:.7}
+  .ref.warm{border-color:var(--warm)}.ref.cool{border-color:var(--cool)}
+  .ref .tag{position:absolute;top:-1.15rem;left:50%;transform:translateX(-50%);white-space:nowrap;
+    font-family:var(--f-mono);font-size:.62rem;color:var(--ink-soft);background:var(--card);padding:0 .25rem}
+  .ref.warm .tag{color:var(--warm)}.ref.cool .tag{color:var(--cool)}
+  .axis{display:flex;justify-content:space-between;margin-left:calc(var(--labw) + .7rem);margin-top:.5rem;
+    font-family:var(--f-mono);font-size:.62rem;color:var(--ink-faint)}
+  .legend{display:flex;gap:1.1rem;flex-wrap:wrap;margin-top:.9rem;font-family:var(--f-mono);font-size:.68rem;color:var(--ink-soft)}
+  .legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .sw{width:.8rem;height:.8rem;border-radius:3px;display:inline-block}
+  .sw.ours{background:var(--warm)}.sw.base{background:var(--cool)}.sw.dim{background:var(--ink-faint)}
+
+  .group-gap{height:.55rem}
+
+  /* stacked bar (decomposition) */
+  .stack{display:flex;height:2.2rem;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:1rem 0 .5rem}
+  .seg{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:.7rem;color:#fff;min-width:0;font-variant-numeric:tabular-nums}
+  .seg.a{background:linear-gradient(90deg,var(--warm-soft),var(--warm))}
+  .seg.b{background:var(--cool-soft)}
+  .seg.c{background:var(--ink-faint);opacity:.5;color:var(--ink)}
+  .stack-key{display:flex;gap:1.2rem;flex-wrap:wrap;font-family:var(--f-mono);font-size:.68rem;color:var(--ink-soft)}
+
+  /* verdict table */
+  .tw{overflow-x:auto;margin:1.4rem 0}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:30rem}
+  th,td{text-align:left;padding:.6rem .7rem;border-bottom:1px solid var(--line-soft)}
+  th{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);font-weight:600}
+  td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right}
+  td .win{color:var(--warm);font-weight:700}
+  tr .base-c{color:var(--cool)}
+
+  /* glossary */
+  .term{
+    color:var(--ink);border-bottom:1.5px dotted var(--warm);cursor:help;
+    text-decoration:none;background:none;font:inherit;padding:0
+  }
+  .term:hover,.term:focus{background:var(--warm-bg);border-radius:2px;outline:none}
+  #gnote{
+    position:fixed;z-index:50;max-width:min(22rem,86vw);display:none;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    box-shadow:var(--shadow);padding:.7rem .85rem;font-family:var(--f-body);
+    font-size:.86rem;line-height:1.45;color:var(--ink-soft)
+  }
+  #gnote b{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--warm);margin-bottom:.3rem}
+  .glossary dl{display:grid;grid-template-columns:1fr;gap:.1rem}
+  .glossary dt{font-family:var(--f-mono);font-size:.82rem;color:var(--warm);margin-top:.9rem;font-weight:600}
+  .glossary dd{margin:.15rem 0 0;font-size:.92rem;color:var(--ink-soft)}
+
+  footer{padding:2.5rem 0 4rem;color:var(--ink-faint);font-family:var(--f-mono);font-size:.72rem}
+  footer .wrap{max-width:var(--maxw)}
+
+  /* nav */
+  nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:.2rem;overflow-x:auto;padding:.5rem 1.25rem;scrollbar-width:none}
+  nav.toc .wrap::-webkit-scrollbar{display:none}
+  nav.toc a{font-family:var(--f-mono);font-size:.7rem;color:var(--ink-faint);text-decoration:none;
+    white-space:nowrap;padding:.35rem .6rem;border-radius:6px}
+  nav.toc a:hover{color:var(--warm);background:var(--card)}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Memória de longo prazo · pesquisa aplicada</p>
+    <h1>A camada de cena<span class="thin">relevância → validade → warmth, testada contra baselines duros</span></h1>
+    <p class="lede">Uma memória que não só <em>acha</em> o fato certo, mas resolve <em>qual versão</em> ainda vale. A jornada de construir isso — e medi-la honestamente contra o que já funciona.</p>
+    <div class="meta">
+      <span><b>Estágios</b> 0 → 2e</span>
+      <span><b>Benchmarks</b> MemoryAgentBench · LongMemEval-S</span>
+      <span><b>Modelos</b> Ollama local (offline)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="seções">
+  <div class="wrap">
+    <a href="#tese">A tese</a>
+    <a href="#baseline">O baseline é duro</a>
+    <a href="#templado">Templado</a>
+    <a href="#afogamento">Afogamento</a>
+    <a href="#gate">O gate</a>
+    <a href="#veredito">Veredito</a>
+    <a href="#glossario">Glossário</a>
+  </div>
+</nav>
+
+<div class="verdict">
+  <div class="wrap">
+    <div class="stat"><span class="n warm">+11,5<span style="font-size:.6em">pts</span></span><span class="l">resolução na leitura vs baseline ingênuo (conversa real)</span></div>
+    <div class="stat"><span class="n warm">+52%</span><span class="l">ganho relativo do scene_query após atacar o gate</span></div>
+    <div class="stat"><span class="n cool">0,449</span><span class="l">acurácia estrutural sem leitor nenhum</span></div>
+    <div class="stat"><span class="n">0,705</span><span class="l">teto — acima do leitor 14b (0,577)</span></div>
+  </div>
+</div>
+
+<main>
+<div class="wrap">
+
+  <section id="tese">
+    <p class="stage-tag"><span class="dot"></span><span class="num">Estágio 0</span> · a ideia</p>
+    <h2>Memória boa não é só recuperar — é saber o que ainda vale</h2>
+    <p>A maioria dos sistemas de memória de agente trata lembrar como <span class="term" data-g="retrieval">recuperação</span>: dado uma pergunta, achar as passagens mais parecidas. Mas conversas reais <em>atualizam</em> fatos — "mudei de emprego", "agora tenho quatro bikes". O problema não é achar; é resolver <strong>qual versão é a atual</strong> quando o velho e o novo estão os dois na memória.</p>
+    <p>A camada de cena organiza a memória em <span class="term" data-g="slot">slots</span> por <span class="term" data-g="entity">(sujeito, relação)</span>. Cada slot guarda seus valores no tempo; o mais novo é o <span class="term" data-g="current">atual</span>, os velhos ficam <span class="term" data-g="superseded">superados</span> (não apagados — invalidados). Três passos, na ordem do diagrama WARMTH:</p>
+    <div class="callout">
+      <p class="h">o fluxo</p>
+      <p style="margin:0"><strong>relevância</strong> (que slot a pergunta busca?) → <strong>validade</strong> (qual valor do slot vale agora?) → <strong>warmth</strong> (entregar o valor quente, não a pilha de candidatos).</p>
+    </div>
+    <p>A pergunta desta pesquisa: essa estrutura <em>bate</em> o que já existe, ou é elegância sem ganho?</p>
+  </section>
+
+  <section id="baseline">
+    <p class="stage-tag"><span class="dot"></span><span class="num">O terreno</span> · por que é difícil</p>
+    <h2>O baseline é duro — e é fácil se enganar</h2>
+    <p>O campo de memória de agente tem uma crise de avaliação: <span class="term" data-g="fullcontext">contexto completo</span> + busca lexical simples é um baseline forte, e juízes-LLM são lenientes (~63% de concordância inflada). Então adotei uma barra dura e métricas <span class="term" data-g="judgefree">sem juiz</span>:</p>
+    <ul>
+      <li><strong>Só métricas exatas:</strong> <span class="term" data-g="substring">substring match</span>, <span class="term" data-g="recall">recall@k</span>, <span class="term" data-g="mrr">MRR</span> — nada de juiz-LLM.</li>
+      <li><strong>A barra:</strong> para valer, tem que superar contexto-completo + busca lexical por margem real, com <span class="term" data-g="bootstrap">intervalo de confiança</span> pareado.</li>
+      <li><strong>Guardas contra overfit:</strong> validação held-out (leave-one-out) — porque otimizar in-sample infla (vi 0,50 in-sample virar 0,40 held-out).</li>
+    </ul>
+    <p>Primeiro achado, medido nos dois benchmarks: <strong>recuperação não é o gargalo</strong>. Mesmo afogado em ~123k tokens, o <span class="term" data-g="bm25">BM25</span> acha a evidência quase sempre (<span class="term" data-g="recall">recall@5</span> = 1,000). O gargalo é a montagem pós-recuperação — decidir qual fato vale.</p>
+  </section>
+
+  <section id="templado">
+    <p class="stage-tag"><span class="dot"></span><span class="num">Estágio 1</span> · dado templado</p>
+    <h2>Reproduzindo a falha do campo — e a correção na leitura</h2>
+    <p>No <span class="term" data-g="mab">MemoryAgentBench</span> (fatos templados, conflitos sintéticos), reproduzi localmente a falha de ~18% de resolução de conflito: um leitor pequeno (0.5b) com contexto completo acerta só <strong>0,149</strong> nos conflitos — ele vê o valor velho e o novo juntos e se confunde.</p>
+    <figure class="chart">
+      <figcaption>A falha, e a correção estrutural na leitura</figcaption>
+      <p class="sub">MemoryAgentBench · subconjunto de conflito · substring match exato</p>
+      <div class="rows">
+        <div class="row"><span class="k">contexto completo<small>leitor 0.5b</small></span><div class="track"><div class="fill danger" style="width:14.9%"><span class="v">0,149</span></div></div></div>
+        <div class="row"><span class="k">+ resolução<small>na leitura</small></span><div class="track"><div class="fill ours" style="width:90%"><span class="v">~0,90</span></div></div></div>
+      </div>
+      <div class="axis"><span>0</span><span>0,5</span><span>1,0</span></div>
+      <p class="sub" style="margin-top:.9rem">Manter só o valor mais novo por slot (invalidação estilo Zep, no tempo de leitura) leva o conflito de ~0,01–0,15 a ~0,90 — robusto em vários tamanhos de leitor.</p>
+    </figure>
+
+    <h3>O scene_query como índice estrutural</h3>
+    <p>Depois, o passo mais forte: indexar <em>dentro</em> da cena. A pergunta mapeia num slot e devolve o valor atual direto — <span class="term" data-g="readerfree">sem leitor</span>. Comparado ao top-1 lexical, na mesma base sem-juiz:</p>
+    <figure class="chart">
+      <figcaption>Cena vs baseline lexical · resolução de conflito</figcaption>
+      <p class="sub">MemoryAgentBench FactConsolidation · o fato retornado contém a resposta atual?</p>
+      <div class="rows">
+        <div class="row"><span class="k">BM25 top-1<small>6k</small></span><div class="track"><div class="fill base" style="width:81.1%"><span class="v">0,811</span></div></div></div>
+        <div class="row"><span class="k">scene_query<small>6k</small></span><div class="track"><div class="fill ours" style="width:85.1%"><span class="v">0,851</span></div></div></div>
+        <div class="group-gap"></div>
+        <div class="row"><span class="k">BM25 top-1<small>32k</small></span><div class="track"><div class="fill base" style="width:77.3%"><span class="v">0,773</span></div></div></div>
+        <div class="row"><span class="k">scene_query<small>32k</small></span><div class="track"><div class="fill ours" style="width:83.3%"><span class="v">0,833</span></div></div></div>
+      </div>
+      <div class="axis"><span>0</span><span>0,5</span><span>1,0</span></div>
+      <div class="legend"><span><i class="sw ours"></i>nossa cena</span><span><i class="sw base"></i>baseline lexical</span></div>
+    </figure>
+    <div class="callout cool">
+      <p class="h">honestidade</p>
+      <p style="margin:0">A cena <strong>nunca perde</strong> e ganha mais em escala (mais distratores → o top-1 lexical erra mais). Mas com n≤100 o intervalo de confiança pareado <strong>toca zero</strong>: direção certa, ainda não estatisticamente cravado. Precisaria de mais linhas do benchmark.</p>
+    </div>
+  </section>
+
+  <section id="afogamento">
+    <p class="stage-tag"><span class="dot"></span><span class="num">Estágio 2</span> · conversa real</p>
+    <h2>O afogamento volta — e a recência recupera o oracle</h2>
+    <p>Dado templado é limpo demais. O teste de verdade: <span class="term" data-g="lme">LongMemEval-S</span>, conversas reais, ~50 sessões / ~123k tokens por pergunta, evidência afogada entre distratores. Estreitando 50→5 sessões e depois lendo:</p>
+    <figure class="chart">
+      <figcaption>Resolução na leitura, no afogamento real</figcaption>
+      <p class="sub">LongMemEval-S · <span class="term" data-g="ku">knowledge-update</span> · n=78 · leitor 14b</p>
+      <div class="rows">
+        <div class="row"><span class="k">top-k cru<small>ordem de score</small></span><div class="track"><div class="fill base" style="width:46.2%"><span class="v">0,462</span></div></div></div>
+        <div class="row"><span class="k">top-k + recência<small>nossa "Correção 2"</small></span><div class="track"><div class="fill ours" style="width:57.7%"><span class="v">0,577</span></div></div></div>
+        <div class="refs"><div class="ref warm" style="left:59%"><span class="tag">oracle 0,59</span></div></div>
+      </div>
+      <div class="axis"><span>0</span><span>0,5</span><span>1,0</span></div>
+      <p class="sub" style="margin-top:.9rem">Ordenar cronologicamente + "o mais recente vence" dá <strong>+11,5 pts</strong> e <strong>recupera o nível do oracle</strong> (0,59). No oracle limpo a recência não ajudava — com o afogamento de volta, ajuda. A dependência de regime, confirmada nos dois sentidos.</p>
+    </figure>
+  </section>
+
+  <section id="gate">
+    <p class="stage-tag"><span class="dot"></span><span class="num">Estágio 2c–2e</span> · o gate</p>
+    <h2>A cena pura, sem leitor — e o gargalo de extração</h2>
+    <p>E se a cena respondesse <em>sozinha</em>, sem leitor? Extrair fatos de cada sessão, mapear a pergunta num slot, devolver o valor atual. Começou em <strong>0,295</strong> (<span class="term" data-g="objacc">obj_acc</span>). Aí ataquei o <span class="term" data-g="gate">gate</span> — o funil de extração + resolução:</p>
+    <figure class="chart">
+      <figcaption>Placar do gate · acurácia estrutural (sem leitor)</figcaption>
+      <p class="sub">LongMemEval-S · o valor extraído bate a resposta atual? · reader-free</p>
+      <div class="rows">
+        <div class="row"><span class="k">v1 baseline</span><div class="track"><div class="fill step" style="width:29.5%;opacity:.55"><span class="v">0,295</span></div></div></div>
+        <div class="row"><span class="k">+ extração v2<small>recall + matcher</small></span><div class="track"><div class="fill step" style="width:39.7%;opacity:.7"><span class="v">0,397</span></div></div></div>
+        <div class="row"><span class="k">+ número↔dígito</span><div class="track"><div class="fill step" style="width:41%;opacity:.82"><span class="v">0,410</span></div></div></div>
+        <div class="row"><span class="k">+ agrupamento<small>de slots</small></span><div class="track"><div class="fill ours" style="width:44.9%"><span class="v">0,449</span></div></div></div>
+        <div class="refs">
+          <div class="ref cool" style="left:57.7%"><span class="tag">leitor 0,577</span></div>
+          <div class="ref" style="left:70.5%"><span class="tag">teto 0,705</span></div>
+        </div>
+      </div>
+      <div class="axis"><span>0</span><span>0,5</span><span>1,0</span></div>
+      <p class="sub" style="margin-top:.9rem"><strong>0,295 → 0,449 (+52% relativo)</strong>, tudo sem leitor. O teto de extração (0,705) passou o leitor: se a resolução fosse perfeita, a cena pura <em>bateria</em> o leitor 14b.</p>
+    </figure>
+
+    <h3>Onde vai a perda</h3>
+    <p>Dois ataques mudaram o gargalo. A extração recall-focada (capturar o aside enterrado — "by the way, tenho quatro bikes" — e os <em>dois</em> lados do update) subiu o teto de 0,45 para 0,705. Com isso, extração deixou de dominar e a <strong>resolução</strong> virou o gargalo:</p>
+    <figure class="chart">
+      <figcaption>Para onde vão os 55% que a cena erra</figcaption>
+      <p class="sub">decomposição do reader-free, sobre 78 perguntas</p>
+      <div class="stack">
+        <div class="seg a" style="width:44.9%">0,449 acerta</div>
+        <div class="seg b" style="width:25.6%">0,256 resolução</div>
+        <div class="seg c" style="width:29.5%">0,295 extração / inextraível</div>
+      </div>
+      <div class="stack-key">
+        <span><i class="sw ours"></i>realizado</span>
+        <span><i class="sw" style="background:var(--cool-soft)"></i>valor extraído, slot errado (recuperável)</span>
+        <span><i class="sw dim"></i>nunca extraído / gold inextraível</span>
+      </div>
+      <p class="sub" style="margin-top:1rem">A fatia do meio (0,256) é o problema difícil de <span class="term" data-g="entity">resolução de entidade</span> — slots-split de update, query→slot ambíguo. Um seletor-LLM de slot deu <em>exatamente</em> o mesmo número: não ajudou.</p>
+    </figure>
+
+    <h3>Agrupamento de slots — e uma honestidade sobre esquecer</h3>
+    <p>O agrupamento junta, <em>no tempo de query</em>, os slots-irmãos que o extrator fraseou diferente ("...times worn"→quatro vs "new black converse worn"→seis), e devolve o mais novo. Ganho limpo (+4/−1) e robusto (limiar de 0,4 a 0,6 dá o mesmo número). Mas a única regressão é conceitual e reveladora:</p>
+    <div class="callout">
+      <p class="h">o eixo forgetting-aware</p>
+      <p style="margin:0"><em>"Qual era meu tempo <strong>anterior</strong>?"</em> — o merge devolve o atual (26:30), mas a pergunta quer o <strong>superado</strong> (27:45). Resolução-por-recência assume que se quer o valor de agora. A cena <em>guarda</em> essa história (<span class="term" data-g="superseded">superseded</span>); o scene_query ainda não a usa. É a próxima alavanca.</p>
+    </div>
+  </section>
+
+  <section id="veredito">
+    <p class="stage-tag"><span class="dot"></span><span class="num">Síntese</span> · performance vs baseline</p>
+    <h2>O veredito, sem enfeite</h2>
+    <p>Testamos em dois regimes com métricas diferentes — então a resposta depende de qual baseline:</p>
+    <div class="tw">
+    <table>
+      <thead><tr><th>regime · métrica</th><th style="text-align:right">baseline</th><th style="text-align:right">nossa arquitetura</th><th style="text-align:right">Δ</th></tr></thead>
+      <tbody>
+        <tr><td>Templado · conflito 32k</td><td class="num base-c">0,773</td><td class="num"><span class="win">0,833</span></td><td class="num">+0,060</td></tr>
+        <tr><td>Conversa real · leitura (afogado)</td><td class="num base-c">0,462</td><td class="num"><span class="win">0,577</span></td><td class="num">+0,115</td></tr>
+        <tr><td>Conversa real · vs oracle</td><td class="num">0,590</td><td class="num"><span class="win">0,577</span></td><td class="num">≈ empata</td></tr>
+        <tr><td>Cena pura · sem leitor</td><td class="num base-c">0,513</td><td class="num"><span class="win">0,449</span>*</td><td class="num">reader-free</td></tr>
+        <tr><td>Cena pura · só contagem</td><td class="num">—</td><td class="num"><span class="win">0,526</span></td><td class="num">≈ leitor</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sub">* obj_acc estrutural (0,449) não é comparável direto ao top-1 lexical de sessão (0,513): um responde sem leitor, o outro só devolve a sessão. Em cobertura de sessão, a cena faz 0,551 vs 0,513.</p>
+    <div class="callout">
+      <p class="h">de uma linha</p>
+      <p style="margin:0"><strong>Como camada de leitura, supera o baseline claramente</strong> (+11,5 pts em conversa real, iguala o oracle; +6 pts em templado). <strong>Como respondedor autônomo sem leitor, ainda não</strong> — mas fecha ~78% da distância até um leitor 14b, e em contagem quase o alcança. O gargalo que resta é resolução de entidade, não a ideia da cena.</p>
+    </div>
+  </section>
+
+  <section id="glossario" class="glossary">
+    <p class="stage-tag"><span class="dot"></span>Glossário</p>
+    <h2>Termos & jargão</h2>
+    <p class="sub" style="max-width:38rem">Passe o mouse (ou toque) nos termos <span class="term" data-g="slot">sublinhados</span> ao longo do texto para a definição flutuante. Todos reunidos aqui:</p>
+    <dl id="gloss-list"></dl>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    scene-memory · jornada Estágio 0 → 2e · benchmarks offline (Ollama local) · métricas sem juiz-LLM<br>
+    natan@gaiahub.ai · números medidos, ressalvas incluídas.
+  </div>
+</footer>
+
+<div id="gnote" role="tooltip" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var GDEF = {
+    retrieval:{t:"recuperação (retrieval)",d:"Dado uma pergunta, achar as passagens/memórias mais relevantes. É o primeiro passo — mas medimos que quase nunca é o gargalo aqui."},
+    slot:{t:"slot",d:"A unidade da cena: um par (sujeito, relação) que acumula seus valores no tempo. Ex.: (usuário, bikes que possui) com valores 'três' depois 'quatro'."},
+    entity:{t:"resolução de entidade",d:"Decidir que duas menções falam da mesma coisa (mesmo sujeito+relação), mesmo fraseadas diferente. É 'o portão' — o passo que mais limita a cena em conversa real."},
+    current:{t:"atual (current)",d:"O valor mais novo de um slot (maior timestamp). O que a cena entrega por padrão."},
+    superseded:{t:"superado (superseded)",d:"Valores antigos de um slot, mantidos e invalidados (não apagados) — estilo Zep/bi-temporal. Guardam a história para perguntas sobre estado anterior."},
+    fullcontext:{t:"contexto completo",d:"Jogar TODAS as memórias no prompt do leitor. Baseline surpreendentemente forte — a barra que qualquer memória precisa superar."},
+    judgefree:{t:"sem juiz (judge-free)",d:"Avaliação por correspondência exata, sem um LLM decidindo se a resposta 'está certa'. Evita a leniência (~63%) dos juízes-LLM."},
+    readerfree:{t:"sem leitor (reader-free)",d:"A cena responde pela estrutura pura — mapeia a pergunta num slot e devolve o valor — sem nenhum LLM lendo o contexto na hora."},
+    substring:{t:"substring match",d:"A resposta conta como certa se a string-gold aparece na predição. Exato, reprodutível, sem juiz. Usamos versão justa (bidirecional, plural, número↔dígito)."},
+    recall:{t:"recall@k",d:"Fração de perguntas em que a evidência-gold está entre os k primeiros resultados. recall@5=1,000 = a busca sempre traz a evidência no top-5."},
+    mrr:{t:"MRR",d:"Mean Reciprocal Rank: quão no topo veio o primeiro acerto (1/posição, média). Métrica de ranking, exata e sem juiz."},
+    bootstrap:{t:"intervalo de confiança (bootstrap pareado)",d:"Reamostragem para medir se um ganho é real ou ruído. Se o intervalo 'toca zero', não dá pra cravar significância."},
+    bm25:{t:"BM25",d:"Busca lexical clássica (Okapi BM25) por sobreposição de termos ponderada. Baseline de recuperação forte e barato."},
+    mab:{t:"MemoryAgentBench",d:"Benchmark com fatos templados e conflitos sintéticos (FactConsolidation). Ótimo para isolar resolução de conflito — mas limpo demais."},
+    lme:{t:"LongMemEval-S",d:"Benchmark de conversas reais longas (~123k tokens/pergunta). O teste duro: evidência afogada entre ~48 sessões distratoras."},
+    ku:{t:"knowledge-update",d:"Categoria de perguntas onde um fato é declarado e depois atualizado; a resposta certa é o valor atual. É onde a validade importa."},
+    objacc:{t:"obj_acc",d:"Acurácia do objeto: o valor que a cena extraiu e resolveu bate a resposta-gold? Métrica reader-free mais estrita — testa a estrutura sozinha."},
+    gate:{t:"o gate",d:"O funil que limita a cena pura: extrair a tripla certa da conversa + mapear a pergunta no slot certo. Atacá-lo levou 0,295→0,449."}
+  };
+
+  var note = document.getElementById('gnote');
+  var pinned = null;
+
+  function fill(k){
+    var d = GDEF[k]; if(!d) return false;
+    note.innerHTML = '<b>'+d.t+'</b>'+d.d;
+    return true;
+  }
+  function place(el){
+    note.style.display='block';
+    note.setAttribute('aria-hidden','false');
+    var r = el.getBoundingClientRect();
+    var nw = note.offsetWidth, nh = note.offsetHeight;
+    var vw = document.documentElement.clientWidth, vh = document.documentElement.clientHeight;
+    var left = r.left;
+    if(left + nw > vw - 10) left = vw - nw - 10;
+    if(left < 10) left = 10;
+    var top = r.bottom + 8;
+    if(top + nh > vh - 10) top = r.top - nh - 8;   // flip above
+    note.style.left = left + 'px';
+    note.style.top = Math.max(8, top) + 'px';
+  }
+  function show(el){ if(fill(el.dataset.g)) place(el); }
+  function hide(){ if(pinned) return; note.style.display='none'; note.setAttribute('aria-hidden','true'); }
+
+  function wire(el){
+    el.setAttribute('tabindex','0');
+    el.setAttribute('role','button');
+    el.addEventListener('mouseenter',function(){ if(!pinned) show(el); });
+    el.addEventListener('mouseleave',hide);
+    el.addEventListener('focus',function(){ show(el); });
+    el.addEventListener('blur',function(){ pinned=null; hide(); });
+    el.addEventListener('click',function(e){
+      e.preventDefault();
+      if(pinned===el){ pinned=null; hide(); }
+      else { pinned=el; show(el); }
+    });
+  }
+  document.querySelectorAll('.term').forEach(wire);
+
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ pinned=null; hide(); } });
+  window.addEventListener('scroll',function(){ if(!pinned) hide(); },{passive:true});
+  document.addEventListener('click',function(e){
+    if(pinned && !e.target.closest('.term') && !e.target.closest('#gnote')){ pinned=null; hide(); }
+  });
+
+  // build the glossary list from the same source of truth
+  var dl = document.getElementById('gloss-list');
+  Object.keys(GDEF).sort(function(a,b){return GDEF[a].t.localeCompare(GDEF[b].t);}).forEach(function(k){
+    var dt=document.createElement('dt'); dt.textContent=GDEF[k].t;
+    var dd=document.createElement('dd'); dd.textContent=GDEF[k].d;
+    dl.appendChild(dt); dl.appendChild(dd);
+  });
+})();
+</script>
