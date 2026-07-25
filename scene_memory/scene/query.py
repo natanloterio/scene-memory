@@ -87,6 +87,46 @@ def _relation_sim(a: frozenset, b: frozenset) -> float:
     return len(a & b) / len(a | b) if (a and b) else 0.0
 
 
+def _merge_around(scene: Scene, best: Slot, merge_sim: float) -> SlotValue | None:
+    """Pool the values of `best` + its sibling slots (same canonical subject,
+    relation-token Jaccard >= merge_sim) and return the newest — the §2e merge,
+    factored out so both the heuristic and the LLM selector reuse it."""
+    brel = canon.canon_relation(best.relation)
+    bsubj = canon.canon_subject(best.subject)
+    pool = list(best.values)
+    for slot in scene.slots.values():
+        if slot is best or canon.canon_subject(slot.subject) != bsubj:
+            continue
+        if _relation_sim(canon.canon_relation(slot.relation), brel) >= merge_sim:
+            pool.extend(slot.values)
+    return max(pool, key=lambda v: v.unit.ts) if pool else None
+
+
+_SEL_SYS = ("You match a question to ONE fact-slot from a numbered menu. Each slot is "
+            "'subject | attribute'. Pick the number whose attribute the question is "
+            "asking about. Reply with ONLY that number, or -1 if none fits.")
+
+
+def resolve_query_llm_select(scene: Scene, query: str, client,
+                             merge_sim: float = 0.5) -> SlotValue | None:
+    """LLM picks the slot from a menu of (subject | relation); the §2e sibling
+    merge then resolves recency around it. Extraction stays as-is — only the
+    query->slot step uses `client`. Falls back to the heuristic-merged result on
+    an invalid/none pick, so the model can only help, never regress to abstain.
+    """
+    candidates = [s for s in scene.slots.values() if s.current]
+    if not candidates:
+        return None
+    menu = "\n".join(f"{i}: {s.subject} | {s.relation}" for i, s in enumerate(candidates))
+    resp = client.complete(_SEL_SYS, f"Question: {query}\n\nSlots:\n{menu}\n\nNumber:")
+    m = re.search(r"-?\d+", resp or "")
+    if m:
+        i = int(m.group())
+        if 0 <= i < len(candidates):
+            return _merge_around(scene, candidates[i], merge_sim)
+    return resolve_query_merged(scene, query, merge_sim=merge_sim)
+
+
 def resolve_query_merged(scene: Scene, query: str, merge_sim: float = 0.5,
                          min_overlap: int = 1) -> SlotValue | None:
     """Query-time slot merge (the fix for the §2d resolution loss).
@@ -105,15 +145,7 @@ def resolve_query_merged(scene: Scene, query: str, merge_sim: float = 0.5,
     best = resolve_query_heuristic(scene, query, min_overlap)
     if best is None:
         return None
-    brel = canon.canon_relation(best.relation)
-    bsubj = canon.canon_subject(best.subject)
-    pool = list(best.values)
-    for slot in scene.slots.values():
-        if slot is best or canon.canon_subject(slot.subject) != bsubj:
-            continue
-        if _relation_sim(canon.canon_relation(slot.relation), brel) >= merge_sim:
-            pool.extend(slot.values)
-    return max(pool, key=lambda v: v.unit.ts) if pool else None
+    return _merge_around(scene, best, merge_sim)
 
 
 def _extract_query_slot(query: str, client) -> tuple[str, str] | None:

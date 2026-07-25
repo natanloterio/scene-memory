@@ -12,11 +12,15 @@ class OllamaClient:
     name = "ollama"
 
     def __init__(self, model: str = "qwen2.5:0.5b", host: str = "http://localhost:11434",
-                 num_predict: int = 32, temperature: float = 0.0):
+                 num_predict: int = 32, temperature: float = 0.0, think: bool | None = None):
         self.model = model
         self.host = host
         self.num_predict = num_predict
         self.temperature = temperature
+        # reasoning models (gemma4, gpt-oss) spend num_predict "thinking" and
+        # return an EMPTY response unless thinking is disabled. Default off for
+        # gemma; None leaves the field unset (non-thinking models ignore it).
+        self.think = False if think is None and model.startswith("gemma") else think
         self.name = f"ollama:{model}"
 
     def complete(self, system: str, user: str) -> str:
@@ -27,6 +31,8 @@ class OllamaClient:
             "stream": False,
             "options": {"num_predict": self.num_predict, "temperature": self.temperature},
         }
+        if self.think is not None:
+            payload["think"] = self.think
         req = urllib.request.Request(
             f"{self.host}/api/generate",
             data=json.dumps(payload).encode("utf-8"),

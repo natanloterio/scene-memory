@@ -211,8 +211,8 @@
 <div class="verdict">
   <div class="wrap">
     <div class="stat"><span class="n warm">+11,5<span style="font-size:.6em">pts</span></span><span class="l">resolução na leitura vs baseline ingênuo (conversa real)</span></div>
-    <div class="stat"><span class="n warm">+52%</span><span class="l">ganho relativo do scene_query após atacar o gate</span></div>
-    <div class="stat"><span class="n cool">0,449</span><span class="l">acurácia estrutural sem leitor nenhum</span></div>
+    <div class="stat"><span class="n warm">+61%</span><span class="l">ganho relativo do scene_query após atacar o gate</span></div>
+    <div class="stat"><span class="n cool">0,474</span><span class="l">acurácia estrutural sem leitor nenhum</span></div>
     <div class="stat"><span class="n">0,705</span><span class="l">teto — acima do leitor 14b (0,577)</span></div>
   </div>
 </div>
@@ -305,17 +305,18 @@
       <figcaption>Placar do gate · acurácia estrutural (sem leitor)</figcaption>
       <p class="sub">LongMemEval-S · o valor extraído bate a resposta atual? · reader-free</p>
       <div class="rows">
-        <div class="row"><span class="k">v1 baseline</span><div class="track"><div class="fill step" style="width:29.5%;opacity:.55"><span class="v">0,295</span></div></div></div>
-        <div class="row"><span class="k">+ extração v2<small>recall + matcher</small></span><div class="track"><div class="fill step" style="width:39.7%;opacity:.7"><span class="v">0,397</span></div></div></div>
-        <div class="row"><span class="k">+ número↔dígito</span><div class="track"><div class="fill step" style="width:41%;opacity:.82"><span class="v">0,410</span></div></div></div>
-        <div class="row"><span class="k">+ agrupamento<small>de slots</small></span><div class="track"><div class="fill ours" style="width:44.9%"><span class="v">0,449</span></div></div></div>
+        <div class="row"><span class="k">v1 baseline</span><div class="track"><div class="fill step" style="width:29.5%;opacity:.5"><span class="v">0,295</span></div></div></div>
+        <div class="row"><span class="k">+ extração v2<small>recall + matcher</small></span><div class="track"><div class="fill step" style="width:39.7%;opacity:.62"><span class="v">0,397</span></div></div></div>
+        <div class="row"><span class="k">+ número↔dígito</span><div class="track"><div class="fill step" style="width:41%;opacity:.74"><span class="v">0,410</span></div></div></div>
+        <div class="row"><span class="k">+ agrupamento<small>de slots</small></span><div class="track"><div class="fill step" style="width:44.9%;opacity:.86"><span class="v">0,449</span></div></div></div>
+        <div class="row"><span class="k">+ seleção gemma<small>query→slot · 12b</small></span><div class="track"><div class="fill ours" style="width:47.4%"><span class="v">0,474</span></div></div></div>
         <div class="refs">
           <div class="ref cool" style="left:57.7%"><span class="tag">leitor 0,577</span></div>
           <div class="ref" style="left:70.5%"><span class="tag">teto 0,705</span></div>
         </div>
       </div>
       <div class="axis"><span>0</span><span>0,5</span><span>1,0</span></div>
-      <p class="sub" style="margin-top:.9rem"><strong>0,295 → 0,449 (+52% relativo)</strong>, tudo sem leitor. O teto de extração (0,705) passou o leitor: se a resolução fosse perfeita, a cena pura <em>bateria</em> o leitor 14b.</p>
+      <p class="sub" style="margin-top:.9rem"><strong>0,295 → 0,474 (+61% relativo)</strong>, tudo sem leitor. O teto de extração (0,705) passou o leitor: se a resolução fosse perfeita, a cena pura <em>bateria</em> o leitor 14b. Trocar o seletor query→slot lexical por um generalista (gemma4:12b) rendeu o último salto.</p>
     </figure>
 
     <h3>Onde vai a perda</h3>
@@ -324,8 +325,8 @@
       <figcaption>Para onde vão os 55% que a cena erra</figcaption>
       <p class="sub">decomposição do reader-free, sobre 78 perguntas</p>
       <div class="stack">
-        <div class="seg a" style="width:44.9%">0,449 acerta</div>
-        <div class="seg b" style="width:25.6%">0,256 resolução</div>
+        <div class="seg a" style="width:47.4%">0,474 acerta</div>
+        <div class="seg b" style="width:23.1%">0,231 resolução</div>
         <div class="seg c" style="width:29.5%">0,295 extração / inextraível</div>
       </div>
       <div class="stack-key">
@@ -355,15 +356,15 @@
         <tr><td>Templado · conflito 32k</td><td class="num base-c">0,773</td><td class="num"><span class="win">0,833</span></td><td class="num">+0,060</td></tr>
         <tr><td>Conversa real · leitura (afogado)</td><td class="num base-c">0,462</td><td class="num"><span class="win">0,577</span></td><td class="num">+0,115</td></tr>
         <tr><td>Conversa real · vs oracle</td><td class="num">0,590</td><td class="num"><span class="win">0,577</span></td><td class="num">≈ empata</td></tr>
-        <tr><td>Cena pura · sem leitor</td><td class="num base-c">0,513</td><td class="num"><span class="win">0,449</span>*</td><td class="num">reader-free</td></tr>
-        <tr><td>Cena pura · só contagem</td><td class="num">—</td><td class="num"><span class="win">0,526</span></td><td class="num">≈ leitor</td></tr>
+        <tr><td>Cena pura · sem leitor</td><td class="num base-c">0,513</td><td class="num"><span class="win">0,474</span>*</td><td class="num">reader-free</td></tr>
+        <tr><td>Cena pura · só contagem</td><td class="num">—</td><td class="num"><span class="win">0,553</span></td><td class="num">≈ leitor</td></tr>
       </tbody>
     </table>
     </div>
     <p class="sub">* obj_acc estrutural (0,449) não é comparável direto ao top-1 lexical de sessão (0,513): um responde sem leitor, o outro só devolve a sessão. Em cobertura de sessão, a cena faz 0,551 vs 0,513.</p>
     <div class="callout">
       <p class="h">de uma linha</p>
-      <p style="margin:0"><strong>Como camada de leitura, supera o baseline claramente</strong> (+11,5 pts em conversa real, iguala o oracle; +6 pts em templado). <strong>Como respondedor autônomo sem leitor, ainda não</strong> — mas fecha ~78% da distância até um leitor 14b, e em contagem quase o alcança. O gargalo que resta é resolução de entidade, não a ideia da cena.</p>
+      <p style="margin:0"><strong>Como camada de leitura, supera o baseline claramente</strong> (+11,5 pts em conversa real, iguala o oracle; +6 pts em templado). <strong>Como respondedor autônomo sem leitor, ainda não</strong> — mas chega a ~82% do nível de um leitor 14b, e em contagem quase o alcança. O gargalo que resta é resolução de entidade, não a ideia da cena.</p>
     </div>
   </section>
 

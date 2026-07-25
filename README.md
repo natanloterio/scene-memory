@@ -498,6 +498,27 @@ atual; perguntas sobre estado anterior precisam do histórico do slot (`supersed
 não do `current` — é o eixo forgetting-aware (FAMA) que a cena guarda mas o
 `scene_query` ainda não explora.
 
+### 2f. Seleção query→slot com outro modelo local (gemma4:12b)
+
+O resíduo do §2e era resolução: o valor certo existia num slot que a heurística
+lexical não escolhia ("obsessed with" tem mais overlap com `favorite sauce` do que
+com o slot certo `obsession`). Ataque: trocar o seletor query→slot lexical por um
+**generalista** (`gemma4:12b`) que lê a pergunta + o menu de relações e escolhe o
+slot; o merge do §2e resolve a recência em volta. **Só a seleção muda** — a extração
+segue em cache (qwen), então são 78 chamadas baratas.
+
+Armadilha resolvida no caminho: `gemma4` é modelo de **raciocínio** e retornava
+resposta VAZIA via `/api/generate` (gastava todo o `num_predict` "pensando"). Fix:
+`OllamaClient` agora manda `think:false` (auto para modelos `gemma*`) — aí responde
+o número em 2 tokens. Sem isso, o seletor caía 100% no fallback (dava exatamente o
+número da heurística, mascarando o efeito real).
+
+Realizado **0.449 → 0.474** (abstenção 0.000 — o gemma sempre resolve). Ganhos
+limpos onde o generalista lê semântica melhor que overlap: `page number→220` (não
+"pages per day"), `duration with cat→9 months` (não "luna"=nome do gato),
+`bird species→32`. Segmentado, **contagem obj=0.553** (era 0.526). Shortlist do menu
+não ajudou (top-10 corta candidatos bons; menu completo é melhor).
+
 **Placar do gate (reader-free, estrutural):**
 
 | passo | `obj_acc` |
@@ -505,18 +526,19 @@ não do `current` — é o eixo forgetting-aware (FAMA) que a cena guarda mas o
 | v1 baseline (§2c) | 0.295 |
 | v2 extração recall + matcher justo (§2d) | 0.397 |
 | + número-palavra↔dígito | 0.410 |
-| **+ agrupamento de slots (§2e)** | **0.449** |
+| + agrupamento de slots (§2e) | 0.449 |
+| **+ seleção gemma4:12b (§2f)** | **0.474** |
 
-**0.295 → 0.449, +52% relativo.** Teto de extração 0.705, leitor `topk_rec` 0.577.
-A cena fechou metade da distância até o leitor **sem leitor nenhum**, e em contagem
-(0.526) quase o alcança. O resíduo até o teto (0.449→0.705) é resolução mais fina
-(query→slot ambíguo, terceiros) e o eixo forgetting-aware — não mais extração.
+**0.295 → 0.474, +61% relativo.** Teto de extração 0.705, leitor `topk_rec` 0.577.
+A cena chega a **~82% do nível** do leitor **sem leitor nenhum**, e em contagem
+(0.553) quase o alcança. O resíduo até o teto (0.474→0.705) é resolução ainda mais
+fina, slots de terceiros, e o eixo forgetting-aware — não mais extração.
 
 ## Próximos passos (da spec)
 
-- **Resolução mais fina (resíduo do §2e):** query→slot ambíguo ("obsessed with" →
-  slot `obsession`), slots de terceiros (Rachel, mãe), e explorar `superseded` para
-  perguntas sobre estado anterior (forgetting-aware).
+- **Resíduo do §2f:** slots de terceiros (Rachel, mãe) que a extração nem cria como
+  sujeito; explorar `superseded` para perguntas sobre estado anterior
+  (forgetting-aware); e re-extração com o próprio gemma (o §2f só trocou a seleção).
 - **Poder estatístico no MAB:** mais linhas de contexto para cravar o ganho
   já medido do `scene_query` (hoje CI toca 0, §2b).
 - **Estágio 0.5:** provedor de LLM real → full-context e acurácia E2E; embedder real.

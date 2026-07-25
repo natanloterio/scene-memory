@@ -178,12 +178,14 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
     if args.limit:
         exs = exs[:args.limit]
     client = make_client(args.resolver_model)
+    select_client = make_client(args.select_model) if args.select_model else None
     print(f"scene-query-conv: dataset={args.dataset} n={len(exs)} k={args.k} "
-          f"extractor={client.name}")
+          f"extractor={client.name} select={select_client.name if select_client else 'heuristic'}")
     print("  extracting per-session facts (cached, first run is slow)...\n")
     scene_r, top_r = eval_scene_query_conv(exs, client, retriever_name=args.retriever,
                                            k=args.k, version=args.version,
                                            merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
+                                           select_client=select_client,
                                            progress=not args.quiet)
     print()
     for r in (top_r, scene_r):
@@ -261,6 +263,8 @@ def main() -> None:
     qc.add_argument("--version", default="v2", choices=["v1", "v2"], help="extractor prompt")
     qc.add_argument("--merge-sim", type=float, default=0.5,
                     help="query-time sibling-slot merge threshold (Jaccard); <0 disables")
+    qc.add_argument("--select-model", default=None,
+                    help="LLM for query->slot selection (e.g. ollama:gemma4:12b); default heuristic")
     qc.add_argument("--limit", type=int, default=None)
     qc.add_argument("--quiet", action="store_true")
     qc.add_argument("--out", default=None)

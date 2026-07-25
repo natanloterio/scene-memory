@@ -203,6 +203,29 @@ def test_slot_merge_reunites_split_update():
     assert v2 is not None and v2.obj == "four"                    # miles not merged in
 
 
+def test_llm_slot_selector_picks_and_falls_back():
+    from scene_memory.scene.query import resolve_query_llm_select
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+    units = [MemoryUnit(id="a", text="", ts=1), MemoryUnit(id="b", text="", ts=2)]
+    sc = Scene.from_multi(units, {
+        "a": [("user", "cat name", "luna")],
+        "b": [("user", "duration with cat", "9 months")]})
+    order = [s.subject + "|" + s.relation for s in sc.slots.values() if s.current]
+
+    class StubPick:                                   # picks the "duration" slot
+        def complete(self, system, user):
+            return str(order.index("user|duration with cat"))
+    v = resolve_query_llm_select(sc, "How long have I had my cat?", StubPick(), merge_sim=0.5)
+    assert v is not None and v.obj == "9 months"      # LLM overrode the lexical guess
+
+    class StubJunk:                                   # invalid output -> heuristic fallback
+        def complete(self, system, user):
+            return "banana"
+    v2 = resolve_query_llm_select(sc, "What is my cat's name?", StubJunk(), merge_sim=0.5)
+    assert v2 is not None                             # fell back, did not crash
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):

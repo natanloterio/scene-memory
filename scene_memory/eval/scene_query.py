@@ -26,6 +26,7 @@ from ..retrieve.base import make as make_retriever
 from ..scene.query import (
     resolve_query_heuristic,
     resolve_query_llm,
+    resolve_query_llm_select,
     resolve_query_merged,
 )
 from ..scene.scene import Scene
@@ -120,6 +121,7 @@ class ConvResult:
 def eval_scene_query_conv(examples: list[Example], client, retriever_name: str = "bm25",
                           k: int = 5, matcher=substring_match_relaxed,
                           version: str = "v2", merge_sim: float | None = 0.5,
+                          select_client=None,
                           progress: bool = True) -> tuple[ConvResult, ConvResult]:
     """Conversational scene-query (reader-free) vs retrieve-top-1, head to head.
 
@@ -141,7 +143,10 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
         facts = extract_session_facts(top, client, cache_key=ex.id, version=version,
                                       progress=False)
         scene = Scene.from_multi(top, facts)
-        if merge_sim is not None:
+        if select_client is not None:                                    # LLM query->slot
+            cur = resolve_query_llm_select(scene, ex.query, select_client,
+                                           merge_sim=merge_sim if merge_sim else 0.5)
+        elif merge_sim is not None:
             cur = resolve_query_merged(scene, ex.query, merge_sim=merge_sim)  # SlotValue|None
         else:
             slot = resolve_query_heuristic(scene, ex.query)
