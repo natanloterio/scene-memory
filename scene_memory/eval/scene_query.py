@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ..eval.e2e import substring_match, substring_match_relaxed
+from ..eval.e2e import obj_match, substring_match, substring_match_relaxed
 from ..retrieve.base import make as make_retriever
 from ..scene.query import resolve_query_heuristic, resolve_query_llm
 from ..scene.scene import Scene
@@ -115,6 +115,7 @@ class ConvResult:
 
 def eval_scene_query_conv(examples: list[Example], client, retriever_name: str = "bm25",
                           k: int = 5, matcher=substring_match_relaxed,
+                          version: str = "v2",
                           progress: bool = True) -> tuple[ConvResult, ConvResult]:
     """Conversational scene-query (reader-free) vs retrieve-top-1, head to head.
 
@@ -133,14 +134,15 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
         ranked = ret.retrieve(ex.units, ex.query, k)
         by_id = {u.id: u for u in ex.units}
         top = [by_id[r.unit_id] for r in ranked]
-        facts = extract_session_facts(top, client, cache_key=ex.id, progress=False)
+        facts = extract_session_facts(top, client, cache_key=ex.id, version=version,
+                                      progress=False)
         scene = Scene.from_multi(top, facts)
         slot = resolve_query_heuristic(scene, ex.query)
         cur = slot.current if slot and slot.current else None
         gold = ex.gold_answer or ""
         srows.append((_kind(ex.query),
                       bool(cur) and matcher(cur.unit.text, gold),
-                      bool(cur) and matcher(cur.obj, gold),
+                      bool(cur) and obj_match(cur.obj, gold),
                       slot is None))
         t1 = top[0] if top else None
         trows.append((_kind(ex.query), bool(t1) and matcher(t1.text, gold), False, False))

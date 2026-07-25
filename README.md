@@ -430,12 +430,55 @@ leitura** (`topk_rec`, mantendo as sessões e sinalizando recência: +0.115), n�
 cena como respondedor autônomo. Melhorar o gate (extração/resolução) é o que
 moveria o número reader-free de 0.30 pra cima — é o próximo alvo concreto.
 
+### 2d. Atacando o gate — a extração deixa de ser o teto; a resolução vira
+
+Decompondo a perda do §2c (reader-free, `obj_acc` inicial 0.295), com matcher
+justo pro objeto (`obj_match`: bidirecional + stem de plural + número-palavra↔
+dígito, guardado contra gold-frase):
+
+| gargalo | v1 | após ataque |
+|---|---|---|
+| **teto de extração** (algum obj extraído == gold) | 0.45 | **0.705** |
+| **realizado** (`slot.current.obj` == gold) | 0.295 | **0.410** |
+| perda de resolução (valor extraído mas slot errado) | — | 0.27 |
+| abstenção | 0.115 | 0.038 |
+
+**Ataque 1 — extração recall-focada (`session_facts` v2).** A resposta de uma KU
+costuma ser um aside enterrado ("by the way, I've tried four…") e o update precisa
+das DUAS menções. O prompt v2 extrai exaustivamente asides/quantidades/nomes com
+orçamento maior. Teto de extração **0.45 → 0.705**; realizado **0.295 → 0.397**.
+Custo: ~35 slots/cena (mais ruído).
+
+**Ataque 2 — matcher justo.** ~5 pts do "teto 0.40" eram artefato ("10-12" vs
+"10-12 hours", "fridays" vs "Friday", "four" vs "4"). Corrigido, sem inflar
+gold-frase. Realizado **0.397 → 0.410**.
+
+**O gargalo inverteu — e abriu espaço.** Extração deixou de dominar; agora a perda
+é **resolução** (0.27): o valor foi extraído mas a query mapeou pro slot errado.
+Crucialmente, **o teto (0.705) passou o leitor (`topk_rec`=0.577)** — a cena TEM a
+resposta em 70% dos casos; se a resolução fosse perfeita, o scene-query reader-free
+**bateria o leitor**.
+
+**Por que a resolução ainda perde (honesto).** Inspeção dos 21 casos: (a)
+**slots-split de update** — bereavement `three`|`five`, converse `four`|`six` caem
+em slots com relações fraseadas diferente pelo v2, não agrupam, e a heurística pega
+o valor velho; (b) **query→slot ambíguo** — "obsessed with"→`obsession` (não
+`favorite sauce`), "how long have I had my cat"→`duration with cat` (não `cat
+owned`=Luna); (c) **teto parcialmente espúrio** — "yes"/"no" e substrings numéricos
+casam por acaso. Um **seletor LLM de slot** (lê query + menu de relações) deu
+exatamente o mesmo 0.410 — não ajudou. O que falta é agrupamento/entity-resolution
+robusto (o problema difícil), e afiná-lo nas 78 arriscaria overfit.
+
+**Placar do gate:** `obj_acc` reader-free **0.295 → 0.410** (+39% rel.), teto de
+extração acima do leitor. A camada de cena passou de "não alcança o leitor" para
+"tem a resposta, mas erra o slot" — o próximo alvo é agrupamento de slots, não
+extração.
+
 ## Próximos passos (da spec)
 
-- **Gate de extração (o teto do §2c):** extração melhor de triplas conversacionais
-  (modelo maior/prompt melhor, ou re-extração focada na sessão já recuperada) para
-  subir o `obj_acc` reader-free de 0.30; resolver terceiros (slots com sujeito
-  nomeado além de "user").
+- **Agrupamento de slots (o novo gargalo, §2d):** merge de slots-split de update
+  (canonicalização semântica de relação além de tokens; resolver terceiros). É o
+  que moveria o realizado de 0.41 em direção ao teto de 0.70 — e aí bateria o leitor.
 - **Poder estatístico no MAB:** mais linhas de contexto para cravar o ganho
   já medido do `scene_query` (hoje CI toca 0, §2b).
 - **Estágio 0.5:** provedor de LLM real → full-context e acurácia E2E; embedder real.

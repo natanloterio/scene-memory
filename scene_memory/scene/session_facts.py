@@ -21,7 +21,11 @@ from pathlib import Path
 from ..types import MemoryUnit
 
 _CACHE = Path(__file__).resolve().parents[2] / "data" / "session_facts"
-_SYS = (
+
+# v1: precision-leaning (salient facts). v2: recall-leaning — the answer to a
+# knowledge-update question is often a buried "by the way" aside, and the update
+# (three -> four) needs BOTH mentions captured, so we extract exhaustively.
+_SYS_V1 = (
     "You read ONE user-assistant conversation. Extract the facts the USER states "
     "about THEMSELVES or their world — prioritize quantities, counts, durations, "
     "amounts, and statuses that could be asked about later (e.g. 'how many X', "
@@ -31,6 +35,17 @@ _SYS = (
     '{"s":"user","r":"korean restaurants tried","o":"four"}. Only facts actually '
     "stated. No commentary, no other text."
 )
+_SYS_V2 = (
+    "You extract EVERY fact the user states about themselves or people/things in "
+    "their life, from this conversation. Be EXHAUSTIVE — include brief asides "
+    "('by the way…'), personal details, quantities, counts, durations, amounts, "
+    "dates, days, places, names, and current statuses, even if off the main topic. "
+    "For each: subject ('user' for the user themselves, else the named person or "
+    "thing), relation (the attribute WITHOUT its value), object (the value copied "
+    "VERBATIM with the user's units/words). One JSON object per line: "
+    '{"s":"user","r":"bikes owned","o":"four"}. Only stated facts. No other text.'
+)
+_PROMPTS = {"v1": (_SYS_V1, 512), "v2": (_SYS_V2, 900)}
 
 
 def _norm(s: str) -> str:
@@ -54,21 +69,24 @@ def _parse(resp: str) -> list[tuple[str, str, str]]:
 
 
 def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
+                          version: str = "v2",
                           progress: bool = True) -> dict[str, list[tuple[str, str, str]]]:
-    """unit.id -> list of (subject, relation, object). Cached per cache_key."""
+    """unit.id -> list of (subject, relation, object). Cached per (cache_key,
+    version, model). version 'v2' is recall-leaning (default)."""
     _CACHE.mkdir(parents=True, exist_ok=True)
+    sys_prompt, budget = _PROMPTS[version]
     model = getattr(client, "model", "x").replace(":", "_")
-    cache = _CACHE / f"{cache_key}.{model}.json"
+    cache = _CACHE / f"{cache_key}.{version}.{model}.json"
     if cache.exists():
         raw = json.loads(cache.read_text(encoding="utf-8"))
         return {k: [tuple(t) for t in v] for k, v in raw.items()}
 
     if hasattr(client, "num_predict"):
-        client.num_predict = max(getattr(client, "num_predict", 0), 512)
+        client.num_predict = max(getattr(client, "num_predict", 0), budget)
 
     facts: dict[str, list] = {}
     for i, u in enumerate(units):
-        resp = client.complete(_SYS, f"Conversation:\n{u.text}\n\nUser-facts:")
+        resp = client.complete(sys_prompt, f"Conversation:\n{u.text}\n\nFacts:")
         facts[u.id] = _parse(resp)
         if progress and (i + 1) % 25 == 0:
             print(f"    session-facts {i+1}/{len(units)}")

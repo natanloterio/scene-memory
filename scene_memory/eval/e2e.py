@@ -51,6 +51,40 @@ def substring_match_relaxed(pred: str, gold: str) -> bool:
     return False
 
 
+_NUMWORD = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4",
+            "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9",
+            "ten": "10", "eleven": "11", "twelve": "12"}
+
+
+def _val_tokens(s: str) -> set[str]:
+    # stem trailing plural 's' on longer tokens ("fridays"~"friday") and map
+    # small number-words to digits ("four"~"4") — standard value normalizations.
+    out = set()
+    for t in _norm(s).split():
+        t = t[:-1] if len(t) > 3 and t.endswith("s") else t
+        out.add(_NUMWORD.get(t, t))
+    return out
+
+
+def obj_match(pred: str, gold: str) -> bool:
+    """Fair match for a short EXTRACTED value against gold. Beyond the relaxed
+    substring test: bidirectional token containment + numeric-core + plural stem,
+    so '10-12' matches '10-12 hours' and 'fridays' matches 'Friday'. Guarded to
+    SHORT gold (<=6 words) — a sentence-length gold uses the strict substring test
+    so a stray shared number can't spuriously match."""
+    if substring_match_relaxed(pred, gold):
+        return True
+    if len(str(gold).split()) > 6:
+        return False
+    po, go = _val_tokens(pred), _val_tokens(gold)
+    if not po or not go:
+        return False
+    ng = {t for t in go if any(c.isdigit() for c in t)}
+    if ng and ng <= po:                       # every number in gold appears in pred
+        return True
+    return go <= po or po <= go               # bidirectional containment
+
+
 def _facts_block(units: list[MemoryUnit]) -> str:
     return "\n".join(f"- {u.text}" for u in units)
 

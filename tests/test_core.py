@@ -163,6 +163,21 @@ def test_scene_multi_and_count_update_resolves():
     assert slot2 is not None and slot2.current.obj == "25:50"
 
 
+def test_obj_match_is_fair_but_guarded():
+    from scene_memory.eval.e2e import obj_match
+    # value with a unit the query supplied: extracted core should still match
+    assert obj_match("10-12", "10-12 hours")
+    # plural / inflection
+    assert obj_match("fridays", "Friday")
+    # exact still works
+    assert obj_match("$400,000", "$400,000")
+    # guard: a sentence-length gold must not be matched by a stray shared number
+    long_gold = "When you started you led 4 engineers. Now you lead 5 engineers"
+    assert not obj_match("5", long_gold)
+    # non-match stays a non-match
+    assert not obj_match("three", "four")
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):
