@@ -23,6 +23,7 @@ from dataclasses import dataclass
 
 from ..eval.e2e import obj_match, substring_match, substring_match_relaxed
 from ..retrieve.base import make as make_retriever
+from ..scene.answer import answer_from_scene
 from ..scene.query import (
     resolve_query_heuristic,
     resolve_query_llm,
@@ -177,6 +178,44 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
                           sum(a for _, _, _, a in rows) / n, by_kind)
 
     return agg("scene-query", srows), agg("top1:bm25", trows)
+
+
+@dataclass
+class ReaderResult:
+    method: str
+    n: int
+    acc: float
+    by_kind: dict           # count/value -> {"acc":.., "n":..}
+    avg_words: float        # scene size handed to the reader
+
+
+def eval_scene_reader(examples: list[Example], extract_client, read_client,
+                      retriever_name: str = "bm25", k: int = 5, version: str = "v2",
+                      matcher=substring_match_relaxed, progress: bool = True) -> ReaderResult:
+    """Read the COMPRESSED scene (not the raw sessions) and generate the answer.
+    Judge-free (substring match), but NOT reader-free — the point is that reading
+    the deconflicted scene beats reading the raw top-k at a fraction of the input."""
+    from ..scene.answer import render_scene
+    ret = make_retriever(retriever_name)
+    rows, words = [], 0
+    for i, ex in enumerate(examples):
+        ranked = ret.retrieve(ex.units, ex.query, k)
+        by_id = {u.id: u for u in ex.units}
+        top = [by_id[r.unit_id] for r in ranked]
+        facts = extract_session_facts(top, extract_client, cache_key=ex.id,
+                                      version=version, progress=False)
+        scene = Scene.from_multi(top, facts)
+        words += len(render_scene(scene).split())
+        ans = answer_from_scene(scene, ex.query, read_client)
+        rows.append((_kind(ex.query), matcher(ans, ex.gold_answer or "")))
+        if progress and (i + 1) % 10 == 0:
+            print(f"    scene-reader {i+1}/{len(examples)}")
+    kinds = sorted({k for k, _ in rows})
+    by_kind = {kd: {"acc": sum(h for k, h in rows if k == kd) / max(1, sum(1 for k, _ in rows if k == kd)),
+                    "n": sum(1 for k, _ in rows if k == kd)} for kd in kinds}
+    n = len(rows)
+    return ReaderResult("scene-reader", n, sum(h for _, h in rows) / n,
+                        by_kind, words / max(1, n))
 
 
 def eval_retrieve_top1(examples: list[Example], retriever_name: str = "bm25",

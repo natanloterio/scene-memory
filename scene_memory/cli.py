@@ -201,6 +201,32 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
         print(f"\nwrote {args.out}")
 
 
+def cmd_scene_read(args: argparse.Namespace) -> None:
+    """Scene-reader: a small LLM reads the COMPRESSED scene and answers."""
+    from dataclasses import asdict
+
+    from .eval.scene_query import eval_scene_reader
+    from .reader.clients import make_client
+
+    exs = datasets.load(args.dataset)
+    if args.limit:
+        exs = exs[:args.limit]
+    extract_client = make_client(args.resolver_model)
+    read_client = make_client(args.reader_model)
+    read_client.num_predict = max(getattr(read_client, "num_predict", 0), 64)
+    print(f"scene-read: dataset={args.dataset} n={len(exs)} k={args.k} "
+          f"extractor={extract_client.name} reader={read_client.name}\n")
+    r = eval_scene_reader(exs, extract_client, read_client, retriever_name=args.retriever,
+                          k=args.k, version=args.version, progress=not args.quiet)
+    c, v = r.by_kind.get("count", {}), r.by_kind.get("value", {})
+    print(f"\n  scene-reader acc={r.acc:.3f}  | count(n={c.get('n',0)})={c.get('acc',0):.3f} "
+          f"value(n={v.get('n',0)})={v.get('acc',0):.3f}  | ~{r.avg_words:.0f} palavras/cena")
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump(asdict(r), f, ensure_ascii=False, indent=2)
+        print(f"\nwrote {args.out}")
+
+
 def cmd_list(_: argparse.Namespace) -> None:
     print("datasets: ", ", ".join(datasets.available()))
     print("retrievers:", ", ".join(retrieve.available()))
@@ -269,6 +295,18 @@ def main() -> None:
     qc.add_argument("--quiet", action="store_true")
     qc.add_argument("--out", default=None)
     qc.set_defaults(func=cmd_scene_query_conv)
+
+    sr = sub.add_parser("scene-read", help="scene-reader: LLM reads the compressed scene (Stage 2i)")
+    sr.add_argument("--dataset", default="lme_ku_s")
+    sr.add_argument("--retriever", default="bm25")
+    sr.add_argument("--resolver-model", default="ollama:gemma4:12b", help="extraction model")
+    sr.add_argument("--reader-model", default="ollama:gemma4:12b", help="scene-reader model")
+    sr.add_argument("--k", type=int, default=5)
+    sr.add_argument("--version", default="v2", choices=["v1", "v2"])
+    sr.add_argument("--limit", type=int, default=None)
+    sr.add_argument("--quiet", action="store_true")
+    sr.add_argument("--out", default=None)
+    sr.set_defaults(func=cmd_scene_read)
 
     ls = sub.add_parser("list", help="list datasets and retrievers")
     ls.set_defaults(func=cmd_list)

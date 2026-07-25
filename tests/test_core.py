@@ -226,6 +226,25 @@ def test_llm_slot_selector_picks_and_falls_back():
     assert v2 is not None                             # fell back, did not crash
 
 
+def test_scene_reader_renders_chronologically():
+    from scene_memory.scene.answer import answer_from_scene, render_scene
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+    units = [MemoryUnit(id="a", text="", ts=5), MemoryUnit(id="b", text="", ts=20)]
+    sc = Scene.from_multi(units, {
+        "a": [("user", "korean restaurants tried", "three")],
+        "b": [("user", "korean restaurants tried", "four")]})
+    text = render_scene(sc)
+    # both values shown, oldest first (recency is a signal the reader needs)
+    assert text.index("three") < text.index("four")
+
+    class StubReader:                       # echoes what it was asked to read
+        def complete(self, system, user):
+            assert "four" in user and "Question:" in user
+            return "four"
+    assert answer_from_scene(sc, "How many Korean restaurants?", StubReader()) == "four"
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):

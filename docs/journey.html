@@ -203,6 +203,7 @@
     <a href="#templado">Templado</a>
     <a href="#afogamento">Afogamento</a>
     <a href="#gate">O gate</a>
+    <a href="#scene-reader">Scene-reader</a>
     <a href="#veredito">Veredito</a>
     <a href="#glossario">Glossário</a>
   </div>
@@ -210,10 +211,10 @@
 
 <div class="verdict">
   <div class="wrap">
-    <div class="stat"><span class="n warm">+11,5<span style="font-size:.6em">pts</span></span><span class="l">resolução na leitura vs baseline ingênuo (conversa real)</span></div>
-    <div class="stat"><span class="n warm">+74%</span><span class="l">ganho relativo do scene_query após atacar o gate</span></div>
-    <div class="stat"><span class="n cool">0,513</span><span class="l">acurácia estrutural sem leitor nenhum (~89% do leitor)</span></div>
-    <div class="stat"><span class="n">0,731</span><span class="l">teto — acima do leitor 14b (0,577)</span></div>
+    <div class="stat"><span class="n warm">0,615</span><span class="l">scene-reader: lê a cena comprimida e <b>supera o leitor cheio</b></span></div>
+    <div class="stat"><span class="n warm">16×</span><span class="l">menos entrada (~556 vs ~9000 palavras) com +0,102 de acurácia</span></div>
+    <div class="stat"><span class="n cool">+11,5<span style="font-size:.6em">pts</span></span><span class="l">resolução na leitura vs baseline ingênuo (conversa real)</span></div>
+    <div class="stat"><span class="n">0,513</span><span class="l">caminho sem leitor nenhum (~89% do leitor)</span></div>
   </div>
 </div>
 
@@ -342,7 +343,30 @@
     <p>O agrupamento junta, <em>no tempo de query</em>, os slots-irmãos que o extrator fraseou diferente ("...times worn"→quatro vs "new black converse worn"→seis), e devolve o mais novo. Ganho limpo (+4/−1) e robusto (limiar de 0,4 a 0,6 dá o mesmo número). Mas a única regressão é conceitual e reveladora:</p>
     <div class="callout">
       <p class="h">o eixo forgetting-aware</p>
-      <p style="margin:0"><em>"Qual era meu tempo <strong>anterior</strong>?"</em> — o merge devolve o atual (26:30), mas a pergunta quer o <strong>superado</strong> (27:45). Resolução-por-recência assume que se quer o valor de agora. A cena <em>guarda</em> essa história (<span class="term" data-g="superseded">superseded</span>); o scene_query ainda não a usa. É a próxima alavanca.</p>
+      <p style="margin:0"><em>"Qual era meu tempo <strong>anterior</strong>?"</em> — o merge devolve o atual (26:30), mas a pergunta quer o <strong>superado</strong> (27:45). Resolução-por-recência assume que se quer o valor de agora. A cena <em>guarda</em> essa história (<span class="term" data-g="superseded">superseded</span>); o scene_query estrutural ainda não a usa — mas o scene-reader abaixo passa a usar.</p>
+    </div>
+  </section>
+
+  <section id="scene-reader">
+    <p class="stage-tag"><span class="dot"></span><span class="num">Estágio 2i</span> · a virada</p>
+    <h2>A cena não é só um índice — é uma compressão que deixa o leitor melhor</h2>
+    <p>A resolução estrutural (escolher um slot, devolver o valor) travou em 0,513: sofre com query multi-faceta e não formula respostas livres (o teto inextraível). Ângulo novo: em vez de <em>escolher um slot</em>, deixar um leitor pequeno <strong>ler a cena inteira comprimida</strong> — cada slot com seus valores em ordem cronológica, ~550 palavras — e responder, com "o mais recente vence, salvo se a pergunta for sobre o passado".</p>
+    <figure class="chart">
+      <figcaption>Mesmo modelo, mesma evidência — só muda a representação</figcaption>
+      <p class="sub">LongMemEval-S · gemma4:12b · o que o leitor lê muda tudo</p>
+      <div class="rows">
+        <div class="row"><span class="k">cena estrutural<small>sem leitor</small></span><div class="track"><div class="fill dim" style="width:51.3%"><span class="v">0,513</span></div></div></div>
+        <div class="row"><span class="k">sessões cruas<small>gemma · ~9000 pal.</small></span><div class="track"><div class="fill base" style="width:51.3%"><span class="v">0,513</span></div></div></div>
+        <div class="row"><span class="k">sessões cruas<small>qwen · topk_rec</small></span><div class="track"><div class="fill base" style="width:57.7%"><span class="v">0,577</span></div></div></div>
+        <div class="row"><span class="k">cena comprimida<small>gemma · ~556 pal.</small></span><div class="track"><div class="fill ours" style="width:61.5%"><span class="v">0,615</span></div></div></div>
+      </div>
+      <div class="axis"><span>0</span><span>0,5</span><span>1,0</span></div>
+      <div class="legend"><span><i class="sw ours"></i>lê a cena</span><span><i class="sw base"></i>lê texto cru</span><span><i class="sw dim"></i>sem leitor</span></div>
+      <p class="sub" style="margin-top:.9rem">Ler a cena deconflitada bate ler as 5 sessões cruas por <strong>+0,102 no mesmo modelo</strong>, e supera o melhor leitor cru — a <strong>16× menos entrada</strong>. A cena tira o ruído que confunde o leitor no texto bruto, e como gera texto livre, <strong>quebra o teto inextraível</strong> (contagem 0,658, valor 0,575). Mostrar o histórico completo resolve de graça as perguntas sobre estado anterior.</p>
+    </figure>
+    <div class="callout">
+      <p class="h">a resposta ao "consertar query→slot"</p>
+      <p style="margin:0">A resolução vencedora <strong>não é escolher um slot</strong> — é um leitor barato sobre a cena comprimida. Fica um caminho <strong>sem leitor</strong> (0,513, custo-zero de inferência) e um <strong>scene-reader</strong> (0,615, acurácia máxima). A cena provou seu valor duas vezes: resolve validade <em>e</em> comprime o ruído.</p>
     </div>
   </section>
 
@@ -354,19 +378,18 @@
     <table>
       <thead><tr><th>regime · métrica</th><th style="text-align:right">baseline</th><th style="text-align:right">nossa arquitetura</th><th style="text-align:right">Δ</th></tr></thead>
       <tbody>
-        <tr><td>Templado · conflito 32k</td><td class="num base-c">0,773</td><td class="num"><span class="win">0,833</span></td><td class="num">+0,060</td></tr>
+        <tr><td><strong>Scene-reader</strong> · lê a cena comprimida</td><td class="num base-c">0,513 †</td><td class="num"><span class="win">0,615</span></td><td class="num">+0,102</td></tr>
         <tr><td>Conversa real · leitura (afogado)</td><td class="num base-c">0,462</td><td class="num"><span class="win">0,577</span></td><td class="num">+0,115</td></tr>
-        <tr><td>Conversa real · vs oracle</td><td class="num">0,590</td><td class="num"><span class="win">0,577</span></td><td class="num">≈ empata</td></tr>
-        <tr><td>Cena pura · cobertura de sessão</td><td class="num base-c">0,513</td><td class="num"><span class="win">0,603</span></td><td class="num">+0,090</td></tr>
+        <tr><td>Templado · conflito 32k</td><td class="num base-c">0,773</td><td class="num"><span class="win">0,833</span></td><td class="num">+0,060</td></tr>
         <tr><td>Cena pura · resposta estrutural</td><td class="num">— *</td><td class="num"><span class="win">0,513</span></td><td class="num">sem leitor</td></tr>
         <tr><td>Cena pura · só contagem</td><td class="num">—</td><td class="num"><span class="win">0,632</span></td><td class="num">≈ leitor</td></tr>
       </tbody>
     </table>
     </div>
-    <p class="sub">* a resposta estrutural (obj_acc 0,513) não tem baseline direto: ela responde <em>sem leitor</em>, enquanto o top-1 lexical só devolve a sessão. Em cobertura de sessão — a métrica comparável — a cena faz 0,603 vs 0,513.</p>
+    <p class="sub">† mesmo modelo (gemma4:12b) lendo as 5 sessões cruas (~9000 palavras); o scene-reader lê a cena comprimida (~556 palavras). * a resposta estrutural responde <em>sem leitor</em> — não tem baseline direto.</p>
     <div class="callout">
       <p class="h">de uma linha</p>
-      <p style="margin:0"><strong>Como camada de leitura, supera o baseline claramente</strong> (+11,5 pts em conversa real, iguala o oracle; +6 pts em templado). <strong>Como respondedor autônomo sem leitor, quase lá</strong> — chega a ~89% do nível de um leitor 14b, e em contagem quase o iguala. O gargalo que resta é resolução de entidade, não a ideia da cena.</p>
+      <p style="margin:0">A camada de cena vence de <strong>duas formas</strong>: como <strong>camada de leitura</strong> resolve validade e supera o baseline (+11,5 pts, iguala o oracle); como <strong>compressão</strong>, transforma 123k tokens em ~550 palavras que um leitor pequeno responde <strong>melhor que lendo o texto cru</strong> (+0,102, mesmo modelo, 16× menos entrada). E há um caminho <strong>sem leitor</strong> (0,513) para custo-zero. Recuperação nunca foi o gargalo.</p>
     </div>
   </section>
 

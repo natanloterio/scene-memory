@@ -14,18 +14,24 @@ Testado em dois regimes, contra baselines duros (full-context + busca lexical):
 
 | regime · métrica | baseline | nossa arquitetura | Δ |
 |---|---|---|---|
-| Conversa real · resolução na **leitura** (afogado) | 0.462 | **0.577** | **+0.115** |
-| Conversa real · vs oracle | 0.590 | 0.577 | ≈ empata |
+| Conversa real · **scene-reader** (lê a cena comprimida) | 0.513 † | **0.615** | **+0.102** · 16× menos entrada |
+| Conversa real · resolução na **leitura** (afogado) | 0.462 | 0.577 | +0.115 |
 | Templado · conflito 32k | 0.773 | **0.833** | +0.060 |
-| Conversa real · cena pura **sem leitor** (`obj_acc`) | — | **0.513** | ~89% do leitor |
-| Conversa real · cena pura · só **contagem** | — | **0.632** | ≈ leitor |
+| Conversa real · cena pura **sem leitor** (`obj_acc`) | — | 0.513 | ~89% do leitor |
+| Conversa real · cena pura · só **contagem** | — | 0.632 | ≈ leitor |
 
-**Veredito:** como **camada de leitura**, supera o baseline claramente (+11.5 pts em
-conversa real, iguala o oracle). Como **respondedor autônomo sem leitor**, chega a
-~89% de um leitor 14b e quase o iguala em contagem — o resíduo é resolução de
-entidade (§2h: não movível por reparo read-time; só por extração guiada por
-esquema), não a ideia da cena. **Recuperação nunca foi o gargalo** (recall@5=1.000
-mesmo afogado em 123k tokens).
+† mesmo modelo (gemma4:12b) lendo as 5 sessões cruas (~9000 palavras); o
+scene-reader lê a cena comprimida (~556 palavras) e ainda supera o melhor leitor
+cru (qwen, 0.577).
+
+**Veredito:** a camada de cena vence de duas formas. (1) Como **camada de leitura**,
+resolve validade e supera o baseline ingênuo (+11.5 pts, iguala o oracle). (2) Como
+**compressão**, transforma 123k tokens de conversa em ~550 palavras deconflitadas
+que um leitor pequeno responde **melhor que lendo o texto cru** (+0.102 no mesmo
+modelo, 16× menos entrada) — porque a cena tira exatamente o ruído que confunde o
+leitor. E há um caminho **sem leitor** (0.513, ~89% do leitor) para quem quer custo
+zero de inferência. **Recuperação nunca foi o gargalo** (recall@5=1.000 mesmo
+afogado em 123k tokens).
 
 ## Rodar
 
@@ -605,6 +611,36 @@ rótulos de relação variam demais pra qualquer reparo confiável depois. O ún
 lever real é **extração guiada por esquema** (vocabulário fixo de relação no momento
 da extração), uma mudança maior. `scene/normalize.py` fica como experimento negativo
 documentado, fora do pipeline.
+
+### 2i. Scene-reader — a cena como COMPRESSÃO que melhora o leitor
+
+O §2h fechou a resolução *estrutural* (escolher um slot, devolver `slot.current`)
+em 0.513, travada em query multi-faceta e no teto inextraível (0.167 de gold que é
+frase/sim-não). Ângulo novo (`scene/answer.py`): em vez de escolher um slot, deixar
+um **leitor pequeno ler a cena inteira comprimida** — cada slot com seus valores em
+ordem cronológica, ~550 palavras — e responder, com "o mais recente vence, exceto se
+a pergunta for sobre estado anterior".
+
+Medido, mesmo modelo (gemma4:12b), mesma evidência (top-5), só muda a representação:
+
+| leitor lê… | entrada | acurácia |
+|---|---|---|
+| cena estrutural (sem leitor) | — | 0.513 |
+| **sessões cruas** (gemma) | ~9000 pal. | 0.513 |
+| sessões cruas (qwen, `topk_rec`) | ~9000 pal. | 0.577 |
+| **cena comprimida** (gemma) | **~556 pal.** | **0.615** |
+
+**A cena não é só um índice — é uma compressão que deixa o leitor melhor.** Ler a
+cena deconflitada/agrupada/ordenada bate ler as 5 sessões cruas por **+0.102 com o
+mesmo modelo**, e supera até o melhor leitor cru — a 16× menos entrada. A cena tira
+o ruído que confunde o leitor no texto bruto; e como gera texto livre, **quebra o
+teto inextraível** (count 0.658, value 0.575). Mostrar o histórico completo (não só
+`current`) resolve de graça as perguntas sobre estado *anterior* (forgetting-aware).
+
+Isto é a melhor resposta ao "consertar query→slot": a resolução vencedora não é
+escolher um slot — é um leitor barato sobre a cena comprimida. Fica um caminho
+**sem leitor** (0.513) para custo-zero e um **scene-reader** (0.615) para acurácia.
+`python3 -m scene_memory.cli scene-read --dataset lme_ku_s`.
 
 ## Próximos passos (da spec)
 
