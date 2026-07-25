@@ -554,9 +554,14 @@ terceiros, e o eixo forgetting-aware — não mais extração.
 
 ## Próximos passos (da spec)
 
-- **Resíduo do §2f:** slots de terceiros (Rachel, mãe) que a extração nem cria como
-  sujeito; explorar `superseded` para perguntas sobre estado anterior
-  (forgetting-aware); e re-extração com o próprio gemma (o §2f só trocou a seleção).
+- **Resíduo do §2g (decomposto, reader-free):** o maior gargalo recuperável é
+  **resolução query→slot** (0.218 = 17/78: valor na cena, slot errado) — consertá-la
+  leva 0.513→0.731. Depois, **extração perdida** (0.103 = 8/78: valor no texto-gold,
+  não virou tripla) sobe o teto p/ 0.833. NÃO recuperável por obj-match: **0.167**
+  (13/78) são gold inextraível (frase/derivado/sim-não) — teto da métrica, só cairia
+  mudando a representação da resposta (gerar do slot = mini-leitor). Nota: slots de
+  terceiros são só 2 casos (o gemma já extrai quase tudo como "user") — não é alavanca.
+- **Forgetting-aware:** explorar `superseded` para perguntas sobre estado anterior.
 - **Poder estatístico no MAB:** mais linhas de contexto para cravar o ganho
   já medido do `scene_query` (hoje CI toca 0, §2b).
 - **Estágio 0.5:** provedor de LLM real → full-context e acurácia E2E; embedder real.
