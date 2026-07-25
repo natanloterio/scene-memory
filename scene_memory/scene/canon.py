@@ -16,7 +16,11 @@ _STOP = {
     "in", "to", "for", "by", "with", "at", "on", "and", "or", "as", "that",
     "which", "who", "where", "s", "current", "name",
 }
-_TOK = re.compile(r"\w+", re.UNICODE)
+# split on underscores/hyphens too: the LLM emits relations like
+# "personal_best_time" / "daily-commitment", and \w+ would keep them as ONE
+# opaque token that matches nothing. [^\W_]+ keeps unicode letters/digits but
+# breaks on "_" and "-", so "personal_best_time" -> {personal, best, time}.
+_TOK = re.compile(r"[^\W_]+", re.UNICODE)
 
 
 # first-person references collapse to a single speaker identity ("user"), so a

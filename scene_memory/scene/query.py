@@ -26,7 +26,7 @@ import re
 from . import canon
 from .scene import Scene, Slot, SlotValue
 
-_TOK = re.compile(r"\w+", re.UNICODE)
+_TOK = re.compile(r"[^\W_]+", re.UNICODE)   # split on _ and - (see canon._TOK)
 
 # question words + first-person carry no slot identity on the query side
 _QUERY_STOP = canon._STOP | {
