@@ -519,6 +519,23 @@ limpos onde o generalista lê semântica melhor que overlap: `page number→220`
 `bird species→32`. Segmentado, **contagem obj=0.553** (era 0.526). Shortlist do menu
 não ajudou (top-10 corta candidatos bons; menu completo é melhor).
 
+### 2g. Gemma para tudo — extração + seleção, e uma interação que importa
+
+Trocar também a **extração** (não só a seleção) para `gemma4:12b`. Com `think:false`
+a extração sai limpa. Isolando o efeito (extração vs seleção), reader-free:
+
+| extração ↓ · seleção → | teto | heurística | gemma |
+|---|---|---|---|
+| qwen2.5-coder | 0.705 | 0.449 | 0.474 |
+| **gemma4:12b** | **0.731** | **0.308** | **0.513** |
+
+**A interação é o achado, não o número isolado.** Gemma extrai um teto mais alto
+(0.731) — mas produz mais slots (44 vs 35) com relações mais verbosas, então a
+**heurística lexical desaba para 0.308** (pior que qwen!). O **seletor gemma resgata
+isso** e explora o teto maior → **0.513**. Extração e resolução são **acopladas**:
+gemma-extração só compensa com gemma-seleção; com resolvedor lexical, regride. Não é
+"gemma extrai melhor" — é "gemma-extração + gemma-seleção **juntos** são melhores".
+
 **Placar do gate (reader-free, estrutural):**
 
 | passo | `obj_acc` |
@@ -527,12 +544,13 @@ não ajudou (top-10 corta candidatos bons; menu completo é melhor).
 | v2 extração recall + matcher justo (§2d) | 0.397 |
 | + número-palavra↔dígito | 0.410 |
 | + agrupamento de slots (§2e) | 0.449 |
-| **+ seleção gemma4:12b (§2f)** | **0.474** |
+| + seleção gemma4:12b (§2f) | 0.474 |
+| **+ extração gemma4:12b (§2g · gemma para tudo)** | **0.513** |
 
-**0.295 → 0.474, +61% relativo.** Teto de extração 0.705, leitor `topk_rec` 0.577.
-A cena chega a **~82% do nível** do leitor **sem leitor nenhum**, e em contagem
-(0.553) quase o alcança. O resíduo até o teto (0.474→0.705) é resolução ainda mais
-fina, slots de terceiros, e o eixo forgetting-aware — não mais extração.
+**0.295 → 0.513, +74% relativo.** Teto 0.731, leitor `topk_rec` 0.577. A cena chega a
+**~89% do nível** do leitor **sem leitor nenhum**; em contagem (0.632) **quase o
+iguala**. O resíduo até o teto (0.513→0.731) é resolução ainda mais fina, slots de
+terceiros, e o eixo forgetting-aware — não mais extração.
 
 ## Próximos passos (da spec)
 
