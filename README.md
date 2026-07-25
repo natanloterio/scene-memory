@@ -552,6 +552,33 @@ gemma-extração só compensa com gemma-seleção; com resolvedor lexical, regri
 iguala**. O resíduo até o teto (0.513→0.731) é resolução ainda mais fina, slots de
 terceiros, e o eixo forgetting-aware — não mais extração.
 
+### 2h. Consertando o query→slot — o que funcionou, o que não (resultado honesto)
+
+O gargalo pós-§2g é resolução query→slot (0.218 = 17/78: valor na cena, slot errado).
+Diagnóstico dos 17: quase todos **update dividido** — o extrator rotula o mesmo
+atributo de jeitos sem overlap (`personal_best_time`→25:50 vs `charity 5k run
+result`→27:12, similaridade 0.00), e a seleção pega o slot velho.
+
+Tentativas, medidas honestamente:
+
+| ataque | obj_acc | veredito |
+|---|---|---|
+| **bug de tokenização** (`\w+` tratava `personal_best_time` como 1 token) | — | **corrigido** (correção real, neutra na métrica, sem regressão MAB) |
+| merge mais frouxo (Jaccard 0.3) | 0.487 | pior (over-merge) |
+| pool ancorado na query | 0.449 | pior |
+| ensemble "mais novo dos dois" | 0.526 | +1 (ruído) |
+| ensemble confidence-gated (heurística quando confiante) | 0.526 | +1 (ruído) |
+| **normalização de relação** (clustering LLM no build) | **0.500** | **net −1** |
+
+**Conclusão:** o resíduo query→slot **não é movível** por reparo do lado do
+resolvedor NEM por normalização post-hoc, a n=78. A normalização (§2h) é
+conservadora demais (não funde os splits reais — 5K ficou 38→38) ou over-merge
+(polui slots: 3 perdas vs 2 ganhos). A causa é **inconsistência de extração** — os
+rótulos de relação variam demais pra qualquer reparo confiável depois. O único
+lever real é **extração guiada por esquema** (vocabulário fixo de relação no momento
+da extração), uma mudança maior. `scene/normalize.py` fica como experimento negativo
+documentado, fora do pipeline.
+
 ## Próximos passos (da spec)
 
 - **Resíduo do §2g (decomposto, reader-free):** o maior gargalo recuperável é
