@@ -1,0 +1,336 @@
+# scene-memory
+
+MVP + benchmark harness para a **camada de cena** em memória de agentes.
+Spec completa: `../memoria-longo-prazo-agentes/spec-scene-memory-mvp.md`.
+
+**Estado: Estágio 0** — o chão. Harness de recuperação + baselines + métrica
+`recall@k` rodando offline (stdlib pura, sem chave de API, sem rede).
+
+## Rodar
+
+```bash
+cd scene-memory
+python3 -m scene_memory.cli list
+python3 -m scene_memory.cli run --dataset probe --retriever bm25 grep vector scene_stub --k 1 3 5
+python3 tests/test_core.py      # 5 testes
+```
+
+Nada de `pip install` para o Estágio 0. Dependências opcionais (embedder real,
+provedores de LLM, Graphiti, Mem0) estão em `pyproject.toml` para os estágios
+seguintes.
+
+## O que já existe
+
+| Peça | Arquivo | Estado |
+|---|---|---|
+| Tipos (MemoryUnit, Example, Scene, Slot) | `scene_memory/types.py` | ok |
+| Métrica primária `recall@k` + MRR (exata, sem juiz) | `scene_memory/metrics/recall.py` | ok |
+| Probe caseiro de update de entidade (12 casos, anotado à mão) | `scene_memory/datasets/probe.py` | ok |
+| Baselines de recuperação: BM25, grep, vector (hashing offline) | `scene_memory/retrieve/` | ok |
+| `scene_stub` — cena-como-query (STUB, sem resolução real) | `scene_memory/retrieve/scene_stub.py` | stub |
+| Resolução de entidade (heurística boba) | `scene_memory/scene/resolver.py` | stub |
+| Harness + CLI + agregação por categoria | `scene_memory/harness.py`, `cli.py` | ok |
+| Full-context / seam de LLM (E2E) | `scene_memory/baselines/full_context.py`, `reader/` | precisa de chave |
+
+## Resultado do Estágio 0 (probe, offline)
+
+Categoria `update` (o alvo do probe — um fato é dito e depois atualizado):
+
+| retriever | recall@1 | recall@5 | MRR |
+|---|---|---|---|
+| bm25 | 0.20 | 0.50 | 0.33 |
+| grep | 0.40 | 0.50 | 0.45 |
+| vector (hashing) | 0.20 | 0.50 | 0.33 |
+| scene_stub | 0.20 | 0.50 | 0.33 |
+
+Categoria `stable` (fato dito uma vez, sem update): recall@1 = 1.00 para todos.
+
+**Leitura:** a recuperação lexical/vetorial não ranqueia o fato **atualizado**
+acima do antigo — é o problema que a camada de cena deve atacar. `scene_stub`
+empata com BM25, que é o estado **correto** antes da resolução de entidade real
+(Estágio 1). O sinal de valor está em `recall@1` e MRR; `recall@3/5` são menos
+seletivos mesmo com padding.
+
+## Avisos honestos (dívidas conhecidas)
+
+1. **O probe mistura duas dificuldades.** Alguns fatos-ouro são reformulados
+   sem a palavra-chave da query (ex.: "comprei um Honda Civic" para "qual carro
+   tenho?"), então testam **lacuna de vocabulário** além de new-vs-old. Para um
+   teste limpo de H1, garantir que o ouro contenha o termo-chave da query — aí a
+   única forma de acertar é por recência/entidade, não por keyword. _(próximo
+   refinamento do probe.)_
+2. **`scene_stub` e o resolver são placeholders.** Números de "cena" não são
+   significativos até a resolução de entidade real (Estágio 1) + E1b passar o
+   piso. Isso está marcado no código.
+3. **Vector é um hashing embedder offline** (fraco de propósito). Trocar por um
+   embedder real — e mantê-lo **fixo em todas as condições** (lição MemDelta).
+4. **Full-context / E2E precisam de chave.** O seam de LLM está fiado
+   (`reader/base.py`), mas `default_client()` devolve `EchoClient` sem chave.
+   A acurácia ponta-a-ponta (juiz estrito, FAMA, abstenção) entra no Estágio 0.5.
+
+## O loop de busca (search)
+
+Busca variações de um retriever parametrizado (`retrieve/candidate.py`) até
+achar uma que **supere o baseline — mas com guarda contra overfitting**.
+
+```bash
+python3 -m scene_memory.cli search --dataset probe --target update --guard stable --k 1 --quiet
+```
+
+Cada variação é uma config: `lexical` × `w_r` (peso de **warmth/recência**, um
+multiplicador de re-ranking) × `w_e` (boost de entidade). O baseline (plain
+BM25) é o ponto `w_r=w_e=0` do mesmo espaço.
+
+Duas guardas evitam decorar a prova:
+
+1. **Bootstrap pareado** — um candidato só "vence" se o CI de 90% do ganho
+   por-exemplo tiver o limite inferior acima da margem. Descarta ganhos de sorte.
+2. **Held-out leave-one-out** — o número honесto. Para cada exemplo, a busca
+   inteira é refeita nos outros e o config escolhido é medido no exemplo que
+   nunca viu. Estima o *procedimento de busca*, não um config cherry-picked.
+
+### Achado do Estágio 0 (probe)
+
+| | update recall@1 |
+|---|---|
+| baseline (BM25) | 0.20 |
+| **in-sample** (busca nos 12 exemplos) | **0.50** |
+| **held-out** (leave-one-out, honesto) | **0.40** |
+
+A queda 0.50 → 0.40 é a **inflação por viés de seleção**, quantificada. O lever
+de **recência/warmth** é **real e estável** (9/10 folds escolheram o config de
+recência forte) e melhora o held-out em +0.20 — **mas o CI encosta em 0**: com
+n=10 não há poder estatístico para cravar significância. Direção certa (é o
+warmth do diagrama do controller), confirmação exige os benchmarks reais.
+
+> **Aviso:** "superar a performance" em 12 exemplos é gerador de hipótese, não
+> resultado. O `w_r=8` extremo explora a estrutura do probe (o update é sempre
+> a última menção) e não conserta os casos de lacuna de vocabulário (o ouro sem
+> keyword). Confirmar em STALE / MemoryAgentBench com correção para múltiplas
+> comparações antes de qualquer alegação.
+
+## Testado contra MemoryAgentBench (dados reais)
+
+FactConsolidation (Conflict Resolution), baixado do HuggingFace via
+datasets-server (JSON, sem parquet lib). Loader: `datasets/mab.py`.
+
+```bash
+python3 eval/fetch_mab.py sh_6k                       # cacheia offline
+python3 -m scene_memory.cli run    --dataset mab_fact_sh_6k --retriever bm25 grep vector --k 1 3
+python3 -m scene_memory.cli search --dataset mab_fact_sh_6k --target conflict --guard stable --k 1 --quiet
+```
+
+**Métrica: retrieval-recall PROXY** (units = os 455+ fatos; gold = a linha de
+evidência que suporta a resposta-ouro; conflito = mesmo sujeito+relação aparece
+com valor diferente). **Não é** a acurácia oficial do MAB (`substring_exact_match`
+de um leitor LLM) — é judge-free e mede a recuperação, que é o que iteramos.
+
+Resultado do loop de busca (`conflict recall@1`, held-out leave-one-out):
+
+| escala | n conflito | baseline (BM25) | selecionado (held-out) | delta | CI 90% | veredito |
+|---|---|---|---|---|---|---|
+| sh_6k | 74 | 0.811 | **0.946** | +0.135 | [+0.054, +0.216] | **significativo** |
+| sh_32k | 66 | 0.758 | **0.924** | +0.167 | [+0.061, +0.273] | **significativo** |
+
+O vencedor é `grep` (score lexical grosseiro → mais empates entre linha
+antiga/nova → o tie-break de recência resolve), estável em 66-73/74 folds. A
+vitória **aguenta e cresce** de 6k → 32k; o baseline cai com a escala (reproduz
+degradação escala-dependente, arXiv:2605.07313).
+
+### O achado que importa mais
+
+Retrieval-recall aqui é **0.76–0.95**, mas a acurácia end-to-end real do MAB
+(Mem0) é **~18%**. O gap gigante **não está na recuperação — está na montagem /
+leitura pós-recuperação.** O harness reproduziu, de forma independente, a
+conclusão de arXiv:2606.01435 ("o gargalo é a montagem pós-recuperação, não o
+armazenamento nem a busca"). Ou seja: a linha certa quase sempre é recuperável;
+os sistemas falham *depois*. O próximo experimento de valor é **end-to-end** (com
+leitor LLM) para reproduzir os ~18% e testar se dar ao leitor um sinal explícito
+de recência/validade fecha o gap.
+
+### Ressalvas honestas
+
+- Proxy de recuperação, não a métrica oficial (esta precisa de leitor LLM).
+- Só single-hop (`sh`); falta multi-hop (`mh`) e as escalas 64k/262k.
+- A "vitória" é BM25 → grep: real e significativa, mas no regime de recuperação,
+  que **não** é onde o campo falha (o gargalo é downstream).
+
+## End-to-end: atrás dos ~18% (leitor LLM real, local via Ollama)
+
+Métrica oficial-style do MAB (`substring_exact_match`, judge-free). Três
+condições isolam ONDE o leitor falha (`eval/e2e.py`):
+
+```bash
+python3 -m scene_memory.cli e2e --dataset mab_fact_sh_6k --model ollama:qwen2.5-coder:14b \
+    --conditions full topk topk_rec --k 8
+```
+
+- **full**: leitor vê todos os 455 fatos (baseline full-context).
+- **topk**: top-8 recuperado (grep), ordem de score.
+- **topk_rec**: os mesmos 8 fatos, ordem **cronológica** + regra "o fato
+  posterior prevalece" — o sinal de recência entregue ao leitor **por instrução**.
+- **topk_resolved**: dedup por (sujeito, relação) mantendo só o mais recente
+  **antes** do leitor (invalidação estilo Zep no read time) — a "Correção 2"
+  feita **estruturalmente**, sem depender de o leitor obedecer regra.
+
+`conflict` accuracy (n=74 conflitos, sh_6k):
+
+| condição | qwen2.5:0.5b | qwen2.5-coder:14b |
+|---|---|---|
+| full (455 fatos) | **0.149** | 0.446 |
+| topk (score order) | 0.608 | 0.014 |
+| topk_rec (instrução) | 0.29 | 0.905 |
+| **topk_resolved (estrutural)** | **0.743** | **0.892** |
+
+**Achados:**
+
+1. **Reproduzimos os ~18%.** O leitor full-context (0.5b) faz **0.149** em
+   conflito — quase exatamente os ~18% do Mem0 no campo. E não é recuperação
+   (recall era 0.95): é o leitor **se afogando em 455 fatos**.
+2. **O gargalo é a montagem/leitura, consertável no read time.** A mesma seleção
+   de 8 fatos, apresentada certo, leva o conflito de 0.01 para ~0.9.
+3. **Resolução estrutural > instrução, e é robusta ao leitor.** `topk_resolved`
+   (dedup keep-newest) é a melhor ou empatada nos DOIS modelos (0.743 / 0.892),
+   enquanto `topk_rec` (instrução) só funciona no leitor capaz (0.905) e falha no
+   fraco (0.29, não segue a regra). Tirar o conflito **antes** do leitor não
+   depende de ele obedecer nada — é a invalidação por contradição do Zep,
+   validada no read time.
+4. **Vence até o prior paramétrico.** FactConsolidation tem gold contra-factual
+   (goaltender→"pesäpallo" sintético vs "ice hockey" do mundo real). Quando o
+   dedup deixa só o valor novo, o 14b confia nele (0.892) e larga o próprio prior
+   — a resolução estrutural resolve o override de conhecimento de mundo.
+
+### Resolver de entidade real (Stage 1) + escala 32k
+
+`scene/resolver_llm.py` substitui o `slot_key` templado por **extração de triplas
+(sujeito, relação, objeto) via LLM em lote, cacheada** — o mecanismo de Mem0/Zep.
+Condição `topk_resolved_llm`. Rodado no 14b como leitor E extrator:
+
+| conflict acc | sh_6k (n=74) | sh_32k (n=66) |
+|---|---|---|
+| topk (sem resolução) | 0.014 | 0.076 |
+| topk_resolved (heurístico exato) | **0.892** | **0.909** |
+| topk_resolved_llm (resolver LLM real) | 0.878 | 0.848 |
+| **acurácia do resolver LLM** | **0.473** | **0.470** |
+
+**Achados (o gargalo de resolução, medido):**
+
+1. **Na data templada, o heurístico exato ganha do resolver LLM** (0.909 vs
+   0.848 no 32k). O resolver LLM agrupa só **~47%** dos pares de conflito: como
+   extrai cada fato independente, a string da relação varia de leve ("is
+   associated with the sport of" vs "associated with…") e o match exato de slot
+   erra ~53%. É a "resolução de entidade é o gargalo" (§9) virando número.
+2. **A acurácia do resolver é estável na escala** (0.473 → 0.470 de 6k → 32k), e
+   a vitória da resolução estrutural **aguenta o 32k** (topk 0.076 → resolved ~0.85–0.91).
+3. **Confound honesto:** o resolver LLM ainda chega a 0.848 apesar de 47% de
+   agrupamento porque, quando falha o dedup, `resolve_latest` cai na apresentação
+   cronológica, que o 14b já usa bem (topk_rec=0.905). Num leitor fraco (que não
+   usa ordem cronológica) o gap heurístico-vs-LLM seria maior — é lá que a
+   qualidade do resolver pesa de verdade.
+4. **O que faltaria pro resolver LLM valer:** canonicalização das relações
+   (vocabulário controlado ou cluster por embedding) em vez de match exato de
+   string. Na data templada o heurístico já é exato; o resolver LLM só compensaria
+   em dados parafraseados/não-templados — que o FactConsolidation não é.
+
+Bug corrigido no caminho: o cliente extrator usava `num_predict=32` (default do
+Ollama), cortando cada lote de 40 fatos em ~1 tripla (12/455 extraídas). Com o
+limite ajustado, 2310/2311 no 32k.
+
+Custo honesto: no 0.5b, `topk_resolved` derrubou `stable` de 1.0 → 0.885 —
+o heurístico de `slot_key` às vezes funde slots demais e descarta um fato
+necessário. É o gargalo de **resolução de entidade** (§9) aparecendo: a
+qualidade da resolução limita o ganho. O `slot_key` é um stand-in templado; o
+resolver real (Estágio 1) reduz esse custo.
+
+Ressalvas: single-hop / 6k / dois modelos locais; `gpt-oss:20b` não roda no
+`/api/generate` (formato de reasoning) — pulado. O seam OpenAI existe
+(`reader/clients.py`) mas não foi usado (não gastar créditos sem pedir).
+
+## Construtor de cena (Stage 1 — finalizado)
+
+`scene/scene.py` é a estrutura de verdade: ingere fatos + triplas e os organiza
+em **slots** por (sujeito, relação) canônicos. Cada slot guarda seus valores no
+tempo; o **atual** é o mais novo, os antigos ficam **superseded** (não deletados
+— invalidação estilo Zep). Expõe `current_units()` (a visão deconflitada),
+`slot_of()` (resolver drop-in), `conflicts()` e `open_slots()`.
+
+A peça que faltava era **canonicalização de relação** (`scene/canon.py`): a
+relação colapsa no conjunto de tokens de conteúdo (copulas/preposições/artigos
+fora), então "is associated with the sport of" e "associated with the sport of"
+caem no mesmo slot **sem precisar de embedding**. É o conserto do gargalo dos 47%.
+
+**Agrupamento dos pares de conflito** (o resolver acerta o slot?):
+
+| | match exato (LLM cru) | **canonicalizado (Scene)** | heurístico templado |
+|---|---|---|---|
+| sh_6k | 0.473 | **0.703** | ~1.00 |
+| sh_32k | 0.470 | **0.697** | ~1.00 |
+
+**A qualidade do resolver é o gate — confirmado no leitor** (0.5b, sh_6k, conflict acc):
+
+| resolução | grouping | conflict acc |
+|---|---|---|
+| topk (sem resolução) | — | 0.608 |
+| topk_resolved (heurístico) | ~1.00 | **0.757** |
+| topk_resolved_scene (canônico) | 0.70 | 0.635 |
+| topk_resolved_llm (cru) | 0.47 | 0.527 |
+
+A acurácia em conflito **rastreia monotonicamente o agrupamento**. A
+canonicalização recuperou +11 pontos (0.527 → 0.635). Notas honestas:
+
+- O **resolver LLM cru (0.527) fica ABAIXO de não-resolver (0.608)** — um resolver
+  ruim é ativamente prejudicial (dedup erra e derruba `stable`).
+- Na data **templada**, o heurístico exato ainda ganha (agrupa ~100%). A Scene
+  canônica só compensaria em dados **parafraseados/não-templados**, onde o
+  heurístico quebra — que o FactConsolidation não é. É a próxima coisa a testar.
+- Canonicalizar por conjunto-de-tokens às vezes **funde slots demais** (perde
+  ordem/identidade), derrubando `stable` para ~0.85. Melhorar: incluir o sujeito
+  canônico com mais cuidado, ou clusterizar relações por embedding.
+
+## Dados não-templados: LongMemEval (o teste que humilha a conclusão do MAB)
+
+`datasets/lme.py` carrega o LongMemEval **oracle** (conversa natural real),
+categoria **knowledge-update** (78 conflitos, 2 sessões de evidência cada: valor
+antigo + atualizado). Matcher relaxado (aceita alternativas de resposta livre).
+
+Leitor 14b, conflict/knowledge-update accuracy:
+
+| condição | MAB sh_6k (templado, 455 fatos) | LongMemEval KU (real, 2 sessões) |
+|---|---|---|
+| full / drowning | 0.149–0.446 | **0.590** |
+| + recência / resolução | **0.90** | 0.577 (sem ganho) |
+
+**O achado que fecha a etapa — e bota limite na tese:**
+
+No LongMemEval oracle, o leitor já faz 0.59 sozinho e a recência **não acrescenta
+nada**. Isso não contradiz o MAB — **explica** o MAB. A vitória dramática lá
+(0.01 → 0.9) vinha de **dois artefatos do design do FactConsolidation** que o
+LongMemEval oracle não tem:
+
+1. **Afogamento:** MAB tinha 455 fatos no contexto; o oracle tem só as 2 sessões
+   de evidência. Sem distratores pra afogar o leitor, não há o que resolver.
+2. **Gold contra-paramétrico:** MAB usa updates sintéticos que brigam com o
+   conhecimento de mundo (goaltender→"pesäpallo"); o LongMemEval tem respostas
+   reais plausíveis ("$400,000", "25:50"), então o leitor não luta contra o
+   próprio prior.
+
+**Conclusão honesta:** o valor da camada de cena / resolução é **real mas
+dependente de regime** — ela paga quando o leitor está **afogado em distratores**
+(os 455 fatos do MAB, ou o haystack completo de 115k tokens do LongMemEval-S),
+não no cenário oracle limpo. O teste de verdade da cena em dados não-templados é
+o **LongMemEval-S com haystack completo** (recuperar as 2 sessões de evidência
+entre ~30–50 distratoras, depois resolver) — aí o afogamento volta e a
+recuperação + resolução deveriam importar de novo. Isso é a próxima empreitada
+(o `_s` são 278 MB; o `_m` 2.7 GB).
+
+E o `slot_key` templado, como esperado, **colapsa** em texto conversacional (não
+há "N. sujeito relação de objeto" pra cortar) — só o resolver semântico (triplas
++ canonicalização) tem chance nesse regime, mas medi-lo precisa do haystack
+completo pra ter o que resolver.
+
+## Próximos passos (da spec)
+
+- **Estágio 0.5:** provedor de LLM real → full-context e acurácia E2E; embedder real.
+- **Estágio 1:** resolução de entidade de verdade (+ medir E1b isolado).
+- **Estágio 2:** `scene_query` real; ablação E1 (go/no-go).
+- Depois: invalidação contestada (E3), esquema induzido, campo de ativação.

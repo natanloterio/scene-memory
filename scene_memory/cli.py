@@ -1,0 +1,186 @@
+"""CLI: run retrieval-recall over a dataset for one or more retrievers.
+
+    python -m scene_memory.cli run --dataset probe --retriever bm25 grep vector scene_stub
+    python -m scene_memory.cli list
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import asdict
+
+from . import datasets, retrieve
+from .harness import DEFAULT_KS, Report, evaluate
+
+
+def _fmt(x: float) -> str:
+    return f"{x:5.3f}"
+
+
+def _print_table(reports: list[Report], ks: tuple[int, ...]) -> None:
+    metrics = ["mrr"] + [f"recall@{k}" for k in ks]
+    name_w = max(len(r.retriever) for r in reports) + 2
+    header = "retriever".ljust(name_w) + "".join(m.rjust(11) for m in metrics)
+    print("\nOVERALL  (dataset=%s, n=%d)" % (reports[0].dataset, reports[0].n))
+    print(header)
+    print("-" * len(header))
+    for r in reports:
+        row = r.retriever.ljust(name_w) + "".join(_fmt(r.overall[m]).rjust(11) for m in metrics)
+        print(row)
+
+    cats = sorted(reports[0].by_category)
+    for c in cats:
+        print(f"\nBY CATEGORY: {c}")
+        print(header)
+        print("-" * len(header))
+        for r in reports:
+            row = r.retriever.ljust(name_w) + "".join(_fmt(r.by_category[c][m]).rjust(11) for m in metrics)
+            print(row)
+
+
+def cmd_run(args: argparse.Namespace) -> None:
+    exs = datasets.load(args.dataset)
+    ks = tuple(args.k) if args.k else DEFAULT_KS
+    reports = [evaluate(exs, retrieve.make(name), args.dataset, ks) for name in args.retriever]
+    _print_table(reports, ks)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump([asdict(r) for r in reports], f, ensure_ascii=False, indent=2)
+        print(f"\nwrote {args.out}")
+
+
+def cmd_search(args: argparse.Namespace) -> None:
+    from dataclasses import asdict
+
+    from .search import search
+    from .search.loop import crossval_loo
+
+    res = search(
+        dataset=args.dataset, space=args.space, target=args.target, guard=args.guard,
+        k=args.k, margin=args.margin, bootstrap=args.bootstrap, seed=args.seed,
+        budget=args.budget, verbose=not args.quiet,
+    )
+    print("\n" + "=" * 62)
+    print("IN-SAMPLE search (searched over these examples — optimistic):")
+    if res.winner:
+        w = res.winner
+        print(f"  best: {w.cfg}  {res.target} recall@{res.k} {res.baseline_obj:.3f} -> {w.obj:.3f}")
+    else:
+        b = res.best_within_noise
+        print(f"  none beat noise; best {b.cfg} obj={b.obj:.3f}")
+
+    # the honest headline: held-out
+    cv = crossval_loo(dataset=args.dataset, space=args.space, target=args.target,
+                      guard=args.guard, k=args.k, bootstrap=args.bootstrap,
+                      seed=args.seed, verbose=False)
+    print("\nHELD-OUT leave-one-out (the honest number):")
+    print(f"  baseline -> selected: {cv['baseline_heldout']:.3f} -> {cv['selected_heldout']:.3f} "
+          f"(delta {cv['delta_mean']:+.3f}, CI[{cv['ci_lo']:+.3f},{cv['ci_hi']:+.3f}])")
+    verdict = ("SIGNIFICANT win" if cv["clears_zero"]
+               else "real direction but NOT significant (CI touches 0; n too small)")
+    print(f"  verdict: {verdict}")
+    print(f"  selection stability: {cv['selection_stability']}")
+    print("=" * 62)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump({"in_sample": asdict(res), "held_out": cv}, f,
+                      ensure_ascii=False, indent=2, default=str)
+        print(f"wrote {args.out}")
+
+
+def cmd_e2e(args: argparse.Namespace) -> None:
+    from .eval.e2e import evaluate_e2e
+    from .reader.clients import make_client
+
+    exs = datasets.load(args.dataset)
+    client = make_client(args.model)
+    print(f"e2e: dataset={args.dataset} model={client.name} k={args.k} "
+          f"n={len(exs) if not args.limit else args.limit}\n")
+
+    needs_triples = any(c in ("topk_resolved_llm", "topk_resolved_scene") for c in args.conditions)
+    llm_slot_fn = scene_slot_fn = None
+    if needs_triples:
+        from .scene.resolver_llm import extract_triples, slot_of
+        from .scene.scene import Scene
+        variant = args.dataset.replace("mab_fact_", "")
+        rclient = make_client(args.resolver_model)
+        print(f"  indexing triples with {rclient.name} (cached)...")
+        triples = extract_triples(exs[0].units, rclient, variant,
+                                  batch_size=args.batch, progress=not args.quiet)
+        llm_slot_fn = lambda u: slot_of(u, triples)  # noqa: E731
+        scene = Scene.from_triples(exs[0].units, triples)
+        scene_slot_fn = scene.slot_of
+        print(f"  scene: {scene.stats()}\n")
+
+    from .eval.e2e import substring_match_relaxed
+    matcher = substring_match_relaxed if args.dataset.startswith("lme") else None
+
+    results = []
+    for cond in args.conditions:
+        sf = (llm_slot_fn if cond == "topk_resolved_llm"
+              else scene_slot_fn if cond == "topk_resolved_scene" else None)
+        r = evaluate_e2e(exs, client, cond, k=args.k, retriever_name=args.retriever,
+                         limit=args.limit, progress=not args.quiet, slot_fn=sf, matcher=matcher)
+        results.append(r)
+        cats = " ".join(f"{c}={r.by_category[c]:.3f}" for c in sorted(r.by_category))
+        print(f"  {cond:10s} overall={r.overall:.3f}   {cats}")
+    if args.out:
+        from dataclasses import asdict
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump([asdict(r) for r in results], f, ensure_ascii=False, indent=2)
+        print(f"\nwrote {args.out}")
+
+
+def cmd_list(_: argparse.Namespace) -> None:
+    print("datasets: ", ", ".join(datasets.available()))
+    print("retrievers:", ", ".join(retrieve.available()))
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(prog="scene_memory")
+    sub = p.add_subparsers(required=True)
+
+    r = sub.add_parser("run", help="run retrieval-recall")
+    r.add_argument("--dataset", default="probe")
+    r.add_argument("--retriever", nargs="+", default=["bm25", "grep", "vector", "scene_stub"])
+    r.add_argument("--k", nargs="+", type=int, default=list(DEFAULT_KS))
+    r.add_argument("--out", default=None)
+    r.set_defaults(func=cmd_run)
+
+    s = sub.add_parser("search", help="search variations until one beats baseline (with noise guard)")
+    s.add_argument("--dataset", default="probe")
+    s.add_argument("--space", default="grid")
+    s.add_argument("--target", default="update", help="category to optimize")
+    s.add_argument("--guard", default="stable", help="category that must not regress")
+    s.add_argument("--k", type=int, default=1)
+    s.add_argument("--margin", type=float, default=0.0)
+    s.add_argument("--bootstrap", type=int, default=2000)
+    s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--budget", type=int, default=None)
+    s.add_argument("--quiet", action="store_true", help="hide per-trial log")
+    s.add_argument("--out", default=None)
+    s.set_defaults(func=cmd_search)
+
+    e = sub.add_parser("e2e", help="end-to-end answer accuracy (real MAB-style metric)")
+    e.add_argument("--dataset", default="mab_fact_sh_6k")
+    e.add_argument("--model", default="ollama:qwen2.5:0.5b")
+    e.add_argument("--conditions", nargs="+", default=["full", "topk", "topk_rec"])
+    e.add_argument("--k", type=int, default=8)
+    e.add_argument("--retriever", default="grep")
+    e.add_argument("--resolver-model", default="ollama:qwen2.5-coder:14b",
+                   help="model used to extract triples for topk_resolved_llm")
+    e.add_argument("--batch", type=int, default=40, help="facts per extraction call")
+    e.add_argument("--limit", type=int, default=None)
+    e.add_argument("--quiet", action="store_true")
+    e.add_argument("--out", default=None)
+    e.set_defaults(func=cmd_e2e)
+
+    ls = sub.add_parser("list", help="list datasets and retrievers")
+    ls.set_defaults(func=cmd_list)
+
+    args = p.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

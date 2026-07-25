@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+*.egg-info/
+dist/
+build/
+results/*.json
+!results/.gitkeep
+.ruff_cache/
+.pytest_cache/
+
+# dados baixados/caches (reproduzíveis via eval/fetch_*.py e re-indexação)
+data/

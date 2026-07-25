@@ -1,0 +1,61 @@
+"""LongMemEval (oracle) loader — REAL non-templated conversational data.
+
+We focus on the `knowledge-update` category: the conflict/staleness questions,
+where a fact is stated in one session and updated in a later one, and the gold
+answer is the current value — expressed in natural dialogue, not templates.
+
+units = sessions (turns concatenated), ts = session order (chronological).
+gold_answer = the answer string (scored by substring match, judge-free).
+category = "knowledge-update" (the conflict subset) vs "other".
+
+This is the test the templated `slot_key` heuristic cannot do — there is no
+"N. subject relation of object" structure to cut on.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from ..types import Example, MemoryUnit
+from .base import register
+
+_DATA = Path(__file__).resolve().parents[2] / "data" / "lme_raw" / "longmemeval_oracle.json"
+
+
+def _session_text(session: list[dict]) -> str:
+    return "\n".join(f"{t['role']}: {t['content']}" for t in session)
+
+
+def _load(only_ku: bool) -> list[Example]:
+    if not _DATA.exists():
+        raise FileNotFoundError(f"{_DATA} not found — download longmemeval_oracle first")
+    raw = json.loads(_DATA.read_text(encoding="utf-8"))
+    examples = []
+    for item in raw:
+        qt = item.get("question_type", "")
+        is_ku = qt == "knowledge-update"
+        if only_ku and not is_ku:
+            continue
+        sessions = item["haystack_sessions"]
+        sids = item["haystack_session_ids"]
+        ans_ids = set(item.get("answer_session_ids", []))
+        units, gold = [], []
+        for i, (sid, sess) in enumerate(zip(sids, sessions)):
+            uid = f"{item['question_id']}-s{i}"
+            units.append(MemoryUnit(id=uid, text=_session_text(sess), session_id=sid, ts=i))
+            if sid in ans_ids:
+                gold.append(uid)
+        examples.append(Example(
+            id=item["question_id"],
+            units=units,
+            query=item["question"],
+            gold_unit_ids=gold or [units[-1].id],
+            gold_answer=item["answer"],
+            category="knowledge-update" if is_ku else "other",
+        ))
+    return examples
+
+
+@register("lme_ku")
+def lme_ku() -> list[Example]:
+    return _load(only_ku=True)

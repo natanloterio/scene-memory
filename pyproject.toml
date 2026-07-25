@@ -1,0 +1,27 @@
+[project]
+name = "scene-memory"
+version = "0.0.0"
+description = "Scene-Layer Memory — MVP + benchmark harness for LLM-agent long-term memory"
+requires-python = ">=3.11"
+dependencies = []                     # Stage 0 is pure stdlib, runs offline
+
+[project.optional-dependencies]
+# Stage 0.5+: real embedder + LLM providers for end-to-end answer accuracy
+llm = ["openai>=1.0", "anthropic>=0.40"]
+embed = ["sentence-transformers>=3.0"]
+# Stage 1+: the real store and the Mem0 baseline
+store = ["graphiti-core>=0.3", "mem0ai>=0.1"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+scene-memory = "scene_memory.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["scene_memory"]
+
+[tool.ruff]
+line-length = 100

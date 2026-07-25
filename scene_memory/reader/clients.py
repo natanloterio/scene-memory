@@ -1,0 +1,80 @@
+"""Real LLM clients via stdlib urllib (no SDK). Local Ollama is the default —
+free and offline. OpenAI is opt-in (spends the user's credits).
+"""
+from __future__ import annotations
+
+import json
+import os
+import urllib.request
+
+
+class OllamaClient:
+    name = "ollama"
+
+    def __init__(self, model: str = "qwen2.5:0.5b", host: str = "http://localhost:11434",
+                 num_predict: int = 32, temperature: float = 0.0):
+        self.model = model
+        self.host = host
+        self.num_predict = num_predict
+        self.temperature = temperature
+        self.name = f"ollama:{model}"
+
+    def complete(self, system: str, user: str) -> str:
+        payload = {
+            "model": self.model,
+            "prompt": user,
+            "system": system,
+            "stream": False,
+            "options": {"num_predict": self.num_predict, "temperature": self.temperature},
+        }
+        req = urllib.request.Request(
+            f"{self.host}/api/generate",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=120) as r:
+            return json.load(r).get("response", "").strip()
+
+
+class OpenAIClient:
+    name = "openai"
+
+    def __init__(self, model: str = "gpt-4o-mini", key_env: str = "OPENAI_KEY",
+                 max_tokens: int = 32, temperature: float = 0.0):
+        self.model = model
+        self.key = os.environ.get(key_env) or os.environ.get("OPENAI_API_KEY")
+        if not self.key:
+            raise RuntimeError(f"no key in ${key_env} / $OPENAI_API_KEY")
+        self.max_tokens = max_tokens
+        self.temperature = temperature
+        self.name = f"openai:{model}"
+
+    def complete(self, system: str, user: str) -> str:
+        payload = {
+            "model": self.model,
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": user}],
+            "max_tokens": self.max_tokens, "temperature": self.temperature,
+        }
+        req = urllib.request.Request(
+            "https://api.openai.com/v1/chat/completions",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={"Content-Type": "application/json",
+                     "Authorization": f"Bearer {self.key}"},
+        )
+        with urllib.request.urlopen(req, timeout=120) as r:
+            d = json.load(r)
+        return d["choices"][0]["message"]["content"].strip()
+
+
+def make_client(spec: str):
+    """spec: 'ollama:<model>' | 'openai:<model>' | 'echo'."""
+    if spec == "echo" or not spec:
+        from .base import EchoClient
+        return EchoClient()
+    kind, _, model = spec.partition(":")
+    if kind == "ollama":
+        return OllamaClient(model=model or "qwen2.5:0.5b")
+    if kind == "openai":
+        return OpenAIClient(model=model or "gpt-4o-mini")
+    raise ValueError(f"unknown client spec {spec!r}")

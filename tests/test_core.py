@@ -1,0 +1,127 @@
+"""Smoke + correctness tests. Run with `python3 tests/test_core.py` or pytest."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scene_memory import datasets, retrieve  # noqa: E402
+from scene_memory.harness import evaluate  # noqa: E402
+from scene_memory.metrics.recall import mrr, recall_at_k  # noqa: E402
+
+
+def test_recall_at_k():
+    assert recall_at_k(["a", "b", "c"], ["c"], 3) == 1.0
+    assert recall_at_k(["a", "b", "c"], ["c"], 2) == 0.0
+    assert recall_at_k(["a", "b"], [], 2) == 0.0
+    assert recall_at_k([], ["a"], 5) == 0.0
+
+
+def test_mrr():
+    assert mrr(["a", "b", "c"], ["b"]) == 0.5
+    assert mrr(["a", "b", "c"], ["a"]) == 1.0
+    assert mrr(["a", "b"], ["z"]) == 0.0
+
+
+def test_datasets_registered():
+    assert "probe" in datasets.available()
+    exs = datasets.load("probe")
+    assert len(exs) == 12
+    for ex in exs:
+        assert ex.gold_unit_ids, f"{ex.id} has no gold"
+        gold_ids = {u.id for u in ex.units}
+        assert all(g in gold_ids for g in ex.gold_unit_ids), f"{ex.id} gold id not in units"
+
+
+def test_retrievers_registered_and_run():
+    for name in ["bm25", "grep", "vector", "scene_stub"]:
+        r = retrieve.make(name)
+        rep = evaluate(datasets.load("probe"), r, "probe", ks=(1, 3, 5))
+        assert rep.n == 12
+        for k in (1, 3, 5):
+            assert 0.0 <= rep.overall[f"recall@{k}"] <= 1.0
+        # recall is monotonic non-decreasing in k
+        assert rep.overall["recall@1"] <= rep.overall["recall@3"] <= rep.overall["recall@5"]
+
+
+def test_stable_category_is_easy():
+    # facts stated once (no update) must be trivially retrievable at rank 1
+    rep = evaluate(datasets.load("probe"), retrieve.make("bm25"), "probe", ks=(1,))
+    assert rep.by_category["stable"]["recall@1"] == 1.0
+
+
+def test_candidate_baseline_equals_bm25():
+    # w_r=w_e=0 must reduce exactly to plain BM25 (baseline is a point in the space)
+    from scene_memory.retrieve.candidate import Candidate
+    exs = datasets.load("probe")
+    base = evaluate(exs, Candidate(lexical="bm25", w_r=0.0, w_e=0.0), "probe", ks=(1, 3, 5))
+    bm25 = evaluate(exs, retrieve.make("bm25"), "probe", ks=(1, 3, 5))
+    for k in (1, 3, 5):
+        assert abs(base.overall[f"recall@{k}"] - bm25.overall[f"recall@{k}"]) < 1e-9
+
+
+def test_search_and_crossval_run():
+    from scene_memory.search.loop import crossval_loo, search
+    res = search(dataset="probe", target="update", guard="stable", k=1,
+                 bootstrap=200, seed=0, verbose=False)
+    assert res.baseline_obj >= 0.0
+    assert len(res.trials) == 36
+    cv = crossval_loo(dataset="probe", target="update", guard="stable", k=1,
+                      bootstrap=200, seed=0, verbose=False)
+    assert cv["n_heldout"] == 10
+    assert 0.0 <= cv["selected_heldout"] <= 1.0
+    # held-out selection must not beat in-sample optimism (sanity: selection bias direction)
+    assert cv["selected_heldout"] <= (res.winner.obj if res.winner else res.best_within_noise.obj) + 1e-9
+
+
+def test_resolve_latest_keeps_newest_per_slot():
+    from scene_memory.eval.e2e import resolve_latest, slot_key, substring_match
+    from scene_memory.types import MemoryUnit
+    units = [
+        MemoryUnit(id="a", text="goaltender is associated with the sport of ice hockey.", ts=10),
+        MemoryUnit(id="b", text="goaltender is associated with the sport of pesäpallo.", ts=99),
+        MemoryUnit(id="c", text="rugby union was created in the country of India.", ts=5),
+    ]
+    # same slot for a & b, different for c
+    assert slot_key(units[0].text) == slot_key(units[1].text)
+    assert slot_key(units[0].text) != slot_key(units[2].text)
+    kept = resolve_latest(units)
+    ids = {u.id for u in kept}
+    assert ids == {"b", "c"}          # older 'a' dropped, newest 'b' survives
+    assert substring_match("The answer is pesäpallo.", "pesäpallo")
+    assert not substring_match("ice hockey", "pesäpallo")
+
+
+def test_scene_canonicalizes_and_resolves():
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+    units = [
+        MemoryUnit(id="a", text="goaltender is associated with the sport of ice hockey.", ts=1),
+        MemoryUnit(id="b", text="goaltender is associated with the sport of pesäpallo.", ts=9),
+        MemoryUnit(id="c", text="rugby union was created in the country of India.", ts=3),
+    ]
+    triples = {
+        "a": ("goaltender", "is associated with the sport of", "ice hockey"),
+        "b": ("goaltender", "associated with the sport of", "pesäpallo"),  # paraphrased relation
+        "c": ("rugby union", "was created in the country of", "India"),
+    }
+    sc = Scene.from_triples(units, triples)
+    # canonicalization: a and b share a slot despite different relation strings
+    assert sc.slot_of(units[0]) == sc.slot_of(units[1])
+    assert sc.slot_of(units[0]) != sc.slot_of(units[2])
+    # current view keeps newest per slot; older 'a' superseded
+    assert {u.id for u in sc.current_units()} == {"b", "c"}
+    assert len(sc.conflicts()) == 1
+
+
+def _run_all():
+    passed = 0
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            fn()
+            print(f"  PASS {name}")
+            passed += 1
+    print(f"\n{passed} tests passed")
+
+
+if __name__ == "__main__":
+    _run_all()
