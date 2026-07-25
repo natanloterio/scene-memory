@@ -1,27 +1,54 @@
 # scene-memory
 
-MVP + benchmark harness para a **camada de cena** em memória de agentes.
+MVP + benchmark harness para a **camada de cena** em memória de agentes: uma
+memória que não só *acha* o fato certo, mas resolve *qual versão ainda vale*.
 Spec completa: `../memoria-longo-prazo-agentes/spec-scene-memory-mvp.md`.
+Jornada navegável (gráficos + glossário): `docs/journey.html`.
 
-**Estado: Estágio 0** — o chão. Harness de recuperação + baselines + métrica
-`recall@k` rodando offline (stdlib pura, sem chave de API, sem rede).
+**Estado: consolidado no Estágio 2h.** Tudo offline (Ollama local), métricas sem
+juiz-LLM, com validação held-out e guardas anti-overfit ao longo de toda a jornada.
+
+## Resultado (a conclusão, no topo)
+
+Testado em dois regimes, contra baselines duros (full-context + busca lexical):
+
+| regime · métrica | baseline | nossa arquitetura | Δ |
+|---|---|---|---|
+| Conversa real · resolução na **leitura** (afogado) | 0.462 | **0.577** | **+0.115** |
+| Conversa real · vs oracle | 0.590 | 0.577 | ≈ empata |
+| Templado · conflito 32k | 0.773 | **0.833** | +0.060 |
+| Conversa real · cena pura **sem leitor** (`obj_acc`) | — | **0.513** | ~89% do leitor |
+| Conversa real · cena pura · só **contagem** | — | **0.632** | ≈ leitor |
+
+**Veredito:** como **camada de leitura**, supera o baseline claramente (+11.5 pts em
+conversa real, iguala o oracle). Como **respondedor autônomo sem leitor**, chega a
+~89% de um leitor 14b e quase o iguala em contagem — o resíduo é resolução de
+entidade (§2h: não movível por reparo read-time; só por extração guiada por
+esquema), não a ideia da cena. **Recuperação nunca foi o gargalo** (recall@5=1.000
+mesmo afogado em 123k tokens).
 
 ## Rodar
 
 ```bash
 cd scene-memory
 python3 -m scene_memory.cli list
-python3 -m scene_memory.cli run --dataset probe --retriever bm25 grep vector scene_stub --k 1 3 5
-python3 tests/test_core.py      # 5 testes
+python3 tests/test_core.py                                          # 14 testes
+# recuperação (sem LLM):
+python3 -m scene_memory.cli run --dataset lme_ku_s --retriever bm25 grep vector --k 1 5
+# cena estrutural em conversa real (precisa de Ollama local + gemma4:12b):
+python3 -m scene_memory.cli scene-query-conv --dataset lme_ku_s \
+    --resolver-model ollama:gemma4:12b --select-model ollama:gemma4:12b
 ```
 
-Nada de `pip install` para o Estágio 0. Dependências opcionais (embedder real,
-provedores de LLM, Graphiti, Mem0) estão em `pyproject.toml` para os estágios
-seguintes.
+Núcleo em stdlib pura (sem `pip install`, sem rede). LLM local via Ollama para
+extração/seleção; dados baixáveis via `eval/fetch_*.py`.
 
-## O que já existe
+## Estágio 0 — as peças do chão (histórico da jornada)
 
-| Peça | Arquivo | Estado |
+_Abaixo, o ponto de partida. Os estágios seguintes (§1–§2h) evoluem estes stubs
+para o sistema medido na tabela de resultado acima._
+
+| Peça | Arquivo | Estado (no Estágio 0) |
 |---|---|---|
 | Tipos (MemoryUnit, Example, Scene, Slot) | `scene_memory/types.py` | ok |
 | Métrica primária `recall@k` + MRR (exata, sem juiz) | `scene_memory/metrics/recall.py` | ok |
