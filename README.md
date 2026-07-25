@@ -474,11 +474,49 @@ extração acima do leitor. A camada de cena passou de "não alcança o leitor" 
 "tem a resposta, mas erra o slot" — o próximo alvo é agrupamento de slots, não
 extração.
 
+### 2e. Agrupamento de slots — merge no tempo de query
+
+O gargalo do §2d era resolução: o valor certo existia num slot-irmão que o
+extrator v2 fraseou diferente ("...times worn"→four vs "new black converse
+worn"→six), e a heurística pegava o slot com o valor VELHO. `resolve_query_merged`
+ataca isso **no tempo de query, com escopo** — não um merge global (que destruiria
+a estrutura de conflito): pega o slot vencedor da heurística, junta os valores dos
+**irmãos** (mesmo sujeito canônico, Jaccard de tokens de relação ≥ `merge_sim`) e
+devolve o **valor mais novo do pool**. Irmãos são variantes da MESMA relação, então
+"bikes owned" não absorve "road bike miles".
+
+Realizado `obj_acc` **0.410 → 0.449** (`session` 0.551, abstenção 0.038). Não é
+knife-edge: `merge_sim` ∈ [0.4, 0.6] dá o mesmo 0.449 (0.3 mais agressivo dá 0.462,
+0.7 cai a 0.423). Ganho limpo: +4 acertos, −1. Segmentado, **contagem obj=0.526**
+(perto do leitor) vs **valor obj=0.375** — updates numéricos são mais limpos de
+extrair e casar.
+
+**A única perda do merge é honesta e conceitual:** *"What was my **previous**
+personal best time?"* — o merge devolveu o valor mais novo (26:30), mas a pergunta
+quer o **superado** (27:45). Resolução-por-recência assume que a query quer o
+atual; perguntas sobre estado anterior precisam do histórico do slot (`superseded`),
+não do `current` — é o eixo forgetting-aware (FAMA) que a cena guarda mas o
+`scene_query` ainda não explora.
+
+**Placar do gate (reader-free, estrutural):**
+
+| passo | `obj_acc` |
+|---|---|
+| v1 baseline (§2c) | 0.295 |
+| v2 extração recall + matcher justo (§2d) | 0.397 |
+| + número-palavra↔dígito | 0.410 |
+| **+ agrupamento de slots (§2e)** | **0.449** |
+
+**0.295 → 0.449, +52% relativo.** Teto de extração 0.705, leitor `topk_rec` 0.577.
+A cena fechou metade da distância até o leitor **sem leitor nenhum**, e em contagem
+(0.526) quase o alcança. O resíduo até o teto (0.449→0.705) é resolução mais fina
+(query→slot ambíguo, terceiros) e o eixo forgetting-aware — não mais extração.
+
 ## Próximos passos (da spec)
 
-- **Agrupamento de slots (o novo gargalo, §2d):** merge de slots-split de update
-  (canonicalização semântica de relação além de tokens; resolver terceiros). É o
-  que moveria o realizado de 0.41 em direção ao teto de 0.70 — e aí bateria o leitor.
+- **Resolução mais fina (resíduo do §2e):** query→slot ambíguo ("obsessed with" →
+  slot `obsession`), slots de terceiros (Rachel, mãe), e explorar `superseded` para
+  perguntas sobre estado anterior (forgetting-aware).
 - **Poder estatístico no MAB:** mais linhas de contexto para cravar o ganho
   já medido do `scene_query` (hoje CI toca 0, §2b).
 - **Estágio 0.5:** provedor de LLM real → full-context e acurácia E2E; embedder real.

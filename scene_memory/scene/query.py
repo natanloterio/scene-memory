@@ -24,7 +24,7 @@ import json
 import re
 
 from . import canon
-from .scene import Scene, Slot
+from .scene import Scene, Slot, SlotValue
 
 _TOK = re.compile(r"\w+", re.UNICODE)
 
@@ -81,6 +81,39 @@ def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> S
         if best_score is None or score > best_score:
             best_score, best = score, slot
     return best
+
+
+def _relation_sim(a: frozenset, b: frozenset) -> float:
+    return len(a & b) / len(a | b) if (a and b) else 0.0
+
+
+def resolve_query_merged(scene: Scene, query: str, merge_sim: float = 0.5,
+                         min_overlap: int = 1) -> SlotValue | None:
+    """Query-time slot merge (the fix for the §2d resolution loss).
+
+    The recall-leaning extractor phrases one real attribute several ways, so an
+    update lands in split slots ("...times worn"->four vs "new black converse
+    worn"->six) and the winner holds the STALE value. Instead of merging slots
+    globally (which would destroy the conflict structure), we scope the merge to
+    the QUERY: take the heuristic winner, pool the values of its SIBLING slots
+    (same canonical subject, relation-token Jaccard >= merge_sim), and return the
+    NEWEST value across the pool. Siblings are variants of the same relation, not
+    just query-relevant slots, so "bikes owned" won't absorb "road bike miles".
+
+    Returns the resolved SlotValue (.obj, .unit) or None on abstain.
+    """
+    best = resolve_query_heuristic(scene, query, min_overlap)
+    if best is None:
+        return None
+    brel = canon.canon_relation(best.relation)
+    bsubj = canon.canon_subject(best.subject)
+    pool = list(best.values)
+    for slot in scene.slots.values():
+        if slot is best or canon.canon_subject(slot.subject) != bsubj:
+            continue
+        if _relation_sim(canon.canon_relation(slot.relation), brel) >= merge_sim:
+            pool.extend(slot.values)
+    return max(pool, key=lambda v: v.unit.ts) if pool else None
 
 
 def _extract_query_slot(query: str, client) -> tuple[str, str] | None:

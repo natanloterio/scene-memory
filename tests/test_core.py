@@ -178,6 +178,31 @@ def test_obj_match_is_fair_but_guarded():
     assert not obj_match("three", "four")
 
 
+def test_slot_merge_reunites_split_update():
+    from scene_memory.scene.query import resolve_query_merged
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+    # the recall extractor split one attribute into two relation phrasings, so
+    # the update (three -> five) sits in separate slots; the heuristic winner
+    # holds the STALE value. Query-time sibling merge must reunite them.
+    units = [MemoryUnit(id="s0", text="... attended three sessions ...", ts=5),
+             MemoryUnit(id="s1", text="... attended five sessions ...", ts=20)]
+    unit_triples = {
+        "s0": [("user", "bereavement group sessions attended", "three")],
+        "s1": [("user", "bereavement support group", "five")],   # sibling phrasing
+    }
+    sc = Scene.from_multi(units, unit_triples)
+    assert len(sc.slots) == 2                                     # genuinely split
+    v = resolve_query_merged(sc, "How many bereavement sessions did I attend?", merge_sim=0.4)
+    assert v is not None and v.obj == "five"                      # newest across siblings
+    # an unrelated slot must NOT be absorbed
+    sc2 = Scene.from_multi(
+        [MemoryUnit(id="a", text="", ts=1), MemoryUnit(id="b", text="", ts=2)],
+        {"a": [("user", "bikes owned", "four")], "b": [("user", "road bike miles", "2000")]})
+    v2 = resolve_query_merged(sc2, "How many bikes do I own?", merge_sim=0.4)
+    assert v2 is not None and v2.obj == "four"                    # miles not merged in
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):

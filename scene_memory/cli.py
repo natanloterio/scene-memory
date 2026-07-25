@@ -183,6 +183,7 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
     print("  extracting per-session facts (cached, first run is slow)...\n")
     scene_r, top_r = eval_scene_query_conv(exs, client, retriever_name=args.retriever,
                                            k=args.k, version=args.version,
+                                           merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
                                            progress=not args.quiet)
     print()
     for r in (top_r, scene_r):
@@ -258,6 +259,8 @@ def main() -> None:
     qc.add_argument("--resolver-model", default="ollama:qwen2.5-coder:14b")
     qc.add_argument("--k", type=int, default=5)
     qc.add_argument("--version", default="v2", choices=["v1", "v2"], help="extractor prompt")
+    qc.add_argument("--merge-sim", type=float, default=0.5,
+                    help="query-time sibling-slot merge threshold (Jaccard); <0 disables")
     qc.add_argument("--limit", type=int, default=None)
     qc.add_argument("--quiet", action="store_true")
     qc.add_argument("--out", default=None)

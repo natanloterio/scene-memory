@@ -23,7 +23,11 @@ from dataclasses import dataclass
 
 from ..eval.e2e import obj_match, substring_match, substring_match_relaxed
 from ..retrieve.base import make as make_retriever
-from ..scene.query import resolve_query_heuristic, resolve_query_llm
+from ..scene.query import (
+    resolve_query_heuristic,
+    resolve_query_llm,
+    resolve_query_merged,
+)
 from ..scene.scene import Scene
 from ..scene.session_facts import extract_session_facts
 from ..types import Example, MemoryUnit
@@ -115,7 +119,7 @@ class ConvResult:
 
 def eval_scene_query_conv(examples: list[Example], client, retriever_name: str = "bm25",
                           k: int = 5, matcher=substring_match_relaxed,
-                          version: str = "v2",
+                          version: str = "v2", merge_sim: float | None = 0.5,
                           progress: bool = True) -> tuple[ConvResult, ConvResult]:
     """Conversational scene-query (reader-free) vs retrieve-top-1, head to head.
 
@@ -137,13 +141,16 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
         facts = extract_session_facts(top, client, cache_key=ex.id, version=version,
                                       progress=False)
         scene = Scene.from_multi(top, facts)
-        slot = resolve_query_heuristic(scene, ex.query)
-        cur = slot.current if slot and slot.current else None
+        if merge_sim is not None:
+            cur = resolve_query_merged(scene, ex.query, merge_sim=merge_sim)  # SlotValue|None
+        else:
+            slot = resolve_query_heuristic(scene, ex.query)
+            cur = slot.current if slot and slot.current else None
         gold = ex.gold_answer or ""
         srows.append((_kind(ex.query),
                       bool(cur) and matcher(cur.unit.text, gold),
                       bool(cur) and obj_match(cur.obj, gold),
-                      slot is None))
+                      cur is None))
         t1 = top[0] if top else None
         trows.append((_kind(ex.query), bool(t1) and matcher(t1.text, gold), False, False))
         if progress and (i + 1) % 10 == 0:
