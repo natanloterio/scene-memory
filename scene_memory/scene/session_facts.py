@@ -91,6 +91,23 @@ _SYS_V5 = _SYS_V4 + (
     "content the user might ask about later."
 )
 
+# a1: ASSISTANT-only extractor, composed with v4 at read time (§3c). The v5
+# single-prompt experiment measured why composition beats one prompt: asking
+# for both speakers made the extractor drop ~25% of the USER facts (gated KU
+# scene 441 words vs v4's 592; acc 0.641 -> 0.564). Separate extractors keep
+# the v4 user-fact cache byte-intact; a1 runs only for questions that address
+# the assistant.
+_SYS_A1 = (
+    "Extract the concrete facts the ASSISTANT provides in this conversation — "
+    "recommendations, suggestions, names, titles, places, recipes, steps, "
+    "prices, figures it gives the user. Use 'assistant' as the subject; the "
+    "relation names the specific thing ('restaurant recommended', 'book "
+    "suggested'); the object is the value copied VERBATIM. One JSON object per "
+    'line: {"s":"assistant","r":"restaurant recommended","o":"Luigi\'s"}. '
+    "Only informative content the user might ask about later — no filler, no "
+    "questions, no facts about the user. No other text."
+)
+
 # Token budgets: v1 answers short (salient facts only); v2-v5 extract
 # exhaustively and need the larger completion budget. v5 covers both speakers,
 # so it gets extra room.
@@ -100,7 +117,7 @@ _BUDGET_BOTH_SPEAKERS = 1200
 
 _PROMPTS = {"v1": (_SYS_V1, _BUDGET_PRECISION), "v2": (_SYS_V2, _BUDGET_RECALL),
             "v3": (_SYS_V3, _BUDGET_RECALL), "v4": (_SYS_V4, _BUDGET_RECALL),
-            "v5": (_SYS_V5, _BUDGET_BOTH_SPEAKERS)}
+            "v5": (_SYS_V5, _BUDGET_BOTH_SPEAKERS), "a1": (_SYS_A1, _BUDGET_RECALL)}
 
 _MENU_CAP = 80   # bound the prompt; ~44 slots/scene in practice
 _PROGRESS_EVERY = 25             # progress-print cadence (sessions)
