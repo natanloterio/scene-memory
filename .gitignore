@@ -11,4 +11,4 @@ results/*.json
 .pytest_cache/
 
 # dados baixados/caches (reproduzíveis via eval/fetch_*.py e re-indexação)
-data/
+data
