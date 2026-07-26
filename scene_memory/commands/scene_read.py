@@ -42,7 +42,7 @@ def add_scene_read_parser(sub) -> None:
     scene_read_parser.add_argument("--resolver-model", default="ollama:gemma4:12b", help="extraction model")
     scene_read_parser.add_argument("--reader-model", default="ollama:gemma4:12b", help="scene-reader model")
     scene_read_parser.add_argument("--k", type=int, default=5)
-    scene_read_parser.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"])
+    scene_read_parser.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4", "v5"])
     scene_read_parser.add_argument("--extract-passes", type=int, default=1,
                                    help="extração em N passadas com união de triplas")
     scene_read_parser.add_argument("--limit", type=int, default=None)

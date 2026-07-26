@@ -77,17 +77,34 @@ _SYS_V4 = _SYS_V2 + (
     "and re-statements. (4) The object must be the stated value itself — never "
     "'not stated', 'unknown', pronouns, or deictic phrases like 'this week'."
 )
-# Token budgets: v1 answers short (salient facts only); v2-v4 extract
-# exhaustively and need the larger completion budget.
+# v5: v4 + facts the ASSISTANT asserts. §3c measured the gap this closes:
+# on single-session-assistant questions retrieval delivers the gold session
+# 0.821 of the time but the scene carries the gold only 0.214 — the v1-v4
+# prompts extract USER facts by design, so what the assistant recommended or
+# named never reaches a slot. Assistant facts get subject "assistant".
+_SYS_V5 = _SYS_V4 + (
+    " ALSO extract the concrete facts the ASSISTANT provides — recommendations, "
+    "suggestions, names, titles, places, recipes, steps, figures it gives the "
+    "user. Use 'assistant' as the subject and name the specific thing in the "
+    'relation: {"s":"assistant","r":"restaurant recommended","o":"Luigi\'s"}. '
+    "Do not extract the assistant's filler or questions — only informative "
+    "content the user might ask about later."
+)
+
+# Token budgets: v1 answers short (salient facts only); v2-v5 extract
+# exhaustively and need the larger completion budget. v5 covers both speakers,
+# so it gets extra room.
 _BUDGET_PRECISION = 512
 _BUDGET_RECALL = 900
+_BUDGET_BOTH_SPEAKERS = 1200
 
 _PROMPTS = {"v1": (_SYS_V1, _BUDGET_PRECISION), "v2": (_SYS_V2, _BUDGET_RECALL),
-            "v3": (_SYS_V3, _BUDGET_RECALL), "v4": (_SYS_V4, _BUDGET_RECALL)}
+            "v3": (_SYS_V3, _BUDGET_RECALL), "v4": (_SYS_V4, _BUDGET_RECALL),
+            "v5": (_SYS_V5, _BUDGET_BOTH_SPEAKERS)}
 
 _MENU_CAP = 80   # bound the prompt; ~44 slots/scene in practice
 _PROGRESS_EVERY = 25             # progress-print cadence (sessions)
-_GUIDED_VERSIONS = ("v3", "v4")  # versions that carry the known-attributes menu
+_GUIDED_VERSIONS = ("v3", "v4", "v5")  # versions that carry the known-attributes menu
 
 
 def _menu_block(menu: list[tuple[str, str]]) -> str:

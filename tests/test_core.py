@@ -622,3 +622,15 @@ def _run_all():
 
 if __name__ == "__main__":
     _run_all()
+
+
+def test_v5_extracts_both_speakers():
+    """v5 (§3c alavanca 2): registrado, guiado pelo menu, orçamento maior que
+    o v4, e o prompt cobre fatos do assistente com sujeito 'assistant'."""
+    from scene_memory.scene import session_facts
+    prompt, budget = session_facts._PROMPTS["v5"]
+    v4_prompt, v4_budget = session_facts._PROMPTS["v4"]
+    assert prompt.startswith(v4_prompt)
+    assert "assistant" in prompt.lower()
+    assert budget > v4_budget
+    assert "v5" in session_facts._GUIDED_VERSIONS

@@ -126,7 +126,7 @@ def add_scene_query_conv_parser(sub) -> None:
     conv_parser.add_argument("--retriever", default="bm25")
     conv_parser.add_argument("--resolver-model", default="ollama:qwen2.5-coder:14b")
     conv_parser.add_argument("--k", type=int, default=5)
-    conv_parser.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"], help="extractor prompt")
+    conv_parser.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4", "v5"], help="extractor prompt")
     conv_parser.add_argument("--merge-sim", type=float, default=0.5,
                     help="query-time sibling-slot merge threshold (Jaccard); <0 disables")
     conv_parser.add_argument("--prev-aware", action="store_true",
@@ -153,7 +153,7 @@ def add_slot_read_parser(sub) -> None:
     slot_read_parser.add_argument("--resolver-model", default="ollama:gemma4:12b")
     slot_read_parser.add_argument("--select-model", default="ollama:gemma4:12b")
     slot_read_parser.add_argument("--reader-model", default="ollama:gemma4:12b")
-    slot_read_parser.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    slot_read_parser.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4", "v5"])
     slot_read_parser.add_argument("--no-strict", action="store_true",
                     help="disable calibrated abstention (fallback on -1)")
     slot_read_parser.add_argument("--limit", type=int, default=0)
@@ -169,7 +169,7 @@ def add_narrow_parser(sub) -> None:
     narrow_parser.add_argument("--k", type=int, default=5)
     narrow_parser.add_argument("--resolver-model", default="ollama:gemma4:12b")
     narrow_parser.add_argument("--select-model", default="ollama:gemma4:12b")
-    narrow_parser.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    narrow_parser.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4", "v5"])
     narrow_parser.add_argument("--union-top1", action="store_true",
                     help="funil hibrido: sessoes do pool + top-1 do BM25")
     narrow_parser.add_argument("--limit", type=int, default=0)
@@ -186,7 +186,7 @@ def add_route_parser(sub) -> None:
     route_parser.add_argument("--resolver-model", default="ollama:gemma4:12b")
     route_parser.add_argument("--select-model", default="ollama:gemma4:12b")
     route_parser.add_argument("--reader-model", default="ollama:gemma4:12b")
-    route_parser.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    route_parser.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4", "v5"])
     route_parser.add_argument("--limit", type=int, default=0)
     route_parser.add_argument("--quiet", action="store_true")
     route_parser.add_argument("--out", default="")
