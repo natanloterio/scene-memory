@@ -946,6 +946,25 @@ Somadas, (1)+(2) levariam 0.284 → ~0.44, acima do leitor cru (0.308) por
 margem que sobreviveria a H1. Nada disso está testado — é a agenda, e ela
 precisa de pré-registro novo em dados novos para virar claim.
 
+**Alavanca (1) TESTADA E REPROVADA** (branch `agregacao`, commit `0023e12`).
+Implementação: bloco "Item counts" no fim da cena listando slots que acumulam
+itens distintos (slots de valor numérico excluídos — são atualizações, donas da
+recência) + prompt estendido. A/B pareado no mesmo cache v4x2:
+
+| conjunto | sem tallies | com tallies | Δ |
+|---|---|---|---|
+| dev KU (78) | 0.628 (count 0.711) | 0.564 (count 0.632) | **−0.064 REGRIDE** |
+| held-out (422) | 0.282 | 0.289 | +0.007 (12↑ 9↓ = ruído) |
+
+multi-session, o alvo, moveu só +0.015 — longe do teto de +0.078. Diagnóstico
+do fracasso: a subcontagem NÃO vem majoritariamente de itens empilhados num
+mesmo slot (o que o bloco lista); os itens se espalham por slots com relações
+diferentes, e agregá-los exigiria agrupamento semântico entre slots — motivo
+plausível de o §2l já ter visto o slot-reader empatar. No KU, o bloco só
+adiciona distração (+195 palavras) a um leitor que já resolvia. A flag fica
+(default off, render byte-idêntico sem ela); a alavanca de leitura barata está
+descartada — sobra a (2), extração de fatos do assistente, que é write-side.
+
 ## Próximos passos (da spec)
 
 - **Ciclo pós-held-out (§3):** (a) extração de fatos do ASSISTENTE — a única
