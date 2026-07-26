@@ -52,6 +52,32 @@ def _query_tokens(query: str) -> set[str]:
 # recency sentinel: a slot without a current value loses any tie-break on ts
 _TS_NO_CURRENT = -1
 
+# light suffix stemmer for relation<->query matching ONLY (slot keys stay
+# unstemmed): "citizenship"->"citizen", "works"/"worked"->"work". Longest
+# suffix first; the stemmed root keeps >= 3 chars so "died" stays "died".
+_STEM_SUFFIXES = ("ship", "ing", "ed", "es", "s")
+_STEM_MIN_ROOT = 3
+
+
+def _stem(token: str) -> str:
+    for suffix in _STEM_SUFFIXES:
+        if token.endswith(suffix) and len(token) - len(suffix) >= _STEM_MIN_ROOT:
+            return token[: len(token) - len(suffix)]
+    return token
+
+
+def _stemmed(tokens: set[str] | frozenset[str]) -> set[str]:
+    return {_stem(token) for token in tokens}
+
+
+def relation_signal(slot: Slot, query: str) -> bool:
+    """True when the slot's relation shares at least one (stemmed) content
+    token with the query. False = the blind regime: the slot matched on
+    subject alone, with zero evidence the RELATION is what the query asks —
+    the regime where recency tie-breaks pick parasitic slots (§palheiros)."""
+    return bool(_stemmed(canon.canon_relation(slot.relation))
+                & _stemmed(_query_tokens(query)))
+
 
 def _slot_match_score(slot: Slot, query_tokens: set[str], min_overlap: int) -> tuple | None:
     """Score `slot` against the query token set, or None if it doesn't qualify.
@@ -59,19 +85,28 @@ def _slot_match_score(slot: Slot, query_tokens: set[str], min_overlap: int) -> t
     Two gates: a NAMED (non-"user") subject must be FULLY in the query
     (disambiguates many same-relation slots) — no overlap required; a "user"
     slot needs a relation signal (`overlap >= min_overlap`). The score tuple
-    prefers a named-subject match, then relation overlap, then recency.
+    prefers a named-subject match, then (stemmed) relation overlap, then
+    SUBJECT SPECIFICITY (more matched subject tokens beats fewer — "c. s.
+    forester" over "c#"), and only then recency: the bare-ts tie-break was the
+    measured stable-question killer in dense pools (§palheiros).
     """
     relation_tokens = canon.canon_relation(slot.relation)
-    overlap = len(relation_tokens & query_tokens)
+    overlap = len(_stemmed(relation_tokens) & _stemmed(query_tokens))
     subject_tokens = _content_tokens(canon.canon_subject(slot.subject)) - {"user"}
     named = bool(subject_tokens)
+    specificity = 0
     if named:
-        if not subject_tokens <= query_tokens:
+        # gate on the subject's QUERY-VISIBLE tokens: _QUERY_STOP strips
+        # first-person "i" from the query, which used to disqualify
+        # roman-numeral subjects ("john paul i") even with a perfect index
+        gate_tokens = subject_tokens - _QUERY_STOP
+        if not gate_tokens or not gate_tokens <= query_tokens:
             return None
+        specificity = len(gate_tokens)
     elif overlap < min_overlap:
         return None
     current_value = slot.current
-    return (named, overlap, overlap / max(1, len(relation_tokens)),
+    return (named, overlap, overlap / max(1, len(relation_tokens)), specificity,
             current_value.unit.ts if current_value else _TS_NO_CURRENT)
 
 
