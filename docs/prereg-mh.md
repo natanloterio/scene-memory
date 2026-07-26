@@ -42,10 +42,15 @@ pessoa) — mantida no denominador, falha esperada registrada.
 
 | condição | acurácia | abstain | erro silencioso |
 |---|---|---|---|
-| chain_norm (sistema)          | 73/96 = 76.0% | 8  | 15 |
-| chain_raw (ablação write-side)| 62/96 = 64.6% | 8  | 26 |
-| walk_norm (baseline estrutural)| 58/96 = 60.4% | 36 | 2 |
+| chain_norm (sistema)          | 85/96 = 88.5% | 4  | 7 |
+| chain_raw (ablação write-side)| 77/96 = 80.2% | 5  | 14 |
+| walk_norm (baseline estrutural)| 66/96 = 68.8% | 28 | 2 |
 | bm25_top1 (baseline lexical)  | 1/96 = 1.0%   | 0  | 95 |
+
+Nota: números APÓS o merge do ciclo palheiros (stemming + denominalização no
+canon) — os mecanismos compõem: antes do merge era 76.0/64.6/60.4/1.0. O Δ da
+ablação encolheu de +11.5 para +8.3 porque o canon novo recupera no slot_key
+parte do que struct_norm recupera nas triplas (sobreposição esperada).
 
 Sobre triplas de template (extração perfeita): chain zero-LLM 95/96 (único
 erro: q62); walk 69/96 com 25 abstenções.
