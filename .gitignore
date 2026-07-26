@@ -12,3 +12,4 @@ results/*.json
 
 # dados baixados/caches (reproduzíveis via eval/fetch_*.py e re-indexação)
 data
+.claude/worktrees/
