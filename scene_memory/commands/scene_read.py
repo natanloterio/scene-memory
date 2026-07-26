@@ -26,9 +26,10 @@ def cmd_scene_read(args: argparse.Namespace) -> None:
           f"extractor={extract_client.name} reader={read_client.name}\n")
     r = eval_scene_reader(exs, extract_client, read_client, retriever_name=args.retriever,
                           k=args.k, version=args.version, progress=not args.quiet)
-    c, v = r.by_kind.get("count", {}), r.by_kind.get("value", {})
-    print(f"\n  scene-reader acc={r.acc:.3f}  | count(n={c.get('n',0)})={c.get('acc',0):.3f} "
-          f"value(n={v.get('n',0)})={v.get('acc',0):.3f}  | ~{r.avg_words:.0f} palavras/cena")
+    count_stats = r.by_kind.get("count", {})
+    value_stats = r.by_kind.get("value", {})
+    print(f"\n  scene-reader acc={r.acc:.3f}  | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
+          f"value(n={value_stats.get('n',0)})={value_stats.get('acc',0):.3f}  | ~{r.avg_words:.0f} palavras/cena")
     dump_json(args.out, asdict(r))
 
 

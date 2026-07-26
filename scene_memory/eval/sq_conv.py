@@ -1,13 +1,15 @@
 """Conversational scene-query eval (reader-free) vs retrieve-top-1.
 
-Moved verbatim from scene_query.py (the public facade). The former inline
-closure `agg` is now module-level `_agg_conv` with its body copied literally:
-it divides by n WITHOUT a max(1, n) guard (a ZeroDivisionError on an empty
-list is observable behavior) and unpacks the 5-position row tuples
-positionally — both preserved exactly, as is the hardcoded "top1:bm25"
-method label (it ignores retriever_name; the string is published output).
+Moved from scene_query.py (the public facade). The former inline closure
+`agg` is module-level `_agg_conv`; its rows are `_ConvRow` NamedTuples (the
+original anonymous 5-tuples were unpacked by underscore-counting). Behavior
+frozen: it divides by n WITHOUT a max(1, n) guard (a ZeroDivisionError on an
+empty list is observable behavior), and the "top1:bm25" method label is
+hardcoded (it ignores retriever_name; the string is published output).
 """
 from __future__ import annotations
+
+from typing import NamedTuple
 
 from ..retrieve.base import make as make_retriever
 from ..scene.query import (
@@ -27,22 +29,31 @@ from .sq_shared import (
 )
 
 
-def _agg_conv(method, rows) -> ConvResult:
-    kinds = sorted({k for k, *_ in rows})
+class _ConvRow(NamedTuple):
+    """One scored question of the conversational eval."""
+    kind: str                # "count" | "value"
+    session_hit: bool        # returned session contains gold
+    obj_hit: bool            # returned OBJECT matches gold (the strict claim)
+    abstained: bool          # no slot resolved
+    abstain_credit: bool     # obj_hit OR a correct abstain — obj_acc_abs
+
+
+def _agg_conv(method: str, rows: list[_ConvRow]) -> ConvResult:
     by_kind = {}
-    for kd in kinds:
-        sub = [r[1:] for r in rows if r[0] == kd]
+    for kind in sorted({row.kind for row in rows}):
+        sub = [row for row in rows if row.kind == kind]
         n = len(sub)
-        by_kind[kd] = {"session": sum(s for s, *_ in sub) / n,
-                       "obj": sum(o for _, o, *_ in sub) / n,
-                       "abstain": sum(a for _, _, a, _ in sub) / n,
-                       "obj_abs": sum(b for *_, b in sub) / n, "n": n}
-    n = len(rows)
+        by_kind[kind] = {"session": sum(row.session_hit for row in sub) / n,
+                         "obj": sum(row.obj_hit for row in sub) / n,
+                         "abstain": sum(row.abstained for row in sub) / n,
+                         "obj_abs": sum(row.abstain_credit for row in sub) / n,
+                         "n": n}
+    n = len(rows)            # no max(1, n) guard on purpose — frozen behavior
     return ConvResult(method, n,
-                      sum(s for _, s, _, _, _ in rows) / n,
-                      sum(o for _, _, o, _, _ in rows) / n,
-                      sum(b for _, _, _, _, b in rows) / n,
-                      sum(a for _, _, _, a, _ in rows) / n, by_kind)
+                      sum(row.session_hit for row in rows) / n,
+                      sum(row.obj_hit for row in rows) / n,
+                      sum(row.abstain_credit for row in rows) / n,
+                      sum(row.abstained for row in rows) / n, by_kind)
 
 
 def eval_scene_query_conv(examples: list[Example], client, retriever_name: str = "bm25",
@@ -84,14 +95,17 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
         if yesno and cur is not None:
             obj = derive_yesno(ex.query, obj) or obj
         obj_hit = bool(cur) and obj_match(obj, gold)
-        srows.append((_kind(ex.query),
-                      bool(cur) and matcher(cur.unit.text, gold),
-                      obj_hit,
-                      cur is None,
-                      obj_hit or (cur is None and gold_wants_abstain(gold))))
+        srows.append(_ConvRow(
+            kind=_kind(ex.query),
+            session_hit=bool(cur) and matcher(cur.unit.text, gold),
+            obj_hit=obj_hit,
+            abstained=cur is None,
+            abstain_credit=obj_hit or (cur is None and gold_wants_abstain(gold))))
         t1 = top[0] if top else None
-        trows.append((_kind(ex.query), bool(t1) and matcher(t1.text, gold),
-                      False, False, False))
+        trows.append(_ConvRow(
+            kind=_kind(ex.query),
+            session_hit=bool(t1) and matcher(t1.text, gold),
+            obj_hit=False, abstained=False, abstain_credit=False))
         if progress:
             _progress("scene-query-conv", i, len(examples))
 

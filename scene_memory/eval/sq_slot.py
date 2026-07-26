@@ -7,6 +7,8 @@ retrieve -> extract -> from_multi funnel — so it deliberately does not use
 """
 from __future__ import annotations
 
+from typing import NamedTuple
+
 from ..retrieve.base import make as make_retriever
 from ..scene.query import resolve_query_heuristic, resolve_query_llm
 from ..types import Example
@@ -15,23 +17,29 @@ from .sq_results import SQResult
 from .sq_shared import _contains, _scene_for
 
 
-def _aggregate(method: str, rows: list[tuple[str, bool, bool]]) -> SQResult:
-    cats = sorted({c for c, _, _ in rows})
+class _CatRow(NamedTuple):
+    """One scored question of the triples-based eval."""
+    category: str            # e.g. "conflict" | "stable"
+    hit: bool                # returned fact contains gold
+    abstained: bool          # no slot / no retrieval
+
+
+def _aggregate(method: str, rows: list[_CatRow]) -> SQResult:
     by_cat = {}
-    for c in cats:
-        sub = [(h, a) for cc, h, a in rows if cc == c]
+    for cat in sorted({row.category for row in rows}):
+        sub = [row for row in rows if row.category == cat]
         n = len(sub)
-        by_cat[c] = {
-            "acc": sum(h for h, _ in sub) / n if n else 0.0,
-            "abstain": sum(a for _, a in sub) / n if n else 0.0,
+        by_cat[cat] = {
+            "acc": sum(row.hit for row in sub) / n if n else 0.0,
+            "abstain": sum(row.abstained for row in sub) / n if n else 0.0,
             "n": n,
         }
     n = len(rows)
     return SQResult(
         method=method,
         n=n,
-        overall=sum(h for _, h, _ in rows) / n if n else 0.0,
-        abstain=sum(a for _, _, a in rows) / n if n else 0.0,
+        overall=sum(row.hit for row in rows) / n if n else 0.0,
+        abstain=sum(row.abstained for row in rows) / n if n else 0.0,
         by_category=by_cat,
     )
 
@@ -59,7 +67,9 @@ def eval_scene_query(examples: list[Example], triples: dict, client=None,
             if ranked:
                 cur = {u.id: u for u in ex.units}[ranked[0].unit_id]
                 abstain = False           # the hybrid answered via fallback
-        rows.append((ex.category, _contains(cur, ex.gold_answer or "", matcher), abstain))
+        rows.append(_CatRow(category=ex.category,
+                            hit=_contains(cur, ex.gold_answer or "", matcher),
+                            abstained=abstain))
     return _aggregate(method, rows)
 
 
@@ -72,5 +82,7 @@ def eval_retrieve_top1(examples: list[Example], retriever_name: str = "bm25",
     for ex in examples:
         ranked = ret.retrieve(ex.units, ex.query, 1)
         cur = {u.id: u for u in ex.units}[ranked[0].unit_id] if ranked else None
-        rows.append((ex.category, _contains(cur, ex.gold_answer or "", matcher), False))
+        rows.append(_CatRow(category=ex.category,
+                            hit=_contains(cur, ex.gold_answer or "", matcher),
+                            abstained=False))
     return _aggregate(f"top1:{retriever_name}", rows)

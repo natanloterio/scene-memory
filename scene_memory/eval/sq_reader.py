@@ -6,6 +6,8 @@ original — moving them to module top is a behavior change we don't need.
 """
 from __future__ import annotations
 
+from typing import NamedTuple
+
 from ..retrieve.base import make as make_retriever
 from ..scene.answer import answer_from_scene
 from ..scene.query import resolve_query_heuristic
@@ -13,6 +15,20 @@ from ..types import Example
 from .e2e import substring_match_relaxed
 from .sq_results import ReaderResult, SlotReaderResult
 from .sq_shared import _by_kind, _kind, _progress, _retrieve_scene, gold_wants_abstain
+
+
+class _SlotReadRow(NamedTuple):
+    """One question of the slot-reader eval."""
+    kind: str
+    hit: bool
+    abstained: bool          # no slot, or the reader answered "unknown"
+    abstain_credit: bool     # hit OR a correct abstain — acc_abs
+
+
+class _ReadRow(NamedTuple):
+    """One question of the scene-reader eval."""
+    kind: str
+    hit: bool
 
 
 def eval_slot_reader(examples: list[Example], extract_client, select_client,
@@ -47,16 +63,17 @@ def eval_slot_reader(examples: list[Example], extract_client, select_client,
                                     label=label) or "").strip()
             abstained = ans.lower().startswith("unknown")
             hit = (not abstained) and matcher(ans, gold)
-        rows.append((_kind(ex.query), hit, abstained,
-                     hit or (abstained and gold_wants_abstain(gold))))
+        rows.append(_SlotReadRow(
+            kind=_kind(ex.query), hit=hit, abstained=abstained,
+            abstain_credit=hit or (abstained and gold_wants_abstain(gold))))
         if progress:
             _progress("slot-reader", i, len(examples))
-    by_kind = _by_kind(rows, {"acc": lambda r: r[1]})
+    by_kind = _by_kind(rows, {"acc": lambda row: row.hit})
     n = len(rows)
     return SlotReaderResult("slot-reader", n,
-                            sum(h for _, h, _, _ in rows) / n,
-                            sum(b for _, _, _, b in rows) / n,
-                            sum(a for _, _, a, _ in rows) / n,
+                            sum(row.hit for row in rows) / n,
+                            sum(row.abstain_credit for row in rows) / n,
+                            sum(row.abstained for row in rows) / n,
                             by_kind, words / max(1, n))
 
 
@@ -73,10 +90,11 @@ def eval_scene_reader(examples: list[Example], extract_client, read_client,
         _, scene = _retrieve_scene(ret, ex, k, extract_client, version)
         words += len(render_scene(scene).split())
         ans = answer_from_scene(scene, ex.query, read_client)
-        rows.append((_kind(ex.query), matcher(ans, ex.gold_answer or "")))
+        rows.append(_ReadRow(kind=_kind(ex.query),
+                             hit=matcher(ans, ex.gold_answer or "")))
         if progress:
             _progress("scene-reader", i, len(examples))
-    by_kind = _by_kind(rows, {"acc": lambda r: r[1]})
+    by_kind = _by_kind(rows, {"acc": lambda row: row.hit})
     n = len(rows)
-    return ReaderResult("scene-reader", n, sum(h for _, h in rows) / n,
+    return ReaderResult("scene-reader", n, sum(row.hit for row in rows) / n,
                         by_kind, words / max(1, n))

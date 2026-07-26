@@ -7,6 +7,8 @@ pool-missed evidence) — preserved as-is. scene.query imports stay lazy
 """
 from __future__ import annotations
 
+from typing import NamedTuple
+
 from ..retrieve.base import make as make_retriever
 from ..scene.answer import answer_from_scene
 from ..scene.query import resolve_query_heuristic
@@ -14,6 +16,20 @@ from ..types import Example
 from .e2e import obj_match, substring_match_relaxed
 from .sq_results import NarrowResult, RouteResult
 from .sq_shared import _by_kind, _kind, _progress, _retrieve_scene
+
+
+class _NarrowRow(NamedTuple):
+    """One question of the funnel eval."""
+    kind: str
+    evidence_hit: bool       # gold contained in SOME returned session
+    session_count: int       # how many sessions the funnel returned
+    topk_hit: bool           # gold contained in the full top-k (the ceiling)
+
+
+class _RouteRow(NamedTuple):
+    """One question of the routed-ladder eval."""
+    kind: str
+    hit: bool
 
 
 def eval_scene_narrow(examples: list[Example], extract_client, select_client,
@@ -44,18 +60,20 @@ def eval_scene_narrow(examples: list[Example], extract_client, select_client,
             sess = list(by_sess.values())                # losses vs top-5 were
         else:                                            # pool-missed evidence
             sess = top                                   # fallback: keep top-k
-        hit = any(matcher(u.text, gold) for u in sess)
-        base = any(matcher(u.text, gold) for u in top)
-        rows.append((_kind(ex.query), hit, len(sess), base))
+        rows.append(_NarrowRow(
+            kind=_kind(ex.query),
+            evidence_hit=any(matcher(u.text, gold) for u in sess),
+            session_count=len(sess),
+            topk_hit=any(matcher(u.text, gold) for u in top)))
         if progress:
             _progress("narrow", i, len(examples))
-    by_kind = _by_kind(rows, {"recall": lambda r: r[1],
-                              "sessions": lambda r: r[2]})
+    by_kind = _by_kind(rows, {"recall": lambda row: row.evidence_hit,
+                              "sessions": lambda row: row.session_count})
     n = len(rows)
     return NarrowResult("scene-narrow", n,
-                        sum(h for _, h, _, _ in rows) / n,
-                        sum(s for _, _, s, _ in rows) / n,
-                        sum(b for _, _, _, b in rows) / n, by_kind)
+                        sum(row.evidence_hit for row in rows) / n,
+                        sum(row.session_count for row in rows) / n,
+                        sum(row.topk_hit for row in rows) / n, by_kind)
 
 
 def eval_routed(examples: list[Example], extract_client, select_client,
@@ -86,9 +104,9 @@ def eval_routed(examples: list[Example], extract_client, select_client,
         else:                                            # rung 2: scene-reader
             ans = answer_from_scene(scene, ex.query, read_client)
             hit = matcher(ans, gold)
-        rows.append((kind, hit))
+        rows.append(_RouteRow(kind=kind, hit=hit))
         if progress:
             _progress("route", i, len(examples))
-    by_kind = _by_kind(rows, {"acc": lambda r: r[1]})
+    by_kind = _by_kind(rows, {"acc": lambda row: row.hit})
     n = len(rows)
-    return RouteResult("routed-ladder", n, sum(h for _, h in rows) / n, by_kind)
+    return RouteResult("routed-ladder", n, sum(row.hit for row in rows) / n, by_kind)

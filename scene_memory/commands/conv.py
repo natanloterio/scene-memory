@@ -48,9 +48,9 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
         v = r.by_kind.get("value", {})
         print(f"  {r.method:12s} session={r.session_acc:.3f} obj={r.obj_acc:.3f} "
               f"obj_abs={r.obj_acc_abs:.3f} "
-              f"abstain={r.abstain:.3f} | count(n={c.get('n',0)}) sess={c.get('session',0):.3f} "
-              f"obj={c.get('obj',0):.3f} | value(n={v.get('n',0)}) sess={v.get('session',0):.3f} "
-              f"obj={v.get('obj',0):.3f} obj_abs={v.get('obj_abs',0):.3f}")
+              f"abstain={r.abstain:.3f} | count(n={count_stats.get('n',0)}) sess={count_stats.get('session',0):.3f} "
+              f"obj={count_stats.get('obj',0):.3f} | value(n={value_stats.get('n',0)}) sess={value_stats.get('session',0):.3f} "
+              f"obj={value_stats.get('obj',0):.3f} obj_abs={value_stats.get('obj_abs',0):.3f}")
     # printed top_r first, but the JSON records [scene_r, top_r] — frozen order
     dump_json(args.out, [asdict(scene_r), asdict(top_r)])
 
@@ -72,10 +72,11 @@ def cmd_slot_read(args):
                          retriever_name=args.retriever, k=args.k,
                          version=args.version, strict=not args.no_strict,
                          progress=not args.quiet)
-    c, v = r.by_kind.get("count", {}), r.by_kind.get("value", {})
+    count_stats = r.by_kind.get("count", {})
+    value_stats = r.by_kind.get("value", {})
     print(f"\n  slot-reader acc={r.acc:.3f} acc_abs={r.acc_abs:.3f} "
-          f"abstain={r.abstain:.3f} | count(n={c.get('n',0)})={c.get('acc',0):.3f} "
-          f"value(n={v.get('n',0)})={v.get('acc',0):.3f} | ~{r.avg_words:.0f} palavras/slot")
+          f"abstain={r.abstain:.3f} | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
+          f"value(n={value_stats.get('n',0)})={value_stats.get('acc',0):.3f} | ~{r.avg_words:.0f} palavras/slot")
     dump_json(args.out, asdict(r))
 
 
@@ -112,9 +113,10 @@ def cmd_route(args):
     r = eval_routed(exs, extract_client, select_client, read_client,
                     retriever_name=args.retriever, k=args.k,
                     version=args.version, progress=not args.quiet)
-    c, v = r.by_kind.get("count", {}), r.by_kind.get("value", {})
-    print(f"\n  routed-ladder acc={r.acc:.3f} | count(n={c.get('n',0)})={c.get('acc',0):.3f} "
-          f"[estrutural] value(n={v.get('n',0)})={v.get('acc',0):.3f} [scene-reader]")
+    count_stats = r.by_kind.get("count", {})
+    value_stats = r.by_kind.get("value", {})
+    print(f"\n  routed-ladder acc={r.acc:.3f} | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
+          f"[estrutural] value(n={value_stats.get('n',0)})={value_stats.get('acc',0):.3f} [scene-reader]")
     dump_json(args.out, asdict(r))
 
 
