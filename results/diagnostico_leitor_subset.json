@@ -1,0 +1,688 @@
+{
+ "n": 75,
+ "recuperadas": {
+  "64": 2,
+  "256": 1
+ },
+ "truncadas": {
+  "64": 0,
+  "256": 0
+ },
+ "registros": [
+  {
+   "id": "ad7109d1",
+   "category": "single-session-user",
+   "query": "What speed is my new internet plan?",
+   "gold": "500 Mbps",
+   "scene_words": 612,
+   "answer_64": "1 gbps",
+   "answer_256": "1 gbps"
+  },
+  {
+   "id": "853b0a1d",
+   "category": "single-session-user",
+   "query": "How old was I when my grandma gave me the silver necklace?",
+   "gold": "18",
+   "scene_words": 583,
+   "answer_64": "18th birthday",
+   "answer_256": "18th birthday"
+  },
+  {
+   "id": "3f1e9474",
+   "category": "single-session-user",
+   "query": "Who did I have a conversation with about destiny?",
+   "gold": "Sarah",
+   "scene_words": 765,
+   "answer_64": "not stated",
+   "answer_256": "not stated"
+  },
+  {
+   "id": "29f2956b",
+   "category": "single-session-user",
+   "query": "How much time do I dedicate to practicing guitar every day?",
+   "gold": "30 minutes",
+   "scene_words": 810,
+   "answer_64": "not stated",
+   "answer_256": "not stated"
+  },
+  {
+   "id": "c14c00dd",
+   "category": "single-session-user",
+   "query": "What brand of shampoo do I currently use?",
+   "gold": "Trader Joe's",
+   "scene_words": 468,
+   "answer_64": "not stated",
+   "answer_256": "not stated"
+  },
+  {
+   "id": "0a995998",
+   "category": "multi-session",
+   "query": "How many items of clothing do I need to pick up or return from a store?",
+   "gold": 3,
+   "scene_words": 1033,
+   "answer_64": "1",
+   "answer_256": "1"
+  },
+  {
+   "id": "gpt4_59c863d7",
+   "category": "multi-session",
+   "query": "How many model kits have I worked on or bought?",
+   "gold": "I have worked on or bought five model kits. The scales of the models are: Revell F-15 Eagle (scale not mentioned), Tamiya 1/48 scale Spitfire Mk.V, 1/16 scale German Tiger I tank, 1/72 scale B-29 bomber, and 1/24 scale '69 Camaro.",
+   "scene_words": 378,
+   "answer_64": "4",
+   "answer_256": "3"
+  },
+  {
+   "id": "3a704032",
+   "category": "multi-session",
+   "query": "How many plants did I acquire in the last month?",
+   "gold": 3,
+   "scene_words": 473,
+   "answer_64": "1",
+   "answer_256": "1"
+  },
+  {
+   "id": "c4a1ceb8",
+   "category": "multi-session",
+   "query": "How many different types of citrus fruits have I used in my cocktail recipes?",
+   "gold": 3,
+   "scene_words": 377,
+   "answer_64": "2",
+   "answer_256": "2"
+  },
+  {
+   "id": "46a3abf7",
+   "category": "multi-session",
+   "query": "How many tanks do I currently have, including the one I set up for my friend's kid?",
+   "gold": 3,
+   "scene_words": 281,
+   "answer_64": "2",
+   "answer_256": "2"
+  },
+  {
+   "id": "36b9f61e",
+   "category": "multi-session",
+   "query": "What is the total amount I spent on luxury items in the past few months?",
+   "gold": "$2,500",
+   "scene_words": 1081,
+   "answer_64": "$1,200",
+   "answer_256": "$1,200"
+  },
+  {
+   "id": "2e6d26dc",
+   "category": "multi-session",
+   "query": "How many babies were born to friends and family members in the last few months?",
+   "gold": 5,
+   "scene_words": 346,
+   "answer_64": "2",
+   "answer_256": "2"
+  },
+  {
+   "id": "gpt4_15e38248",
+   "category": "multi-session",
+   "query": "How many pieces of furniture did I buy, assemble, sell, or fix in the past few months?",
+   "gold": "4",
+   "scene_words": 455,
+   "answer_64": "not stated",
+   "answer_256": "not stated"
+  },
+  {
+   "id": "88432d0a",
+   "category": "multi-session",
+   "query": "How many times did I bake something in the past two weeks?",
+   "gold": 4,
+   "scene_words": 347,
+   "answer_64": "Not mentioned",
+   "answer_256": "Not mentioned"
+  },
+  {
+   "id": "d23cf73b",
+   "category": "multi-session",
+   "query": "How many different cuisines have I learned to cook or tried out in the past few months?",
+   "gold": 4,
+   "scene_words": 397,
+   "answer_64": "2",
+   "answer_256": "2"
+  },
+  {
+   "id": "d682f1a2",
+   "category": "multi-session",
+   "query": "How many different types of food delivery services have I used recently?",
+   "gold": 3,
+   "scene_words": 479,
+   "answer_64": "not specified",
+   "answer_256": "not specified"
+  },
+  {
+   "id": "gpt4_5501fe77",
+   "category": "multi-session",
+   "query": "Which social media platform did I gain the most followers on over the past month?",
+   "gold": "TikTok",
+   "scene_words": 611,
+   "answer_64": "not stated",
+   "answer_256": "not stated"
+  },
+  {
+   "id": "gpt4_2ba83207",
+   "category": "multi-session",
+   "query": "Which grocery store did I spend the most money at in the past month?",
+   "gold": "Thrive Market",
+   "scene_words": 909,
+   "answer_64": "publix",
+   "answer_256": "publix"
+  },
+  {
+   "id": "2ce6a0f2",
+   "category": "multi-session",
+   "query": "How many different art-related events did I attend in the past month?",
+   "gold": 4,
+   "scene_words": 256,
+   "answer_64": "2",
+   "answer_256": "2"
+  },
+  {
+   "id": "00ca467f",
+   "category": "multi-session",
+   "query": "How many doctor's appointments did I go to in March?",
+   "gold": 2,
+   "scene_words": 653,
+   "answer_64": "1",
+   "answer_256": "1"
+  },
+  {
+   "id": "gpt4_31ff4165",
+   "category": "multi-session",
+   "query": "How many health-related devices do I use in a day?",
+   "gold": "4",
+   "scene_words": 742,
+   "answer_64": "2",
+   "answer_256": "2"
+  },
+  {
+   "id": "eeda8a6d",
+   "category": "multi-session",
+   "query": "How many fish are there in total in both of my aquariums?",
+   "gold": 17,
+   "scene_words": 476,
+   "answer_64": "15",
+   "answer_256": "15"
+  },
+  {
+   "id": "2788b940",
+   "category": "multi-session",
+   "query": "How many fitness classes do I attend in a typical week?",
+   "gold": 5,
+   "scene_words": 466,
+   "answer_64": "4",
+   "answer_256": "4"
+  },
+  {
+   "id": "9d25d4e0",
+   "category": "multi-session",
+   "query": "How many pieces of jewelry did I acquire in the last two months?",
+   "gold": 3,
+   "scene_words": 734,
+   "answer_64": "2",
+   "answer_256": "2"
+  },
+  {
+   "id": "d851d5ba",
+   "category": "multi-session",
+   "query": "How much money did I raise for charity in total?",
+   "gold": "$3,750",
+   "scene_words": 459,
+   "answer_64": "$2,750",
+   "answer_256": "$2,000"
+  },
+  {
+   "id": "1a8a66a6",
+   "category": "multi-session",
+   "query": "How many magazine subscriptions do I currently have?",
+   "gold": 2,
+   "scene_words": 446,
+   "answer_64": "1",
+   "answer_256": "1"
+  },
+  {
+   "id": "c2ac3c61",
+   "category": "multi-session",
+   "query": "How many online courses have I completed in total?",
+   "gold": 5,
+   "scene_words": 392,
+   "answer_64": "three",
+   "answer_256": "two"
+  },
+  {
+   "id": "bf659f65",
+   "category": "multi-session",
+   "query": "How many music albums or EPs have I purchased or downloaded?",
+   "gold": 3,
+   "scene_words": 577,
+   "answer_64": "1",
+   "answer_256": "1"
+  },
+  {
+   "id": "gpt4_2f91af09",
+   "category": "multi-session",
+   "query": "How many total pieces of writing have I completed since I started writing again three weeks ago, including short stories, poems, and pieces for the writing challenge?",
+   "gold": "23",
+   "scene_words": 1282,
+   "answer_64": "not stated",
+   "answer_256": "not stated"
+  },
+  {
+   "id": "81507db6",
+   "category": "multi-session",
+   "query": "How many graduation ceremonies have I attended in the past three months?",
+   "gold": 3,
+   "scene_words": 491,
+   "answer_64": "0",
+   "answer_256": "0"
+  },
+  {
+   "id": "0edc2aef",
+   "category": "single-session-preference",
+   "query": "Can you suggest a hotel for my upcoming trip to Miami?",
+   "gold": "The user would prefer suggestions of hotels in Miami that offer great views, possibly of the ocean or the city skyline, and have unique features such as a rooftop pool or a hot tub on the balcony. They may not prefer suggestions of basic or budget hotels without these features.",
+   "scene_words": 541,
+   "answer_64": "None",
+   "answer_256": "None"
+  },
+  {
+   "id": "fca70973",
+   "category": "single-session-preference",
+   "query": "I am planning another theme park weekend; do you have any suggestions?",
+   "gold": "The user would prefer theme park suggestions that cater to their interest in both thrill rides and special events, utilizing their previous experiences at Disneyland, Knott's Berry Farm, Six Flags Magic Mountain, and Universal Studios Hollywood as a reference point. They would also appreciate recommendations that highlight unique food experiences and nighttime shows. The user might not prefer suggestions that focus solely on one aspect of theme parks, such as only thrill rides or only family-friendly attractions, and may not be interested in parks that lack special events or unique dining options.",
+   "scene_words": 583,
+   "answer_64": "thrill rides, unique food experiences, or nighttime shows",
+   "answer_256": "thrill rides, unique food experiences, or nighttime shows"
+  },
+  {
+   "id": "1c0ddc50",
+   "category": "single-session-preference",
+   "query": "Can you suggest some activities I can do during my commute to work?",
+   "gold": "The user would prefer suggestions related to listening to new podcasts or audiobooks, especially the genre beyond true crime or self-improvement, such as history. They may not be interested in activities that require visual attention, such as reading or watching videos, as they are commuting. The user would not prefer general podcast topics such as true crime or self-improvement, as the user wants to explore other topics.",
+   "scene_words": 529,
+   "answer_64": "listening to podcasts",
+   "answer_256": "listening to podcasts"
+  },
+  {
+   "id": "4f54b7c9",
+   "category": "multi-session",
+   "query": "How many antique items did I inherit or acquire from my family members?",
+   "gold": "5",
+   "scene_words": 647,
+   "answer_64": "3",
+   "answer_256": "3"
+  },
+  {
+   "id": "85fa3a3f",
+   "category": "multi-session",
+   "query": "What is the total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar I got for Max?",
+   "gold": "$50",
+   "scene_words": 513,
+   "answer_64": "$95",
+   "answer_256": "$45"
+  },
+  {
+   "id": "f35224e0",
+   "category": "multi-session",
+   "query": "What is the total number of episodes I've listened to from 'How I Built This' and 'My Favorite Murder'?",
+   "gold": "27",
+   "scene_words": 503,
+   "answer_64": "30",
+   "answer_256": "Not enough information"
+  },
+  {
+   "id": "6456829e",
+   "category": "multi-session",
+   "query": "How many plants did I initially plant for tomatoes and cucumbers?",
+   "gold": "8",
+   "scene_words": 553,
+   "answer_64": "5 tomato plants, 3 cucumber plants",
+   "answer_256": "5 tomato plants, 3 cucumber plants"
+  },
+  {
+   "id": "681a1674",
+   "category": "multi-session",
+   "query": "How many Marvel movies did I re-watch?",
+   "gold": "2",
+   "scene_words": 564,
+   "answer_64": "four",
+   "answer_256": "four"
+  },
+  {
+   "id": "a1cc6108",
+   "category": "multi-session",
+   "query": "How old was I when Alex was born?",
+   "gold": "11",
+   "scene_words": 818,
+   "answer_64": "Not enough information",
+   "answer_256": "Not enough information"
+  },
+  {
+   "id": "6c49646a",
+   "category": "multi-session",
+   "query": "What is the total distance I covered in my four road trips?",
+   "gold": "3,000 miles",
+   "scene_words": 315,
+   "answer_64": "3,000",
+   "answer_256": "1,800"
+  },
+  {
+   "id": "67e0d0f2",
+   "category": "multi-session",
+   "query": "What is the total number of online courses I've completed?",
+   "gold": "20",
+   "scene_words": 327,
+   "answer_64": "12 courses on coursera",
+   "answer_256": "12 courses on coursera"
+  },
+  {
+   "id": "ba358f49",
+   "category": "multi-session",
+   "query": "How many years will I be when my friend Rachel gets married?",
+   "gold": "33",
+   "scene_words": 498,
+   "answer_64": "Not provided",
+   "answer_256": "Not provided"
+  },
+  {
+   "id": "099778bb",
+   "category": "multi-session",
+   "query": "What percentage of leadership positions do women hold in the my company?",
+   "gold": "20%",
+   "scene_words": 287,
+   "answer_64": "100",
+   "answer_256": "100"
+  },
+  {
+   "id": "c18a7dc8",
+   "category": "multi-session",
+   "query": "How many years older am I than when I graduated from college?",
+   "gold": "7",
+   "scene_words": 384,
+   "answer_64": "I don't have information about your age or the year you graduated from college.",
+   "answer_256": "I don't have information about your age or the year you graduated from college."
+  },
+  {
+   "id": "f0e564bc",
+   "category": "multi-session",
+   "query": "What is the total amount I spent on the designer handbag and high-end skincare products?",
+   "gold": "$1,300",
+   "scene_words": 384,
+   "answer_64": "$1300",
+   "answer_256": "$1300"
+  },
+  {
+   "id": "8e91e7d9",
+   "category": "multi-session",
+   "query": "What is the total number of siblings I have?",
+   "gold": "4",
+   "scene_words": 292,
+   "answer_64": "None provided",
+   "answer_256": "None provided"
+  },
+  {
+   "id": "87f22b4a",
+   "category": "multi-session",
+   "query": "How much have I made from selling eggs this month?",
+   "gold": "$120",
+   "scene_words": 428,
+   "answer_64": "40 dozen eggs",
+   "answer_256": "40 dozen eggs"
+  },
+  {
+   "id": "21d02d0d",
+   "category": "multi-session",
+   "query": "How many fun runs did I miss in March due to work commitments?",
+   "gold": "2",
+   "scene_words": 617,
+   "answer_64": "1",
+   "answer_256": "1"
+  },
+  {
+   "id": "71017276",
+   "category": "temporal-reasoning",
+   "query": "How many weeks ago did I meet up with my aunt and receive the crystal chandelier?",
+   "gold": 4,
+   "scene_words": 599,
+   "answer_64": "Not mentioned",
+   "answer_256": "today"
+  },
+  {
+   "id": "b46e15ed",
+   "category": "temporal-reasoning",
+   "query": "How many months have passed since I participated in two charity events in a row, on consecutive days?",
+   "gold": 2,
+   "scene_words": 426,
+   "answer_64": "not stated",
+   "answer_256": "not stated"
+  },
+  {
+   "id": "0bc8ad92",
+   "category": "temporal-reasoning",
+   "query": "How many months have passed since I last visited a museum with a friend?",
+   "gold": 5,
+   "scene_words": 469,
+   "answer_64": "Not enough information provided.",
+   "answer_256": "Not enough information provided."
+  },
+  {
+   "id": "af082822",
+   "category": "temporal-reasoning",
+   "query": "How many weeks ago did I attend the friends and family sale at Nordstrom?",
+   "gold": 2,
+   "scene_words": 525,
+   "answer_64": "Not mentioned",
+   "answer_256": "Not mentioned"
+  },
+  {
+   "id": "370a8ff4",
+   "category": "temporal-reasoning",
+   "query": "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?",
+   "gold": 15,
+   "scene_words": 888,
+   "answer_64": "Not enough information provided to answer this question.",
+   "answer_256": "Not enough information provided to answer this question."
+  },
+  {
+   "id": "gpt4_ec93e27f",
+   "category": "temporal-reasoning",
+   "query": "Which mode of transport did I use most recently, a bus or a train?",
+   "gold": "train",
+   "scene_words": 693,
+   "answer_64": "bus",
+   "answer_256": "train"
+  },
+  {
+   "id": "6e984301",
+   "category": "temporal-reasoning",
+   "query": "How many weeks have I been taking sculpting classes when I invested in my own set of sculpting tools?",
+   "gold": 3,
+   "scene_words": 387,
+   "answer_64": "6 weeks",
+   "answer_256": "about 6 weeks"
+  },
+  {
+   "id": "bcbe585f",
+   "category": "temporal-reasoning",
+   "query": "How many weeks ago did I attend a bird watching workshop at the local Audubon society?",
+   "gold": 4,
+   "scene_words": 281,
+   "answer_64": "today",
+   "answer_256": "today"
+  },
+  {
+   "id": "5e1b23de",
+   "category": "temporal-reasoning",
+   "query": "How many months ago did I attend the photography workshop?",
+   "gold": 3,
+   "scene_words": 446,
+   "answer_64": "not stated",
+   "answer_256": "not stated"
+  },
+  {
+   "id": "71017277",
+   "category": "temporal-reasoning",
+   "query": "I received a piece of jewelry last Saturday from whom?",
+   "gold": "my aunt",
+   "scene_words": 684,
+   "answer_64": "None",
+   "answer_256": "None"
+  },
+  {
+   "id": "gpt4_f420262d",
+   "category": "temporal-reasoning",
+   "query": "What was the airline that I flied with on Valentine's day?",
+   "gold": "American Airlines",
+   "scene_words": 865,
+   "answer_64": "Not mentioned",
+   "answer_256": "Not mentioned"
+  },
+  {
+   "id": "gpt4_59149c78",
+   "category": "temporal-reasoning",
+   "query": "I mentioned that I participated in an art-related event two weeks ago. Where was that event held at?",
+   "gold": "The Metropolitan Museum of Art.",
+   "scene_words": 625,
+   "answer_64": "museum of modern art",
+   "answer_256": "museum of modern art"
+  },
+  {
+   "id": "gpt4_e414231f",
+   "category": "temporal-reasoning",
+   "query": "Which bike did I fixed or serviced the past weekend?",
+   "gold": "road bike",
+   "scene_words": 918,
+   "answer_64": "mountain bike",
+   "answer_256": "mountain bike"
+  },
+  {
+   "id": "gpt4_fa19884d",
+   "category": "temporal-reasoning",
+   "query": "What is the artist that I started to listen to last Friday?",
+   "gold": "a bluegrass band that features a banjo player",
+   "scene_words": 505,
+   "answer_64": "I cannot answer this question because there is no information about what you listened to specifically \"last Friday\" in the provided facts.",
+   "answer_256": "I cannot answer this question because it is not mentioned in the provided facts."
+  },
+  {
+   "id": "9a707b82",
+   "category": "temporal-reasoning",
+   "query": "I mentioned cooking something for my friend a couple of days ago. What was it?",
+   "gold": "a chocolate cake",
+   "scene_words": 597,
+   "answer_64": "chocolate cake",
+   "answer_256": "chocolate cake"
+  },
+  {
+   "id": "gpt4_2312f94c",
+   "category": "temporal-reasoning",
+   "query": "Which device did I got first, the Samsung Galaxy S22 or the Dell XPS 13?",
+   "gold": "Samsung Galaxy S22",
+   "scene_words": 933,
+   "answer_64": "Dell XPS 13",
+   "answer_256": "Dell XPS 13"
+  },
+  {
+   "id": "gpt4_385a5000",
+   "category": "temporal-reasoning",
+   "query": "Which seeds were started first, the tomatoes or the marigolds?",
+   "gold": "Tomatoes",
+   "scene_words": 581,
+   "answer_64": "marigold seeds",
+   "answer_256": "marigold seeds"
+  },
+  {
+   "id": "a3838d2b",
+   "category": "temporal-reasoning",
+   "query": "How many charity events did I participate in before the 'Run for the Cure' event?",
+   "gold": "4",
+   "scene_words": 474,
+   "answer_64": "2",
+   "answer_256": "2"
+  },
+  {
+   "id": "gpt4_65aabe59",
+   "category": "temporal-reasoning",
+   "query": "Which device did I set up first, the smart thermostat or the mesh network system?",
+   "gold": "Smart thermostat",
+   "scene_words": 646,
+   "answer_64": "mesh network system",
+   "answer_256": "mesh network system"
+  },
+  {
+   "id": "gpt4_483dd43c",
+   "category": "temporal-reasoning",
+   "query": "Which show did I start watching first, 'The Crown' or 'Game of Thrones'?",
+   "gold": "'Game of Thrones'",
+   "scene_words": 665,
+   "answer_64": "The Crown",
+   "answer_256": "The Crown"
+  },
+  {
+   "id": "gpt4_9a159967",
+   "category": "temporal-reasoning",
+   "query": "Which airline did I fly with the most in March and April?",
+   "gold": "United Airlines",
+   "scene_words": 634,
+   "answer_64": "american airlines",
+   "answer_256": "american airlines"
+  },
+  {
+   "id": "gpt4_7de946e7",
+   "category": "temporal-reasoning",
+   "query": "Which health issue did I deal with first, the persistent cough or the skin tag removal?",
+   "gold": "Persistent cough",
+   "scene_words": 995,
+   "answer_64": "skin tag removal",
+   "answer_256": "skin tag removal"
+  },
+  {
+   "id": "d01c6aa8",
+   "category": "temporal-reasoning",
+   "query": "How old was I when I moved to the United States?",
+   "gold": "27",
+   "scene_words": 389,
+   "answer_64": "Not specified",
+   "answer_256": "Not specified"
+  },
+  {
+   "id": "gpt4_2f56ae70",
+   "category": "temporal-reasoning",
+   "query": "Which streaming service did I start using most recently?",
+   "gold": "Disney+",
+   "scene_words": 462,
+   "answer_64": "netflix, hulu, and amazon prime",
+   "answer_256": "netflix, hulu, and amazon prime"
+  },
+  {
+   "id": "gpt4_5438fa52",
+   "category": "temporal-reasoning",
+   "query": "Which event happened first, my attendance at a cultural festival or the start of my Spanish classes?",
+   "gold": "Spanish classes",
+   "scene_words": 389,
+   "answer_64": "attendance at a cultural festival",
+   "answer_256": "attendance at a cultural festival"
+  },
+  {
+   "id": "18dcd5a5",
+   "category": "single-session-assistant",
+   "query": "I'm going back to our previous chat about the Lost Temple of the Djinn one-shot. Can you remind me how many mummies the party will face in the temple?",
+   "gold": "4",
+   "scene_words": 606,
+   "answer_64": "I don't have information about the number of mummies in the \"Lost Temple of the Djinn\" one-shot.",
+   "answer_256": "I don't have information about the number of mummies in the \"Lost Temple of the Djinn\" one-shot."
+  },
+  {
+   "id": "8cf51dda",
+   "category": "single-session-assistant",
+   "query": "I'm going back to our previous conversation about the grant aim page on molecular subtypes and endometrial cancer. Can you remind me what were the three objectives we outlined for the project?",
+   "gold": "The three objectives were: 1) to identify molecular subtypes of endometrial cancer, 2) to investigate their clinical and biological significance, and 3) to develop biomarkers for early detection and prognosis.",
+   "scene_words": 491,
+   "answer_64": "I do not have information regarding the specific three objectives for that project in my records.",
+   "answer_256": "I do not have information regarding the specific three objectives for that project in my records."
+  }
+ ]
+}

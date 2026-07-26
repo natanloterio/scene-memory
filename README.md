@@ -894,6 +894,58 @@ mais a categoria `single-session-assistant`, que ninguém indexa por design.
 Transferir o ganho do MAB para o LME **não é questão de portar a mesma
 correção**.
 
+### §3c — Onde está o teto: decomposição em três camadas (diagnóstico, CPU)
+
+Para responder "conseguimos melhorar?" sem palpite, decompusemos o erro das 422
+em recuperação → representação → leitura, por categoria (cache, zero LLM):
+
+| categoria | n | recuperação | cena carrega | cena lê | topk |
+|---|---|---|---|---|---|
+| multi-session | 133 | 0.511 | 0.496 | 0.293 | 0.248 |
+| single-session-assistant | 56 | **0.821** | **0.214** | 0.196 | 0.625 |
+| single-session-preference | 30 | 0.333 | 0.167 | 0.067 | 0.033 |
+| single-session-user | 70 | 0.814 | 0.771 | 0.700 | 0.629 |
+| temporal-reasoning | 133 | 0.331 | 0.271 | 0.143 | 0.128 |
+| **TOTAL** | 422 | **0.533** | 0.410 | 0.284 | 0.308 |
+
+Dois fatos estruturais: **o teto do recuperador é 0.533** — em quase metade das
+perguntas o gold nem chega no top-5, limite duro para cena E leitor cru; e
+`single-session-assistant` é uma falha de REPRESENTAÇÃO explícita (a
+recuperação entrega 0.821, a cena carrega 0.214).
+
+**As 75 perguntas em que a cena carrega o gold e o leitor errou**, investigadas
+uma a uma (respostas cruas em `results/diagnostico_leitor_subset.json`):
+
+- **Truncamento: descartado.** Zero respostas truncadas; quadruplicar o
+  orçamento do leitor (64→256 tokens) recupera 1 de 75.
+- **Métrica: absolvida.** Só 1 de 75 é a matcher recusando resposta correta
+  ("18th birthday" vs gold "18"). O `substring_match_relaxed` não está mentindo.
+- **55 de 75 (73%) são erro real de leitura** — e com padrão mecânico único:
+  perguntas de CONTAGEM em multi-session onde o leitor **subconta
+  sistematicamente** (gold 3 → responde 1; gold 5 → responde 4; gold 3 → 2).
+  Contar exige varrer e AGREGAR slots distintos; a cena é desenhada para
+  resolver validade de UM slot. É a mesma fraqueza que H4 mediu, agora com o
+  mecanismo nomeado.
+- **19 de 75 (25%) o leitor diz "not stated"** — e aqui uma **auto-crítica**:
+  45 dos 75 golds têm ≤4 caracteres ("3", "18", "Sarah"), então "o gold aparece
+  na cena de 597 palavras" tem falso-positivo alto. **O 0.410 da tabela acima
+  está superestimado** e o "75 perdidas na leitura" é inflado. Registrado como
+  limite do próprio diagnóstico.
+
+**Alavancas ordenadas por ganho máximo no agregado** (teto, não promessa):
+
+1. **Agregação/contagem em multi-session** — 33 perguntas, até **+0.078**. É
+   trabalho de RENDERIZAÇÃO (dar ao leitor os itens agrupados e contados), não
+   de arquitetura. A mais barata de testar.
+2. **Extração de fatos do ASSISTENTE** — 34 perguntas, até **+0.081**. Muda o
+   prompt de extração, que hoje mira o usuário por design declarado.
+3. Leitura em temporal-reasoning — 25 perguntas, até +0.059, mas a recuperação
+   ali já limita em 0.331: mexer no leitor sem mexer no recuperador tem teto baixo.
+
+Somadas, (1)+(2) levariam 0.284 → ~0.44, acima do leitor cru (0.308) por
+margem que sobreviveria a H1. Nada disso está testado — é a agenda, e ela
+precisa de pré-registro novo em dados novos para virar claim.
+
 ## Próximos passos (da spec)
 
 - **Ciclo pós-held-out (§3):** (a) extração de fatos do ASSISTENTE — a única
