@@ -83,6 +83,9 @@ class Scene:
             triple = triples.get(unit.id)
             if triple:
                 subject, relation, obj = triple
+                # predicate-swallowed subjects split slots AND lose all
+                # relation signal at query time (§palheiros autopsy)
+                subject, relation = canon.denominalize(subject, relation)
                 key = canon.slot_key(subject, relation)
             else:
                 # fall back to raw text prefix if extraction missed this fact

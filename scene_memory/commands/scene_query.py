@@ -26,11 +26,14 @@ def cmd_scene_query(args: argparse.Namespace) -> None:
     triples = extract_triples(examples[0].units, resolver_client, variant,
                               batch_size=args.batch, progress=not args.quiet)
 
+    merge_sim = args.merge_sim if args.merged else None
     results = [eval_retrieve_top1(examples, retriever_name=args.retriever)]
-    results.append(eval_scene_query(examples, triples))                      # pure, abstain=miss
+    results.append(eval_scene_query(examples, triples, merge_sim=merge_sim))  # pure, abstain=miss
     if args.llm_query:
         results.append(eval_scene_query(examples, triples, client=resolver_client))  # LLM query-side
-    results.append(eval_scene_query(examples, triples, fallback_retriever=args.retriever))  # hybrid
+    results.append(eval_scene_query(examples, triples, fallback_retriever=args.retriever,
+                                    merge_sim=merge_sim,
+                                    blind_fallback=args.blind_fallback))  # hybrid
 
     print()
     for result in results:
@@ -49,6 +52,12 @@ def add_scene_query_parser(sub) -> None:
     query_parser.add_argument("--resolver-model", default="ollama:qwen2.5-coder:14b")
     query_parser.add_argument("--batch", type=int, default=40)
     query_parser.add_argument("--llm-query", action="store_true", help="also run LLM query-side extraction")
+    query_parser.add_argument("--merged", action="store_true",
+                              help="S1: resolve via sibling-merged pool (split-slot repair)")
+    query_parser.add_argument("--merge-sim", type=float, default=0.5,
+                              help="relation-token Jaccard threshold for the sibling merge")
+    query_parser.add_argument("--blind-fallback", action="store_true",
+                              help="S4: hybrid answers blind-regime slots from the retriever top-1")
     query_parser.add_argument("--quiet", action="store_true")
     query_parser.add_argument("--out", default=None)
     query_parser.set_defaults(func=cmd_scene_query)

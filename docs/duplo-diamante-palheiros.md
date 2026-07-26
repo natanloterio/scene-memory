@@ -86,3 +86,34 @@ extrator esvaziar relações.
    rotulado assim no README.
 4. Validação honesta posterior: os mesmos mecanismos re-avaliados no LME
    dev (78 KU) — e só entram em claim forte num próximo ciclo pré-registrado.
+
+## Entregar — resultados (branch `palheiros`, DEV/PÓS-HOC, mesmas triplas cacheadas)
+
+Implementado: S2+S3 no código (stemming leve no casamento, portão sem o "I"
+romano, especificidade antes do ts, `denominalize` na ingestão, has/have/had no
+_STOP da relação); S1 e S4 como flags (`--merged`, `--blind-fallback`).
+39 testes verdes (31 antigos + 8 novos em tests/test_haystack.py).
+
+| escala | top1 | cena antes | cena S2+S3 | +S1 merge | (+S4 blind) |
+|---|---|---|---|---|---|
+| 6k   | 0.860 | 0.830 | 0.910 | **0.980** | 0.950 |
+| 32k  | 0.830 | 0.880 | 0.900 | **0.950** | 0.950 |
+| 64k  | 0.770 | 0.850 | 0.930 | **0.950** | 0.940 |
+| 262k | 0.770 | 0.790 | 0.870 | **0.940** | 0.910 |
+
+262k com S1+S2+S3: conflito **0.923** (era 0.782; ~3/78 são inalcançáveis por
+gold antigo), stable **1.000** (era 0.818). Agrupamento canônico 0.641→0.731
+(262k) e 0.701→0.836 (64k); o merge S1 cobre o residual em tempo de consulta.
+Alvo (≥0.88 geral, ≥0.90 stable, ≥0.85 conflito) superado em todas as escalas.
+
+**S4 descartado por evidência:** com S2+S3 consertando o regime cego na origem
+(denominalize devolve sinal de relação ao slot), o fallback cego só descarta
+respostas CORRETAS da cena em perguntas de conflito (−0.03 no 262k e 6k). A
+flag existe, default off. Abstenção = 0 em todas as linhas: o portão de sujeito
+continua segurando a cobertura.
+
+Ressalvas: números dev, ajustados pós-hoc com autópsia deste mesmo conjunto —
+válidos como engenharia guiada por mecanismo, não como claim confirmatório.
+Próximos passos: (a) revalidar no LME dev (78 KU) com o pipeline conversacional;
+(b) claim forte só em novo ciclo pré-registrado (idealmente com o benchmark de
+cadeias de atualização crescentes, S5).
