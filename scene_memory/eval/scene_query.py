@@ -122,7 +122,7 @@ class ConvResult:
 def eval_scene_query_conv(examples: list[Example], client, retriever_name: str = "bm25",
                           k: int = 5, matcher=substring_match_relaxed,
                           version: str = "v2", merge_sim: float | None = 0.5,
-                          select_client=None,
+                          select_client=None, prev_aware: bool = False,
                           progress: bool = True) -> tuple[ConvResult, ConvResult]:
     """Conversational scene-query (reader-free) vs retrieve-top-1, head to head.
 
@@ -146,9 +146,11 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
         scene = Scene.from_multi(top, facts)
         if select_client is not None:                                    # LLM query->slot
             cur = resolve_query_llm_select(scene, ex.query, select_client,
-                                           merge_sim=merge_sim if merge_sim else 0.5)
+                                           merge_sim=merge_sim if merge_sim else 0.5,
+                                           prev_aware=prev_aware)
         elif merge_sim is not None:
-            cur = resolve_query_merged(scene, ex.query, merge_sim=merge_sim)  # SlotValue|None
+            cur = resolve_query_merged(scene, ex.query, merge_sim=merge_sim,
+                                       prev_aware=prev_aware)  # SlotValue|None
         else:
             slot = resolve_query_heuristic(scene, ex.query)
             cur = slot.current if slot and slot.current else None

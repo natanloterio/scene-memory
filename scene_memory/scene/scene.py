@@ -40,7 +40,10 @@ class Slot:
 
     @property
     def current(self) -> SlotValue | None:
-        return max(self.values, key=lambda v: v.unit.ts) if self.values else None
+        # ties on ts (two mentions in one session): the LATER mention wins —
+        # sorted() is stable, so same-ts values keep extraction order and [-1]
+        # is the last thing said ("…4 films, actually 5 MCU ones" -> 5).
+        return sorted(self.values, key=lambda v: v.unit.ts)[-1] if self.values else None
 
     @property
     def superseded(self) -> list[SlotValue]:

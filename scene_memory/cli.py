@@ -186,6 +186,7 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
                                            k=args.k, version=args.version,
                                            merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
                                            select_client=select_client,
+                                           prev_aware=args.prev_aware,
                                            progress=not args.quiet)
     print()
     for r in (top_r, scene_r):
@@ -286,9 +287,11 @@ def main() -> None:
     qc.add_argument("--retriever", default="bm25")
     qc.add_argument("--resolver-model", default="ollama:qwen2.5-coder:14b")
     qc.add_argument("--k", type=int, default=5)
-    qc.add_argument("--version", default="v2", choices=["v1", "v2"], help="extractor prompt")
+    qc.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"], help="extractor prompt")
     qc.add_argument("--merge-sim", type=float, default=0.5,
                     help="query-time sibling-slot merge threshold (Jaccard); <0 disables")
+    qc.add_argument("--prev-aware", action="store_true",
+                    help="previous-state questions get the superseded value (forgetting-aware)")
     qc.add_argument("--select-model", default=None,
                     help="LLM for query->slot selection (e.g. ollama:gemma4:12b); default heuristic")
     qc.add_argument("--limit", type=int, default=None)
@@ -302,7 +305,7 @@ def main() -> None:
     sr.add_argument("--resolver-model", default="ollama:gemma4:12b", help="extraction model")
     sr.add_argument("--reader-model", default="ollama:gemma4:12b", help="scene-reader model")
     sr.add_argument("--k", type=int, default=5)
-    sr.add_argument("--version", default="v2", choices=["v1", "v2"])
+    sr.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"])
     sr.add_argument("--limit", type=int, default=None)
     sr.add_argument("--quiet", action="store_true")
     sr.add_argument("--out", default=None)

@@ -41,7 +41,7 @@ afogado em 123k tokens).
 ```bash
 cd scene-memory
 python3 -m scene_memory.cli list
-python3 tests/test_core.py                                          # 14 testes
+python3 tests/test_core.py                                          # 16 testes
 # recuperação (sem LLM):
 python3 -m scene_memory.cli run --dataset lme_ku_s --retriever bm25 grep vector --k 1 5
 # cena estrutural em conversa real (precisa de Ollama local + gemma4:12b):
@@ -652,6 +652,40 @@ Isto é a melhor resposta ao "consertar query→slot": a resolução vencedora n
 escolher um slot — é um leitor barato sobre a cena comprimida. Fica um caminho
 **sem leitor** (0.513) para custo-zero e um **scene-reader** (0.615) para acurácia.
 `python3 -m scene_memory.cli scene-read --dataset lme_ku_s`.
+
+### 2j. Extração guiada por esquema (v3) — o mecanismo funciona, o número empata
+
+O §2h concluiu que o resíduo query→slot só cairia com **extração guiada por
+esquema**. Testado: `session_facts.py` v3 processa as sessões em ordem
+cronológica e injeta no prompt o menu de `(sujeito, relação)` já extraídos, com
+instrução de **reusar o rótulo exato** quando o fato atualiza um atributo
+conhecido (append → upsert, o ADD-vs-UPDATE de Mem0/Zep). `--version v3` no
+`scene-query-conv` e `scene-read`; extração cacheada à parte.
+
+Estruturalmente o mecanismo faz o que promete (gemma-tudo, lme_ku_s, n=78):
+
+| | v2 | v3 |
+|---|---|---|
+| slots/cena | 44.2 | **28.7** (−35%) |
+| teto de extração | 0.731 | **0.756** |
+| `obj_acc` | 0.513 | **0.513–0.538** (duas rodadas) |
+
+E conserta exatamente os casos-diagnóstico do §2h — o exemplar
+`personal_best_time` (devolve 25:50, não 27:12), Starbucks 120, Ticket to Ride
+132 — **13 consertos no total. Mas quebra 11**: com menos slots e mais
+consolidados, cada erro de seleção custa mais ("gym time"→dias em vez de hora;
+"MCU films"→12 de outro slot), e o anchoring do menu perdeu 1 caso no teto (o
+update "five sessions" do bereavement não foi extraído). Saldo: **+0 a +2
+acertos ≈ ruído a n=78** — e as duas rodadas idênticas diferindo 0.513 vs 0.538
+mostram que o próprio seletor via Ollama tem ruído run-to-run dessa ordem
+(temperature 0 não garante determinismo).
+
+**Leitura honesta:** a causa raiz do §2h (rótulos inconsistentes) é real e o v3
+a corrige — mas o erro não some, **muda de lugar**: de "slot dividido" para
+"seleção em cena consolidada". O ganho líquido é indistinguível de zero neste n.
+O v3 fica como opção (cena 35% menor com teto igual/maior pode pagar no
+scene-reader, que lê a cena inteira — não medido), e qualquer avanço real aqui
+precisa de mais dados, não de mais engenharia no resolvedor.
 
 ## Próximos passos (da spec)
 

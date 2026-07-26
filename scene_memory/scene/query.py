@@ -87,10 +87,28 @@ def _relation_sim(a: frozenset, b: frozenset) -> float:
     return len(a & b) / len(a | b) if (a and b) else 0.0
 
 
-def _merge_around(scene: Scene, best: Slot, merge_sim: float) -> SlotValue | None:
+# previous-state questions want the SUPERSEDED value, not the current one
+# ("what was my previous best…", "…before I updated my goal"). Kept tight:
+# "last"/"recent" stay out (they usually mean the current value).
+_PREV_RE = re.compile(
+    r"\b(previous(ly)?|former(ly)?|prior|originally|initially|used to)\b"
+    r"|\bat first\b|\bbefore\b", re.I)
+
+
+def wants_previous(query: str) -> bool:
+    return bool(_PREV_RE.search(query))
+
+
+def _merge_around(scene: Scene, best: Slot, merge_sim: float,
+                  prev_aware: bool = False, query: str = "") -> SlotValue | None:
     """Pool the values of `best` + its sibling slots (same canonical subject,
     relation-token Jaccard >= merge_sim) and return the newest — the §2e merge,
-    factored out so both the heuristic and the LLM selector reuse it."""
+    factored out so both the heuristic and the LLM selector reuse it.
+
+    prev_aware: on a previous-state question, return the newest value whose
+    object DIFFERS from the current one (the superseded state the question asks
+    for — the forgetting-aware axis the scene stores but recency throws away).
+    Falls back to the newest when there is no distinct older value."""
     brel = canon.canon_relation(best.relation)
     bsubj = canon.canon_subject(best.subject)
     pool = list(best.values)
@@ -99,7 +117,15 @@ def _merge_around(scene: Scene, best: Slot, merge_sim: float) -> SlotValue | Non
             continue
         if _relation_sim(canon.canon_relation(slot.relation), brel) >= merge_sim:
             pool.extend(slot.values)
-    return max(pool, key=lambda v: v.unit.ts) if pool else None
+    if not pool:
+        return None
+    ordered = sorted(pool, key=lambda v: v.unit.ts)   # stable: same-ts keeps
+    newest = ordered[-1]                              # extraction order
+    if prev_aware and query and wants_previous(query):
+        older = [v for v in ordered if v.obj != newest.obj]
+        if older:
+            return older[-1]
+    return newest
 
 
 _SEL_SYS = ("You match a question to ONE fact-slot from a numbered menu. Each slot is "
@@ -108,7 +134,8 @@ _SEL_SYS = ("You match a question to ONE fact-slot from a numbered menu. Each sl
 
 
 def resolve_query_llm_select(scene: Scene, query: str, client,
-                             merge_sim: float = 0.5) -> SlotValue | None:
+                             merge_sim: float = 0.5,
+                             prev_aware: bool = False) -> SlotValue | None:
     """LLM picks the slot from a menu of (subject | relation); the §2e sibling
     merge then resolves recency around it. Extraction stays as-is — only the
     query->slot step uses `client`. Falls back to the heuristic-merged result on
@@ -123,12 +150,15 @@ def resolve_query_llm_select(scene: Scene, query: str, client,
     if m:
         i = int(m.group())
         if 0 <= i < len(candidates):
-            return _merge_around(scene, candidates[i], merge_sim)
-    return resolve_query_merged(scene, query, merge_sim=merge_sim)
+            return _merge_around(scene, candidates[i], merge_sim,
+                                 prev_aware=prev_aware, query=query)
+    return resolve_query_merged(scene, query, merge_sim=merge_sim,
+                                prev_aware=prev_aware)
 
 
 def resolve_query_merged(scene: Scene, query: str, merge_sim: float = 0.5,
-                         min_overlap: int = 1) -> SlotValue | None:
+                         min_overlap: int = 1,
+                         prev_aware: bool = False) -> SlotValue | None:
     """Query-time slot merge (the fix for the §2d resolution loss).
 
     The recall-leaning extractor phrases one real attribute several ways, so an
@@ -145,7 +175,8 @@ def resolve_query_merged(scene: Scene, query: str, merge_sim: float = 0.5,
     best = resolve_query_heuristic(scene, query, min_overlap)
     if best is None:
         return None
-    return _merge_around(scene, best, merge_sim)
+    return _merge_around(scene, best, merge_sim,
+                         prev_aware=prev_aware, query=query)
 
 
 def _extract_query_slot(query: str, client) -> tuple[str, str] | None:

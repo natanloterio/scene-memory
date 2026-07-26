@@ -45,7 +45,49 @@ _SYS_V2 = (
     "VERBATIM with the user's units/words). One JSON object per line: "
     '{"s":"user","r":"bikes owned","o":"four"}. Only stated facts. No other text.'
 )
-_PROMPTS = {"v1": (_SYS_V1, 512), "v2": (_SYS_V2, 900)}
+# v3: schema-guided — same recall-leaning extraction as v2, but sessions are
+# processed in chronological order and each prompt carries the menu of
+# (subject, relation) labels already in the scene. The §2h diagnosis: the
+# query->slot residual is caused by the SAME attribute being labeled without
+# overlap across sessions ("personal_best_time" vs "charity 5k run result"),
+# which no post-hoc repair could fix. Anchoring the label at extraction time
+# turns append into upsert (the Mem0/Zep ADD-vs-UPDATE decision).
+_SYS_V3 = _SYS_V2 + (
+    " A list of KNOWN ATTRIBUTES from earlier conversations may be provided. If "
+    "a fact is about the same attribute as a known one (e.g. an updated count or "
+    "status), reuse that EXACT subject and relation wording — do not rephrase it. "
+    "Invent a new relation only for a genuinely new attribute."
+)
+# v4: schema-guided like v3, plus the four rules from the §2j regression
+# analysis — each targets a MECHANISM (generic labels, over-merge, anchoring
+# omission, junk objects), not a specific answer. Still hypothesis-generating
+# on the same 78 (§2h discipline): the rules were derived from named failures.
+_SYS_V4 = _SYS_V2 + (
+    " A list of KNOWN ATTRIBUTES from earlier conversations may be provided. "
+    "Rules: (1) Reuse a known attribute's EXACT subject and relation wording "
+    "ONLY when the fact states the same attribute of the same thing — never "
+    "merge different attributes (a time is not a weekday schedule; total films "
+    "is not MCU films) or different things (postcards are not shoes). "
+    "(2) The relation must name the specific thing ('crash course videos "
+    "watched', 'cocktail-making class day') — never vague buckets like "
+    "'upcoming event', 'current status', 'schedule', 'streak'; if several "
+    "similar things exist, keep the distinguishing name in the relation. "
+    "(3) The known list is ONLY for naming — never skip a fact because its "
+    "attribute is already known; extract every stated fact, including updates "
+    "and re-statements. (4) The object must be the stated value itself — never "
+    "'not stated', 'unknown', pronouns, or deictic phrases like 'this week'."
+)
+_PROMPTS = {"v1": (_SYS_V1, 512), "v2": (_SYS_V2, 900), "v3": (_SYS_V3, 900),
+            "v4": (_SYS_V4, 900)}
+
+_MENU_CAP = 80   # bound the prompt; ~44 slots/scene in practice
+
+
+def _menu_block(menu: list[tuple[str, str]]) -> str:
+    if not menu:
+        return ""
+    lines = "\n".join(f"{s} | {r}" for s, r in menu[:_MENU_CAP])
+    return f"Known attributes (reuse exact wording when updating):\n{lines}\n\n"
 
 
 def _norm(s: str) -> str:
@@ -84,10 +126,21 @@ def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
     if hasattr(client, "num_predict"):
         client.num_predict = max(getattr(client, "num_predict", 0), budget)
 
+    # v3/v4 are order-dependent: chronological, so earlier labels anchor later
+    # ones (updates come later in time). v1/v2 keep the given order (cache parity).
+    guided = version in ("v3", "v4")
+    ordered = sorted(units, key=lambda u: u.ts) if guided else units
     facts: dict[str, list] = {}
-    for i, u in enumerate(units):
-        resp = client.complete(sys_prompt, f"Conversation:\n{u.text}\n\nFacts:")
+    menu: list[tuple[str, str]] = []
+    seen: set[tuple[str, str]] = set()
+    for i, u in enumerate(ordered):
+        prefix = _menu_block(menu) if guided else ""
+        resp = client.complete(sys_prompt, f"{prefix}Conversation:\n{u.text}\n\nFacts:")
         facts[u.id] = _parse(resp)
+        for s, r, _o in facts[u.id]:
+            if (s, r) not in seen:
+                seen.add((s, r))
+                menu.append((s, r))
         if progress and (i + 1) % 25 == 0:
             print(f"    session-facts {i+1}/{len(units)}")
     cache.write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")

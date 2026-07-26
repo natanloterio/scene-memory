@@ -245,6 +245,91 @@ def test_scene_reader_renders_chronologically():
     assert answer_from_scene(sc, "How many Korean restaurants?", StubReader()) == "four"
 
 
+def test_schema_guided_extraction_threads_menu():
+    # v3: sessions go in ts order and each later prompt carries the menu of
+    # (subject, relation) labels extracted so far — the anchor against
+    # split-update slots ("personal_best_time" vs "charity 5k run result").
+    import tempfile
+
+    from scene_memory.scene import session_facts as sf
+    from scene_memory.types import MemoryUnit
+
+    class FakeExtractor:
+        model = "fake"
+
+        def __init__(self):
+            self.prompts = []
+
+        def complete(self, system, user):
+            self.prompts.append((system, user))
+            if "5K training" in user:               # the EARLIER session (ts=1)
+                return '{"s":"user","r":"personal best time","o":"27:45"}'
+            return '{"s":"user","r":"personal best time","o":"25:50"}'
+
+    units = [MemoryUnit(id="late", text="race recap chat", ts=9),
+             MemoryUnit(id="early", text="5K training chat", ts=1)]
+    old_cache = sf._CACHE
+    sf._CACHE = Path(tempfile.mkdtemp())
+    try:
+        fake = FakeExtractor()
+        facts = sf.extract_session_facts(units, fake, cache_key="t_v3",
+                                         version="v3", progress=False)
+    finally:
+        sf._CACHE = old_cache
+    # chronological order despite score-ordered input
+    assert "5K training" in fake.prompts[0][1]
+    # first prompt has no menu; second carries the first session's label
+    assert "Known attributes" not in fake.prompts[0][1]
+    assert "user | personal best time" in fake.prompts[1][1]
+    assert "reuse that EXACT subject and relation wording" in fake.prompts[1][0]
+    # output keyed by unit id, unaffected by reordering
+    assert facts["early"] == [("user", "personal best time", "27:45")]
+    assert facts["late"] == [("user", "personal best time", "25:50")]
+
+
+def test_prev_aware_returns_superseded_state():
+    # "what was my PREVIOUS X" wants the superseded value, not the current one
+    # (the §2e/§2j bass-count case: 7 on the earlier trip, 9 on the newer).
+    from scene_memory.scene.query import resolve_query_merged, wants_previous
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+
+    units = [MemoryUnit(id="a", text="", ts=5), MemoryUnit(id="b", text="", ts=40)]
+    sc = Scene.from_multi(units, {
+        "a": [("user", "largemouth bass catch count", "7")],
+        "b": [("user", "largemouth bass catch count", "9")]})
+    q_prev = "How many largemouth bass did I catch on the earlier trip before the last one?"
+    q_cur = "How many largemouth bass did I catch?"
+    assert wants_previous(q_prev) and not wants_previous(q_cur)
+    assert resolve_query_merged(sc, q_cur, prev_aware=True).obj == "9"
+    assert resolve_query_merged(sc, q_prev, prev_aware=True).obj == "7"
+    assert resolve_query_merged(sc, q_prev, prev_aware=False).obj == "9"  # off = old behavior
+    # single-value slot: falls back to the only value, never abstains
+    sc1 = Scene.from_multi(units[:1], {"a": [("user", "largemouth bass catch count", "7")]})
+    assert resolve_query_merged(sc1, q_prev, prev_aware=True).obj == "7"
+
+
+def test_same_ts_tie_prefers_later_mention():
+    # two values from the SAME session ("watched 4 films... actually 5 MCU"):
+    # the later mention is the correction and must win the tie.
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+
+    u = MemoryUnit(id="a", text="", ts=52)
+    sc = Scene.from_multi([u], {"a": [("user", "mcu films watched", "4"),
+                                      ("user", "mcu films watched", "5")]})
+    assert sc.slots and next(iter(sc.slots.values())).current.obj == "5"
+
+
+def test_v4_prompt_has_regression_rules():
+    from scene_memory.scene.session_facts import _PROMPTS
+    sys_v4, budget = _PROMPTS["v4"]
+    assert budget >= 900
+    for phrase in ("ONLY for naming", "never skip a fact", "vague buckets",
+                   "not stated", "same attribute of the same thing"):
+        assert phrase in sys_v4, phrase
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):
