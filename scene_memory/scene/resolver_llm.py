@@ -24,24 +24,26 @@ _SYS = ("Extract a triple (subject, relation, object) from each numbered fact. "
         'per line: {"i":N,"s":"subject","r":"relation","o":"object"}. No other text.')
 
 
-def _norm(s: str) -> str:
-    return re.sub(r"\s+", " ", (s or "").strip().lower())
+def _norm(text: str) -> str:
+    return re.sub(r"\text+", " ", (text or "").strip().lower())
 
 
 def _parse(resp: str, batch: list[MemoryUnit]) -> dict[str, tuple[str, str, str]]:
-    out = {}
+    triples = {}
     for line in resp.splitlines():
         line = line.strip()
         if not line.startswith("{"):
             continue
         try:
-            d = json.loads(line)
-            i = int(d["i"])
-            if 0 <= i < len(batch):
-                out[batch[i].id] = (_norm(d.get("s", "")), _norm(d.get("r", "")), _norm(d.get("o", "")))
+            parsed = json.loads(line)
+            index = int(parsed["i"])
+            if 0 <= index < len(batch):
+                triples[batch[index].id] = (_norm(parsed.get("s", "")),
+                                            _norm(parsed.get("r", "")),
+                                            _norm(parsed.get("o", "")))
         except Exception:
             continue
-    return out
+    return triples
 
 
 def extract_triples(units: list[MemoryUnit], client, variant: str,
@@ -50,7 +52,7 @@ def extract_triples(units: list[MemoryUnit], client, variant: str,
     cache = _CACHE / f"{variant}.{getattr(client, 'model', 'x').replace(':', '_')}.json"
     if cache.exists():
         raw = json.loads(cache.read_text(encoding="utf-8"))
-        return {k: tuple(v) for k, v in raw.items()}
+        return {unit_id: tuple(triple) for unit_id, triple in raw.items()}
 
     # each triple JSON line is ~30-40 tokens; the default num_predict (32) would
     # truncate a whole batch to ~1 line. Give it room.
@@ -60,7 +62,7 @@ def extract_triples(units: list[MemoryUnit], client, variant: str,
     triples: dict[str, tuple[str, str, str]] = {}
     for start in range(0, len(units), batch_size):
         batch = units[start:start + batch_size]
-        numbered = "\n".join(f"{i}. {u.text}" for i, u in enumerate(batch))
+        numbered = "\n".join(f"{index}. {unit.text}" for index, unit in enumerate(batch))
         resp = client.complete(_SYS, f"Facts:\n{numbered}\n\nTriples:")
         triples.update(_parse(resp, batch))
         if progress:
@@ -71,24 +73,25 @@ def extract_triples(units: list[MemoryUnit], client, variant: str,
 
 def slot_of(unit: MemoryUnit, triples: dict[str, tuple[str, str, str]]) -> str:
     """(subject, relation) key from the extracted triple; '' if not extracted."""
-    t = triples.get(unit.id)
-    return f"{t[0]}|{t[1]}" if t else ""
+    triple = triples.get(unit.id)
+    return f"{triple[0]}|{triple[1]}" if triple else ""
 
 
 def resolver_accuracy(examples, triples) -> dict:
     """Of the known conflict pairs (from templated derivation), how often does the
     LLM resolver put the gold and its old sibling in the SAME slot?"""
-    ok = total = 0
-    for ex in examples:
-        if ex.category != "conflict":
+    correct = total = 0
+    for example in examples:
+        if example.category != "conflict":
             continue
-        slots = ex.meta.get("same_slot", [])
+        slots = example.meta.get("same_slot", [])
         if len(slots) < 2:
             continue
-        keys = {slot_of(MemoryUnit(id=f"f{i}", text=""), triples) for i in slots}
+        keys = {slot_of(MemoryUnit(id=f"f{fact_index}", text=""), triples)
+                for fact_index in slots}
         keys.discard("")
         total += 1
         if len(keys) == 1:      # all same-slot facts collapsed to one slot
-            ok += 1
-    return {"conflict_pairs": total, "grouped_correctly": ok,
-            "accuracy": ok / total if total else 0.0}
+            correct += 1
+    return {"conflict_pairs": total, "grouped_correctly": correct,
+            "accuracy": correct / total if total else 0.0}

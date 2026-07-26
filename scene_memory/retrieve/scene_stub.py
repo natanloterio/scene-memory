@@ -27,15 +27,16 @@ class SceneStub(Retriever):
         self.entity_boost = entity_boost
 
     def retrieve(self, units: list[MemoryUnit], query: str, k: int) -> list[Retrieved]:
-        base = {r.unit_id: r.score for r in self.bm25.retrieve(units, query, len(units))}
+        base_scores = {retrieved.unit_id: retrieved.score
+                       for retrieved in self.bm25.retrieve(units, query, len(units))}
         q_ents = naive_entities(query) | set(tokenize(query))
-        ts = {u.id: u.ts for u in units}
+        ts = {unit.id: unit.ts for unit in units}
         scored = []
-        for u in units:
-            u_ents = naive_entities(u.text)
-            boost = self.entity_boost * len(q_ents & u_ents)
-            scored.append(Retrieved(u.id, base.get(u.id, 0.0) + boost))
-        scored.sort(key=lambda r: (r.score, ts[r.unit_id]), reverse=True)
+        for unit in units:
+            unit_ents = naive_entities(unit.text)
+            boost = self.entity_boost * len(q_ents & unit_ents)
+            scored.append(Retrieved(unit.id, base_scores.get(unit.id, 0.0) + boost))
+        scored.sort(key=lambda retrieved: (retrieved.score, ts[retrieved.unit_id]), reverse=True)
         return scored[:k]
 
 

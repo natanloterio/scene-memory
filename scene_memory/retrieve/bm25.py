@@ -16,35 +16,35 @@ class BM25(Retriever):
         self.b = b
 
     def retrieve(self, units: list[MemoryUnit], query: str, k: int) -> list[Retrieved]:
-        docs = [tokenize(u.text) for u in units]
+        docs = [tokenize(unit.text) for unit in units]
         n = len(docs)
         if n == 0:
             return []
-        avgdl = sum(len(d) for d in docs) / n
+        avgdl = sum(len(doc) for doc in docs) / n
         # document frequency
         df: dict[str, int] = {}
-        for d in docs:
-            for t in set(d):
-                df[t] = df.get(t, 0) + 1
-        q = tokenize(query)
+        for doc in docs:
+            for term in set(doc):
+                df[term] = df.get(term, 0) + 1
+        query_terms = tokenize(query)
         scored: list[Retrieved] = []
-        for u, d in zip(units, docs):
+        for unit, doc in zip(units, docs):
             tf: dict[str, int] = {}
-            for t in d:
-                tf[t] = tf.get(t, 0) + 1
-            dl = len(d)
+            for term in doc:
+                tf[term] = tf.get(term, 0) + 1
+            dl = len(doc)
             score = 0.0
-            for t in q:
-                if t not in tf:
+            for term in query_terms:
+                if term not in tf:
                     continue
-                idf = math.log(1 + (n - df[t] + 0.5) / (df[t] + 0.5))
-                num = tf[t] * (self.k1 + 1)
-                den = tf[t] + self.k1 * (1 - self.b + self.b * dl / (avgdl or 1))
+                idf = math.log(1 + (n - df[term] + 0.5) / (df[term] + 0.5))
+                num = tf[term] * (self.k1 + 1)
+                den = tf[term] + self.k1 * (1 - self.b + self.b * dl / (avgdl or 1))
                 score += idf * num / den
-            scored.append(Retrieved(u.id, score))
+            scored.append(Retrieved(unit.id, score))
         # stable sort: higher score first, then later ts (recency) as tie-break
-        ts = {u.id: u.ts for u in units}
-        scored.sort(key=lambda r: (r.score, ts[r.unit_id]), reverse=True)
+        ts = {unit.id: unit.ts for unit in units}
+        scored.sort(key=lambda retrieved: (retrieved.score, ts[retrieved.unit_id]), reverse=True)
         return scored[:k]
 
 

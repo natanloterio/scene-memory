@@ -42,18 +42,18 @@ _Q_SYS = ("Extract the (subject, relation) the question ASKS ABOUT. The relation
 
 
 def _content_tokens(text: str) -> set[str]:
-    return {t for t in _TOK.findall(text.lower()) if t not in canon._STOP}
+    return {token for token in _TOK.findall(text.lower()) if token not in canon._STOP}
 
 
 def _query_tokens(query: str) -> set[str]:
-    return {t for t in _TOK.findall(query.lower()) if t not in _QUERY_STOP}
+    return {token for token in _TOK.findall(query.lower()) if token not in _QUERY_STOP}
 
 
 # recency sentinel: a slot without a current value loses any tie-break on ts
 _TS_NO_CURRENT = -1
 
 
-def _slot_match_score(slot: Slot, q: set[str], min_overlap: int) -> tuple | None:
+def _slot_match_score(slot: Slot, query_tokens: set[str], min_overlap: int) -> tuple | None:
     """Score `slot` against the query token set, or None if it doesn't qualify.
 
     Two gates: a NAMED (non-"user") subject must be FULLY in the query
@@ -61,18 +61,18 @@ def _slot_match_score(slot: Slot, q: set[str], min_overlap: int) -> tuple | None
     slot needs a relation signal (`overlap >= min_overlap`). The score tuple
     prefers a named-subject match, then relation overlap, then recency.
     """
-    rel = canon.canon_relation(slot.relation)
-    overlap = len(rel & q)
-    subj_tok = _content_tokens(canon.canon_subject(slot.subject)) - {"user"}
-    named = bool(subj_tok)
+    relation_tokens = canon.canon_relation(slot.relation)
+    overlap = len(relation_tokens & query_tokens)
+    subject_tokens = _content_tokens(canon.canon_subject(slot.subject)) - {"user"}
+    named = bool(subject_tokens)
     if named:
-        if not subj_tok <= q:
+        if not subject_tokens <= query_tokens:
             return None
     elif overlap < min_overlap:
         return None
-    cur = slot.current
-    return (named, overlap, overlap / max(1, len(rel)),
-            cur.unit.ts if cur else _TS_NO_CURRENT)
+    current_value = slot.current
+    return (named, overlap, overlap / max(1, len(relation_tokens)),
+            current_value.unit.ts if current_value else _TS_NO_CURRENT)
 
 
 def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> Slot | None:
@@ -85,13 +85,13 @@ def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> S
     (overlap count, overlap fraction of the relation, recency). None if nothing
     clears `min_overlap` — abstain, never a silent wrong slot.
     """
-    q = _query_tokens(query)
-    if not q:
+    query_token_set = _query_tokens(query)
+    if not query_token_set:
         return None
     best: Slot | None = None
     best_score: tuple | None = None
     for slot in scene.slots.values():
-        score = _slot_match_score(slot, q, min_overlap)
+        score = _slot_match_score(slot, query_token_set, min_overlap)
         if score is None:
             continue
         # strict > : ties keep the FIRST slot in scene.slots insertion order
@@ -121,16 +121,16 @@ def merged_pool(scene: Scene, best: Slot, merge_sim: float) -> list[SlotValue]:
     canonical subject, relation-token Jaccard >= merge_sim), chronological.
     Exposed so the slot-reader and the session-narrowing funnel can see the
     full history, not just the resolved value."""
-    brel = canon.canon_relation(best.relation)
-    bsubj = canon.canon_subject(best.subject)
+    best_relation = canon.canon_relation(best.relation)
+    best_subject = canon.canon_subject(best.subject)
     pool = list(best.values)
     for slot in scene.slots.values():
-        if slot is best or canon.canon_subject(slot.subject) != bsubj:
+        if slot is best or canon.canon_subject(slot.subject) != best_subject:
             continue
-        if _relation_sim(canon.canon_relation(slot.relation), brel) >= merge_sim:
+        if _relation_sim(canon.canon_relation(slot.relation), best_relation) >= merge_sim:
             pool.extend(slot.values)
-    return sorted(pool, key=lambda v: v.unit.ts)      # stable: same-ts keeps
-                                                      # extraction order
+    return sorted(pool, key=lambda value: value.unit.ts)  # stable: same-ts keeps
+                                                          # extraction order
 
 def pick_from_pool(pool: list[SlotValue], query: str = "",
                    prev_aware: bool = False) -> SlotValue | None:
@@ -142,7 +142,7 @@ def pick_from_pool(pool: list[SlotValue], query: str = "",
         return None
     newest = pool[-1]
     if prev_aware and query and wants_previous(query):
-        older = [v for v in pool if v.obj != newest.obj]
+        older = [value for value in pool if value.obj != newest.obj]
         if older:
             return older[-1]
     return newest
@@ -162,18 +162,19 @@ def select_slot_llm(scene: Scene, query: str, client) -> tuple[Slot | None, bool
     """LLM picks a slot from the (subject | relation) menu. Returns
     (slot, explicit_none): explicit_none=True means the model ANSWERED -1
     ("none fits") — a calibrated abstention, distinct from a parse failure."""
-    candidates = [s for s in scene.slots.values() if s.current]
+    candidates = [slot for slot in scene.slots.values() if slot.current]
     if not candidates:
         return None, False
-    menu = "\n".join(f"{i}: {s.subject} | {s.relation}" for i, s in enumerate(candidates))
+    menu = "\n".join(f"{index}: {slot.subject} | {slot.relation}"
+                     for index, slot in enumerate(candidates))
     resp = client.complete(_SEL_SYS, f"Question: {query}\n\nSlots:\n{menu}\n\nNumber:")
-    m = re.search(r"-?\d+", resp or "")
-    if m:
-        i = int(m.group())
-        if i == -1:
+    match = re.search(r"-?\d+", resp or "")
+    if match:
+        choice = int(match.group())
+        if choice == -1:
             return None, True
-        if 0 <= i < len(candidates):
-            return candidates[i], False
+        if 0 <= choice < len(candidates):
+            return candidates[choice], False
     return None, False
 
 
@@ -229,8 +230,8 @@ def _extract_query_slot(query: str, client) -> tuple[str, str] | None:
         if not line.startswith("{"):
             continue
         try:
-            d = json.loads(line)
-            return str(d.get("s", "")).strip(), str(d.get("r", "")).strip()
+            parsed = json.loads(line)
+            return str(parsed.get("s", "")).strip(), str(parsed.get("r", "")).strip()
         except Exception:
             continue
     return None
@@ -239,9 +240,9 @@ def _extract_query_slot(query: str, client) -> tuple[str, str] | None:
 def resolve_query_llm(scene: Scene, query: str, client) -> Slot | None:
     """Exact slot lookup from an LLM-extracted (subject, relation); heuristic
     fallback on extraction miss or unknown slot."""
-    sr = _extract_query_slot(query, client)
-    if sr and sr[0]:
-        slot = scene.slots.get(canon.slot_key(sr[0], sr[1]))
+    subject_relation = _extract_query_slot(query, client)
+    if subject_relation and subject_relation[0]:
+        slot = scene.slots.get(canon.slot_key(subject_relation[0], subject_relation[1]))
         if slot is not None:
             return slot
     return resolve_query_heuristic(scene, query)

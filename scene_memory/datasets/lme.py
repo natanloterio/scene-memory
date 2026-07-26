@@ -23,7 +23,7 @@ _DIR = Path(__file__).resolve().parents[2] / "data" / "lme_raw"
 
 
 def _session_text(session: list[dict]) -> str:
-    return "\n".join(f"{t['role']}: {t['content']}" for t in session)
+    return "\n".join(f"{turn['role']}: {turn['content']}" for turn in session)
 
 
 def _load(only_ku: bool, split: str = "oracle") -> list[Example]:
@@ -33,17 +33,17 @@ def _load(only_ku: bool, split: str = "oracle") -> list[Example]:
     raw = json.loads(path.read_text(encoding="utf-8"))
     examples = []
     for item in raw:
-        qt = item.get("question_type", "")
-        is_ku = qt == "knowledge-update"
+        question_type = item.get("question_type", "")
+        is_ku = question_type == "knowledge-update"
         if only_ku and not is_ku:
             continue
         sessions = item["haystack_sessions"]
         sids = item["haystack_session_ids"]
         ans_ids = set(item.get("answer_session_ids", []))
         units, gold = [], []
-        for i, (sid, sess) in enumerate(zip(sids, sessions)):
-            uid = f"{item['question_id']}-s{i}"
-            units.append(MemoryUnit(id=uid, text=_session_text(sess), session_id=sid, ts=i))
+        for session_idx, (sid, sess) in enumerate(zip(sids, sessions)):
+            uid = f"{item['question_id']}-s{session_idx}"
+            units.append(MemoryUnit(id=uid, text=_session_text(sess), session_id=sid, ts=session_idx))
             if sid in ans_ids:
                 gold.append(uid)
         examples.append(Example(

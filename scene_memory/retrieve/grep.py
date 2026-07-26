@@ -10,10 +10,11 @@ class Grep(Retriever):
     name = "grep"
 
     def retrieve(self, units: list[MemoryUnit], query: str, k: int) -> list[Retrieved]:
-        q = set(tokenize(query))
-        ts = {u.id: u.ts for u in units}
-        scored = [Retrieved(u.id, float(len(q & set(tokenize(u.text))))) for u in units]
-        scored.sort(key=lambda r: (r.score, ts[r.unit_id]), reverse=True)
+        query_tokens = set(tokenize(query))
+        ts = {unit.id: unit.ts for unit in units}
+        scored = [Retrieved(unit.id, float(len(query_tokens & set(tokenize(unit.text)))))
+                  for unit in units]
+        scored.sort(key=lambda retrieved: (retrieved.score, ts[retrieved.unit_id]), reverse=True)
         return scored[:k]
 
 

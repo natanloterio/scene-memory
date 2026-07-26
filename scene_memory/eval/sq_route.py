@@ -44,29 +44,29 @@ def eval_scene_narrow(examples: list[Example], extract_client, select_client,
     sessions). Falls back to the full top-k when no slot resolves (the funnel
     must never lose evidence to an abstention)."""
     from ..scene.query import merged_pool, select_slot_llm
-    ret = make_retriever(retriever_name)
+    retriever = make_retriever(retriever_name)
     rows = []
-    for i, ex in enumerate(examples):
-        top, scene = _retrieve_scene(ret, ex, k, extract_client, version)
-        slot, _ = select_slot_llm(scene, ex.query, select_client)
+    for index, example in enumerate(examples):
+        top, scene = _retrieve_scene(retriever, example, k, extract_client, version)
+        slot, _ = select_slot_llm(scene, example.query, select_client)
         if slot is None:
-            slot = resolve_query_heuristic(scene, ex.query)
-        gold = ex.gold_answer or ""
+            slot = resolve_query_heuristic(scene, example.query)
+        gold = example.gold_answer or ""
         if slot is not None:
             pool = merged_pool(scene, slot, merge_sim)
-            by_sess = {v.unit.id: v.unit for v in pool}
+            by_sess = {value.unit.id: value.unit for value in pool}
             if union_top1 and top and top[0].id not in by_sess:
                 by_sess[top[0].id] = top[0]              # hybrid guard: the 3
             sess = list(by_sess.values())                # losses vs top-5 were
         else:                                            # pool-missed evidence
             sess = top                                   # fallback: keep top-k
         rows.append(_NarrowRow(
-            kind=_kind(ex.query),
-            evidence_hit=any(matcher(u.text, gold) for u in sess),
+            kind=_kind(example.query),
+            evidence_hit=any(matcher(unit.text, gold) for unit in sess),
             session_count=len(sess),
-            topk_hit=any(matcher(u.text, gold) for u in top)))
+            topk_hit=any(matcher(unit.text, gold) for unit in top)))
         if progress:
-            _progress("narrow", i, len(examples))
+            _progress("narrow", index, len(examples))
     by_kind = _by_kind(rows, {"recall": lambda row: row.evidence_hit,
                               "sessions": lambda row: row.session_count})
     n = len(rows)
@@ -88,25 +88,25 @@ def eval_routed(examples: list[Example], extract_client, select_client,
     only with whole-scene context). One shared retrieval + extraction; scoring
     is per-rung (obj_match for structural, relaxed substring for generated)."""
     from ..scene.query import merged_pool, pick_from_pool, select_slot_llm
-    ret = make_retriever(retriever_name)
+    retriever = make_retriever(retriever_name)
     rows = []
-    for i, ex in enumerate(examples):
-        _, scene = _retrieve_scene(ret, ex, k, extract_client, version)
-        gold = ex.gold_answer or ""
-        kind = _kind(ex.query)
+    for index, example in enumerate(examples):
+        _, scene = _retrieve_scene(retriever, example, k, extract_client, version)
+        gold = example.gold_answer or ""
+        kind = _kind(example.query)
         if kind == "count":                              # rung 0: structural
-            slot, explicit_none = select_slot_llm(scene, ex.query, select_client)
+            slot, explicit_none = select_slot_llm(scene, example.query, select_client)
             if slot is None and not explicit_none:
-                slot = resolve_query_heuristic(scene, ex.query)
+                slot = resolve_query_heuristic(scene, example.query)
             cur = (pick_from_pool(merged_pool(scene, slot, merge_sim),
-                                  ex.query, prev_aware) if slot else None)
+                                  example.query, prev_aware) if slot else None)
             hit = bool(cur) and obj_match(cur.obj, gold)
         else:                                            # rung 2: scene-reader
-            ans = answer_from_scene(scene, ex.query, read_client)
+            ans = answer_from_scene(scene, example.query, read_client)
             hit = matcher(ans, gold)
         rows.append(_RouteRow(kind=kind, hit=hit))
         if progress:
-            _progress("route", i, len(examples))
+            _progress("route", index, len(examples))
     by_kind = _by_kind(rows, {"acc": lambda row: row.hit})
     n = len(rows)
     return RouteResult("routed-ladder", n, sum(row.hit for row in rows) / n, by_kind)

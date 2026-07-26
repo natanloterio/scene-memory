@@ -14,7 +14,7 @@ _STOP = {
 
 
 def tokenize(text: str, drop_stop: bool = True) -> list[str]:
-    toks = _TOKEN.findall(text.lower())
+    tokens = _TOKEN.findall(text.lower())
     if drop_stop:
-        toks = [t for t in toks if t not in _STOP]
-    return toks
+        tokens = [token for token in tokens if token not in _STOP]
+    return tokens

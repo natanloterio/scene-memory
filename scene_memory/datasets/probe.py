@@ -40,15 +40,16 @@ FILLER = [
 
 def _ex(ex_id: str, query: str, category: str, turns: list[dict], pad: int = 0) -> Example:
     units, gold = [], []
-    for i, t in enumerate(turns):
-        uid = f"{ex_id}-u{i}"
-        units.append(MemoryUnit(id=uid, text=t["text"], session_id=t.get("s", "s1"), ts=i))
-        if t.get("gold"):
+    for turn_idx, turn in enumerate(turns):
+        uid = f"{ex_id}-u{turn_idx}"
+        units.append(MemoryUnit(id=uid, text=turn["text"], session_id=turn.get("s", "s1"), ts=turn_idx))
+        if turn.get("gold"):
             gold.append(uid)
     assert gold, f"{ex_id}: no gold unit marked"
-    for j in range(pad):
-        uid = f"{ex_id}-f{j}"
-        units.append(MemoryUnit(id=uid, text=FILLER[j % len(FILLER)], session_id="filler", ts=100 + j))
+    for filler_idx in range(pad):
+        uid = f"{ex_id}-f{filler_idx}"
+        units.append(MemoryUnit(id=uid, text=FILLER[filler_idx % len(FILLER)],
+                                session_id="filler", ts=100 + filler_idx))
     return Example(id=ex_id, units=units, query=query, gold_unit_ids=gold, category=category)
 
 
@@ -135,9 +136,9 @@ def probe_raw() -> list[Example]:
 def probe(pad: int = 14) -> list[Example]:
     """Padded with a shared filler pool so top-k retrieval is selective."""
     out = []
-    for ex in _RAW:
-        out.append(_ex(ex.id, ex.query, ex.category,
-                       [{"text": u.text, "s": u.session_id,
-                         "gold": u.id in ex.gold_unit_ids} for u in ex.units],
+    for example in _RAW:
+        out.append(_ex(example.id, example.query, example.category,
+                       [{"text": unit.text, "s": unit.session_id,
+                         "gold": unit.id in example.gold_unit_ids} for unit in example.units],
                        pad=pad))
     return out

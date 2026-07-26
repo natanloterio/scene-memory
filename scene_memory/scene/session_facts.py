@@ -93,28 +93,30 @@ _GUIDED_VERSIONS = ("v3", "v4")  # versions that carry the known-attributes menu
 def _menu_block(menu: list[tuple[str, str]]) -> str:
     if not menu:
         return ""
-    lines = "\n".join(f"{s} | {r}" for s, r in menu[:_MENU_CAP])
+    lines = "\n".join(f"{subject} | {relation}" for subject, relation in menu[:_MENU_CAP])
     return f"Known attributes (reuse exact wording when updating):\n{lines}\n\n"
 
 
-def _norm(s: str) -> str:
-    return re.sub(r"\s+", " ", (s or "").strip().lower())
+def _norm(text: str) -> str:
+    return re.sub(r"\text+", " ", (text or "").strip().lower())
 
 
 def _parse(resp: str) -> list[tuple[str, str, str]]:
-    out = []
+    triples = []
     for line in resp.splitlines():
         line = line.strip()
         if not line.startswith("{"):
             continue
         try:
-            d = json.loads(line)
-            s, r, o = _norm(d.get("s", "")), _norm(d.get("r", "")), _norm(d.get("o", ""))
-            if r and o:
-                out.append((s or "user", r, o))
+            parsed = json.loads(line)
+            subject = _norm(parsed.get("s", ""))
+            relation = _norm(parsed.get("r", ""))
+            obj = _norm(parsed.get("o", ""))
+            if relation and obj:
+                triples.append((subject or "user", relation, obj))
         except Exception:
             continue
-    return out
+    return triples
 
 
 def _cache_path(cache_key: str, version: str, passes: int, model: str) -> Path:
@@ -135,14 +137,14 @@ def _extract_one(client, sys_prompt: str, prompt: str, passes: int,
     the recall ceiling. The seed is restored whenever base_seed exists (even
     with passes == 1 — kept for behavior parity with the original loop)."""
     triples: list[tuple[str, str, str]] = []
-    tset: set[tuple[str, str, str]] = set()
-    for p in range(max(1, passes)):
+    seen_triples: set[tuple[str, str, str]] = set()
+    for pass_index in range(max(1, passes)):
         if passes > 1 and base_seed is not None:
-            client.seed = base_seed + p          # distinct seed per pass
-        for t in _parse(client.complete(sys_prompt, prompt)):
-            if t not in tset:
-                tset.add(t)
-                triples.append(t)
+            client.seed = base_seed + pass_index     # distinct seed per pass
+        for triple in _parse(client.complete(sys_prompt, prompt)):
+            if triple not in seen_triples:
+                seen_triples.add(triple)
+                triples.append(triple)
     if base_seed is not None:
         client.seed = base_seed
     return triples
@@ -153,10 +155,10 @@ def _update_menu(menu: list[tuple[str, str]], seen: set[tuple[str, str]],
     """Append new (subject, relation) labels in arrival order — insertion order
     keeps older labels at the top of the menu, which anchors reuse (§2h).
     In-place mutation is deliberate: matches the repo's accumulate-locally idiom."""
-    for s, r, _o in triples:
-        if (s, r) not in seen:
-            seen.add((s, r))
-            menu.append((s, r))
+    for subject, relation, _obj in triples:
+        if (subject, relation) not in seen:
+            seen.add((subject, relation))
+            menu.append((subject, relation))
 
 
 def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
@@ -175,7 +177,8 @@ def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
     cache = _cache_path(cache_key, version, passes, model)
     if cache.exists():
         raw = json.loads(cache.read_text(encoding="utf-8"))
-        return {k: [tuple(t) for t in v] for k, v in raw.items()}
+        return {unit_id: [tuple(triple) for triple in triple_list]
+                for unit_id, triple_list in raw.items()}
 
     if hasattr(client, "num_predict"):
         client.num_predict = max(getattr(client, "num_predict", 0), budget)
@@ -183,17 +186,17 @@ def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
     # v3/v4 are order-dependent: chronological, so earlier labels anchor later
     # ones (updates come later in time). v1/v2 keep the given order (cache parity).
     guided = version in _GUIDED_VERSIONS
-    ordered = sorted(units, key=lambda u: u.ts) if guided else units
+    ordered = sorted(units, key=lambda unit: unit.ts) if guided else units
     facts: dict[str, list] = {}
     menu: list[tuple[str, str]] = []
     seen: set[tuple[str, str]] = set()
     base_seed = getattr(client, "seed", None)
-    for i, u in enumerate(ordered):
+    for index, unit in enumerate(ordered):
         prefix = _menu_block(menu) if guided else ""
-        prompt = f"{prefix}Conversation:\n{u.text}\n\nFacts:"
-        facts[u.id] = _extract_one(client, sys_prompt, prompt, passes, base_seed)
-        _update_menu(menu, seen, facts[u.id])
-        if progress and (i + 1) % _PROGRESS_EVERY == 0:
-            print(f"    session-facts {i+1}/{len(units)}")
+        prompt = f"{prefix}Conversation:\n{unit.text}\n\nFacts:"
+        facts[unit.id] = _extract_one(client, sys_prompt, prompt, passes, base_seed)
+        _update_menu(menu, seen, facts[unit.id])
+        if progress and (index + 1) % _PROGRESS_EVERY == 0:
+            print(f"    session-facts {index + 1}/{len(units)}")
     cache.write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")
     return facts

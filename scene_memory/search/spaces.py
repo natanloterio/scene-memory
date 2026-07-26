@@ -5,8 +5,8 @@ import itertools
 
 # grid over the two on-thesis knobs (warmth/recency and entity boost) x lexical
 GRID = [
-    {"lexical": lex, "w_r": wr, "w_e": we}
-    for lex, wr, we in itertools.product(
+    {"lexical": lexical, "w_r": w_r, "w_e": w_e}
+    for lexical, w_r, w_e in itertools.product(
         ["bm25", "grep"],
         [0.0, 0.5, 1.0, 2.0, 4.0, 8.0],
         [0.0, 0.5, 1.0],

@@ -33,10 +33,10 @@ def render_scene(scene: Scene) -> str:
     """The scene as compact numbered lines, every value in chronological order."""
     rows = []
     for slot in scene.slots.values():
-        for v in slot.values:
-            rows.append((v.unit.ts, f"{slot.subject} {slot.relation}: {v.obj}"))
-    rows.sort(key=lambda r: r[0])
-    return "\n".join(f"{i + 1}. {text}" for i, (_, text) in enumerate(rows))
+        for value in slot.values:
+            rows.append((value.unit.ts, f"{slot.subject} {slot.relation}: {value.obj}"))
+    rows.sort(key=lambda row: row[0])
+    return "\n".join(f"{index + 1}. {text}" for index, (_, text) in enumerate(rows))
 
 
 def answer_from_scene(scene: Scene, query: str, client) -> str:
@@ -69,7 +69,8 @@ def render_pool(pool, label: str = "") -> str:
     sees bare values ("1. three / 2. four") with no idea what fact they are
     (measured: -4 hits vs structure on the same cache)."""
     head = f"Fact: {label}\n" if label else ""
-    return head + "\n".join(f"{i + 1}. {v.obj}" for i, v in enumerate(pool))
+    return head + "\n".join(f"{index + 1}. {value.obj}"
+                            for index, value in enumerate(pool))
 
 
 def answer_from_pool(pool, query: str, client, label: str = "") -> str:

@@ -44,10 +44,11 @@ class VectorRAG(Retriever):
         self.embedder = embedder or HashingEmbedder()
 
     def retrieve(self, units: list[MemoryUnit], query: str, k: int) -> list[Retrieved]:
-        qv = self.embedder.embed(query)
-        ts = {u.id: u.ts for u in units}
-        scored = [Retrieved(u.id, _cos(qv, self.embedder.embed(u.text))) for u in units]
-        scored.sort(key=lambda r: (r.score, ts[r.unit_id]), reverse=True)
+        query_vec = self.embedder.embed(query)
+        ts = {unit.id: unit.ts for unit in units}
+        scored = [Retrieved(unit.id, _cos(query_vec, self.embedder.embed(unit.text)))
+                  for unit in units]
+        scored.sort(key=lambda retrieved: (retrieved.score, ts[retrieved.unit_id]), reverse=True)
         return scored[:k]
 
 

@@ -53,22 +53,23 @@ def eval_scene_query(examples: list[Example], triples: dict, client=None,
     fallback_retriever -> on abstain, use that retriever's top-1 (the hybrid).
     """
     scenes: dict = {}
-    ret = make_retriever(fallback_retriever) if fallback_retriever else None
-    method = "scene+fallback" if ret else ("scene-query-llm" if client else "scene-query")
+    retriever = make_retriever(fallback_retriever) if fallback_retriever else None
+    method = ("scene+fallback" if retriever
+              else ("scene-query-llm" if client else "scene-query"))
     rows = []
-    for ex in examples:
-        scene = _scene_for(ex.units, triples, scenes)
-        slot = (resolve_query_llm(scene, ex.query, client) if client
-                else resolve_query_heuristic(scene, ex.query))
+    for example in examples:
+        scene = _scene_for(example.units, triples, scenes)
+        slot = (resolve_query_llm(scene, example.query, client) if client
+                else resolve_query_heuristic(scene, example.query))
         abstain = slot is None
         cur = slot.current.unit if slot and slot.current else None
-        if abstain and ret is not None:
-            ranked = ret.retrieve(ex.units, ex.query, 1)
+        if abstain and retriever is not None:
+            ranked = retriever.retrieve(example.units, example.query, 1)
             if ranked:
-                cur = {u.id: u for u in ex.units}[ranked[0].unit_id]
+                cur = {unit.id: unit for unit in example.units}[ranked[0].unit_id]
                 abstain = False           # the hybrid answered via fallback
-        rows.append(_CatRow(category=ex.category,
-                            hit=_contains(cur, ex.gold_answer or "", matcher),
+        rows.append(_CatRow(category=example.category,
+                            hit=_contains(cur, example.gold_answer or "", matcher),
                             abstained=abstain))
     return _aggregate(method, rows)
 
@@ -77,12 +78,13 @@ def eval_retrieve_top1(examples: list[Example], retriever_name: str = "bm25",
                        matcher=substring_match) -> SQResult:
     """Baseline: does the single top-1 retrieved fact contain gold? Same
     judge-free basis as scene-query, so the two are directly comparable."""
-    ret = make_retriever(retriever_name)
+    retriever = make_retriever(retriever_name)
     rows = []
-    for ex in examples:
-        ranked = ret.retrieve(ex.units, ex.query, 1)
-        cur = {u.id: u for u in ex.units}[ranked[0].unit_id] if ranked else None
-        rows.append(_CatRow(category=ex.category,
-                            hit=_contains(cur, ex.gold_answer or "", matcher),
+    for example in examples:
+        ranked = retriever.retrieve(example.units, example.query, 1)
+        cur = ({unit.id: unit for unit in example.units}[ranked[0].unit_id]
+               if ranked else None)
+        rows.append(_CatRow(category=example.category,
+                            hit=_contains(cur, example.gold_answer or "", matcher),
                             abstained=False))
     return _aggregate(f"top1:{retriever_name}", rows)

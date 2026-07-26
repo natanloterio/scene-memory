@@ -18,4 +18,4 @@ _PROPER = re.compile(r"\b([A-ZÀ-Þ][\wà-þ]+)\b")
 
 def entities(text: str) -> set[str]:
     """Naive entity set: capitalized words (proper nouns), lowercased."""
-    return {m.group(1).lower() for m in _PROPER.finditer(text)}
+    return {match.group(1).lower() for match in _PROPER.finditer(text)}

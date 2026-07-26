@@ -27,25 +27,25 @@ def cmd_list(_: argparse.Namespace) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="scene_memory")
-    sub = p.add_subparsers(required=True)
+    parser = argparse.ArgumentParser(prog="scene_memory")
+    subparsers = parser.add_subparsers(required=True)
 
     # Registration order is frozen: the top-level --help lists subcommands in
     # add_parser order, and the published docs quote that listing.
-    add_run_parser(sub)
-    add_search_parser(sub)
-    add_e2e_parser(sub)
-    add_scene_query_parser(sub)
-    add_scene_query_conv_parser(sub)
-    add_scene_read_parser(sub)
-    add_slot_read_parser(sub)
-    add_narrow_parser(sub)
-    add_route_parser(sub)
+    add_run_parser(subparsers)
+    add_search_parser(subparsers)
+    add_e2e_parser(subparsers)
+    add_scene_query_parser(subparsers)
+    add_scene_query_conv_parser(subparsers)
+    add_scene_read_parser(subparsers)
+    add_slot_read_parser(subparsers)
+    add_narrow_parser(subparsers)
+    add_route_parser(subparsers)
 
-    ls = sub.add_parser("list", help="list datasets and retrievers")
-    ls.set_defaults(func=cmd_list)
+    list_parser = subparsers.add_parser("list", help="list datasets and retrievers")
+    list_parser.set_defaults(func=cmd_list)
 
-    args = p.parse_args()
+    args = parser.parse_args()
     args.func(args)
 
 

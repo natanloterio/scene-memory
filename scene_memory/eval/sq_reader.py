@@ -45,29 +45,29 @@ def eval_slot_reader(examples: list[Example], extract_client, select_client,
     and the 550-word scene-reader."""
     from ..scene.answer import answer_from_pool, render_pool
     from ..scene.query import merged_pool, select_slot_llm
-    ret = make_retriever(retriever_name)
+    retriever = make_retriever(retriever_name)
     rows, words = [], 0
-    for i, ex in enumerate(examples):
-        _, scene = _retrieve_scene(ret, ex, k, extract_client, version)
-        slot, explicit_none = select_slot_llm(scene, ex.query, select_client)
+    for index, example in enumerate(examples):
+        _, scene = _retrieve_scene(retriever, example, k, extract_client, version)
+        slot, explicit_none = select_slot_llm(scene, example.query, select_client)
         if slot is None and not (strict and explicit_none):
-            slot = resolve_query_heuristic(scene, ex.query)
-        gold = ex.gold_answer or ""
+            slot = resolve_query_heuristic(scene, example.query)
+        gold = example.gold_answer or ""
         if slot is None:
             abstained, hit = True, False
         else:
             pool = merged_pool(scene, slot, merge_sim)
             label = f"{slot.subject} | {slot.relation}"
             words += len(render_pool(pool, label).split())
-            ans = (answer_from_pool(pool, ex.query, read_client,
+            ans = (answer_from_pool(pool, example.query, read_client,
                                     label=label) or "").strip()
             abstained = ans.lower().startswith("unknown")
             hit = (not abstained) and matcher(ans, gold)
         rows.append(_SlotReadRow(
-            kind=_kind(ex.query), hit=hit, abstained=abstained,
+            kind=_kind(example.query), hit=hit, abstained=abstained,
             abstain_credit=hit or (abstained and gold_wants_abstain(gold))))
         if progress:
-            _progress("slot-reader", i, len(examples))
+            _progress("slot-reader", index, len(examples))
     by_kind = _by_kind(rows, {"acc": lambda row: row.hit})
     n = len(rows)
     return SlotReaderResult("slot-reader", n,
@@ -84,16 +84,16 @@ def eval_scene_reader(examples: list[Example], extract_client, read_client,
     Judge-free (substring match), but NOT reader-free — the point is that reading
     the deconflicted scene beats reading the raw top-k at a fraction of the input."""
     from ..scene.answer import render_scene
-    ret = make_retriever(retriever_name)
+    retriever = make_retriever(retriever_name)
     rows, words = [], 0
-    for i, ex in enumerate(examples):
-        _, scene = _retrieve_scene(ret, ex, k, extract_client, version)
+    for index, example in enumerate(examples):
+        _, scene = _retrieve_scene(retriever, example, k, extract_client, version)
         words += len(render_scene(scene).split())
-        ans = answer_from_scene(scene, ex.query, read_client)
-        rows.append(_ReadRow(kind=_kind(ex.query),
-                             hit=matcher(ans, ex.gold_answer or "")))
+        ans = answer_from_scene(scene, example.query, read_client)
+        rows.append(_ReadRow(kind=_kind(example.query),
+                             hit=matcher(ans, example.gold_answer or "")))
         if progress:
-            _progress("scene-reader", i, len(examples))
+            _progress("scene-reader", index, len(examples))
     by_kind = _by_kind(rows, {"acc": lambda row: row.hit})
     n = len(rows)
     return ReaderResult("scene-reader", n, sum(row.hit for row in rows) / n,

@@ -30,18 +30,18 @@ _FIRST_PERSON = {"i", "me", "my", "mine", "myself", "we", "us", "our", "ours"}
 
 
 def canon_subject(subject: str) -> str:
-    s = subject.strip().lower()
-    s = re.sub(r"^(the|a|an)\s+", "", s)
-    if s in _FIRST_PERSON:
+    normalized = subject.strip().lower()
+    normalized = re.sub(r"^(the|a|an)\s+", "", normalized)
+    if normalized in _FIRST_PERSON:
         return "user"
-    return s
+    return normalized
 
 
 def canon_relation(relation: str) -> frozenset[str]:
-    toks = [t for t in _TOK.findall(relation.lower()) if t not in _STOP]
-    return frozenset(toks)
+    tokens = [token for token in _TOK.findall(relation.lower()) if token not in _STOP]
+    return frozenset(tokens)
 
 
 def slot_key(subject: str, relation: str) -> str:
-    rel = "+".join(sorted(canon_relation(relation)))
-    return f"{canon_subject(subject)}|{rel}"
+    relation_key = "+".join(sorted(canon_relation(relation)))
+    return f"{canon_subject(subject)}|{relation_key}"

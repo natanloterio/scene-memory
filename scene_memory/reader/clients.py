@@ -58,14 +58,14 @@ class OllamaClient:
         # OSError covers URLError, ConnectionRefusedError and socket timeouts
         # in one place, without masking JSON/KeyError bugs as "server down"
         try:
-            with urllib.request.urlopen(req, timeout=_HTTP_TIMEOUT_S) as r:
-                return json.load(r).get("response", "").strip()
-        except OSError as e:
+            with urllib.request.urlopen(req, timeout=_HTTP_TIMEOUT_S) as response:
+                return json.load(response).get("response", "").strip()
+        except OSError as err:
             raise RuntimeError(
-                f"Ollama request to {self.host} failed for model {self.model!r}: {e}. "
+                f"Ollama request to {self.host} failed for model {self.model!r}: {err}. "
                 f"Is the daemon up? Start it with 'ollama serve' "
                 f"(and 'ollama pull {self.model}' if the model is missing)."
-            ) from e
+            ) from err
 
 
 class OpenAIClient:
@@ -94,9 +94,9 @@ class OpenAIClient:
             headers={"Content-Type": "application/json",
                      "Authorization": f"Bearer {self.key}"},
         )
-        with urllib.request.urlopen(req, timeout=_HTTP_TIMEOUT_S) as r:
-            d = json.load(r)
-        return d["choices"][0]["message"]["content"].strip()
+        with urllib.request.urlopen(req, timeout=_HTTP_TIMEOUT_S) as response:
+            body = json.load(response)
+        return body["choices"][0]["message"]["content"].strip()
 
 
 def make_client(spec: str):

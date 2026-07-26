@@ -18,30 +18,30 @@ def cmd_scene_read(args: argparse.Namespace) -> None:
     from ..eval.scene_query import eval_scene_reader
     from ..reader.clients import make_client
 
-    exs = load_limited(args.dataset, args.limit)
+    examples = load_limited(args.dataset, args.limit)
     extract_client = make_client(args.resolver_model)
     read_client = make_client(args.reader_model)
     bump_num_predict(read_client, READER_MIN_PREDICT)
-    print(f"scene-read: dataset={args.dataset} n={len(exs)} k={args.k} "
+    print(f"scene-read: dataset={args.dataset} n={len(examples)} k={args.k} "
           f"extractor={extract_client.name} reader={read_client.name}\n")
-    r = eval_scene_reader(exs, extract_client, read_client, retriever_name=args.retriever,
-                          k=args.k, version=args.version, progress=not args.quiet)
-    count_stats = r.by_kind.get("count", {})
-    value_stats = r.by_kind.get("value", {})
-    print(f"\n  scene-reader acc={r.acc:.3f}  | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
-          f"value(n={value_stats.get('n',0)})={value_stats.get('acc',0):.3f}  | ~{r.avg_words:.0f} palavras/cena")
-    dump_json(args.out, asdict(r))
+    result = eval_scene_reader(examples, extract_client, read_client, retriever_name=args.retriever,
+                               k=args.k, version=args.version, progress=not args.quiet)
+    count_stats = result.by_kind.get("count", {})
+    value_stats = result.by_kind.get("value", {})
+    print(f"\n  scene-reader acc={result.acc:.3f}  | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
+          f"value(n={value_stats.get('n',0)})={value_stats.get('acc',0):.3f}  | ~{result.avg_words:.0f} palavras/cena")
+    dump_json(args.out, asdict(result))
 
 
 def add_scene_read_parser(sub) -> None:
-    sr = sub.add_parser("scene-read", help="scene-reader: LLM reads the compressed scene (Stage 2i)")
-    sr.add_argument("--dataset", default="lme_ku_s")
-    sr.add_argument("--retriever", default="bm25")
-    sr.add_argument("--resolver-model", default="ollama:gemma4:12b", help="extraction model")
-    sr.add_argument("--reader-model", default="ollama:gemma4:12b", help="scene-reader model")
-    sr.add_argument("--k", type=int, default=5)
-    sr.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"])
-    sr.add_argument("--limit", type=int, default=None)
-    sr.add_argument("--quiet", action="store_true")
-    sr.add_argument("--out", default=None)
-    sr.set_defaults(func=cmd_scene_read)
+    scene_read_parser = sub.add_parser("scene-read", help="scene-reader: LLM reads the compressed scene (Stage 2i)")
+    scene_read_parser.add_argument("--dataset", default="lme_ku_s")
+    scene_read_parser.add_argument("--retriever", default="bm25")
+    scene_read_parser.add_argument("--resolver-model", default="ollama:gemma4:12b", help="extraction model")
+    scene_read_parser.add_argument("--reader-model", default="ollama:gemma4:12b", help="scene-reader model")
+    scene_read_parser.add_argument("--k", type=int, default=5)
+    scene_read_parser.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"])
+    scene_read_parser.add_argument("--limit", type=int, default=None)
+    scene_read_parser.add_argument("--quiet", action="store_true")
+    scene_read_parser.add_argument("--out", default=None)
+    scene_read_parser.set_defaults(func=cmd_scene_read)

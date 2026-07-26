@@ -44,29 +44,29 @@ def evaluate(
     ks: tuple[int, ...] = DEFAULT_KS,
 ) -> Report:
     rows: list[PerExample] = []
-    for ex in examples:
-        ranked = retriever.retrieve(ex.units, ex.query, max(ks))
-        ids = [r.unit_id for r in ranked]
+    for example in examples:
+        ranked = retriever.retrieve(example.units, example.query, max(ks))
+        ids = [hit.unit_id for hit in ranked]
         rows.append(PerExample(
-            id=ex.id,
-            category=ex.category,
-            mrr=mrr(ids, ex.gold_unit_ids),
-            recall={k: recall_at_k(ids, ex.gold_unit_ids, k) for k in ks},
+            id=example.id,
+            category=example.category,
+            mrr=mrr(ids, example.gold_unit_ids),
+            recall={k: recall_at_k(ids, example.gold_unit_ids, k) for k in ks},
         ))
 
     def agg(subset: list[PerExample]) -> dict[str, float]:
-        out = {"mrr": _mean([r.mrr for r in subset])}
+        out = {"mrr": _mean([row.mrr for row in subset])}
         for k in ks:
-            out[f"recall@{k}"] = _mean([r.recall[k] for r in subset])
+            out[f"recall@{k}"] = _mean([row.recall[k] for row in subset])
         return out
 
-    cats = sorted({r.category for r in rows})
+    cats = sorted({row.category for row in rows})
     return Report(
         retriever=retriever.name,
         dataset=dataset_name,
         ks=ks,
         n=len(rows),
         overall=agg(rows),
-        by_category={c: agg([r for r in rows if r.category == c]) for c in cats},
+        by_category={cat: agg([row for row in rows if row.category == cat]) for cat in cats},
         per_example=rows,
     )

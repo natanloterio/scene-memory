@@ -34,19 +34,21 @@ class Candidate(Retriever):
         self.name = f"cand[{lexical},w_r={w_r},w_e={w_e}]"
 
     def retrieve(self, units: list[MemoryUnit], query: str, k: int) -> list[Retrieved]:
-        base = {r.unit_id: r.score for r in self.base.retrieve(units, query, len(units))}
+        base_scores = {retrieved.unit_id: retrieved.score
+                       for retrieved in self.base.retrieve(units, query, len(units))}
         n = len(units)
         # rank-based recency in [0,1]: newest ts -> 1.0
-        order = sorted(units, key=lambda u: u.ts)
-        rec = {u.id: (i / (n - 1) if n > 1 else 0.0) for i, u in enumerate(order)}
+        order = sorted(units, key=lambda unit: unit.ts)
+        recency = {unit.id: (rank / (n - 1) if n > 1 else 0.0)
+                   for rank, unit in enumerate(order)}
         q_ents = naive_entities(query) | (set(tokenize(query)) if self.w_e else set())
-        ts = {u.id: u.ts for u in units}
+        ts = {unit.id: unit.ts for unit in units}
         out: list[Retrieved] = []
-        for u in units:
-            b = base.get(u.id, 0.0)
-            gate = 1.0 if b > 0 else 0.0
-            ent = len(q_ents & naive_entities(u.text)) if self.w_e else 0
-            s = b * (1.0 + self.w_r * rec[u.id]) + self.w_e * gate * ent
-            out.append(Retrieved(u.id, s))
-        out.sort(key=lambda r: (r.score, ts[r.unit_id]), reverse=True)
+        for unit in units:
+            base_score = base_scores.get(unit.id, 0.0)
+            gate = 1.0 if base_score > 0 else 0.0
+            ent = len(q_ents & naive_entities(unit.text)) if self.w_e else 0
+            score = base_score * (1.0 + self.w_r * recency[unit.id]) + self.w_e * gate * ent
+            out.append(Retrieved(unit.id, score))
+        out.sort(key=lambda retrieved: (retrieved.score, ts[retrieved.unit_id]), reverse=True)
         return out[:k]

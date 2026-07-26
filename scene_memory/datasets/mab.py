@@ -37,9 +37,9 @@ LAST_STATS: dict = {}
 def _parse_facts(context: str) -> list[tuple[int, str]]:
     facts = []
     for line in context.split("\n"):
-        m = _NUM.match(line)
-        if m:
-            facts.append((int(m.group(1)), m.group(2).strip()))
+        match = _NUM.match(line)
+        if match:
+            facts.append((int(match.group(1)), match.group(2).strip()))
     return facts
 
 
@@ -62,27 +62,28 @@ def _load(variant: str) -> list[Example]:
     examples: list[Example] = []
     skipped = 0
     n_conflict = 0
-    for qi, (q, alist) in enumerate(zip(raw["questions"], raw["answers"])):
-        ans = alist[0] if alist else ""
-        cands = [(idx, txt) for idx, txt in facts if ans and ans in txt]
-        if not cands:
+    for question_idx, (question, answer_list) in enumerate(zip(raw["questions"], raw["answers"])):
+        answer = answer_list[0] if answer_list else ""
+        candidates = [(idx, txt) for idx, txt in facts if answer and answer in txt]
+        if not candidates:
             skipped += 1
             continue
         # pick evidence line: max question-overlap, tie -> latest index
-        gold_idx, gold_txt = max(cands, key=lambda it: (_overlap(q, it[1]), it[0]))
+        gold_idx, gold_txt = max(candidates,
+                                 key=lambda cand: (_overlap(question, cand[1]), cand[0]))
         # conflict? another fact shares the "prefix before the answer"
-        prefix = gold_txt.split(ans)[0].strip()
+        prefix = gold_txt.split(answer)[0].strip()
         same_slot = [idx for idx, txt in facts
                      if prefix and txt.strip().startswith(prefix)]
         category = "conflict" if len(same_slot) >= 2 else "stable"
         if category == "conflict":
             n_conflict += 1
         examples.append(Example(
-            id=f"{variant}-q{qi}",
+            id=f"{variant}-q{question_idx}",
             units=units,                     # shared pool (retrieve over all facts)
-            query=q,
+            query=question,
             gold_unit_ids=[f"f{gold_idx}"],
-            gold_answer=ans,
+            gold_answer=answer,
             category=category,
             meta={"same_slot": same_slot},
         ))

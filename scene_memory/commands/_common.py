@@ -28,8 +28,8 @@ def load_limited(dataset: str, limit: int | None) -> list[Example]:
     slice: it passes limit through to evaluate_e2e so triple extraction
     still sees the full corpus.
     """
-    exs = datasets.load(dataset)
-    return exs[:limit] if limit else exs
+    examples = datasets.load(dataset)
+    return examples[:limit] if limit else examples
 
 
 def dump_json(out: str | None, payload, *, leading_newline: bool = True, default=None) -> None:
@@ -43,8 +43,8 @@ def dump_json(out: str | None, payload, *, leading_newline: bool = True, default
     """
     if not out:
         return
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2, default=default)
+    with open(out, "w", encoding="utf-8") as out_file:
+        json.dump(payload, out_file, ensure_ascii=False, indent=2, default=default)
     print(f"\nwrote {out}" if leading_newline else f"wrote {out}")
 
 

@@ -18,7 +18,7 @@ SYSTEM = (
 
 
 def build_prompt(ex: Example) -> str:
-    history = "\n".join(f"[{u.session_id}] {u.text}" for u in ex.units)
+    history = "\n".join(f"[{unit.session_id}] {unit.text}" for unit in ex.units)
     return f"HISTÓRICO:\n{history}\n\nPERGUNTA: {ex.query}\nRESPOSTA:"
 
 

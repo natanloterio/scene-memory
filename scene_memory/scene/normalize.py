@@ -43,14 +43,14 @@ _SYS = (
 
 
 def _labels(resp: str, n: int) -> dict[int, str]:
-    out = {}
+    labels = {}
     for line in resp.splitlines():
-        m = re.match(r"\s*(\d+)\s*[:\-]\s*(.+)", line)
-        if m:
-            i = int(m.group(1))
-            if 0 <= i < n:
-                out[i] = re.sub(r"\s+", " ", m.group(2).strip().lower())
-    return out
+        match = re.match(r"\s*(\d+)\s*[:\-]\s*(.+)", line)
+        if match:
+            index = int(match.group(1))
+            if 0 <= index < n:
+                labels[index] = re.sub(r"\s+", " ", match.group(2).strip().lower())
+    return labels
 
 
 def canonical_labels(scene: Scene, client, cache_key: str) -> dict[str, str]:
@@ -64,12 +64,13 @@ def canonical_labels(scene: Scene, client, cache_key: str) -> dict[str, str]:
         return raw
     if hasattr(client, "num_predict"):
         client.num_predict = max(getattr(client, "num_predict", 0), 700)
-    listing = "\n".join(f"{i}: {s.relation}" for i, s in enumerate(slots))
+    listing = "\n".join(f"{index}: {slot.relation}" for index, slot in enumerate(slots))
     resp = client.complete(_SYS, f"Relations:\n{listing}\n\nCanonical names:")
-    lab = _labels(resp, len(slots))
-    out = {s.key: lab.get(i, s.relation) for i, s in enumerate(slots)}
-    cache.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    return out
+    label_by_index = _labels(resp, len(slots))
+    canonical = {slot.key: label_by_index.get(index, slot.relation)
+                 for index, slot in enumerate(slots)}
+    cache.write_text(json.dumps(canonical, ensure_ascii=False), encoding="utf-8")
+    return canonical
 
 
 def normalize_scene(scene: Scene, client, cache_key: str) -> Scene:
@@ -80,17 +81,17 @@ def normalize_scene(scene: Scene, client, cache_key: str) -> Scene:
     labels = canonical_labels(scene, client, cache_key)
     # rebuild as multi-triples keyed by (subject, canonical-name)
     unit_triples: dict[str, list[tuple[str, str, str]]] = {}
-    rep: dict[str, tuple[str, str]] = {}          # group -> representative (subj, rel)
+    representative: dict[str, tuple[str, str]] = {}   # group -> representative (subj, rel)
     for slot in scene.slots.values():
         name = labels.get(slot.key, slot.relation)
-        gkey = f"{canon.canon_subject(slot.subject)}||{name}"
-        rep.setdefault(gkey, (slot.subject, name))
-        for v in slot.values:
-            unit_triples.setdefault(v.unit.id, []).append(
-                (rep[gkey][0], rep[gkey][1], v.obj))
+        group_key = f"{canon.canon_subject(slot.subject)}||{name}"
+        representative.setdefault(group_key, (slot.subject, name))
+        for value in slot.values:
+            unit_triples.setdefault(value.unit.id, []).append(
+                (representative[group_key][0], representative[group_key][1], value.obj))
     # collect the actual MemoryUnits
     units = {}
     for slot in scene.slots.values():
-        for v in slot.values:
-            units[v.unit.id] = v.unit
+        for value in slot.values:
+            units[value.unit.id] = value.unit
     return Scene.from_multi(list(units.values()), unit_triples)

@@ -79,8 +79,8 @@ def _retrieve_scene(ret, ex: Example, k: int, extract_client, version: str,
     appends x{passes} for passes > 1), so unifying here keeps every existing
     cache hit."""
     ranked = ret.retrieve(ex.units, ex.query, k)
-    by_id = {u.id: u for u in ex.units}
-    top = [by_id[r.unit_id] for r in ranked]
+    by_id = {unit.id: unit for unit in ex.units}
+    top = [by_id[result.unit_id] for result in ranked]
     facts = extract_session_facts(top, extract_client, cache_key=ex.id,
                                   version=version, passes=passes,
                                   progress=False)
@@ -97,13 +97,13 @@ def _by_kind(rows: list[tuple], cols: dict[str, Callable]) -> dict:
     kind (rows[i][0]) the mean of every named column plus the count. Every
     original call site guarded the division with max(1, n) — preserved (the
     conv aggregator divides by n WITHOUT the guard and stays out of here)."""
-    kinds = sorted({r[0] for r in rows})
+    kinds = sorted({row[0] for row in rows})
     by_kind = {}
-    for kd in kinds:
-        sub = [r for r in rows if r[0] == kd]
+    for kind in kinds:
+        sub = [row for row in rows if row[0] == kind]
         n = len(sub)
-        entry = {name: sum(extract(r) for r in sub) / max(1, n)
+        entry = {name: sum(extract(row) for row in sub) / max(1, n)
                  for name, extract in cols.items()}
         entry["n"] = n
-        by_kind[kd] = entry
+        by_kind[kind] = entry
     return by_kind

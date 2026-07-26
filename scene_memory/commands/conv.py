@@ -27,32 +27,32 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
     from ..eval.scene_query import eval_scene_query_conv
     from ..reader.clients import make_client
 
-    exs = load_limited(args.dataset, args.limit)
+    examples = load_limited(args.dataset, args.limit)
     client = make_client(args.resolver_model)
     select_client = make_client(args.select_model) if args.select_model else None
-    print(f"scene-query-conv: dataset={args.dataset} n={len(exs)} k={args.k} "
+    print(f"scene-query-conv: dataset={args.dataset} n={len(examples)} k={args.k} "
           f"extractor={client.name} select={select_client.name if select_client else 'heuristic'}")
     print("  extracting per-session facts (cached, first run is slow)...\n")
-    scene_r, top_r = eval_scene_query_conv(exs, client, retriever_name=args.retriever,
-                                           k=args.k, version=args.version,
-                                           extract_passes=args.extract_passes,
-                                           merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
-                                           select_client=select_client,
-                                           prev_aware=args.prev_aware,
-                                           yesno=args.yesno,
-                                           strict_select=args.strict_select,
-                                           progress=not args.quiet)
+    scene_result, top_result = eval_scene_query_conv(examples, client, retriever_name=args.retriever,
+                                                     k=args.k, version=args.version,
+                                                     extract_passes=args.extract_passes,
+                                                     merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
+                                                     select_client=select_client,
+                                                     prev_aware=args.prev_aware,
+                                                     yesno=args.yesno,
+                                                     strict_select=args.strict_select,
+                                                     progress=not args.quiet)
     print()
-    for r in (top_r, scene_r):
-        c = r.by_kind.get("count", {})
-        v = r.by_kind.get("value", {})
-        print(f"  {r.method:12s} session={r.session_acc:.3f} obj={r.obj_acc:.3f} "
-              f"obj_abs={r.obj_acc_abs:.3f} "
-              f"abstain={r.abstain:.3f} | count(n={count_stats.get('n',0)}) sess={count_stats.get('session',0):.3f} "
+    for result in (top_result, scene_result):
+        count_stats = result.by_kind.get("count", {})
+        value_stats = result.by_kind.get("value", {})
+        print(f"  {result.method:12s} session={result.session_acc:.3f} obj={result.obj_acc:.3f} "
+              f"obj_abs={result.obj_acc_abs:.3f} "
+              f"abstain={result.abstain:.3f} | count(n={count_stats.get('n',0)}) sess={count_stats.get('session',0):.3f} "
               f"obj={count_stats.get('obj',0):.3f} | value(n={value_stats.get('n',0)}) sess={value_stats.get('session',0):.3f} "
               f"obj={value_stats.get('obj',0):.3f} obj_abs={value_stats.get('obj_abs',0):.3f}")
-    # printed top_r first, but the JSON records [scene_r, top_r] — frozen order
-    dump_json(args.out, [asdict(scene_r), asdict(top_r)])
+    # printed top_result first, but the JSON records [scene_result, top_result] — frozen order
+    dump_json(args.out, [asdict(scene_result), asdict(top_result)])
 
 
 def cmd_slot_read(args):
@@ -60,24 +60,24 @@ def cmd_slot_read(args):
     from ..eval.scene_query import eval_slot_reader
     from ..reader.clients import make_client
 
-    exs = load_limited(args.dataset, args.limit)
+    examples = load_limited(args.dataset, args.limit)
     extract_client = make_client(args.resolver_model)
     select_client = make_client(args.select_model)
     read_client = make_client(args.reader_model)
     bump_num_predict(read_client, SLOT_READER_MIN_PREDICT)
-    print(f"slot-read: dataset={args.dataset} n={len(exs)} k={args.k} "
+    print(f"slot-read: dataset={args.dataset} n={len(examples)} k={args.k} "
           f"extractor={extract_client.name} reader={read_client.name} "
           f"strict={not args.no_strict}\n")
-    r = eval_slot_reader(exs, extract_client, select_client, read_client,
-                         retriever_name=args.retriever, k=args.k,
-                         version=args.version, strict=not args.no_strict,
-                         progress=not args.quiet)
-    count_stats = r.by_kind.get("count", {})
-    value_stats = r.by_kind.get("value", {})
-    print(f"\n  slot-reader acc={r.acc:.3f} acc_abs={r.acc_abs:.3f} "
-          f"abstain={r.abstain:.3f} | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
-          f"value(n={value_stats.get('n',0)})={value_stats.get('acc',0):.3f} | ~{r.avg_words:.0f} palavras/slot")
-    dump_json(args.out, asdict(r))
+    result = eval_slot_reader(examples, extract_client, select_client, read_client,
+                              retriever_name=args.retriever, k=args.k,
+                              version=args.version, strict=not args.no_strict,
+                              progress=not args.quiet)
+    count_stats = result.by_kind.get("count", {})
+    value_stats = result.by_kind.get("value", {})
+    print(f"\n  slot-reader acc={result.acc:.3f} acc_abs={result.acc_abs:.3f} "
+          f"abstain={result.abstain:.3f} | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
+          f"value(n={value_stats.get('n',0)})={value_stats.get('acc',0):.3f} | ~{result.avg_words:.0f} palavras/slot")
+    dump_json(args.out, asdict(result))
 
 
 def cmd_narrow(args):
@@ -85,18 +85,18 @@ def cmd_narrow(args):
     from ..eval.scene_query import eval_scene_narrow
     from ..reader.clients import make_client
 
-    exs = load_limited(args.dataset, args.limit)
+    examples = load_limited(args.dataset, args.limit)
     extract_client = make_client(args.resolver_model)
     select_client = make_client(args.select_model)
-    print(f"narrow: dataset={args.dataset} n={len(exs)} k={args.k} "
+    print(f"narrow: dataset={args.dataset} n={len(examples)} k={args.k} "
           f"extractor={extract_client.name}\n")
-    r = eval_scene_narrow(exs, extract_client, select_client,
-                          retriever_name=args.retriever, k=args.k,
-                          version=args.version, union_top1=args.union_top1,
-                          progress=not args.quiet)
-    print(f"\n  scene-narrow recall={r.recall:.3f} (top-{args.k}={r.base_recall_k:.3f}) "
-          f"| {r.avg_sessions:.2f} sessoes/pergunta (de {args.k})")
-    dump_json(args.out, asdict(r))
+    result = eval_scene_narrow(examples, extract_client, select_client,
+                               retriever_name=args.retriever, k=args.k,
+                               version=args.version, union_top1=args.union_top1,
+                               progress=not args.quiet)
+    print(f"\n  scene-narrow recall={result.recall:.3f} (top-{args.k}={result.base_recall_k:.3f}) "
+          f"| {result.avg_sessions:.2f} sessoes/pergunta (de {args.k})")
+    dump_json(args.out, asdict(result))
 
 
 def cmd_route(args):
@@ -104,90 +104,90 @@ def cmd_route(args):
     from ..eval.scene_query import eval_routed
     from ..reader.clients import make_client
 
-    exs = load_limited(args.dataset, args.limit)
+    examples = load_limited(args.dataset, args.limit)
     extract_client = make_client(args.resolver_model)
     select_client = make_client(args.select_model)
     read_client = make_client(args.reader_model)
     bump_num_predict(read_client, READER_MIN_PREDICT)
-    print(f"route: dataset={args.dataset} n={len(exs)} k={args.k}\n")
-    r = eval_routed(exs, extract_client, select_client, read_client,
-                    retriever_name=args.retriever, k=args.k,
-                    version=args.version, progress=not args.quiet)
-    count_stats = r.by_kind.get("count", {})
-    value_stats = r.by_kind.get("value", {})
-    print(f"\n  routed-ladder acc={r.acc:.3f} | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
+    print(f"route: dataset={args.dataset} n={len(examples)} k={args.k}\n")
+    result = eval_routed(examples, extract_client, select_client, read_client,
+                         retriever_name=args.retriever, k=args.k,
+                         version=args.version, progress=not args.quiet)
+    count_stats = result.by_kind.get("count", {})
+    value_stats = result.by_kind.get("value", {})
+    print(f"\n  routed-ladder acc={result.acc:.3f} | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
           f"[estrutural] value(n={value_stats.get('n',0)})={value_stats.get('acc',0):.3f} [scene-reader]")
-    dump_json(args.out, asdict(r))
+    dump_json(args.out, asdict(result))
 
 
 def add_scene_query_conv_parser(sub) -> None:
-    qc = sub.add_parser("scene-query-conv", help="conversational scene-query (LongMemEval, reader-free)")
-    qc.add_argument("--dataset", default="lme_ku_s")
-    qc.add_argument("--retriever", default="bm25")
-    qc.add_argument("--resolver-model", default="ollama:qwen2.5-coder:14b")
-    qc.add_argument("--k", type=int, default=5)
-    qc.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"], help="extractor prompt")
-    qc.add_argument("--merge-sim", type=float, default=0.5,
+    conv_parser = sub.add_parser("scene-query-conv", help="conversational scene-query (LongMemEval, reader-free)")
+    conv_parser.add_argument("--dataset", default="lme_ku_s")
+    conv_parser.add_argument("--retriever", default="bm25")
+    conv_parser.add_argument("--resolver-model", default="ollama:qwen2.5-coder:14b")
+    conv_parser.add_argument("--k", type=int, default=5)
+    conv_parser.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"], help="extractor prompt")
+    conv_parser.add_argument("--merge-sim", type=float, default=0.5,
                     help="query-time sibling-slot merge threshold (Jaccard); <0 disables")
-    qc.add_argument("--prev-aware", action="store_true",
+    conv_parser.add_argument("--prev-aware", action="store_true",
                     help="previous-state questions get the superseded value (forgetting-aware)")
-    qc.add_argument("--yesno", action="store_true",
+    conv_parser.add_argument("--yesno", action="store_true",
                     help="EXPLORATORY: derive yes/no answers from resolved-slot polarity")
-    qc.add_argument("--strict-select", action="store_true",
+    conv_parser.add_argument("--strict-select", action="store_true",
                     help="honor the selector's -1 as abstention (no fallback)")
-    qc.add_argument("--extract-passes", type=int, default=1,
+    conv_parser.add_argument("--extract-passes", type=int, default=1,
                     help="extração em N passadas com união de triplas (anti-variância)")
-    qc.add_argument("--select-model", default=None,
+    conv_parser.add_argument("--select-model", default=None,
                     help="LLM for query->slot selection (e.g. ollama:gemma4:12b); default heuristic")
-    qc.add_argument("--limit", type=int, default=None)
-    qc.add_argument("--quiet", action="store_true")
-    qc.add_argument("--out", default=None)
-    qc.set_defaults(func=cmd_scene_query_conv)
+    conv_parser.add_argument("--limit", type=int, default=None)
+    conv_parser.add_argument("--quiet", action="store_true")
+    conv_parser.add_argument("--out", default=None)
+    conv_parser.set_defaults(func=cmd_scene_query_conv)
 
 
 def add_slot_read_parser(sub) -> None:
-    sl = sub.add_parser("slot-read", help="micro-leitor sobre o pool do slot vencedor")
-    sl.add_argument("--dataset", default="lme_ku_s")
-    sl.add_argument("--retriever", default="bm25")
-    sl.add_argument("--k", type=int, default=5)
-    sl.add_argument("--resolver-model", default="ollama:gemma4:12b")
-    sl.add_argument("--select-model", default="ollama:gemma4:12b")
-    sl.add_argument("--reader-model", default="ollama:gemma4:12b")
-    sl.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
-    sl.add_argument("--no-strict", action="store_true",
+    slot_read_parser = sub.add_parser("slot-read", help="micro-leitor sobre o pool do slot vencedor")
+    slot_read_parser.add_argument("--dataset", default="lme_ku_s")
+    slot_read_parser.add_argument("--retriever", default="bm25")
+    slot_read_parser.add_argument("--k", type=int, default=5)
+    slot_read_parser.add_argument("--resolver-model", default="ollama:gemma4:12b")
+    slot_read_parser.add_argument("--select-model", default="ollama:gemma4:12b")
+    slot_read_parser.add_argument("--reader-model", default="ollama:gemma4:12b")
+    slot_read_parser.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    slot_read_parser.add_argument("--no-strict", action="store_true",
                     help="disable calibrated abstention (fallback on -1)")
-    sl.add_argument("--limit", type=int, default=0)
-    sl.add_argument("--quiet", action="store_true")
-    sl.add_argument("--out", default="")
-    sl.set_defaults(func=cmd_slot_read)
+    slot_read_parser.add_argument("--limit", type=int, default=0)
+    slot_read_parser.add_argument("--quiet", action="store_true")
+    slot_read_parser.add_argument("--out", default="")
+    slot_read_parser.set_defaults(func=cmd_slot_read)
 
 
 def add_narrow_parser(sub) -> None:
-    nr = sub.add_parser("narrow", help="funil: sessoes-evidencia do pool do slot")
-    nr.add_argument("--dataset", default="lme_ku_s")
-    nr.add_argument("--retriever", default="bm25")
-    nr.add_argument("--k", type=int, default=5)
-    nr.add_argument("--resolver-model", default="ollama:gemma4:12b")
-    nr.add_argument("--select-model", default="ollama:gemma4:12b")
-    nr.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
-    nr.add_argument("--union-top1", action="store_true",
+    narrow_parser = sub.add_parser("narrow", help="funil: sessoes-evidencia do pool do slot")
+    narrow_parser.add_argument("--dataset", default="lme_ku_s")
+    narrow_parser.add_argument("--retriever", default="bm25")
+    narrow_parser.add_argument("--k", type=int, default=5)
+    narrow_parser.add_argument("--resolver-model", default="ollama:gemma4:12b")
+    narrow_parser.add_argument("--select-model", default="ollama:gemma4:12b")
+    narrow_parser.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    narrow_parser.add_argument("--union-top1", action="store_true",
                     help="funil hibrido: sessoes do pool + top-1 do BM25")
-    nr.add_argument("--limit", type=int, default=0)
-    nr.add_argument("--quiet", action="store_true")
-    nr.add_argument("--out", default="")
-    nr.set_defaults(func=cmd_narrow)
+    narrow_parser.add_argument("--limit", type=int, default=0)
+    narrow_parser.add_argument("--quiet", action="store_true")
+    narrow_parser.add_argument("--out", default="")
+    narrow_parser.set_defaults(func=cmd_narrow)
 
 
 def add_route_parser(sub) -> None:
-    rt = sub.add_parser("route", help="escada roteada: contagem->estrutural, resto->scene-reader")
-    rt.add_argument("--dataset", default="lme_ku_s")
-    rt.add_argument("--retriever", default="bm25")
-    rt.add_argument("--k", type=int, default=5)
-    rt.add_argument("--resolver-model", default="ollama:gemma4:12b")
-    rt.add_argument("--select-model", default="ollama:gemma4:12b")
-    rt.add_argument("--reader-model", default="ollama:gemma4:12b")
-    rt.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
-    rt.add_argument("--limit", type=int, default=0)
-    rt.add_argument("--quiet", action="store_true")
-    rt.add_argument("--out", default="")
-    rt.set_defaults(func=cmd_route)
+    route_parser = sub.add_parser("route", help="escada roteada: contagem->estrutural, resto->scene-reader")
+    route_parser.add_argument("--dataset", default="lme_ku_s")
+    route_parser.add_argument("--retriever", default="bm25")
+    route_parser.add_argument("--k", type=int, default=5)
+    route_parser.add_argument("--resolver-model", default="ollama:gemma4:12b")
+    route_parser.add_argument("--select-model", default="ollama:gemma4:12b")
+    route_parser.add_argument("--reader-model", default="ollama:gemma4:12b")
+    route_parser.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    route_parser.add_argument("--limit", type=int, default=0)
+    route_parser.add_argument("--quiet", action="store_true")
+    route_parser.add_argument("--out", default="")
+    route_parser.set_defaults(func=cmd_route)

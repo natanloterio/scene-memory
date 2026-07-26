@@ -74,39 +74,39 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
     Baseline top1 gets session_acc on the same basis (obj_acc N/A -> session).
     Segmented count vs value ("how many/much" is a count-update).
     """
-    ret = make_retriever(retriever_name)
-    srows, trows = [], []
-    for i, ex in enumerate(examples):
-        top, scene = _retrieve_scene(ret, ex, k, client, version,
+    retriever = make_retriever(retriever_name)
+    scene_rows, top1_rows = [], []
+    for index, example in enumerate(examples):
+        top, scene = _retrieve_scene(retriever, example, k, client, version,
                                      passes=extract_passes)
         if select_client is not None:                                    # LLM query->slot
-            cur = resolve_query_llm_select(scene, ex.query, select_client,
+            cur = resolve_query_llm_select(scene, example.query, select_client,
                                            merge_sim=merge_sim if merge_sim else 0.5,
                                            prev_aware=prev_aware,
                                            strict=strict_select)
         elif merge_sim is not None:
-            cur = resolve_query_merged(scene, ex.query, merge_sim=merge_sim,
+            cur = resolve_query_merged(scene, example.query, merge_sim=merge_sim,
                                        prev_aware=prev_aware)  # SlotValue|None
         else:
-            slot = resolve_query_heuristic(scene, ex.query)
+            slot = resolve_query_heuristic(scene, example.query)
             cur = slot.current if slot and slot.current else None
-        gold = ex.gold_answer or ""
+        gold = example.gold_answer or ""
         obj = cur.obj if cur else ""
         if yesno and cur is not None:
-            obj = derive_yesno(ex.query, obj) or obj
+            obj = derive_yesno(example.query, obj) or obj
         obj_hit = bool(cur) and obj_match(obj, gold)
-        srows.append(_ConvRow(
-            kind=_kind(ex.query),
+        scene_rows.append(_ConvRow(
+            kind=_kind(example.query),
             session_hit=bool(cur) and matcher(cur.unit.text, gold),
             obj_hit=obj_hit,
             abstained=cur is None,
             abstain_credit=obj_hit or (cur is None and gold_wants_abstain(gold))))
-        t1 = top[0] if top else None
-        trows.append(_ConvRow(
-            kind=_kind(ex.query),
-            session_hit=bool(t1) and matcher(t1.text, gold),
+        top1_unit = top[0] if top else None
+        top1_rows.append(_ConvRow(
+            kind=_kind(example.query),
+            session_hit=bool(top1_unit) and matcher(top1_unit.text, gold),
             obj_hit=False, abstained=False, abstain_credit=False))
         if progress:
-            _progress("scene-query-conv", i, len(examples))
+            _progress("scene-query-conv", index, len(examples))
 
-    return _agg_conv("scene-query", srows), _agg_conv("top1:bm25", trows)
+    return _agg_conv("scene-query", scene_rows), _agg_conv("top1:bm25", top1_rows)

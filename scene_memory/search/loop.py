@@ -20,13 +20,13 @@ from . import spaces
 
 def _objective_vector(examples: list[Example], cfg: dict, category: str, k: int) -> list[float]:
     """Per-example recall@k over the target category, aligned by example order."""
-    r = Candidate(**cfg)
+    retriever = Candidate(**cfg)
     vec = []
-    for ex in examples:
-        if category != "*" and ex.category != category:
+    for example in examples:
+        if category != "*" and example.category != category:
             continue
-        ranked = r.retrieve(ex.units, ex.query, k)
-        vec.append(recall_at_k([x.unit_id for x in ranked], ex.gold_unit_ids, k))
+        ranked = retriever.retrieve(example.units, example.query, k)
+        vec.append(recall_at_k([hit.unit_id for hit in ranked], example.gold_unit_ids, k))
     return vec
 
 
@@ -36,17 +36,17 @@ def _mean(xs: list[float]) -> float:
 
 def _bootstrap_diff(cand: list[float], base: list[float], b: int, seed: int, alpha: float):
     """Paired bootstrap of mean(cand - base). Returns (mean, lo, hi)."""
-    diff = [c - z for c, z in zip(cand, base)]
+    diff = [cand_score - base_score for cand_score, base_score in zip(cand, base)]
     n = len(diff)
     rng = random.Random(seed)
     means = []
     for _ in range(b):
-        s = sum(diff[rng.randrange(n)] for _ in range(n)) / n
-        means.append(s)
+        resample_mean = sum(diff[rng.randrange(n)] for _ in range(n)) / n
+        means.append(resample_mean)
     means.sort()
-    lo = means[int(alpha / 2 * b)]
-    hi = means[int((1 - alpha / 2) * b) - 1]
-    return _mean(diff), lo, hi
+    ci_lo = means[int(alpha / 2 * b)]
+    ci_hi = means[int((1 - alpha / 2) * b) - 1]
+    return _mean(diff), ci_lo, ci_hi
 
 
 @dataclass
@@ -107,20 +107,20 @@ def search(
     for cfg in configs:
         cand_vec = _objective_vector(examples, cfg, target, k)
         obj = _mean(cand_vec)
-        gd = _mean(_objective_vector(examples, cfg, guard, k)) if guard else 1.0
-        dmean, lo, hi = _bootstrap_diff(cand_vec, base_vec, bootstrap, seed, alpha)
-        regresses = gd < guard_base - 1e-9
-        wins = (lo > margin) and (not regresses)
-        t = Trial(cfg, obj, gd, dmean, lo, hi, wins)
-        trials.append(t)
+        guard_obj = _mean(_objective_vector(examples, cfg, guard, k)) if guard else 1.0
+        delta_mean, ci_lo, ci_hi = _bootstrap_diff(cand_vec, base_vec, bootstrap, seed, alpha)
+        regresses = guard_obj < guard_base - 1e-9
+        wins = (ci_lo > margin) and (not regresses)
+        trial = Trial(cfg, obj, guard_obj, delta_mean, ci_lo, ci_hi, wins)
+        trials.append(trial)
         if verbose:
             flag = "WIN " if wins else ("reg " if regresses else "    ")
-            print(f"  {flag}{cfg}  obj={obj:.3f}  Δ={dmean:+.3f} "
-                  f"[{lo:+.3f},{hi:+.3f}]  guard={gd:.3f}")
+            print(f"  {flag}{cfg}  obj={obj:.3f}  Δ={delta_mean:+.3f} "
+                  f"[{ci_lo:+.3f},{ci_hi:+.3f}]  guard={guard_obj:.3f}")
         if wins and (winner is None or obj > winner.obj):
-            winner = t
+            winner = trial
         if best_noise is None or obj > best_noise.obj:
-            best_noise = t
+            best_noise = trial
 
     return SearchResult(spaces.BASELINE, base_obj, target, guard, k, winner, best_noise, trials)
 
@@ -131,8 +131,8 @@ def _select_best(train: list[Example], configs: list[dict], target: str, guard: 
     best, best_obj = spaces.BASELINE, -1.0
     for cfg in configs:
         obj = _mean(_objective_vector(train, cfg, target, k))
-        gd = _mean(_objective_vector(train, cfg, guard, k)) if guard else 1.0
-        if gd < guard_base - 1e-9:
+        guard_obj = _mean(_objective_vector(train, cfg, guard, k)) if guard else 1.0
+        if guard_obj < guard_base - 1e-9:
             continue
         if obj > best_obj:
             best, best_obj = cfg, obj
@@ -154,53 +154,55 @@ def crossval_loo(dataset: str = "probe", space: str = "grid", target: str = "upd
     """
     examples = load(dataset)
     configs = spaces.get(space)
-    tgt_examples = [e for e in examples if e.category == target]
+    tgt_examples = [example for example in examples if example.category == target]
 
-    def cfg_key(c: dict) -> str:
-        return f"{c['lexical']},{c['w_r']},{c['w_e']}"
+    def cfg_key(cfg: dict) -> str:
+        return f"{cfg['lexical']},{cfg['w_r']},{cfg['w_e']}"
 
     # per-config recall vector over target examples + guard mean (computed once)
-    tvec: dict[str, list[float]] = {}
-    gmean: dict[str, float] = {}
-    for c in configs:
-        tvec[cfg_key(c)] = _objective_vector(examples, c, target, k)
-        gmean[cfg_key(c)] = _mean(_objective_vector(examples, c, guard, k)) if guard else 1.0
+    target_vecs: dict[str, list[float]] = {}
+    guard_means: dict[str, float] = {}
+    for cfg in configs:
+        target_vecs[cfg_key(cfg)] = _objective_vector(examples, cfg, target, k)
+        guard_means[cfg_key(cfg)] = _mean(_objective_vector(examples, cfg, guard, k)) if guard else 1.0
     base_key = cfg_key(spaces.BASELINE)
-    if base_key not in tvec:
-        tvec[base_key] = _objective_vector(examples, spaces.BASELINE, target, k)
-        gmean[base_key] = _mean(_objective_vector(examples, spaces.BASELINE, guard, k)) if guard else 1.0
-    guard_base = gmean[base_key]
-    keys = [cfg_key(c) for c in configs]
+    if base_key not in target_vecs:
+        target_vecs[base_key] = _objective_vector(examples, spaces.BASELINE, target, k)
+        guard_means[base_key] = _mean(_objective_vector(examples, spaces.BASELINE, guard, k)) if guard else 1.0
+    guard_base = guard_means[base_key]
+    keys = [cfg_key(cfg) for cfg in configs]
 
     n = len(tgt_examples)
     sel_hits, base_hits, chosen = [], [], []
-    for j in range(n):
-        # select best config on train = all target examples except j (guard held out set is full)
+    for heldout_idx in range(n):
+        # select best config on train = all target examples except the held-out
+        # one (guard held out set is full)
         best_key, best_obj = base_key, -1.0
         for key in keys:
-            if gmean[key] < guard_base - 1e-9:
+            if guard_means[key] < guard_base - 1e-9:
                 continue
-            v = tvec[key]
-            train_mean = (sum(v) - v[j]) / (n - 1) if n > 1 else v[j]
+            recall_vec = target_vecs[key]
+            train_mean = ((sum(recall_vec) - recall_vec[heldout_idx]) / (n - 1)
+                          if n > 1 else recall_vec[heldout_idx])
             if train_mean > best_obj:
                 best_key, best_obj = key, train_mean
         chosen.append(best_key)
-        sel_hits.append(tvec[best_key][j])
-        base_hits.append(tvec[base_key][j])
-    dmean, lo, hi = _bootstrap_diff(sel_hits, base_hits, bootstrap, seed, alpha)
+        sel_hits.append(target_vecs[best_key][heldout_idx])
+        base_hits.append(target_vecs[base_key][heldout_idx])
+    delta_mean, ci_lo, ci_hi = _bootstrap_diff(sel_hits, base_hits, bootstrap, seed, alpha)
     # how stable was the selection? count distinct chosen configs
     from collections import Counter
     picks = Counter(chosen)
     out = {
         "target": target, "k": k, "n_heldout": n,
         "baseline_heldout": _mean(base_hits), "selected_heldout": _mean(sel_hits),
-        "delta_mean": dmean, "ci_lo": lo, "ci_hi": hi, "clears_zero": lo > 0.0,
+        "delta_mean": delta_mean, "ci_lo": ci_lo, "ci_hi": ci_hi, "clears_zero": ci_lo > 0.0,
         "selection_stability": dict(picks),
     }
     if verbose:
         print(f"\nLEAVE-ONE-OUT (held-out {target}, n={n}):")
         print(f"  baseline held-out recall@{k} = {out['baseline_heldout']:.3f}")
         print(f"  selected held-out recall@{k} = {out['selected_heldout']:.3f}")
-        print(f"  delta {dmean:+.3f}  CI[{lo:+.3f},{hi:+.3f}]  clears 0: {out['clears_zero']}")
+        print(f"  delta {delta_mean:+.3f}  CI[{ci_lo:+.3f},{ci_hi:+.3f}]  clears 0: {out['clears_zero']}")
         print(f"  configs picked across folds: {dict(picks)}")
     return out
