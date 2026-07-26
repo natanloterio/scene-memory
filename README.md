@@ -746,8 +746,115 @@ pós-seed); (b) o 6k regenerado PERDEU o ganho que tinha (0.865→0.811 conflito
 oscilou entre caches (0.615→0.641). Toda comparação fina daqui em diante deve
 ser feita dentro do MESMO cache de extração, e idealmente com `x2`.
 
+## §3 — Avaliação HELD-OUT pré-registrada: **a tese central não passou**
+
+Protocolo congelado em `docs/prereg-heldout.md` (commit `f534352`) ANTES de
+qualquer run, com hipóteses, margens, α e o compromisso explícito de reportar
+falha com o mesmo destaque de um sucesso. Dados: as **422 perguntas não-KU**
+do LongMemEval-S (nunca inspecionadas; todo o desenvolvimento §2c-§2l usou as
+78 de knowledge-update) + MAB `sh_262k`. Bootstrap pareado 10k, CI90, Holm.
+
+**Placar: 1 de 4 hipóteses passou.**
+
+| hipótese | critério pré-registrado | resultado | veredito |
+|---|---|---|---|
+| **H1** compressão | scene-reader ≥ topk − 0.03 (limite inf. CI90) | 0.284 vs 0.308, Δ=−0.024 CI90[−0.059,+0.012] | **FALHA** |
+| **H2** escala | Δ(262k) > 0 com CI90 acima de zero **e** ≥ +0.119 | Δ=+0.064 CI90[−0.051,+0.179] | **FALHA** |
+| **H3** abstenção | > 1/3 das 24 `_abs` | 12/24 = 0.500 | **PASSA** |
+| **H4** contagem | estrutural ≥ scene-reader − 0.03 | 0.086 vs 0.231, Δ=−0.145 CI90[−0.194,−0.097] | **FALHA** |
+
+**H1 — a leitura precisa.** O ponto estimado (−0.024) está DENTRO da margem de
+−0.03; o que reprova é a largura do intervalo (−0.059). Ou seja: não medimos
+inferioridade, medimos **falta de poder** — n=422 com acurácias na casa de 0.30
+não separa 3 pontos. A previsão de poder do próprio pré-registro (~4-5 pontos
+detectáveis) era otimista. Reportar isso como "empate" seria trapaça: o critério
+que eu mesmo congelei diz FALHA.
+
+**H4 — derrota limpa, sem álibi.** Em KU o caminho estrutural VENCIA o leitor em
+contagem; no held-out perde por 14,5 pontos (0.086 vs 0.231). O `obj_match`
+exige o valor verbatim, e fora de KU os golds de contagem quase nunca são um
+número isolado. A vitória do estrutural era um artefato da categoria em que
+afinamos.
+
+**H3 — passa, com ressalva que enfraquece a interpretação.** A taxa nas `_abs`
+(0.500) supera o critério, mas a **premissa do critério quebrou**: assumimos
+taxa base de 0.026-0.128 (observada em KU) e no held-out ela é **0.314**. O
+sinal real é 0.500 vs 0.314 — discriminação modesta, não a calibração forte que
+o número absoluto sugere.
+
+### Quebra por categoria — e a previsão registrada que se confirmou
+
+| categoria | n | scene-reader | leitor cru topk | Δ | estrutural |
+|---|---|---|---|---|---|
+| single-session-user | 70 | **0.714** | 0.629 | +0.086 | 0.500 |
+| multi-session | 133 | **0.293** | 0.248 | +0.045 | 0.068 |
+| single-session-preference | 30 | **0.067** | 0.033 | +0.033 | 0.033 |
+| temporal-reasoning | 133 | **0.135** | 0.128 | +0.008 | 0.053 |
+| single-session-assistant | 56 | 0.196 | **0.625** | **−0.429** | 0.161 |
+
+O pré-registro previu por escrito: *"esperamos a cena mais forte em
+multi-session e temporal-reasoning, e mais fraca em single-session-assistant —
+o prompt de extração mira fatos do USUÁRIO por design; registrar essa fraqueza
+é parte do teste."* **A previsão se confirmou nas duas pontas.** A cena vence
+ou empata em 4 das 5 categorias; a única derrota é a categoria que a
+arquitetura, por design declarado, não indexa — e ela sozinha derruba o
+agregado.
+
+**Suplementar EXPLORATÓRIO** (previsto por escrito, mas NÃO uma hipótese
+testada — não sustenta claim forte): excluindo single-session-assistant,
+scene-reader **0.298 vs 0.260** do leitor cru, Δ=**+0.038** CI90[+0.005,+0.071]
+— passaria a não-inferioridade e ainda a superioridade. É a hipótese a
+pré-registrar no próximo ciclo, não um resultado deste.
+
+### Fronteira custo-acurácia (a métrica-resultado do pré-registro)
+
+| condição | palavras lidas/pergunta | acurácia |
+|---|---|---|
+| estrutural (zero leitor) | 0 | 0.145 |
+| **scene-reader** | **597** | **0.284** |
+| leitor cru topk | ~9.000 | 0.308 |
+| leitor cru topk_rec | ~9.000 | 0.315 |
+
+A **15× menos entrada**, o scene-reader entrega 92% da acurácia do leitor cru.
+Isso é um trade-off de custo defensável — mas é a alegação fraca, não a
+publicável, e o pré-registro proíbe promovê-la a partir de um teste reprovado.
+
+### Incidentes e honestidade de processo
+
+- **Merge no meio do run.** Um merge das branches `palheiros`/`multihop` entrou
+  entre os passos do job. O passo 1/3 (processo vivo) e o 3/3 (caminho e2e, não
+  tocado) ficaram válidos; o 2/3 (scene-read) rodou código contaminado. Foi
+  **re-executado num checkout congelado** (`1d39835`) e deu **exatamente o mesmo
+  0.284** — o número prereg está confirmado.
+- **Validação da instrumentação:** os baselines reproduziram ao terceiro decimal
+  (0.308 e 0.315, ambos OK), provando fidelidade do caminho e2e.
+- **Não-determinismo do seletor descoberto:** o conv re-executado com extração
+  cacheada e mesma seed deu obj=0.145 (run limpo: 0.137) e abstain 0.325
+  (vs 0.282). A seleção de slot via Ollama **não é reprodutível entre runs** —
+  banda de ±1 ponto, análoga à variância de re-extração do §2l. Vale para o
+  prereg o run limpo; as linhas por pergunta (H3/H4) vêm da realização 0.145 e
+  estão rotuladas assim.
+
+### O que este resultado significa
+
+A camada de cena **não** demonstrou, em dados held-out, que iguala um leitor
+crú lendo 15× mais texto. Demonstrou que (i) o custo cai 15× por ~8% de
+acurácia relativa, (ii) ela vence na maioria das categorias e perde
+catastroficamente na única que não indexa por design, e (iii) o mecanismo de
+validade temporal (`Slot.current`) segue sem erro medido (§palheiros). O
+caminho honesto adiante não é reescrever a hipótese até ela passar: é atacar
+single-session-assistant (extrair fatos do ASSISTENTE), recuperar poder
+estatístico (n maior ou acurácias maiores), e pré-registrar de novo.
+
 ## Próximos passos (da spec)
 
+- **Ciclo pós-held-out (§3):** (a) extração de fatos do ASSISTENTE — a única
+  categoria perdida, −0.429, e a que derruba o agregado; (b) poder estatístico:
+  a margem de 0.03 exige n muito maior nesta faixa de acurácia; (c)
+  pré-registrar a hipótese exploratória (cena > leitor cru fora de
+  single-session-assistant); (d) H2 correto exige benchmark de **cadeias de
+  atualização** (PI-LLM 2506.08184 / DKI 2603.12271), não palheiro — ver
+  `docs/duplo-diamante-palheiros.md`.
 - **Resíduo do §2g (decomposto, reader-free):** o maior gargalo recuperável é
   **resolução query→slot** (0.218 = 17/78: valor na cena, slot errado) — consertá-la
   leva 0.513→0.731. Depois, **extração perdida** (0.103 = 8/78: valor no texto-gold,
