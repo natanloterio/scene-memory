@@ -46,13 +46,15 @@ class Slot:
         # ties on ts (two mentions in one session): the LATER mention wins —
         # sorted() is stable, so same-ts values keep extraction order and [-1]
         # is the last thing said ("…4 films, actually 5 MCU ones" -> 5).
-        return sorted(self.values, key=lambda v: v.unit.ts)[-1] if self.values else None
+        if not self.values:
+            return None
+        return sorted(self.values, key=lambda value: value.unit.ts)[-1]
 
     @property
     def superseded(self) -> list[SlotValue]:
         """Every value except the current one — kept, not deleted (Zep-style)."""
-        cur = self.current
-        return [v for v in self.values if v is not cur]
+        current = self.current
+        return [value for value in self.values if value is not current]
 
 
 class Scene:
@@ -62,26 +64,33 @@ class Scene:
         self.slots: dict[str, Slot] = {}
         self._unit_slot: dict[str, str] = {}
 
+    def _ingest(self, key: str, subject: str, relation: str,
+                obj: str, unit: MemoryUnit) -> None:
+        """Get-or-create the slot for `key` and append the observed value.
+        Slot creation order == first-mention order (dict insertion order feeds
+        the selector menu and tie-breaks — behavior, not cosmetics)."""
+        slot = self.slots.get(key)
+        if slot is None:
+            slot = Slot(subject=subject, relation=relation, key=key)
+            self.slots[key] = slot
+        slot.values.append(SlotValue(obj=obj, unit=unit))
+
     @classmethod
     def from_triples(cls, units: list[MemoryUnit],
                      triples: dict[str, tuple[str, str, str]]) -> "Scene":
-        sc = cls()
-        for u in units:
-            t = triples.get(u.id)
-            if t:
-                s, r, o = t
-                key = canon.slot_key(s, r)
+        scene = cls()
+        for unit in units:
+            triple = triples.get(unit.id)
+            if triple:
+                subject, relation, obj = triple
+                key = canon.slot_key(subject, relation)
             else:
                 # fall back to raw text prefix if extraction missed this fact
-                key = raw_slot_of(u, triples) or u.text.lower()
-                s, r, o = "", "", ""
-            slot = sc.slots.get(key)
-            if slot is None:
-                slot = Slot(subject=s, relation=r, key=key)
-                sc.slots[key] = slot
-            slot.values.append(SlotValue(obj=o, unit=u))
-            sc._unit_slot[u.id] = key
-        return sc
+                key = raw_slot_of(unit, triples) or unit.text.lower()
+                subject, relation, obj = "", "", ""
+            scene._ingest(key, subject, relation, obj, unit)
+            scene._unit_slot[unit.id] = key
+        return scene
 
     @classmethod
     def from_multi(cls, units: list[MemoryUnit],
@@ -89,18 +98,13 @@ class Scene:
         """Build from MANY triples per unit — a conversational session asserts
         several facts, each populating its own slot. A unit can therefore appear
         in multiple slots; `_unit_slot` keeps the first (for slot_of)."""
-        sc = cls()
-        for u in units:
-            for t in unit_triples.get(u.id, []):
-                s, r, o = t
-                key = canon.slot_key(s, r)
-                slot = sc.slots.get(key)
-                if slot is None:
-                    slot = Slot(subject=s, relation=r, key=key)
-                    sc.slots[key] = slot
-                slot.values.append(SlotValue(obj=o, unit=u))
-                sc._unit_slot.setdefault(u.id, key)
-        return sc
+        scene = cls()
+        for unit in units:
+            for subject, relation, obj in unit_triples.get(unit.id, []):
+                key = canon.slot_key(subject, relation)
+                scene._ingest(key, subject, relation, obj, unit)
+                scene._unit_slot.setdefault(unit.id, key)
+        return scene
 
     def slot_of(self, unit: MemoryUnit) -> str:
         """Canonical slot key of the unit; '' if the unit was never ingested."""
@@ -108,8 +112,8 @@ class Scene:
 
     def current_units(self) -> list[MemoryUnit]:
         """Deconflicted view — one unit per slot, the newest — ordered by ts."""
-        out = [s.current.unit for s in self.slots.values() if s.current]
-        return sorted(out, key=lambda u: u.ts)
+        newest = [slot.current.unit for slot in self.slots.values() if slot.current]
+        return sorted(newest, key=lambda unit: unit.ts)
 
     def conflicts(self) -> list[Slot]:
         """Slots that were updated over time (>1 value recorded).
@@ -117,12 +121,13 @@ class Scene:
         Note: the first clause is subsumed by the second (>1 distinct objs
         implies >1 values), but this is frozen metric semantics — do not
         simplify."""
-        return [s for s in self.slots.values()
-                if len({v.obj for v in s.values if v.obj}) > 1 or len(s.values) > 1]
+        return [slot for slot in self.slots.values()
+                if len({value.obj for value in slot.values if value.obj}) > 1
+                or len(slot.values) > 1]
 
     def open_slots(self) -> list[Slot]:
         """Slots with no current value — see the module note on Stage 4."""
-        return [s for s in self.slots.values() if s.current is None]
+        return [slot for slot in self.slots.values() if slot.current is None]
 
     def stats(self) -> dict:
         """Counters for harness logging."""
