@@ -158,11 +158,19 @@ _SEL_SYS = ("You match a question to ONE fact-slot from a numbered menu. Each sl
             "asking about. Reply with ONLY that number, or -1 if none fits.")
 
 
-def select_slot_llm(scene: Scene, query: str, client) -> tuple[Slot | None, bool]:
+def select_slot_llm(scene: Scene, query: str, client,
+                    candidates: list[Slot] | None = None) -> tuple[Slot | None, bool]:
     """LLM picks a slot from the (subject | relation) menu. Returns
     (slot, explicit_none): explicit_none=True means the model ANSWERED -1
-    ("none fits") — a calibrated abstention, distinct from a parse failure."""
-    candidates = [slot for slot in scene.slots.values() if slot.current]
+    ("none fits") — a calibrated abstention, distinct from a parse failure.
+
+    candidates=None keeps the original global menu (single-hop path unchanged);
+    a restricted list (e.g. scene.by_subject[entity] during multi-hop traversal)
+    keeps the menu O(fan-out) instead of O(scene) — the only shape that scales
+    to the 262k row without truncation."""
+    if candidates is None:
+        candidates = list(scene.slots.values())
+    candidates = [slot for slot in candidates if slot.current]
     if not candidates:
         return None, False
     menu = "\n".join(f"{index}: {slot.subject} | {slot.relation}"

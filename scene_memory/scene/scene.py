@@ -63,6 +63,19 @@ class Scene:
     def __init__(self) -> None:
         self.slots: dict[str, Slot] = {}
         self._unit_slot: dict[str, str] = {}
+        self._by_subject: dict[str, list[Slot]] | None = None
+
+    @property
+    def by_subject(self) -> dict[str, list[Slot]]:
+        """Índice sujeito-canônico -> slots (lookup O(1) do hop na travessia
+        multi-hop). Construído no primeiro acesso — a cena está completa após
+        from_triples/from_multi, então não há invalidação a gerir."""
+        if self._by_subject is None:
+            index: dict[str, list[Slot]] = {}
+            for slot in self.slots.values():
+                index.setdefault(canon.canon_subject(slot.subject), []).append(slot)
+            self._by_subject = index
+        return self._by_subject
 
     def _ingest(self, key: str, subject: str, relation: str,
                 obj: str, unit: MemoryUnit) -> None:
