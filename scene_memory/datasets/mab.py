@@ -112,3 +112,52 @@ def mab_fact_sh_64k() -> list[Example]:
 @register("mab_fact_sh_262k")
 def mab_fact_sh_262k() -> list[Example]:
     return _load("sh_262k")
+
+
+# --- multi-hop (mh_*): gold de CADEIA por backward chaining sobre linhas cruas ---
+
+def _load_mh(variant: str) -> list[Example]:
+    """Como _load, mas o gold é a cadeia completa (todos os hops), derivada
+    judge-free pelos templates de mh_templates — NUNCA pelas triplas do LLM
+    (senão o diagnóstico mede o extrator com ele mesmo). Perguntas cujo gold
+    exige valor superseded (interferência de edits do gerador) são excluídas
+    por regra mecânica e CONTADAS em LAST_STATS, nunca descartadas em silêncio."""
+    from . import mh_templates as mt
+    path = _DATA / f"conflict_{variant}.json"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"{path} not found — run `python3 eval/fetch_mab.py {variant}` first")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    facts = mt.parse_context(raw["context"])
+    units = [MemoryUnit(id=f"f{f.idx}", text=f.text, session_id="mab", ts=f.idx)
+             for f in facts]
+
+    examples: list[Example] = []
+    excluded: list[int] = []
+    for question_idx, (question, answer_list) in enumerate(
+            zip(raw["questions"], raw["answers"])):
+        answer = answer_list[0] if answer_list else ""
+        chain = mt.derive_gold_chain(facts, question, answer)
+        if chain is None:
+            excluded.append(question_idx)
+            continue
+        examples.append(Example(
+            id=f"{variant}-q{question_idx}",
+            units=units,                     # pool compartilhado
+            query=question,
+            gold_unit_ids=[f"f{f.idx}" for f in chain],
+            gold_answer=answer,
+            category=f"depth{len(chain)}",
+            meta={"chain": [(f.subject, f.relation, f.obj, f.idx) for f in chain]},
+        ))
+    LAST_STATS.clear()
+    LAST_STATS.update(variant=variant, n_facts=len(facts),
+                      n_questions=len(raw["questions"]), kept=len(examples),
+                      excluded_ids=excluded,
+                      excluded_cause="gold exige valor superseded (edit-interference)")
+    return examples
+
+
+@register("mab_fact_mh_6k")
+def mab_fact_mh_6k() -> list[Example]:
+    return _load_mh("mh_6k")
