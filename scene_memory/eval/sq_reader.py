@@ -79,19 +79,21 @@ def eval_slot_reader(examples: list[Example], extract_client, select_client,
 
 def eval_scene_reader(examples: list[Example], extract_client, read_client,
                       retriever_name: str = "bm25", k: int = 5, version: str = "v2",
-                      extract_passes: int = 1,
+                      extract_passes: int = 1, gate_assistant: bool = False,
                       matcher=substring_match_relaxed, progress: bool = True) -> ReaderResult:
     """Read the COMPRESSED scene (not the raw sessions) and generate the answer.
     Judge-free (substring match), but NOT reader-free — the point is that reading
     the deconflicted scene beats reading the raw top-k at a fraction of the input."""
-    from ..scene.answer import render_scene
+    from ..scene.answer import render_scene, wants_assistant_facts
     retriever = make_retriever(retriever_name)
     rows, words = [], 0
     for index, example in enumerate(examples):
         _, scene = _retrieve_scene(retriever, example, k, extract_client, version,
                                    passes=extract_passes)
-        words += len(render_scene(scene).split())
-        ans = answer_from_scene(scene, example.query, read_client)
+        include = (not gate_assistant) or wants_assistant_facts(example.query)
+        words += len(render_scene(scene, include_assistant=include).split())
+        ans = answer_from_scene(scene, example.query, read_client,
+                                gate_assistant=gate_assistant)
         rows.append(_ReadRow(kind=_kind(example.query),
                              hit=matcher(ans, example.gold_answer or "")))
         if progress:

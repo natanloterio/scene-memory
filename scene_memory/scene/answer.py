@@ -19,6 +19,8 @@ X" question can still be answered — the forgetting-aware axis, for free.
 """
 from __future__ import annotations
 
+import re
+
 from .scene import Scene
 
 SYSTEM = (
@@ -29,19 +31,42 @@ SYSTEM = (
 )
 
 
-def render_scene(scene: Scene) -> str:
-    """The scene as compact numbered lines, every value in chronological order."""
+# v5 extracts BOTH speakers (write-side complete), but rendering assistant
+# slots into every scene tripled it (~592 -> ~1886 words) and diluted the
+# user-fact questions (KU 0.641 -> 0.590 measured). Read-side gate: assistant
+# slots render only when the question addresses the assistant ("you/your").
+_ASKS_ASSISTANT = re.compile(r"\byou\b|\byour\b|\byours\b|\bassistant\b", re.I)
+
+
+def wants_assistant_facts(query: str) -> bool:
+    return bool(_ASKS_ASSISTANT.search(query))
+
+
+def render_scene(scene: Scene, include_assistant: bool = True) -> str:
+    """The scene as compact numbered lines, every value in chronological order.
+
+    include_assistant=False drops slots whose subject is the assistant — the
+    read-side gate for user-fact questions (§3c). Default True keeps every
+    published render byte-identical for v1-v4 scenes (which have no assistant
+    slots anyway)."""
     rows = []
     for slot in scene.slots.values():
+        if not include_assistant and slot.subject == "assistant":
+            continue
         for value in slot.values:
             rows.append((value.unit.ts, f"{slot.subject} {slot.relation}: {value.obj}"))
     rows.sort(key=lambda row: row[0])
     return "\n".join(f"{index + 1}. {text}" for index, (_, text) in enumerate(rows))
 
 
-def answer_from_scene(scene: Scene, query: str, client) -> str:
-    """Generate an answer to `query` by reading the compressed scene."""
-    facts = render_scene(scene)
+def answer_from_scene(scene: Scene, query: str, client,
+                      gate_assistant: bool = False) -> str:
+    """Generate an answer to `query` by reading the compressed scene.
+
+    gate_assistant=True applies the read-side gate: assistant slots are shown
+    only when the question addresses the assistant."""
+    include = True if not gate_assistant else wants_assistant_facts(query)
+    facts = render_scene(scene, include_assistant=include)
     return client.complete(SYSTEM, f"Facts:\n{facts}\n\nQuestion: {query}\nAnswer:")
 
 

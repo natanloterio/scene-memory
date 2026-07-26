@@ -634,3 +634,21 @@ def test_v5_extracts_both_speakers():
     assert "assistant" in prompt.lower()
     assert budget > v4_budget
     assert "v5" in session_facts._GUIDED_VERSIONS
+
+
+def test_gate_assistant_filtra_por_enderecamento():
+    """Portão de leitura (§3c): slots do assistente só aparecem quando a
+    pergunta se dirige a ele; sem o portão o render é o mesmo de sempre."""
+    from scene_memory.scene.answer import render_scene, wants_assistant_facts
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+    units = [MemoryUnit(id="u1", text="", session_id="s", ts=1)]
+    facts = {"u1": [("user", "bikes owned", "four"),
+                    ("assistant", "restaurant recommended", "luigi's")]}
+    scene = Scene.from_multi(units, facts)
+    assert wants_assistant_facts("What restaurant did you recommend?")
+    assert not wants_assistant_facts("How many bikes do I own?")
+    full = render_scene(scene)
+    gated = render_scene(scene, include_assistant=False)
+    assert "luigi's" in full and "luigi's" not in gated
+    assert "bikes owned" in gated
