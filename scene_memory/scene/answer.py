@@ -63,12 +63,17 @@ SLOT_SYSTEM = (
 )
 
 
-def render_pool(pool) -> str:
-    """A merged slot pool (list[SlotValue], chronological) as numbered lines."""
-    return "\n".join(f"{i + 1}. {v.obj}" for i, v in enumerate(pool))
+def render_pool(pool, label: str = "") -> str:
+    """A merged slot pool (list[SlotValue], chronological) as numbered lines.
+    `label` is the winning slot's "subject | relation" — without it the reader
+    sees bare values ("1. three / 2. four") with no idea what fact they are
+    (measured: -4 hits vs structure on the same cache)."""
+    head = f"Fact: {label}\n" if label else ""
+    return head + "\n".join(f"{i + 1}. {v.obj}" for i, v in enumerate(pool))
 
 
-def answer_from_pool(pool, query: str, client) -> str:
-    """Generate an answer by reading ONE slot's value history."""
+def answer_from_pool(pool, query: str, client, label: str = "") -> str:
+    """Generate an answer by reading ONE slot's labeled value history."""
     return client.complete(
-        SLOT_SYSTEM, f"Fact history:\n{render_pool(pool)}\n\nQuestion: {query}\nAnswer:")
+        SLOT_SYSTEM,
+        f"Fact history:\n{render_pool(pool, label)}\n\nQuestion: {query}\nAnswer:")

@@ -268,8 +268,10 @@ def eval_slot_reader(examples: list[Example], extract_client, select_client,
             abstained, hit = True, False
         else:
             pool = merged_pool(scene, slot, merge_sim)
-            words += len(render_pool(pool).split())
-            ans = (answer_from_pool(pool, ex.query, read_client) or "").strip()
+            label = f"{slot.subject} | {slot.relation}"
+            words += len(render_pool(pool, label).split())
+            ans = (answer_from_pool(pool, ex.query, read_client,
+                                    label=label) or "").strip()
             abstained = ans.lower().startswith("unknown")
             hit = (not abstained) and matcher(ans, gold)
         rows.append((_kind(ex.query), hit, abstained,
