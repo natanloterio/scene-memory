@@ -49,6 +49,32 @@ def _query_tokens(query: str) -> set[str]:
     return {t for t in _TOK.findall(query.lower()) if t not in _QUERY_STOP}
 
 
+# recency sentinel: a slot without a current value loses any tie-break on ts
+_TS_NO_CURRENT = -1
+
+
+def _slot_match_score(slot: Slot, q: set[str], min_overlap: int) -> tuple | None:
+    """Score `slot` against the query token set, or None if it doesn't qualify.
+
+    Two gates: a NAMED (non-"user") subject must be FULLY in the query
+    (disambiguates many same-relation slots) — no overlap required; a "user"
+    slot needs a relation signal (`overlap >= min_overlap`). The score tuple
+    prefers a named-subject match, then relation overlap, then recency.
+    """
+    rel = canon.canon_relation(slot.relation)
+    overlap = len(rel & q)
+    subj_tok = _content_tokens(canon.canon_subject(slot.subject)) - {"user"}
+    named = bool(subj_tok)
+    if named:
+        if not subj_tok <= q:
+            return None
+    elif overlap < min_overlap:
+        return None
+    cur = slot.current
+    return (named, overlap, overlap / max(1, len(rel)),
+            cur.unit.ts if cur else _TS_NO_CURRENT)
+
+
 def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> Slot | None:
     """Match the query to a slot by RELATION-token overlap against the raw query.
 
@@ -65,19 +91,10 @@ def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> S
     best: Slot | None = None
     best_score: tuple | None = None
     for slot in scene.slots.values():
-        rel = canon.canon_relation(slot.relation)
-        overlap = len(rel & q)
-        subj_tok = _content_tokens(canon.canon_subject(slot.subject)) - {"user"}
-        named = bool(subj_tok)
-        if named:
-            if not subj_tok <= q:          # named subject must be FULLY in the query
-                continue                   # (disambiguates many same-relation slots)
-        else:
-            if overlap < min_overlap:      # a "user" slot needs a relation signal
-                continue
-        cur = slot.current
-        # prefer a named-subject match, then relation overlap, then recency
-        score = (named, overlap, overlap / max(1, len(rel)), cur.unit.ts if cur else -1)
+        score = _slot_match_score(slot, q, min_overlap)
+        if score is None:
+            continue
+        # strict > : ties keep the FIRST slot in scene.slots insertion order
         if best_score is None or score > best_score:
             best_score, best = score, slot
     return best

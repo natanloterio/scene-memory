@@ -1,0 +1,76 @@
+"""Classic scene-query eval (triples-based) and the retrieve-top-1 baseline.
+
+This pipeline differs from the conversational one: Scene.from_triples via
+`_scene_for` (one pool shared across questions), NOT the per-question
+retrieve -> extract -> from_multi funnel — so it deliberately does not use
+`_retrieve_scene`. Moved verbatim from scene_query.py (the public facade).
+"""
+from __future__ import annotations
+
+from ..retrieve.base import make as make_retriever
+from ..scene.query import resolve_query_heuristic, resolve_query_llm
+from ..types import Example
+from .e2e import substring_match
+from .sq_results import SQResult
+from .sq_shared import _contains, _scene_for
+
+
+def _aggregate(method: str, rows: list[tuple[str, bool, bool]]) -> SQResult:
+    cats = sorted({c for c, _, _ in rows})
+    by_cat = {}
+    for c in cats:
+        sub = [(h, a) for cc, h, a in rows if cc == c]
+        n = len(sub)
+        by_cat[c] = {
+            "acc": sum(h for h, _ in sub) / n if n else 0.0,
+            "abstain": sum(a for _, a in sub) / n if n else 0.0,
+            "n": n,
+        }
+    n = len(rows)
+    return SQResult(
+        method=method,
+        n=n,
+        overall=sum(h for _, h, _ in rows) / n if n else 0.0,
+        abstain=sum(a for _, _, a in rows) / n if n else 0.0,
+        by_category=by_cat,
+    )
+
+
+def eval_scene_query(examples: list[Example], triples: dict, client=None,
+                     matcher=substring_match, fallback_retriever: str | None = None) -> SQResult:
+    """Resolve each query to a slot and score the slot's CURRENT unit.
+
+    client=None -> heuristic query resolver (zero-LLM, isolates the index).
+    client set  -> LLM query-side extraction with heuristic fallback.
+    fallback_retriever -> on abstain, use that retriever's top-1 (the hybrid).
+    """
+    scenes: dict = {}
+    ret = make_retriever(fallback_retriever) if fallback_retriever else None
+    method = "scene+fallback" if ret else ("scene-query-llm" if client else "scene-query")
+    rows = []
+    for ex in examples:
+        scene = _scene_for(ex.units, triples, scenes)
+        slot = (resolve_query_llm(scene, ex.query, client) if client
+                else resolve_query_heuristic(scene, ex.query))
+        abstain = slot is None
+        cur = slot.current.unit if slot and slot.current else None
+        if abstain and ret is not None:
+            ranked = ret.retrieve(ex.units, ex.query, 1)
+            if ranked:
+                cur = {u.id: u for u in ex.units}[ranked[0].unit_id]
+                abstain = False           # the hybrid answered via fallback
+        rows.append((ex.category, _contains(cur, ex.gold_answer or "", matcher), abstain))
+    return _aggregate(method, rows)
+
+
+def eval_retrieve_top1(examples: list[Example], retriever_name: str = "bm25",
+                       matcher=substring_match) -> SQResult:
+    """Baseline: does the single top-1 retrieved fact contain gold? Same
+    judge-free basis as scene-query, so the two are directly comparable."""
+    ret = make_retriever(retriever_name)
+    rows = []
+    for ex in examples:
+        ranked = ret.retrieve(ex.units, ex.query, 1)
+        cur = {u.id: u for u in ex.units}[ranked[0].unit_id] if ranked else None
+        rows.append((ex.category, _contains(cur, ex.gold_answer or "", matcher), False))
+    return _aggregate(f"top1:{retriever_name}", rows)

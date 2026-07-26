@@ -5,7 +5,11 @@ from __future__ import annotations
 
 import json
 import os
+import urllib.error
 import urllib.request
+
+# generous: local models can be slow on first load
+_HTTP_TIMEOUT_S = 120
 
 
 class OllamaClient:
@@ -29,7 +33,9 @@ class OllamaClient:
         self.think = False if think is None and model.startswith("gemma") else think
         self.name = f"ollama:{model}"
 
-    def complete(self, system: str, user: str) -> str:
+    def _build_payload(self, system: str, user: str) -> dict:
+        # insertion order matters: json.dumps preserves it, keeping the request
+        # bytes identical run-to-run (seed/think/num_predict contract)
         payload = {
             "model": self.model,
             "prompt": user,
@@ -41,13 +47,25 @@ class OllamaClient:
             payload["options"]["seed"] = self.seed
         if self.think is not None:
             payload["think"] = self.think
+        return payload
+
+    def complete(self, system: str, user: str) -> str:
         req = urllib.request.Request(
             f"{self.host}/api/generate",
-            data=json.dumps(payload).encode("utf-8"),
+            data=json.dumps(self._build_payload(system, user)).encode("utf-8"),
             headers={"Content-Type": "application/json"},
         )
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return json.load(r).get("response", "").strip()
+        # OSError covers URLError, ConnectionRefusedError and socket timeouts
+        # in one place, without masking JSON/KeyError bugs as "server down"
+        try:
+            with urllib.request.urlopen(req, timeout=_HTTP_TIMEOUT_S) as r:
+                return json.load(r).get("response", "").strip()
+        except OSError as e:
+            raise RuntimeError(
+                f"Ollama request to {self.host} failed for model {self.model!r}: {e}. "
+                f"Is the daemon up? Start it with 'ollama serve' "
+                f"(and 'ollama pull {self.model}' if the model is missing)."
+            ) from e
 
 
 class OpenAIClient:
@@ -76,7 +94,7 @@ class OpenAIClient:
             headers={"Content-Type": "application/json",
                      "Authorization": f"Bearer {self.key}"},
         )
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=_HTTP_TIMEOUT_S) as r:
             d = json.load(r)
         return d["choices"][0]["message"]["content"].strip()
 

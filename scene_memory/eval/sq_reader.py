@@ -1,0 +1,82 @@
+"""Reader-based scene-query evals: micro-reader (slot pool) and scene-reader.
+
+Moved verbatim from scene_query.py (the public facade). The scene.answer /
+scene.query imports stay lazy (inside the functions), exactly as in the
+original — moving them to module top is a behavior change we don't need.
+"""
+from __future__ import annotations
+
+from ..retrieve.base import make as make_retriever
+from ..scene.answer import answer_from_scene
+from ..scene.query import resolve_query_heuristic
+from ..types import Example
+from .e2e import substring_match_relaxed
+from .sq_results import ReaderResult, SlotReaderResult
+from .sq_shared import _by_kind, _kind, _progress, _retrieve_scene, gold_wants_abstain
+
+
+def eval_slot_reader(examples: list[Example], extract_client, select_client,
+                     read_client, retriever_name: str = "bm25", k: int = 5,
+                     version: str = "v4", merge_sim: float = 0.5,
+                     strict: bool = True, matcher=substring_match_relaxed,
+                     progress: bool = True) -> SlotReaderResult:
+    """Micro-reader over the WINNING slot's merged pool (~10-50 words).
+
+    Pipeline: retrieve top-k -> cached extraction -> scene -> LLM slot select
+    (strict: an explicit -1 abstains) -> merged pool -> tiny reader GENERATES
+    the answer ("unknown" allowed). Judge-free (relaxed substring), NOT
+    reader-free — the point is the cost-accuracy spot between pure structure
+    and the 550-word scene-reader."""
+    from ..scene.answer import answer_from_pool, render_pool
+    from ..scene.query import merged_pool, select_slot_llm
+    ret = make_retriever(retriever_name)
+    rows, words = [], 0
+    for i, ex in enumerate(examples):
+        _, scene = _retrieve_scene(ret, ex, k, extract_client, version)
+        slot, explicit_none = select_slot_llm(scene, ex.query, select_client)
+        if slot is None and not (strict and explicit_none):
+            slot = resolve_query_heuristic(scene, ex.query)
+        gold = ex.gold_answer or ""
+        if slot is None:
+            abstained, hit = True, False
+        else:
+            pool = merged_pool(scene, slot, merge_sim)
+            label = f"{slot.subject} | {slot.relation}"
+            words += len(render_pool(pool, label).split())
+            ans = (answer_from_pool(pool, ex.query, read_client,
+                                    label=label) or "").strip()
+            abstained = ans.lower().startswith("unknown")
+            hit = (not abstained) and matcher(ans, gold)
+        rows.append((_kind(ex.query), hit, abstained,
+                     hit or (abstained and gold_wants_abstain(gold))))
+        if progress:
+            _progress("slot-reader", i, len(examples))
+    by_kind = _by_kind(rows, {"acc": lambda r: r[1]})
+    n = len(rows)
+    return SlotReaderResult("slot-reader", n,
+                            sum(h for _, h, _, _ in rows) / n,
+                            sum(b for _, _, _, b in rows) / n,
+                            sum(a for _, _, a, _ in rows) / n,
+                            by_kind, words / max(1, n))
+
+
+def eval_scene_reader(examples: list[Example], extract_client, read_client,
+                      retriever_name: str = "bm25", k: int = 5, version: str = "v2",
+                      matcher=substring_match_relaxed, progress: bool = True) -> ReaderResult:
+    """Read the COMPRESSED scene (not the raw sessions) and generate the answer.
+    Judge-free (substring match), but NOT reader-free — the point is that reading
+    the deconflicted scene beats reading the raw top-k at a fraction of the input."""
+    from ..scene.answer import render_scene
+    ret = make_retriever(retriever_name)
+    rows, words = [], 0
+    for i, ex in enumerate(examples):
+        _, scene = _retrieve_scene(ret, ex, k, extract_client, version)
+        words += len(render_scene(scene).split())
+        ans = answer_from_scene(scene, ex.query, read_client)
+        rows.append((_kind(ex.query), matcher(ans, ex.gold_answer or "")))
+        if progress:
+            _progress("scene-reader", i, len(examples))
+    by_kind = _by_kind(rows, {"acc": lambda r: r[1]})
+    n = len(rows)
+    return ReaderResult("scene-reader", n, sum(h for _, h in rows) / n,
+                        by_kind, words / max(1, n))

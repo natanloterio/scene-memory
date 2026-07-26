@@ -77,10 +77,17 @@ _SYS_V4 = _SYS_V2 + (
     "and re-statements. (4) The object must be the stated value itself — never "
     "'not stated', 'unknown', pronouns, or deictic phrases like 'this week'."
 )
-_PROMPTS = {"v1": (_SYS_V1, 512), "v2": (_SYS_V2, 900), "v3": (_SYS_V3, 900),
-            "v4": (_SYS_V4, 900)}
+# Token budgets: v1 answers short (salient facts only); v2-v4 extract
+# exhaustively and need the larger completion budget.
+_BUDGET_PRECISION = 512
+_BUDGET_RECALL = 900
+
+_PROMPTS = {"v1": (_SYS_V1, _BUDGET_PRECISION), "v2": (_SYS_V2, _BUDGET_RECALL),
+            "v3": (_SYS_V3, _BUDGET_RECALL), "v4": (_SYS_V4, _BUDGET_RECALL)}
 
 _MENU_CAP = 80   # bound the prompt; ~44 slots/scene in practice
+_PROGRESS_EVERY = 25             # progress-print cadence (sessions)
+_GUIDED_VERSIONS = ("v3", "v4")  # versions that carry the known-attributes menu
 
 
 def _menu_block(menu: list[tuple[str, str]]) -> str:
@@ -110,6 +117,48 @@ def _parse(resp: str) -> list[tuple[str, str, str]]:
     return out
 
 
+def _cache_path(cache_key: str, version: str, passes: int, model: str) -> Path:
+    """Frozen cache-name scheme: {key}.{version}[x{passes}].{model}.json.
+
+    Reads the module global _CACHE at call time — tests monkeypatch it."""
+    tag = f"{version}x{passes}" if passes > 1 else version
+    return _CACHE / f"{cache_key}.{tag}.{model}.json"
+
+
+def _extract_one(client, sys_prompt: str, prompt: str, passes: int,
+                 base_seed) -> list[tuple[str, str, str]]:
+    """Run the extraction pass loop for one session; union of triples with
+    exact dedup, preserving first-arrival order.
+
+    passes > 1 uses a distinct seed per pass — re-extraction variance is the
+    dominant noise source measured in Frente 1 (±3 hits), and the union lifts
+    the recall ceiling. The seed is restored whenever base_seed exists (even
+    with passes == 1 — kept for behavior parity with the original loop)."""
+    triples: list[tuple[str, str, str]] = []
+    tset: set[tuple[str, str, str]] = set()
+    for p in range(max(1, passes)):
+        if passes > 1 and base_seed is not None:
+            client.seed = base_seed + p          # distinct seed per pass
+        for t in _parse(client.complete(sys_prompt, prompt)):
+            if t not in tset:
+                tset.add(t)
+                triples.append(t)
+    if base_seed is not None:
+        client.seed = base_seed
+    return triples
+
+
+def _update_menu(menu: list[tuple[str, str]], seen: set[tuple[str, str]],
+                 triples: list[tuple[str, str, str]]) -> None:
+    """Append new (subject, relation) labels in arrival order — insertion order
+    keeps older labels at the top of the menu, which anchors reuse (§2h).
+    In-place mutation is deliberate: matches the repo's accumulate-locally idiom."""
+    for s, r, _o in triples:
+        if (s, r) not in seen:
+            seen.add((s, r))
+            menu.append((s, r))
+
+
 def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
                           version: str = "v2", passes: int = 1,
                           progress: bool = True) -> dict[str, list[tuple[str, str, str]]]:
@@ -123,8 +172,7 @@ def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
     _CACHE.mkdir(parents=True, exist_ok=True)
     sys_prompt, budget = _PROMPTS[version]
     model = getattr(client, "model", "x").replace(":", "_")
-    tag = f"{version}x{passes}" if passes > 1 else version
-    cache = _CACHE / f"{cache_key}.{tag}.{model}.json"
+    cache = _cache_path(cache_key, version, passes, model)
     if cache.exists():
         raw = json.loads(cache.read_text(encoding="utf-8"))
         return {k: [tuple(t) for t in v] for k, v in raw.items()}
@@ -134,7 +182,7 @@ def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
 
     # v3/v4 are order-dependent: chronological, so earlier labels anchor later
     # ones (updates come later in time). v1/v2 keep the given order (cache parity).
-    guided = version in ("v3", "v4")
+    guided = version in _GUIDED_VERSIONS
     ordered = sorted(units, key=lambda u: u.ts) if guided else units
     facts: dict[str, list] = {}
     menu: list[tuple[str, str]] = []
@@ -143,23 +191,9 @@ def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
     for i, u in enumerate(ordered):
         prefix = _menu_block(menu) if guided else ""
         prompt = f"{prefix}Conversation:\n{u.text}\n\nFacts:"
-        triples: list[tuple[str, str, str]] = []
-        tset: set[tuple[str, str, str]] = set()
-        for p in range(max(1, passes)):
-            if passes > 1 and base_seed is not None:
-                client.seed = base_seed + p          # distinct seed per pass
-            for t in _parse(client.complete(sys_prompt, prompt)):
-                if t not in tset:
-                    tset.add(t)
-                    triples.append(t)
-        if base_seed is not None:
-            client.seed = base_seed
-        facts[u.id] = triples
-        for s, r, _o in triples:
-            if (s, r) not in seen:
-                seen.add((s, r))
-                menu.append((s, r))
-        if progress and (i + 1) % 25 == 0:
+        facts[u.id] = _extract_one(client, sys_prompt, prompt, passes, base_seed)
+        _update_menu(menu, seen, facts[u.id])
+        if progress and (i + 1) % _PROGRESS_EVERY == 0:
             print(f"    session-facts {i+1}/{len(units)}")
     cache.write_text(json.dumps(facts, ensure_ascii=False), encoding="utf-8")
     return facts
