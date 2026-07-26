@@ -330,6 +330,30 @@ def test_v4_prompt_has_regression_rules():
         assert phrase in sys_v4, phrase
 
 
+def test_gold_abstain_detection():
+    from scene_memory.eval.scene_query import gold_wants_abstain
+    assert gold_wants_abstain("The information provided is not enough. You may ...")
+    assert gold_wants_abstain("  the information provided is not enough")
+    assert not gold_wants_abstain("in my bedroom")
+    assert not gold_wants_abstain("")
+    assert not gold_wants_abstain(None)
+
+
+def test_derive_yesno_polarity():
+    from scene_memory.eval.scene_query import derive_yesno
+    # yes/no-shaped questions derive polarity from the resolved object
+    y = derive_yesno("Did I finish reading 'The Nightingale'?", "finished it last week")
+    assert y and y.startswith("yes")
+    n = derive_yesno("Do I go to the gym more frequently than before?",
+                     "stopped going to the gym")
+    assert n and n.startswith("no")
+    # aux verb mid-question still counts ("Before I ..., do I have ...")
+    assert derive_yesno("Before I purchased the gravel bike, do I have other bikes?",
+                        "a road bike") is not None
+    # non yes/no questions pass through untouched
+    assert derive_yesno("Where do I keep my sneakers?", "in a shoe rack") is None
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):

@@ -36,6 +36,38 @@ from ..types import Example, MemoryUnit
 
 _AGG = re.compile(r"\bhow many\b|\bhow much\b|\bnumber of\b|\btotal\b", re.I)
 
+# LongMemEval abstention questions: the GOLD is "not enough information", so a
+# correct memory system must abstain — the base metric counts that abstain as a
+# miss. `obj_acc_abs` scores it as a hit, reported ALONGSIDE obj_acc (never
+# replacing it) to keep every historical number comparable.
+_ABSTAIN_GOLD = "the information provided is not enough"
+
+# yes/no question about the user ("Do I…", "Is my…"): the structure can hold
+# the premise fact but never the word "yes" — a representation ceiling.
+# A wh-word anywhere disqualifies ("Where do I keep…" is not yes/no).
+_YESNO_Q = re.compile(
+    r"\b(do|does|did|is|are|am|was|were|have|has|had)\s+(i|my|we|our)\b", re.I)
+_WH_Q = re.compile(r"\b(what|which|where|when|who|whom|whose|why|how)\b", re.I)
+
+_NEG_OBJ = re.compile(r"\b(no|not|none|never|stopped|quit|haven't|didn't|don't)\b", re.I)
+
+
+def gold_wants_abstain(gold) -> bool:
+    return str(gold or "").strip().lower().startswith(_ABSTAIN_GOLD)
+
+
+def derive_yesno(query: str, obj: str) -> str | None:
+    """EXPLORATORY (dataset-bias caveat: most yes/no golds here are 'Yes', so
+    presence->yes exploits the benchmark unless the premise check is real).
+    If the query is yes/no-shaped and a slot resolved, derive the polarity from
+    the resolved object: negated object -> 'no', else 'yes'. Returns the
+    derived answer (with the evidence kept for matching) or None if the query
+    is not yes/no-shaped."""
+    if _WH_Q.search(query) or not _YESNO_Q.search(query):
+        return None
+    polarity = "no" if _NEG_OBJ.search(obj or "") else "yes"
+    return f"{polarity} ({obj})"
+
 
 def _kind(query: str) -> str:
     return "count" if _AGG.search(query) else "value"
@@ -115,6 +147,8 @@ class ConvResult:
     n: int
     session_acc: float      # returned session contains gold
     obj_acc: float          # extracted current OBJECT matches gold (stricter)
+    obj_acc_abs: float      # obj_acc, but a correct abstain (gold says "not
+                            # enough info") counts as a hit — side column
     abstain: float
     by_kind: dict           # "count"/"value" -> {"session":.., "obj":.., "abstain":.., "n":..}
 
@@ -123,6 +157,7 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
                           k: int = 5, matcher=substring_match_relaxed,
                           version: str = "v2", merge_sim: float | None = 0.5,
                           select_client=None, prev_aware: bool = False,
+                          yesno: bool = False,
                           progress: bool = True) -> tuple[ConvResult, ConvResult]:
     """Conversational scene-query (reader-free) vs retrieve-top-1, head to head.
 
@@ -155,12 +190,18 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
             slot = resolve_query_heuristic(scene, ex.query)
             cur = slot.current if slot and slot.current else None
         gold = ex.gold_answer or ""
+        obj = cur.obj if cur else ""
+        if yesno and cur is not None:
+            obj = derive_yesno(ex.query, obj) or obj
+        obj_hit = bool(cur) and obj_match(obj, gold)
         srows.append((_kind(ex.query),
                       bool(cur) and matcher(cur.unit.text, gold),
-                      bool(cur) and obj_match(cur.obj, gold),
-                      cur is None))
+                      obj_hit,
+                      cur is None,
+                      obj_hit or (cur is None and gold_wants_abstain(gold))))
         t1 = top[0] if top else None
-        trows.append((_kind(ex.query), bool(t1) and matcher(t1.text, gold), False, False))
+        trows.append((_kind(ex.query), bool(t1) and matcher(t1.text, gold),
+                      False, False, False))
         if progress and (i + 1) % 10 == 0:
             print(f"    scene-query-conv {i+1}/{len(examples)}")
 
@@ -168,16 +209,18 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
         kinds = sorted({k for k, *_ in rows})
         by_kind = {}
         for kd in kinds:
-            sub = [(s, o, a) for k, s, o, a in rows if k == kd]
+            sub = [r[1:] for r in rows if r[0] == kd]
             n = len(sub)
-            by_kind[kd] = {"session": sum(s for s, _, _ in sub) / n,
-                           "obj": sum(o for _, o, _ in sub) / n,
-                           "abstain": sum(a for _, _, a in sub) / n, "n": n}
+            by_kind[kd] = {"session": sum(s for s, *_ in sub) / n,
+                           "obj": sum(o for _, o, *_ in sub) / n,
+                           "abstain": sum(a for _, _, a, _ in sub) / n,
+                           "obj_abs": sum(b for *_, b in sub) / n, "n": n}
         n = len(rows)
         return ConvResult(method, n,
-                          sum(s for _, s, _, _ in rows) / n,
-                          sum(o for _, _, o, _ in rows) / n,
-                          sum(a for _, _, _, a in rows) / n, by_kind)
+                          sum(s for _, s, _, _, _ in rows) / n,
+                          sum(o for _, _, o, _, _ in rows) / n,
+                          sum(b for _, _, _, _, b in rows) / n,
+                          sum(a for _, _, _, a, _ in rows) / n, by_kind)
 
     return agg("scene-query", srows), agg("top1:bm25", trows)
 

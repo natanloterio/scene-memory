@@ -187,15 +187,17 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
                                            merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
                                            select_client=select_client,
                                            prev_aware=args.prev_aware,
+                                           yesno=args.yesno,
                                            progress=not args.quiet)
     print()
     for r in (top_r, scene_r):
         c = r.by_kind.get("count", {})
         v = r.by_kind.get("value", {})
         print(f"  {r.method:12s} session={r.session_acc:.3f} obj={r.obj_acc:.3f} "
+              f"obj_abs={r.obj_acc_abs:.3f} "
               f"abstain={r.abstain:.3f} | count(n={c.get('n',0)}) sess={c.get('session',0):.3f} "
               f"obj={c.get('obj',0):.3f} | value(n={v.get('n',0)}) sess={v.get('session',0):.3f} "
-              f"obj={v.get('obj',0):.3f}")
+              f"obj={v.get('obj',0):.3f} obj_abs={v.get('obj_abs',0):.3f}")
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump([asdict(scene_r), asdict(top_r)], f, ensure_ascii=False, indent=2)
@@ -292,6 +294,8 @@ def main() -> None:
                     help="query-time sibling-slot merge threshold (Jaccard); <0 disables")
     qc.add_argument("--prev-aware", action="store_true",
                     help="previous-state questions get the superseded value (forgetting-aware)")
+    qc.add_argument("--yesno", action="store_true",
+                    help="EXPLORATORY: derive yes/no answers from resolved-slot polarity")
     qc.add_argument("--select-model", default=None,
                     help="LLM for query->slot selection (e.g. ollama:gemma4:12b); default heuristic")
     qc.add_argument("--limit", type=int, default=None)
