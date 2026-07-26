@@ -117,3 +117,17 @@ válidos como engenharia guiada por mecanismo, não como claim confirmatório.
 Próximos passos: (a) revalidar no LME dev (78 KU) com o pipeline conversacional;
 (b) claim forte só em novo ciclo pré-registrado (idealmente com o benchmark de
 cadeias de atualização crescentes, S5).
+
+### Nota S5 (pesquisa complementar sobre benchmarks de cadeias de versão)
+
+- **PI-LLM (arXiv 2506.08184)** é o instrumento mais próximo do H2 correto:
+  acurácia em função de ATUALIZAÇÕES POR FATO (2→400 versões, sonda "valor
+  atual", dials de distratores rastreados/não-rastreados; ablação de ordem
+  sequencial vs embaralhada). **DKI (arXiv 2603.12271)** é o único outro com
+  essa curva. Ambos medem decaimento rumo a zero no valor atual com intrusão
+  dos sobrescritos — exatamente o regime onde a cena deveria brilhar.
+- Realismo (HoH, Tabela 11): 95,6% das mudanças reais de fatos da Wikipedia em
+  5 meses são UMA única atualização — cadeias longas são regime de estresse,
+  não caso típico; enquadrar o claim como robustez a interferência.
+- RULER e afins estão saturados e o "multi-value NIAH" não mede rastreamento
+  de versão (SYNC, EMNLP 2025) — não usar como contraponto.
