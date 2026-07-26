@@ -687,6 +687,29 @@ O v3 fica como opção (cena 35% menor com teto igual/maior pode pagar no
 scene-reader, que lê a cena inteira — não medido), e qualquer avanço real aqui
 precisa de mais dados, não de mais engenharia no resolvedor.
 
+### 2k. Subconjunto de valor (worktree) — sim/não derivado paga; abstenção é inerte
+
+Ataques ao pior segmento (`value` obj=0.400–0.475), medidos com v4+prev-aware:
+
+| condição (reader-free) | obj_acc geral | value (n=40) |
+|---|---|---|
+| v4 + prev-aware | 0.577 (= leitor) | 0.475 |
+| **+ derivação sim/não (`--yesno`)** | **0.641** | **0.600** |
+
+- **`--yesno`** (EXPLORATÓRIO): pergunta sim/não-shaped + slot resolvido →
+  deriva polaridade do objeto (negação → "no", senão "yes"). +5 acertos — os 5
+  sim/não do conjunto. **Ressalva grave:** 4/5 golds são "Yes"; presença→yes
+  explora o viés do benchmark. Só vale como mecanismo se validar em conjunto
+  com "No" reais.
+- **`obj_acc_abs`** (abstenção-correta quando o gold é "not enough info"):
+  **inerte** — o pipeline com seletor gemma + fallback merged tem abstain=0.000,
+  então nunca abstém nos 3 casos em que abster é o certo. Capturá-los exigiria
+  abstenção calibrada (ex.: aceitar o -1 do seletor sem fallback) — trade-off
+  novo, não medido.
+- 0.641 passa o leitor (0.577) e o scene-reader (0.615) — mas v4, prev-aware E
+  yesno foram todos derivados de falhas nomeadas destas MESMAS 78: número de
+  hipótese até validar em perguntas nunca inspecionadas.
+
 ## Próximos passos (da spec)
 
 - **Resíduo do §2g (decomposto, reader-free):** o maior gargalo recuperável é
