@@ -58,7 +58,7 @@ python3 eval/mab_bootstrap.py sh_6k sh_32k sh_64k sh_262k
   inferior do CI90 de (scene-reader − topk) > −0.03.
 - **H2 — escala:** no MAB, Δconflito(scene−top1) no sh_262k > 0 com CI90 acima
   de zero, e Δ(262k) ≥ Δ(64k) observado (+0.119).
-- **H3 — abstenção calibrada:** nas 30 `_abs`, o strict-select abstém
+- **H3 — abstenção calibrada:** nas `_abs` do held-out, o strict-select abstém
   corretamente em > 1/3 (base de abstenção geral observada em KU: 0.026–0.128;
   >1/3 indica calibração real, não taxa de base).
 - **H4 — contagem:** no subconjunto "count" das 422, estrutural ≥ scene-reader
@@ -92,3 +92,7 @@ Replay estático ≠ agente interativo (escrita incremental, latência, memória
 crescendo por meses). Generalização além de dois benchmarks ingleses
 conversacionais também não. Essas fronteiras ficam explícitas em qualquer
 relato do resultado.
+
+**Emenda 2026-07-26 (antes de qualquer run):** o loader revelou que das 30
+`_abs` do dataset, 24 estão no held-out (6 pertencem ao conjunto KU já usado
+no desenvolvimento). H3 aplica-se às 24 held-out; nenhuma outra mudança.
