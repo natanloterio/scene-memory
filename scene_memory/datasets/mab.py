@@ -107,3 +107,8 @@ def mab_fact_sh_32k() -> list[Example]:
 @register("mab_fact_sh_64k")
 def mab_fact_sh_64k() -> list[Example]:
     return _load("sh_64k")
+
+
+@register("mab_fact_sh_262k")
+def mab_fact_sh_262k() -> list[Example]:
+    return _load("sh_262k")

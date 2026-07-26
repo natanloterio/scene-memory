@@ -79,6 +79,7 @@ def eval_slot_reader(examples: list[Example], extract_client, select_client,
 
 def eval_scene_reader(examples: list[Example], extract_client, read_client,
                       retriever_name: str = "bm25", k: int = 5, version: str = "v2",
+                      extract_passes: int = 1,
                       matcher=substring_match_relaxed, progress: bool = True) -> ReaderResult:
     """Read the COMPRESSED scene (not the raw sessions) and generate the answer.
     Judge-free (substring match), but NOT reader-free — the point is that reading
@@ -87,7 +88,8 @@ def eval_scene_reader(examples: list[Example], extract_client, read_client,
     retriever = make_retriever(retriever_name)
     rows, words = [], 0
     for index, example in enumerate(examples):
-        _, scene = _retrieve_scene(retriever, example, k, extract_client, version)
+        _, scene = _retrieve_scene(retriever, example, k, extract_client, version,
+                                   passes=extract_passes)
         words += len(render_scene(scene).split())
         ans = answer_from_scene(scene, example.query, read_client)
         rows.append(_ReadRow(kind=_kind(example.query),

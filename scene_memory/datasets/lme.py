@@ -52,7 +52,7 @@ def _load(only_ku: bool, split: str = "oracle") -> list[Example]:
             query=item["question"],
             gold_unit_ids=gold or [units[-1].id],
             gold_answer=item["answer"],
-            category="knowledge-update" if is_ku else "other",
+            category=question_type or "other",
         ))
     return examples
 
@@ -68,3 +68,12 @@ def lme_ku_s() -> list[Example]:
     """LongMemEval-S: full haystack (~30-50 sessions), evidence buried among
     distractors — the drowning regime on real non-templated data."""
     return _load(only_ku=True, split="s")
+
+
+@register("lme_heldout_s")
+def lme_heldout_s() -> list[Example]:
+    """Pre-registered HELD-OUT set (docs/prereg-heldout.md): the 422 non-KU
+    questions of LongMemEval-S, never inspected during development. Categories
+    ride in example.category; abstention questions end in `_abs`."""
+    return [example for example in _load(only_ku=False, split="s")
+            if example.category != "knowledge-update"]

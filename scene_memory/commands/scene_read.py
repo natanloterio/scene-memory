@@ -25,7 +25,9 @@ def cmd_scene_read(args: argparse.Namespace) -> None:
     print(f"scene-read: dataset={args.dataset} n={len(examples)} k={args.k} "
           f"extractor={extract_client.name} reader={read_client.name}\n")
     result = eval_scene_reader(examples, extract_client, read_client, retriever_name=args.retriever,
-                               k=args.k, version=args.version, progress=not args.quiet)
+                               k=args.k, version=args.version,
+                               extract_passes=args.extract_passes,
+                               progress=not args.quiet)
     count_stats = result.by_kind.get("count", {})
     value_stats = result.by_kind.get("value", {})
     print(f"\n  scene-reader acc={result.acc:.3f}  | count(n={count_stats.get('n',0)})={count_stats.get('acc',0):.3f} "
@@ -41,6 +43,8 @@ def add_scene_read_parser(sub) -> None:
     scene_read_parser.add_argument("--reader-model", default="ollama:gemma4:12b", help="scene-reader model")
     scene_read_parser.add_argument("--k", type=int, default=5)
     scene_read_parser.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"])
+    scene_read_parser.add_argument("--extract-passes", type=int, default=1,
+                                   help="extração em N passadas com união de triplas")
     scene_read_parser.add_argument("--limit", type=int, default=None)
     scene_read_parser.add_argument("--quiet", action="store_true")
     scene_read_parser.add_argument("--out", default=None)
