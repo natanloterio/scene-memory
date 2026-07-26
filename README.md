@@ -965,6 +965,39 @@ adiciona distração (+195 palavras) a um leitor que já resolvia. A flag fica
 (default off, render byte-idêntico sem ela); a alavanca de leitura barata está
 descartada — sobra a (2), extração de fatos do assistente, que é write-side.
 
+**Alavanca (2) TESTADA E APROVADA** (branch `assistant-facts`) — em três
+iterações que valem registrar, porque cada falha nomeou o mecanismo seguinte:
+
+| config | alvo ss-assistant (56) | dev KU (78) |
+|---|---|---|
+| v4 (baseline) | 0.196 | 0.641 |
+| v5 prompt único (dois falantes) | 0.500 | 0.590 ✗ |
+| v5 + portão de leitura | 0.482 | 0.564 ✗ |
+| **v4 + a1 composto, gated** | **0.518** | **0.641 por construção** ✓ |
+
+1. **v5 prompt único**: +0.304 no alvo, mas regrediu o KU — e o portão de
+   leitura provou que a regressão era WRITE-side: a cena KU gated tem 441
+   palavras vs 592 do v4 — pedir dois falantes fez o extrator perder ~25% dos
+   fatos do USUÁRIO. Diluição era só metade do diagnóstico.
+2. **Correção arquitetural: um extrator por falante, composição na leitura.**
+   Fatos do usuário ficam no cache v4 intacto; o extrator `a1` (só assistente)
+   é buscado apenas quando a pergunta se dirige a ele (`you/your/assistant`).
+   O portão é cirúrgico nos dados: ativa em 53/56 do alvo, 15/30 de
+   preference, e 0/336 das demais — regressão zero por construção.
+3. **Agregado exploratório das 422** (composição: 68 perguntas re-medidas +
+   354 cenas byte-idênticas ao run anterior):
+
+| | scene-reader | topk cru | Δ | CI90 |
+|---|---|---|---|---|
+| antes (v4) | 0.284 | 0.308 | −0.024 | [−0.059, +0.012] |
+| **com a alavanca** | **0.329** | 0.308 | **+0.021** | **[−0.014, +0.057]** |
+
+O sinal de H1 VIROU: a cena agora vence ou empata o leitor cru em TODAS as
+categorias exceto ss-assistant (0.518 vs 0.625 — gap fechado de −0.429 para
+−0.107). A não-inferioridade passaria; superioridade ainda não (limite
+inferior −0.014). Números exploratórios — o held-out está gasto; é ESTA
+configuração (v4+a1 gated) que o próximo pré-registro deve testar.
+
 ## Próximos passos (da spec)
 
 - **Ciclo pós-held-out (§3):** (a) extração de fatos do ASSISTENTE — a única
