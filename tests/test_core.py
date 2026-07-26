@@ -452,6 +452,123 @@ def test_scene_narrow_returns_evidence_sessions():
     assert r.base_recall_k == 1.0
 
 
+def test_multipass_extraction_unions_triples():
+    # passes=2: distinct seeds per pass, union of triples, separate cache tag
+    import tempfile
+
+    from scene_memory.scene import session_facts as sf
+    from scene_memory.types import MemoryUnit
+
+    class SeededFake:
+        model = "fake"
+        seed = 42
+
+        def complete(self, system, user):
+            if self.seed == 42:
+                return '{"s":"user","r":"bikes owned","o":"four"}'
+            return ('{"s":"user","r":"bikes owned","o":"four"}\n'
+                    '{"s":"user","r":"cat name","o":"luna"}')
+
+    units = [MemoryUnit(id="a", text="chat", ts=1)]
+    old_cache = sf._CACHE
+    sf._CACHE = Path(tempfile.mkdtemp())
+    try:
+        fake = SeededFake()
+        facts = sf.extract_session_facts(units, fake, cache_key="t_mp",
+                                         version="v4", passes=2, progress=False)
+        assert (sf._CACHE / "t_mp.v4x2.fake.json").exists()
+    finally:
+        sf._CACHE = old_cache
+    assert facts["a"] == [("user", "bikes owned", "four"),
+                          ("user", "cat name", "luna")]   # union, deduped
+    assert fake.seed == 42                                # seed restored
+
+
+def test_narrow_union_top1_adds_missing_session():
+    from scene_memory.eval.scene_query import eval_scene_narrow
+    from scene_memory.types import Example, MemoryUnit
+
+    # gold lives ONLY in s0 (the BM25 top-1); the pool only covers s1
+    units = [
+        MemoryUnit(id="s0", text="korean restaurants: I loved the fourth one downtown", ts=5),
+        MemoryUnit(id="s1", text="I've tried three korean restaurants", ts=10),
+    ]
+    ex = Example(id="x2", query="korean restaurants fourth downtown",
+                 units=units, gold_unit_ids=["s0"], gold_answer="fourth",
+                 category="ku")
+
+    class FakeExtract:
+        model = "fake"
+
+        def complete(self, system, user):
+            if "three korean" in user:
+                return '{"s":"user","r":"korean restaurants tried","o":"three"}'
+            return ""
+
+    class SelectFirst:
+        def complete(self, system, user):
+            return "0"
+
+    import tempfile
+
+    from scene_memory.scene import session_facts as sf
+    old_cache = sf._CACHE
+    sf._CACHE = Path(tempfile.mkdtemp())
+    try:
+        plain = eval_scene_narrow([ex], FakeExtract(), SelectFirst(), k=2,
+                                  version="v2", progress=False)
+        hybrid = eval_scene_narrow([ex], FakeExtract(), SelectFirst(), k=2,
+                                   version="v2", union_top1=True, progress=False)
+    finally:
+        sf._CACHE = old_cache
+    assert plain.recall == 0.0                 # pool session lacks the gold
+    assert hybrid.recall == 1.0                # top-1 guard recovers it
+    assert hybrid.avg_sessions == 2.0
+
+
+def test_routed_ladder_routes_by_kind():
+    from scene_memory.eval.scene_query import eval_routed
+    from scene_memory.types import Example, MemoryUnit
+
+    units = [MemoryUnit(id="s0", text="I've tried four korean restaurants "
+                                      "and my sauce is Kansas City", ts=5)]
+    ex_count = Example(id="c1", query="How many korean restaurants have I tried?",
+                       units=units, gold_unit_ids=["s0"], gold_answer="four",
+                       category="ku")
+    ex_value = Example(id="v1", query="Which sauce am I obsessed with?",
+                       units=units, gold_unit_ids=["s0"],
+                       gold_answer="Kansas City", category="ku")
+
+    class FakeExtract:
+        model = "fake"
+
+        def complete(self, system, user):
+            return ('{"s":"user","r":"korean restaurants tried","o":"four"}\n'
+                    '{"s":"user","r":"favorite sauce","o":"kansas city"}')
+
+    class SelectZero:
+        def complete(self, system, user):
+            return "0"
+
+    class FakeReader:
+        def complete(self, system, user):
+            assert "Facts:" in user            # scene-reader path, whole scene
+            return "Kansas City"
+
+    import tempfile
+
+    from scene_memory.scene import session_facts as sf
+    old_cache = sf._CACHE
+    sf._CACHE = Path(tempfile.mkdtemp())
+    try:
+        r = eval_routed([ex_count, ex_value], FakeExtract(), SelectZero(),
+                        FakeReader(), k=1, version="v2", progress=False)
+    finally:
+        sf._CACHE = old_cache
+    assert r.acc == 1.0
+    assert r.by_kind["count"]["n"] == 1 and r.by_kind["value"]["n"] == 1
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):

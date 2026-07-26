@@ -111,14 +111,20 @@ def _parse(resp: str) -> list[tuple[str, str, str]]:
 
 
 def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
-                          version: str = "v2",
+                          version: str = "v2", passes: int = 1,
                           progress: bool = True) -> dict[str, list[tuple[str, str, str]]]:
     """unit.id -> list of (subject, relation, object). Cached per (cache_key,
-    version, model). version 'v2' is recall-leaning (default)."""
+    version, passes, model). version 'v2' is recall-leaning (default).
+
+    passes > 1: extract each session N times (distinct seeds) and take the
+    UNION of triples (exact dedup). Attacks the dominant noise source measured
+    in Frente 1 — re-extraction variance (±3 hits) — and lifts the recall
+    ceiling; costs N× extraction, paid once (cached)."""
     _CACHE.mkdir(parents=True, exist_ok=True)
     sys_prompt, budget = _PROMPTS[version]
     model = getattr(client, "model", "x").replace(":", "_")
-    cache = _CACHE / f"{cache_key}.{version}.{model}.json"
+    tag = f"{version}x{passes}" if passes > 1 else version
+    cache = _CACHE / f"{cache_key}.{tag}.{model}.json"
     if cache.exists():
         raw = json.loads(cache.read_text(encoding="utf-8"))
         return {k: [tuple(t) for t in v] for k, v in raw.items()}
@@ -133,11 +139,23 @@ def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
     facts: dict[str, list] = {}
     menu: list[tuple[str, str]] = []
     seen: set[tuple[str, str]] = set()
+    base_seed = getattr(client, "seed", None)
     for i, u in enumerate(ordered):
         prefix = _menu_block(menu) if guided else ""
-        resp = client.complete(sys_prompt, f"{prefix}Conversation:\n{u.text}\n\nFacts:")
-        facts[u.id] = _parse(resp)
-        for s, r, _o in facts[u.id]:
+        prompt = f"{prefix}Conversation:\n{u.text}\n\nFacts:"
+        triples: list[tuple[str, str, str]] = []
+        tset: set[tuple[str, str, str]] = set()
+        for p in range(max(1, passes)):
+            if passes > 1 and base_seed is not None:
+                client.seed = base_seed + p          # distinct seed per pass
+            for t in _parse(client.complete(sys_prompt, prompt)):
+                if t not in tset:
+                    tset.add(t)
+                    triples.append(t)
+        if base_seed is not None:
+            client.seed = base_seed
+        facts[u.id] = triples
+        for s, r, _o in triples:
             if (s, r) not in seen:
                 seen.add((s, r))
                 menu.append((s, r))

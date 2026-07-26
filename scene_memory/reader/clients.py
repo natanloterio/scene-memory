@@ -12,11 +12,17 @@ class OllamaClient:
     name = "ollama"
 
     def __init__(self, model: str = "qwen2.5:0.5b", host: str = "http://localhost:11434",
-                 num_predict: int = 32, temperature: float = 0.0, think: bool | None = None):
+                 num_predict: int = 32, temperature: float = 0.0, think: bool | None = None,
+                 seed: int | None = 42):
         self.model = model
         self.host = host
         self.num_predict = num_predict
         self.temperature = temperature
+        # fixed seed: re-extraction moved obj_acc by ±3 hits (0.577->0.538)
+        # with identical code — pin sampling so runs are comparable. None
+        # restores Ollama's default (0 = random). Not a full determinism
+        # guarantee (GPU numerics/batching still vary) — measured, not assumed.
+        self.seed = seed
         # reasoning models (gemma4, gpt-oss) spend num_predict "thinking" and
         # return an EMPTY response unless thinking is disabled. Default off for
         # gemma; None leaves the field unset (non-thinking models ignore it).
@@ -31,6 +37,8 @@ class OllamaClient:
             "stream": False,
             "options": {"num_predict": self.num_predict, "temperature": self.temperature},
         }
+        if self.seed is not None:
+            payload["options"]["seed"] = self.seed
         if self.think is not None:
             payload["think"] = self.think
         req = urllib.request.Request(

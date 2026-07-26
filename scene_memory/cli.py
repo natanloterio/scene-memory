@@ -184,6 +184,7 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
     print("  extracting per-session facts (cached, first run is slow)...\n")
     scene_r, top_r = eval_scene_query_conv(exs, client, retriever_name=args.retriever,
                                            k=args.k, version=args.version,
+                                           extract_passes=args.extract_passes,
                                            merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
                                            select_client=select_client,
                                            prev_aware=args.prev_aware,
@@ -285,9 +286,39 @@ def cmd_narrow(args):
           f"extractor={extract_client.name}\n")
     r = eval_scene_narrow(exs, extract_client, select_client,
                           retriever_name=args.retriever, k=args.k,
-                          version=args.version, progress=not args.quiet)
+                          version=args.version, union_top1=args.union_top1,
+                          progress=not args.quiet)
     print(f"\n  scene-narrow recall={r.recall:.3f} (top-{args.k}={r.base_recall_k:.3f}) "
           f"| {r.avg_sessions:.2f} sessoes/pergunta (de {args.k})")
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump(asdict(r), f, ensure_ascii=False, indent=2)
+        print(f"\nwrote {args.out}")
+
+
+
+
+def cmd_route(args):
+    """Escada roteada por tipo de pergunta (contagem->estrutural, resto->scene-reader)."""
+    from dataclasses import asdict
+
+    from .eval.scene_query import eval_routed
+    from .reader.clients import make_client
+
+    exs = datasets.load(args.dataset)
+    if args.limit:
+        exs = exs[:args.limit]
+    extract_client = make_client(args.resolver_model)
+    select_client = make_client(args.select_model)
+    read_client = make_client(args.reader_model)
+    read_client.num_predict = max(getattr(read_client, "num_predict", 0), 64)
+    print(f"route: dataset={args.dataset} n={len(exs)} k={args.k}\n")
+    r = eval_routed(exs, extract_client, select_client, read_client,
+                    retriever_name=args.retriever, k=args.k,
+                    version=args.version, progress=not args.quiet)
+    c, v = r.by_kind.get("count", {}), r.by_kind.get("value", {})
+    print(f"\n  routed-ladder acc={r.acc:.3f} | count(n={c.get('n',0)})={c.get('acc',0):.3f} "
+          f"[estrutural] value(n={v.get('n',0)})={v.get('acc',0):.3f} [scene-reader]")
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(asdict(r), f, ensure_ascii=False, indent=2)
@@ -357,6 +388,8 @@ def main() -> None:
                     help="EXPLORATORY: derive yes/no answers from resolved-slot polarity")
     qc.add_argument("--strict-select", action="store_true",
                     help="honor the selector's -1 as abstention (no fallback)")
+    qc.add_argument("--extract-passes", type=int, default=1,
+                    help="extração em N passadas com união de triplas (anti-variância)")
     qc.add_argument("--select-model", default=None,
                     help="LLM for query->slot selection (e.g. ollama:gemma4:12b); default heuristic")
     qc.add_argument("--limit", type=int, default=None)
@@ -394,10 +427,25 @@ def main() -> None:
     nr.add_argument("--resolver-model", default="ollama:gemma4:12b")
     nr.add_argument("--select-model", default="ollama:gemma4:12b")
     nr.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    nr.add_argument("--union-top1", action="store_true",
+                    help="funil hibrido: sessoes do pool + top-1 do BM25")
     nr.add_argument("--limit", type=int, default=0)
     nr.add_argument("--quiet", action="store_true")
     nr.add_argument("--out", default="")
     nr.set_defaults(func=cmd_narrow)
+
+    rt = sub.add_parser("route", help="escada roteada: contagem->estrutural, resto->scene-reader")
+    rt.add_argument("--dataset", default="lme_ku_s")
+    rt.add_argument("--retriever", default="bm25")
+    rt.add_argument("--k", type=int, default=5)
+    rt.add_argument("--resolver-model", default="ollama:gemma4:12b")
+    rt.add_argument("--select-model", default="ollama:gemma4:12b")
+    rt.add_argument("--reader-model", default="ollama:gemma4:12b")
+    rt.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    rt.add_argument("--limit", type=int, default=0)
+    rt.add_argument("--quiet", action="store_true")
+    rt.add_argument("--out", default="")
+    rt.set_defaults(func=cmd_route)
     sr.add_argument("--limit", type=int, default=None)
     sr.add_argument("--quiet", action="store_true")
     sr.add_argument("--out", default=None)

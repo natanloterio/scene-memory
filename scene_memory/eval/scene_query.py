@@ -158,6 +158,7 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
                           version: str = "v2", merge_sim: float | None = 0.5,
                           select_client=None, prev_aware: bool = False,
                           yesno: bool = False, strict_select: bool = False,
+                          extract_passes: int = 1,
                           progress: bool = True) -> tuple[ConvResult, ConvResult]:
     """Conversational scene-query (reader-free) vs retrieve-top-1, head to head.
 
@@ -177,7 +178,7 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
         by_id = {u.id: u for u in ex.units}
         top = [by_id[r.unit_id] for r in ranked]
         facts = extract_session_facts(top, client, cache_key=ex.id, version=version,
-                                      progress=False)
+                                      passes=extract_passes, progress=False)
         scene = Scene.from_multi(top, facts)
         if select_client is not None:                                    # LLM query->slot
             cur = resolve_query_llm_select(scene, ex.query, select_client,
@@ -303,6 +304,7 @@ class NarrowResult:
 def eval_scene_narrow(examples: list[Example], extract_client, select_client,
                       retriever_name: str = "bm25", k: int = 5,
                       version: str = "v4", merge_sim: float = 0.5,
+                      union_top1: bool = False,
                       matcher=substring_match_relaxed,
                       progress: bool = True) -> NarrowResult:
     """Scene-guided narrowing: instead of ONE session (session_acc) or all
@@ -326,8 +328,11 @@ def eval_scene_narrow(examples: list[Example], extract_client, select_client,
         gold = ex.gold_answer or ""
         if slot is not None:
             pool = merged_pool(scene, slot, merge_sim)
-            sess = list({v.unit.id: v.unit for v in pool}.values())
-        else:
+            by_sess = {v.unit.id: v.unit for v in pool}
+            if union_top1 and top and top[0].id not in by_sess:
+                by_sess[top[0].id] = top[0]              # hybrid guard: the 3
+            sess = list(by_sess.values())                # losses vs top-5 were
+        else:                                            # pool-missed evidence
             sess = top                                   # fallback: keep top-k
         hit = any(matcher(u.text, gold) for u in sess)
         base = any(matcher(u.text, gold) for u in top)
@@ -345,6 +350,58 @@ def eval_scene_narrow(examples: list[Example], extract_client, select_client,
                         sum(h for _, h, _, _ in rows) / n,
                         sum(s for _, _, s, _ in rows) / n,
                         sum(b for _, _, _, b in rows) / n, by_kind)
+
+
+@dataclass
+class RouteResult:
+    method: str
+    n: int
+    acc: float              # mixed basis: structural obj_match / reader relaxed
+    by_kind: dict           # count -> structural, value -> scene-reader
+
+
+def eval_routed(examples: list[Example], extract_client, select_client,
+                read_client, retriever_name: str = "bm25", k: int = 5,
+                version: str = "v4", merge_sim: float = 0.5,
+                prev_aware: bool = True,
+                matcher=substring_match_relaxed,
+                progress: bool = True) -> RouteResult:
+    """The ladder, routed automatically by answer format (Frente 1 finding:
+    rungs have complementary strengths): COUNT questions -> structural rung
+    (beats the reader there), everything else -> scene-reader (generation pays
+    only with whole-scene context). One shared retrieval + extraction; scoring
+    is per-rung (obj_match for structural, relaxed substring for generated)."""
+    from ..scene.query import merged_pool, pick_from_pool, select_slot_llm
+    ret = make_retriever(retriever_name)
+    rows = []
+    for i, ex in enumerate(examples):
+        ranked = ret.retrieve(ex.units, ex.query, k)
+        by_id = {u.id: u for u in ex.units}
+        top = [by_id[r.unit_id] for r in ranked]
+        facts = extract_session_facts(top, extract_client, cache_key=ex.id,
+                                      version=version, progress=False)
+        scene = Scene.from_multi(top, facts)
+        gold = ex.gold_answer or ""
+        kind = _kind(ex.query)
+        if kind == "count":                              # rung 0: structural
+            slot, explicit_none = select_slot_llm(scene, ex.query, select_client)
+            if slot is None and not explicit_none:
+                slot = resolve_query_heuristic(scene, ex.query)
+            cur = (pick_from_pool(merged_pool(scene, slot, merge_sim),
+                                  ex.query, prev_aware) if slot else None)
+            hit = bool(cur) and obj_match(cur.obj, gold)
+        else:                                            # rung 2: scene-reader
+            ans = answer_from_scene(scene, ex.query, read_client)
+            hit = matcher(ans, gold)
+        rows.append((kind, hit))
+        if progress and (i + 1) % 10 == 0:
+            print(f"    route {i+1}/{len(examples)}")
+    kinds = sorted({k for k, _ in rows})
+    by_kind = {kd: {"acc": sum(h for k, h in rows if k == kd)
+                    / max(1, sum(1 for k, _ in rows if k == kd)),
+                    "n": sum(1 for k, _ in rows if k == kd)} for kd in kinds}
+    n = len(rows)
+    return RouteResult("routed-ladder", n, sum(h for _, h in rows) / n, by_kind)
 
 
 @dataclass
