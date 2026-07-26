@@ -131,3 +131,21 @@ cadeias de atualização crescentes, S5).
   não caso típico; enquadrar o claim como robustez a interferência.
 - RULER e afins estão saturados e o "multi-value NIAH" não mede rastreamento
   de versão (SYNC, EMNLP 2025) — não usar como contraponto.
+
+### Nota roteamento (pesquisa complementar; alimenta o ciclo LME, não este)
+
+- **O portão é barato e vale pouco; a REGRA DE FUSÃO é o que vale** (ablação
+  DTR: remover o gatilho de incerteza custa ~0; remover a fusão custa 6.7 EM).
+  Consistente com nosso S4 descartado e com a derrota do routed ladder (§2l):
+  o ganho está em COMO combinar cena+busca, não em escolher quem responde.
+- **Evidência por tipo de pergunta é consistente na literatura:** estrutura
+  vence temporal/preferência/fatos pré-materializados; perde lookup de turno
+  único e open-domain (Mem0-g, Zep, HippoRAG por dataset). Coincide com as
+  previsões por categoria do nosso pré-registro — citar na análise held-out.
+- **União sem árbitro degrada precisão** (HybridRAG 0.79 abaixo dos dois
+  canais); a ordem certa é unir candidatos e ARBITRAR depois.
+- **Medir corretude de ROTA, não só de resposta** (Letta leaderboard:
+  sub-busca e sobre-busca são falhas simétricas); publicar a coluna oracle
+  (MemGAS: 10-21 pontos de headroom entre router e seleção perfeita).
+- Braço de abstenção sem calibração degenera para recusa quase total (SLO
+  router 94-100% recusa) — reforça a via conformal para o strict-select.
