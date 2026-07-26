@@ -710,6 +710,42 @@ Ataques ao pior segmento (`value` obj=0.400–0.475), medidos com v4+prev-aware:
   yesno foram todos derivados de falhas nomeadas destas MESMAS 78: número de
   hipótese até validar em perguntas nunca inspecionadas.
 
+### 2l. Frentes 1–3 — abstenção calibrada, funil, escala; e a variância de extração como gargalo de medição
+
+Três frentes atacadas em paralelo (gemma + qwen simultâneos na GPU), com um
+meta-achado dominando tudo: **re-extrair as mesmas sessões (código idêntico)
+moveu obj_acc em ±3 acertos** (0.577→0.538) — a variância da extração é maior
+que o efeito da maioria dos mecanismos medidos. Respostas e resultados:
+
+| mecanismo | resultado (cache novo, base comparável) | veredito |
+|---|---|---|
+| **extração 2-passadas** (`--extract-passes 2`, união c/ seeds distintos) | obj 0.538→**0.577** · obj_abs **0.603** · contagem **0.711** | **paga; novo default recomendado** |
+| **abstenção calibrada** (`--strict-select`) | obj igual (0.538=0.538) · obj_abs +2 (0.564) | domina: custo zero |
+| slot-reader (micro-leitor por slot) | 0.526 vs 0.538 estrutural | **aposentado**: geração só paga com a cena inteira |
+| escada roteada (`route`) | 0.603 — bate estrutural (+5) c/ metade das leituras | ponto de **custo**, não de acurácia (scene-reader completo: 0.641) |
+| funil scene-narrow (`--union-top1`) | recall 0.782 c/ **2.01 sessões** (top-5: 0.808) | ~97% do teto com 40% da entrada |
+| seed fixo no OllamaClient (42) | — | reduz mas NÃO elimina a variância (GPU/batching) |
+
+**MAB em escala (Frente 3)** — série sh_6k/32k/64k, bootstrap pareado
+(`eval/mab_bootstrap.py`), conflito:
+
+| escala | top1 → scene | Δ | CI 90% |
+|---|---|---|---|
+| 6k | 0.811 → 0.811 | +0.000 | [−0.122, +0.122] |
+| 32k | 0.773 → 0.818 | +0.045 | [−0.061, +0.152] |
+| 64k | 0.657 → **0.776** | **+0.119** | **[+0.000, +0.239]** |
+| pooled (n=207) | 0.749 → 0.802 | +0.053 | [−0.014, +0.121] |
+
+A dependência-de-regime vira série monotônica: sem afogamento (6k) não há o que
+consertar; no 64k o baseline desaba e a cena segura (+0.119, borderline exato).
+**Significância formal ainda pendente** — o pooled dilui com o 6k (sem efeito
+por construção); cravar exige sh_262k ou múltiplas sementes por escala.
+Ressalvas honestas: (a) proveniência mista das triplas (64k pré-seed, 6k/32k
+pós-seed); (b) o 6k regenerado PERDEU o ganho que tinha (0.865→0.811 conflito)
+— a mesma variância de extração, agora medida no MAB; (c) scene-reader também
+oscilou entre caches (0.615→0.641). Toda comparação fina daqui em diante deve
+ser feita dentro do MESMO cache de extração, e idealmente com `x2`.
+
 ## Próximos passos (da spec)
 
 - **Resíduo do §2g (decomposto, reader-free):** o maior gargalo recuperável é
