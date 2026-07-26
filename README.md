@@ -846,6 +846,54 @@ caminho honesto adiante não é reescrever a hipótese até ela passar: é ataca
 single-session-assistant (extrair fatos do ASSISTENTE), recuperar poder
 estatístico (n maior ou acurácias maiores), e pré-registrar de novo.
 
+### §3b — Re-teste EXPLORATÓRIO contra o código atual (pós-merge)
+
+O pré-registro já foi gasto, então nada aqui é confirmatório: um "passaria"
+mede que a engenharia funcionou, não significância. Re-rodamos as três
+hipóteses reprovadas com o master (palheiros: canonicalização, especificidade
+antes da recência, stemming; multihop: struct_norm, índice `by_subject`, menu
+restrito).
+
+**H2 — passaria com folga, e agora em todas as escalas.** Com o merge de
+irmãos ligado (S1), o Δ de conflito vira significativo nas quatro escalas:
+
+| escala | top1 | cena | Δ | CI90 |
+|---|---|---|---|---|
+| 6k | 0.811 | 0.973 | +0.162 | [+0.081, +0.243] |
+| 32k | 0.773 | 0.924 | +0.152 | [+0.061, +0.242] |
+| 64k | 0.657 | 0.925 | +0.269 | [+0.179, +0.373] |
+| **262k** | 0.718 | **0.923** | **+0.205** | **[+0.115, +0.295]** |
+| pooled | 0.740 | 0.937 | +0.196 | [+0.151, +0.242] |
+
+Os dois critérios de H2 passariam (CI acima de zero **e** Δ ≥ +0.119). Nota
+importante: o master **sem** o merge não bastaria (Δ=+0.115, um triz abaixo do
+limiar) — o ganho decisivo é do S1.
+
+**H1, H3, H4 — nada se move no LongMemEval.**
+
+| hipótese | congelado | master | veredito |
+|---|---|---|---|
+| H1 scene-reader vs topk | 0.284, Δ=−0.024 CI90[−0.059,+0.012] | **0.284, idêntico** | FALHA nos dois |
+| H3 abstenção `_abs` | 12/24 | 12/24 | PASSA nos dois |
+| H4 estrutural (count) | 0.086, Δ=−0.145 | 0.081, Δ=−0.151 | FALHA nos dois |
+
+O scene-reader mudou de resultado em **4 de 422 perguntas** e o estrutural em
+2 — ruído, não efeito.
+
+**A causa mecânica, medida.** `denominalize` é chamado em `Scene.from_triples`
+(caminho MAB) e nunca em `from_multi` (caminho conversacional). Diagnóstico
+sem LLM sobre as 21.285 triplas cacheadas das 422 held-out: **apenas 0.2% têm
+relação vazia** (contra 6-11% no MAB) e **nenhuma** casa com os moldes de
+denominalização — zero slots fundidos, zero valores resolvidos alterados.
+
+Conclusão que vale registrar: **o modo de falha do §palheiros era específico do
+benchmark, e a correção também.** O extrator conversacional (prompt v4) não
+engole predicados no sujeito; o gargalo do LongMemEval é outro — o já
+decomposto no §2g (resolução query→slot, extração perdida, golds inextraíveis)
+mais a categoria `single-session-assistant`, que ninguém indexa por design.
+Transferir o ganho do MAB para o LME **não é questão de portar a mesma
+correção**.
+
 ## Próximos passos (da spec)
 
 - **Ciclo pós-held-out (§3):** (a) extração de fatos do ASSISTENTE — a única
