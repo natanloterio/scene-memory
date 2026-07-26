@@ -569,6 +569,47 @@ def test_routed_ladder_routes_by_kind():
     assert r.by_kind["count"]["n"] == 1 and r.by_kind["value"]["n"] == 1
 
 
+def test_parse_skips_junk_lines_but_surfaces_nothing_silently():
+    # the narrowed except must keep skipping the two known junk shapes:
+    # a bare-number JSON line and a non-string field (AttributeError in _norm)
+    from scene_memory.scene.session_facts import _parse
+    resp = ('{"s":"user","r":"bikes owned","o":"four"}\n'
+            '3\n'                                   # json.loads ok, not a dict
+            '{"s":1,"r":2,"o":3}\n'                 # non-string fields
+            '{broken json\n'
+            'model chatter without braces')
+    assert _parse(resp) == [("user", "bikes owned", "four")]
+
+
+def test_corrupt_cache_fails_fast_with_actionable_error():
+    import tempfile
+
+    from scene_memory.scene import session_facts as sf
+    from scene_memory.types import MemoryUnit
+
+    class NeverCalled:
+        model = "fake"
+
+        def complete(self, system, user):
+            raise AssertionError("cache hit expected — no extraction call")
+
+    old_cache = sf._CACHE
+    sf._CACHE = Path(tempfile.mkdtemp())
+    try:
+        corrupt = sf._cache_path("t_bad", "v2", 1, "fake")
+        corrupt.write_text('{"a": "not-a-list-of-triples"}', encoding="utf-8")
+        units = [MemoryUnit(id="a", text="chat", ts=1)]
+        try:
+            sf.extract_session_facts(units, NeverCalled(), cache_key="t_bad",
+                                     version="v2", progress=False)
+            raise AssertionError("corrupt cache must raise")
+        except RuntimeError as err:
+            assert "corrupt session-facts cache" in str(err)
+            assert "delete the file" in str(err)
+    finally:
+        sf._CACHE = old_cache
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):

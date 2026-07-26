@@ -232,7 +232,8 @@ def _extract_query_slot(query: str, client) -> tuple[str, str] | None:
         try:
             parsed = json.loads(line)
             return str(parsed.get("s", "")).strip(), str(parsed.get("r", "")).strip()
-        except Exception:
+        except (json.JSONDecodeError, AttributeError):
+            # bad JSON, or a non-dict line (.get on it) — skip; real bugs surface
             continue
     return None
 

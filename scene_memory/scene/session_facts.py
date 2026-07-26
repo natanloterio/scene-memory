@@ -114,7 +114,11 @@ def _parse(resp: str) -> list[tuple[str, str, str]]:
             obj = _norm(parsed.get("o", ""))
             if relation and obj:
                 triples.append((subject or "user", relation, obj))
-        except Exception:
+        except (json.JSONDecodeError, AttributeError):
+            # JSONDecodeError: model chatter that merely starts with "{".
+            # AttributeError: non-dict line (json.loads("3")) or non-string
+            # field hitting _norm's .strip(). Both mean "not a triple line" —
+            # skip. Anything else is a real bug and must surface.
             continue
     return triples
 
@@ -138,15 +142,19 @@ def _extract_one(client, sys_prompt: str, prompt: str, passes: int,
     with passes == 1 — kept for behavior parity with the original loop)."""
     triples: list[tuple[str, str, str]] = []
     seen_triples: set[tuple[str, str, str]] = set()
-    for pass_index in range(max(1, passes)):
-        if passes > 1 and base_seed is not None:
-            client.seed = base_seed + pass_index     # distinct seed per pass
-        for triple in _parse(client.complete(sys_prompt, prompt)):
-            if triple not in seen_triples:
-                seen_triples.add(triple)
-                triples.append(triple)
-    if base_seed is not None:
-        client.seed = base_seed
+    try:
+        for pass_index in range(max(1, passes)):
+            if passes > 1 and base_seed is not None:
+                client.seed = base_seed + pass_index   # distinct seed per pass
+            for triple in _parse(client.complete(sys_prompt, prompt)):
+                if triple not in seen_triples:
+                    seen_triples.add(triple)
+                    triples.append(triple)
+    finally:
+        # the shared client must not leak a per-pass seed, even when a pass
+        # raises mid-loop (network error) — the mutation is scoped here
+        if base_seed is not None:
+            client.seed = base_seed
     return triples
 
 
@@ -176,7 +184,21 @@ def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
     model = getattr(client, "model", "x").replace(":", "_")
     cache = _cache_path(cache_key, version, passes, model)
     if cache.exists():
-        raw = json.loads(cache.read_text(encoding="utf-8"))
+        # validate-at-boundary: a truncated/corrupt cache must fail HERE with
+        # the file named, not as garbage triples deep in the eval. Exception
+        # catching alone is NOT enough — a stray string where a triple list
+        # belongs is iterable and would "succeed" silently.
+        try:
+            raw = json.loads(cache.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as err:
+            raise RuntimeError(
+                f"corrupt session-facts cache {cache} ({err}); "
+                f"delete the file to re-extract") from err
+        if not isinstance(raw, dict) or not all(
+                isinstance(triple_list, list) for triple_list in raw.values()):
+            raise RuntimeError(
+                f"corrupt session-facts cache {cache} (unexpected shape); "
+                f"delete the file to re-extract")
         return {unit_id: [tuple(triple) for triple in triple_list]
                 for unit_id, triple_list in raw.items()}
 

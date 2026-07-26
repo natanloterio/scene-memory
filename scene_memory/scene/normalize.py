@@ -58,10 +58,13 @@ def canonical_labels(scene: Scene, client, cache_key: str) -> dict[str, str]:
     _CACHE.mkdir(parents=True, exist_ok=True)
     model = getattr(client, "model", "x").replace(":", "_")
     cache = _CACHE / f"{cache_key}.{model}.json"
-    slots = list(scene.slots.values())
     if cache.exists():
         raw = json.loads(cache.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict):
+            raise RuntimeError(f"corrupt relation-norm cache {cache}; "
+                               f"delete the file to re-normalize")
         return raw
+    slots = list(scene.slots.values())
     if hasattr(client, "num_predict"):
         client.num_predict = max(getattr(client, "num_predict", 0), 700)
     listing = "\n".join(f"{index}: {slot.relation}" for index, slot in enumerate(slots))

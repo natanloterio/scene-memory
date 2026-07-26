@@ -33,8 +33,7 @@ def default_client() -> LLMClient:
     try:
         import urllib.request
         urllib.request.urlopen("http://localhost:11434/api/tags", timeout=1)
-        from .clients import OllamaClient
-        return OllamaClient()
-    except Exception:
-        pass
-    return EchoClient()
+    except OSError:            # daemon down/refused/timeout -> the free stub;
+        return EchoClient()    # an ImportError below is a real bug and surfaces
+    from .clients import OllamaClient
+    return OllamaClient()

@@ -41,7 +41,10 @@ def _parse(resp: str, batch: list[MemoryUnit]) -> dict[str, tuple[str, str, str]
                 triples[batch[index].id] = (_norm(parsed.get("s", "")),
                                             _norm(parsed.get("r", "")),
                                             _norm(parsed.get("o", "")))
-        except Exception:
+        except (json.JSONDecodeError, KeyError, ValueError, TypeError, AttributeError):
+            # each names one known malformed-line shape: bad JSON; missing "i";
+            # non-numeric "i"; non-dict line; non-string field in _norm. All
+            # mean "skip this line"; anything else is a real bug and surfaces.
             continue
     return triples
 
@@ -51,7 +54,16 @@ def extract_triples(units: list[MemoryUnit], client, variant: str,
     _CACHE.mkdir(parents=True, exist_ok=True)
     cache = _CACHE / f"{variant}.{getattr(client, 'model', 'x').replace(':', '_')}.json"
     if cache.exists():
-        raw = json.loads(cache.read_text(encoding="utf-8"))
+        try:
+            raw = json.loads(cache.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as err:
+            raise RuntimeError(f"corrupt triples cache {cache} ({err}); "
+                               f"delete the file to re-extract") from err
+        if not isinstance(raw, dict) or not all(
+                isinstance(triple, list) and len(triple) == 3
+                for triple in raw.values()):
+            raise RuntimeError(f"corrupt triples cache {cache} (unexpected "
+                               f"shape); delete the file to re-extract")
         return {unit_id: tuple(triple) for unit_id, triple in raw.items()}
 
     # each triple JSON line is ~30-40 tokens; the default num_predict (32) would
