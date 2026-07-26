@@ -188,6 +188,7 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
                                            select_client=select_client,
                                            prev_aware=args.prev_aware,
                                            yesno=args.yesno,
+                                           strict_select=args.strict_select,
                                            progress=not args.quiet)
     print()
     for r in (top_r, scene_r):
@@ -233,6 +234,64 @@ def cmd_scene_read(args: argparse.Namespace) -> None:
 def cmd_list(_: argparse.Namespace) -> None:
     print("datasets: ", ", ".join(datasets.available()))
     print("retrievers:", ", ".join(retrieve.available()))
+
+
+
+
+def cmd_slot_read(args):
+    """Micro-reader over the winning slot's merged pool (Frente 1)."""
+    from dataclasses import asdict
+
+    from .eval.scene_query import eval_slot_reader
+    from .reader.clients import make_client
+
+    exs = datasets.load(args.dataset)
+    if args.limit:
+        exs = exs[:args.limit]
+    extract_client = make_client(args.resolver_model)
+    select_client = make_client(args.select_model)
+    read_client = make_client(args.reader_model)
+    read_client.num_predict = max(getattr(read_client, "num_predict", 0), 48)
+    print(f"slot-read: dataset={args.dataset} n={len(exs)} k={args.k} "
+          f"extractor={extract_client.name} reader={read_client.name} "
+          f"strict={not args.no_strict}\n")
+    r = eval_slot_reader(exs, extract_client, select_client, read_client,
+                         retriever_name=args.retriever, k=args.k,
+                         version=args.version, strict=not args.no_strict,
+                         progress=not args.quiet)
+    c, v = r.by_kind.get("count", {}), r.by_kind.get("value", {})
+    print(f"\n  slot-reader acc={r.acc:.3f} acc_abs={r.acc_abs:.3f} "
+          f"abstain={r.abstain:.3f} | count(n={c.get('n',0)})={c.get('acc',0):.3f} "
+          f"value(n={v.get('n',0)})={v.get('acc',0):.3f} | ~{r.avg_words:.0f} palavras/slot")
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump(asdict(r), f, ensure_ascii=False, indent=2)
+        print(f"\nwrote {args.out}")
+
+
+def cmd_narrow(args):
+    """Scene-guided session narrowing (Frente 2)."""
+    from dataclasses import asdict
+
+    from .eval.scene_query import eval_scene_narrow
+    from .reader.clients import make_client
+
+    exs = datasets.load(args.dataset)
+    if args.limit:
+        exs = exs[:args.limit]
+    extract_client = make_client(args.resolver_model)
+    select_client = make_client(args.select_model)
+    print(f"narrow: dataset={args.dataset} n={len(exs)} k={args.k} "
+          f"extractor={extract_client.name}\n")
+    r = eval_scene_narrow(exs, extract_client, select_client,
+                          retriever_name=args.retriever, k=args.k,
+                          version=args.version, progress=not args.quiet)
+    print(f"\n  scene-narrow recall={r.recall:.3f} (top-{args.k}={r.base_recall_k:.3f}) "
+          f"| {r.avg_sessions:.2f} sessoes/pergunta (de {args.k})")
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as f:
+            json.dump(asdict(r), f, ensure_ascii=False, indent=2)
+        print(f"\nwrote {args.out}")
 
 
 def main() -> None:
@@ -296,6 +355,8 @@ def main() -> None:
                     help="previous-state questions get the superseded value (forgetting-aware)")
     qc.add_argument("--yesno", action="store_true",
                     help="EXPLORATORY: derive yes/no answers from resolved-slot polarity")
+    qc.add_argument("--strict-select", action="store_true",
+                    help="honor the selector's -1 as abstention (no fallback)")
     qc.add_argument("--select-model", default=None,
                     help="LLM for query->slot selection (e.g. ollama:gemma4:12b); default heuristic")
     qc.add_argument("--limit", type=int, default=None)
@@ -310,6 +371,33 @@ def main() -> None:
     sr.add_argument("--reader-model", default="ollama:gemma4:12b", help="scene-reader model")
     sr.add_argument("--k", type=int, default=5)
     sr.add_argument("--version", default="v2", choices=["v1", "v2", "v3", "v4"])
+
+    sl = sub.add_parser("slot-read", help="micro-leitor sobre o pool do slot vencedor")
+    sl.add_argument("--dataset", default="lme_ku_s")
+    sl.add_argument("--retriever", default="bm25")
+    sl.add_argument("--k", type=int, default=5)
+    sl.add_argument("--resolver-model", default="ollama:gemma4:12b")
+    sl.add_argument("--select-model", default="ollama:gemma4:12b")
+    sl.add_argument("--reader-model", default="ollama:gemma4:12b")
+    sl.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    sl.add_argument("--no-strict", action="store_true",
+                    help="disable calibrated abstention (fallback on -1)")
+    sl.add_argument("--limit", type=int, default=0)
+    sl.add_argument("--quiet", action="store_true")
+    sl.add_argument("--out", default="")
+    sl.set_defaults(func=cmd_slot_read)
+
+    nr = sub.add_parser("narrow", help="funil: sessoes-evidencia do pool do slot")
+    nr.add_argument("--dataset", default="lme_ku_s")
+    nr.add_argument("--retriever", default="bm25")
+    nr.add_argument("--k", type=int, default=5)
+    nr.add_argument("--resolver-model", default="ollama:gemma4:12b")
+    nr.add_argument("--select-model", default="ollama:gemma4:12b")
+    nr.add_argument("--version", default="v4", choices=["v1", "v2", "v3", "v4"])
+    nr.add_argument("--limit", type=int, default=0)
+    nr.add_argument("--quiet", action="store_true")
+    nr.add_argument("--out", default="")
+    nr.set_defaults(func=cmd_narrow)
     sr.add_argument("--limit", type=int, default=None)
     sr.add_argument("--quiet", action="store_true")
     sr.add_argument("--out", default=None)

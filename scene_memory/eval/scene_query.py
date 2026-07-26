@@ -157,7 +157,7 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
                           k: int = 5, matcher=substring_match_relaxed,
                           version: str = "v2", merge_sim: float | None = 0.5,
                           select_client=None, prev_aware: bool = False,
-                          yesno: bool = False,
+                          yesno: bool = False, strict_select: bool = False,
                           progress: bool = True) -> tuple[ConvResult, ConvResult]:
     """Conversational scene-query (reader-free) vs retrieve-top-1, head to head.
 
@@ -182,7 +182,8 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
         if select_client is not None:                                    # LLM query->slot
             cur = resolve_query_llm_select(scene, ex.query, select_client,
                                            merge_sim=merge_sim if merge_sim else 0.5,
-                                           prev_aware=prev_aware)
+                                           prev_aware=prev_aware,
+                                           strict=strict_select)
         elif merge_sim is not None:
             cur = resolve_query_merged(scene, ex.query, merge_sim=merge_sim,
                                        prev_aware=prev_aware)  # SlotValue|None
@@ -223,6 +224,125 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
                           sum(a for _, _, _, a, _ in rows) / n, by_kind)
 
     return agg("scene-query", srows), agg("top1:bm25", trows)
+
+
+@dataclass
+class SlotReaderResult:
+    method: str
+    n: int
+    acc: float              # relaxed match of the GENERATED answer vs gold
+    acc_abs: float          # + a correct "unknown" on a gold-abstain question
+    abstain: float          # no slot selected, or reader said "unknown"
+    by_kind: dict
+    avg_words: float        # pool words handed to the micro-reader
+
+
+def eval_slot_reader(examples: list[Example], extract_client, select_client,
+                     read_client, retriever_name: str = "bm25", k: int = 5,
+                     version: str = "v4", merge_sim: float = 0.5,
+                     strict: bool = True, matcher=substring_match_relaxed,
+                     progress: bool = True) -> SlotReaderResult:
+    """Micro-reader over the WINNING slot's merged pool (~10-50 words).
+
+    Pipeline: retrieve top-k -> cached extraction -> scene -> LLM slot select
+    (strict: an explicit -1 abstains) -> merged pool -> tiny reader GENERATES
+    the answer ("unknown" allowed). Judge-free (relaxed substring), NOT
+    reader-free — the point is the cost-accuracy spot between pure structure
+    and the 550-word scene-reader."""
+    from ..scene.answer import answer_from_pool, render_pool
+    from ..scene.query import merged_pool, select_slot_llm
+    ret = make_retriever(retriever_name)
+    rows, words = [], 0
+    for i, ex in enumerate(examples):
+        ranked = ret.retrieve(ex.units, ex.query, k)
+        by_id = {u.id: u for u in ex.units}
+        top = [by_id[r.unit_id] for r in ranked]
+        facts = extract_session_facts(top, extract_client, cache_key=ex.id,
+                                      version=version, progress=False)
+        scene = Scene.from_multi(top, facts)
+        slot, explicit_none = select_slot_llm(scene, ex.query, select_client)
+        if slot is None and not (strict and explicit_none):
+            slot = resolve_query_heuristic(scene, ex.query)
+        gold = ex.gold_answer or ""
+        if slot is None:
+            abstained, hit = True, False
+        else:
+            pool = merged_pool(scene, slot, merge_sim)
+            words += len(render_pool(pool).split())
+            ans = (answer_from_pool(pool, ex.query, read_client) or "").strip()
+            abstained = ans.lower().startswith("unknown")
+            hit = (not abstained) and matcher(ans, gold)
+        rows.append((_kind(ex.query), hit, abstained,
+                     hit or (abstained and gold_wants_abstain(gold))))
+        if progress and (i + 1) % 10 == 0:
+            print(f"    slot-reader {i+1}/{len(examples)}")
+    kinds = sorted({k for k, *_ in rows})
+    by_kind = {kd: {"acc": sum(h for k, h, _, _ in rows if k == kd)
+                    / max(1, sum(1 for k, *_ in rows if k == kd)),
+                    "n": sum(1 for k, *_ in rows if k == kd)} for kd in kinds}
+    n = len(rows)
+    return SlotReaderResult("slot-reader", n,
+                            sum(h for _, h, _, _ in rows) / n,
+                            sum(b for _, _, _, b in rows) / n,
+                            sum(a for _, _, a, _ in rows) / n,
+                            by_kind, words / max(1, n))
+
+
+@dataclass
+class NarrowResult:
+    method: str
+    n: int
+    recall: float           # gold contained in SOME returned session
+    avg_sessions: float     # how many sessions the funnel returns
+    base_recall_k: float    # recall of the full top-k it narrowed from
+    by_kind: dict
+
+
+def eval_scene_narrow(examples: list[Example], extract_client, select_client,
+                      retriever_name: str = "bm25", k: int = 5,
+                      version: str = "v4", merge_sim: float = 0.5,
+                      matcher=substring_match_relaxed,
+                      progress: bool = True) -> NarrowResult:
+    """Scene-guided narrowing: instead of ONE session (session_acc) or all
+    top-k, return the sessions of the winning slot's merged POOL — for a
+    knowledge-update the evidence is exactly the update's mentions (~2
+    sessions). Falls back to the full top-k when no slot resolves (the funnel
+    must never lose evidence to an abstention)."""
+    from ..scene.query import merged_pool, select_slot_llm
+    ret = make_retriever(retriever_name)
+    rows = []
+    for i, ex in enumerate(examples):
+        ranked = ret.retrieve(ex.units, ex.query, k)
+        by_id = {u.id: u for u in ex.units}
+        top = [by_id[r.unit_id] for r in ranked]
+        facts = extract_session_facts(top, extract_client, cache_key=ex.id,
+                                      version=version, progress=False)
+        scene = Scene.from_multi(top, facts)
+        slot, _ = select_slot_llm(scene, ex.query, select_client)
+        if slot is None:
+            slot = resolve_query_heuristic(scene, ex.query)
+        gold = ex.gold_answer or ""
+        if slot is not None:
+            pool = merged_pool(scene, slot, merge_sim)
+            sess = list({v.unit.id: v.unit for v in pool}.values())
+        else:
+            sess = top                                   # fallback: keep top-k
+        hit = any(matcher(u.text, gold) for u in sess)
+        base = any(matcher(u.text, gold) for u in top)
+        rows.append((_kind(ex.query), hit, len(sess), base))
+        if progress and (i + 1) % 10 == 0:
+            print(f"    narrow {i+1}/{len(examples)}")
+    kinds = sorted({k for k, *_ in rows})
+    by_kind = {kd: {"recall": sum(h for k, h, _, _ in rows if k == kd)
+                    / max(1, sum(1 for k, *_ in rows if k == kd)),
+                    "sessions": sum(s for k, _, s, _ in rows if k == kd)
+                    / max(1, sum(1 for k, *_ in rows if k == kd)),
+                    "n": sum(1 for k, *_ in rows if k == kd)} for kd in kinds}
+    n = len(rows)
+    return NarrowResult("scene-narrow", n,
+                        sum(h for _, h, _, _ in rows) / n,
+                        sum(s for _, _, s, _ in rows) / n,
+                        sum(b for _, _, _, b in rows) / n, by_kind)
 
 
 @dataclass

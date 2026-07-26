@@ -354,6 +354,104 @@ def test_derive_yesno_polarity():
     assert derive_yesno("Where do I keep my sneakers?", "in a shoe rack") is None
 
 
+def test_merged_pool_and_strict_abstain():
+    from scene_memory.scene.query import (
+        merged_pool, resolve_query_llm_select, select_slot_llm)
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+
+    units = [MemoryUnit(id="a", text="", ts=1), MemoryUnit(id="b", text="", ts=9)]
+    sc = Scene.from_multi(units, {
+        "a": [("user", "bikes owned", "three")],
+        "b": [("user", "bikes owned so far", "four")]})
+
+    class SaysNone:
+        def complete(self, system, user):
+            return "-1"
+
+    class SaysZero:
+        def complete(self, system, user):
+            return "0"
+
+    # pool merges sibling slots chronologically
+    slot, none = select_slot_llm(sc, "How many bikes do I own?", SaysZero())
+    assert slot is not None and not none
+    pool = merged_pool(sc, slot, 0.5)
+    assert [v.obj for v in pool] == ["three", "four"]
+    # -1: strict abstains (None); non-strict falls back and still answers
+    assert resolve_query_llm_select(sc, "How many bikes?", SaysNone(),
+                                    strict=True) is None
+    got = resolve_query_llm_select(sc, "How many bikes do I own?", SaysNone(),
+                                   strict=False)
+    assert got is not None and got.obj == "four"
+
+
+def test_slot_reader_reads_pool_and_abstains():
+    from scene_memory.scene.answer import answer_from_pool, render_pool
+    from scene_memory.scene.query import merged_pool
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+
+    units = [MemoryUnit(id="a", text="", ts=1), MemoryUnit(id="b", text="", ts=9)]
+    sc = Scene.from_multi(units, {
+        "a": [("user", "5k best time", "27:45")],
+        "b": [("user", "5k best time", "25:50")]})
+    pool = merged_pool(sc, next(iter(sc.slots.values())), 0.5)
+    text = render_pool(pool)
+    assert text.index("27:45") < text.index("25:50")   # chronological
+
+    class StubReader:
+        def complete(self, system, user):
+            assert "unknown" in system and "25:50" in user
+            return "25:50"
+    assert answer_from_pool(pool, "What is my best time?", StubReader()) == "25:50"
+
+
+def test_scene_narrow_returns_evidence_sessions():
+    from scene_memory.eval.scene_query import eval_scene_narrow
+    from scene_memory.types import Example, MemoryUnit
+
+    # 4 sessions; the update's two mentions live in s1 (old) and s3 (new)
+    units = [
+        MemoryUnit(id="s0", text="talked about the weather all day", ts=0),
+        MemoryUnit(id="s1", text="I've tried three korean restaurants", ts=10),
+        MemoryUnit(id="s2", text="my cat Luna is adorable", ts=20),
+        MemoryUnit(id="s3", text="I've tried four korean restaurants now", ts=30),
+    ]
+    ex = Example(id="x1", query="How many korean restaurants have I tried?",
+                 units=units, gold_unit_ids=["s3"], gold_answer="four",
+                 category="ku")
+
+    class FakeExtract:
+        model = "fake"
+
+        def complete(self, system, user):
+            if "three korean" in user:
+                return '{"s":"user","r":"korean restaurants tried","o":"three"}'
+            if "four korean" in user:
+                return '{"s":"user","r":"korean restaurants tried","o":"four"}'
+            return ""
+
+    class SelectFirst:
+        def complete(self, system, user):
+            # menu order is scene insertion order; the restaurants slot is 0
+            return "0"
+
+    import tempfile
+
+    from scene_memory.scene import session_facts as sf
+    old_cache = sf._CACHE
+    sf._CACHE = Path(tempfile.mkdtemp())
+    try:
+        r = eval_scene_narrow([ex], FakeExtract(), SelectFirst(), k=4,
+                              version="v2", progress=False)
+    finally:
+        sf._CACHE = old_cache
+    assert r.n == 1 and r.recall == 1.0
+    assert r.avg_sessions == 2.0        # exactly the two evidence sessions
+    assert r.base_recall_k == 1.0
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):

@@ -43,3 +43,32 @@ def answer_from_scene(scene: Scene, query: str, client) -> str:
     """Generate an answer to `query` by reading the compressed scene."""
     facts = render_scene(scene)
     return client.complete(SYSTEM, f"Facts:\n{facts}\n\nQuestion: {query}\nAnswer:")
+
+
+# --- slot-reader: a micro-reader over ONE resolved slot's history -----------
+#
+# Between "pure structure" (return slot.current verbatim, obj_acc) and the
+# scene-reader (read the WHOLE ~550-word scene) there is a cheaper point on the
+# cost-accuracy curve: read only the winning slot's merged pool (~10-50 words)
+# and GENERATE the answer. This cracks the inextraível ceiling honestly —
+# yes/no and phrase golds come from evidence, not from a presence->yes rule —
+# and keeps the input ~10x smaller than the scene-reader's.
+
+SLOT_SYSTEM = (
+    "You answer ONE question from the history of a single fact, shown in time "
+    "order (later = more recent). Prefer the MOST RECENT value, unless the "
+    "question asks about a past/previous state. If the fact history cannot "
+    "answer the question, reply exactly: unknown. Answer with ONLY the value "
+    "or a short phrase, no explanation."
+)
+
+
+def render_pool(pool) -> str:
+    """A merged slot pool (list[SlotValue], chronological) as numbered lines."""
+    return "\n".join(f"{i + 1}. {v.obj}" for i, v in enumerate(pool))
+
+
+def answer_from_pool(pool, query: str, client) -> str:
+    """Generate an answer by reading ONE slot's value history."""
+    return client.complete(
+        SLOT_SYSTEM, f"Fact history:\n{render_pool(pool)}\n\nQuestion: {query}\nAnswer:")

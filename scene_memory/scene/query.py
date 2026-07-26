@@ -99,16 +99,11 @@ def wants_previous(query: str) -> bool:
     return bool(_PREV_RE.search(query))
 
 
-def _merge_around(scene: Scene, best: Slot, merge_sim: float,
-                  prev_aware: bool = False, query: str = "") -> SlotValue | None:
-    """Pool the values of `best` + its sibling slots (same canonical subject,
-    relation-token Jaccard >= merge_sim) and return the newest — the §2e merge,
-    factored out so both the heuristic and the LLM selector reuse it.
-
-    prev_aware: on a previous-state question, return the newest value whose
-    object DIFFERS from the current one (the superseded state the question asks
-    for — the forgetting-aware axis the scene stores but recency throws away).
-    Falls back to the newest when there is no distinct older value."""
+def merged_pool(scene: Scene, best: Slot, merge_sim: float) -> list[SlotValue]:
+    """The §2e merge, as a POOL: values of `best` + its sibling slots (same
+    canonical subject, relation-token Jaccard >= merge_sim), chronological.
+    Exposed so the slot-reader and the session-narrowing funnel can see the
+    full history, not just the resolved value."""
     brel = canon.canon_relation(best.relation)
     bsubj = canon.canon_subject(best.subject)
     pool = list(best.values)
@@ -117,15 +112,28 @@ def _merge_around(scene: Scene, best: Slot, merge_sim: float,
             continue
         if _relation_sim(canon.canon_relation(slot.relation), brel) >= merge_sim:
             pool.extend(slot.values)
+    return sorted(pool, key=lambda v: v.unit.ts)      # stable: same-ts keeps
+                                                      # extraction order
+
+def pick_from_pool(pool: list[SlotValue], query: str = "",
+                   prev_aware: bool = False) -> SlotValue | None:
+    """Newest value of the pool; on a previous-state question (prev_aware) the
+    newest value whose object DIFFERS from the current one — the superseded
+    state the question asks for. Falls back to newest when there is no
+    distinct older value."""
     if not pool:
         return None
-    ordered = sorted(pool, key=lambda v: v.unit.ts)   # stable: same-ts keeps
-    newest = ordered[-1]                              # extraction order
+    newest = pool[-1]
     if prev_aware and query and wants_previous(query):
-        older = [v for v in ordered if v.obj != newest.obj]
+        older = [v for v in pool if v.obj != newest.obj]
         if older:
             return older[-1]
     return newest
+
+
+def _merge_around(scene: Scene, best: Slot, merge_sim: float,
+                  prev_aware: bool = False, query: str = "") -> SlotValue | None:
+    return pick_from_pool(merged_pool(scene, best, merge_sim), query, prev_aware)
 
 
 _SEL_SYS = ("You match a question to ONE fact-slot from a numbered menu. Each slot is "
@@ -133,25 +141,43 @@ _SEL_SYS = ("You match a question to ONE fact-slot from a numbered menu. Each sl
             "asking about. Reply with ONLY that number, or -1 if none fits.")
 
 
-def resolve_query_llm_select(scene: Scene, query: str, client,
-                             merge_sim: float = 0.5,
-                             prev_aware: bool = False) -> SlotValue | None:
-    """LLM picks the slot from a menu of (subject | relation); the §2e sibling
-    merge then resolves recency around it. Extraction stays as-is — only the
-    query->slot step uses `client`. Falls back to the heuristic-merged result on
-    an invalid/none pick, so the model can only help, never regress to abstain.
-    """
+def select_slot_llm(scene: Scene, query: str, client) -> tuple[Slot | None, bool]:
+    """LLM picks a slot from the (subject | relation) menu. Returns
+    (slot, explicit_none): explicit_none=True means the model ANSWERED -1
+    ("none fits") — a calibrated abstention, distinct from a parse failure."""
     candidates = [s for s in scene.slots.values() if s.current]
     if not candidates:
-        return None
+        return None, False
     menu = "\n".join(f"{i}: {s.subject} | {s.relation}" for i, s in enumerate(candidates))
     resp = client.complete(_SEL_SYS, f"Question: {query}\n\nSlots:\n{menu}\n\nNumber:")
     m = re.search(r"-?\d+", resp or "")
     if m:
         i = int(m.group())
+        if i == -1:
+            return None, True
         if 0 <= i < len(candidates):
-            return _merge_around(scene, candidates[i], merge_sim,
-                                 prev_aware=prev_aware, query=query)
+            return candidates[i], False
+    return None, False
+
+
+def resolve_query_llm_select(scene: Scene, query: str, client,
+                             merge_sim: float = 0.5,
+                             prev_aware: bool = False,
+                             strict: bool = False) -> SlotValue | None:
+    """LLM picks the slot from a menu of (subject | relation); the §2e sibling
+    merge then resolves recency around it. Extraction stays as-is — only the
+    query->slot step uses `client`. Falls back to the heuristic-merged result on
+    an invalid/none pick, so the model can only help, never regress to abstain.
+
+    strict: honor the model's explicit -1 as an ABSTENTION (None) instead of
+    falling back — the calibrated-abstention path (gold-abstain questions want
+    exactly this; trade-off: fallback hits on other questions are given up)."""
+    slot, explicit_none = select_slot_llm(scene, query, client)
+    if slot is not None:
+        return _merge_around(scene, slot, merge_sim,
+                             prev_aware=prev_aware, query=query)
+    if strict and explicit_none:
+        return None
     return resolve_query_merged(scene, query, merge_sim=merge_sim,
                                 prev_aware=prev_aware)
 
