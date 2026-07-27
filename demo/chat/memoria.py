@@ -12,7 +12,7 @@ from urllib.error import URLError
 
 from protocolo import PROTOCOLO_CONGELADO, Protocolo
 
-from scene_memory import Scene, extract_session_facts, split_utterance
+from scene_memory import Scene, build_scene, extract_session_facts, split_utterance
 
 # ACHADO 4: o cliente de LLM é duck-typed (basta .complete/.model/.seed), o que
 # é um acerto — mas o protocolo é implícito e a única fábrica conhece apenas
@@ -22,13 +22,6 @@ from scene_memory.reader.clients import OllamaClient
 # ACHADO 2: a LEITURA não é pública. A biblioteca exporta como construir a cena
 # e nada sobre como interrogá-la — metade do ciclo.
 from scene_memory.scene.query import resolve_query_llm_select
-
-# ACHADO 3: os mecanismos write-side aceitos pela pesquisa (composição por
-# falante, coalescências, reparo de oração, recomposição da enumeração) estão
-# em repair_triples, chamado dentro de _retrieve_scene — função PRIVADA do
-# harness de eval. Quem seguir a API pública documentada monta a cena sem
-# nenhum deles e fica com o pipeline de antes da pesquisa toda.
-from scene_memory.scene.value_repair import repair_triples
 
 # ACHADO 1: o tipo de ENTRADA obrigatório não é exportado. Não existe forma de
 # chamar extract_session_facts sem descer em scene_memory.types.
@@ -122,7 +115,7 @@ class MemoriaDeConversa:
         # coleções novas a cada turno — sem mutação do estado anterior
         unidades = self._unidades + (unidade,)
         fatos = {**self._fatos, **fatos_do_turno}
-        cena = Scene.from_multi(list(unidades), repair_triples(list(unidades), fatos))
+        cena = build_scene(list(unidades), fatos)
         turno = Turno(numero=numero, falante=falante, texto=texto_limpo,
                       id_unidade=unidade.id,
                       fatos=tuple(fatos_do_turno.get(unidade.id, [])))
