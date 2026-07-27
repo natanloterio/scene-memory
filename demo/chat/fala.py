@@ -24,6 +24,20 @@ def cliente_de_geracao(protocolo: Protocolo) -> OllamaClient:
                         num_predict=protocolo.tokens_da_resposta)
 
 
+def confirma_escrita(fatos: tuple[tuple[str, str, str], ...]) -> str:
+    """Resposta a um turno que só afirma: diz o que foi guardado.
+
+    Não passa pelo LLM de propósito. Consultar a memória para responder uma
+    afirmação produz diálogo absurdo — "meu nome é natan" foi respondido com
+    "O fato não foi informado." porque o slot ainda trazia lixo de um turno
+    anterior. Afirmação escreve; quem lê é pergunta.
+    """
+    if not fatos:
+        return "Anotado, mas não consegui extrair nenhum fato disso."
+    guardados = ", ".join(f"{relacao}: {objeto}" for _sujeito, relacao, objeto in fatos)
+    return f"Guardei — {guardados}."
+
+
 def frase(cliente: OllamaClient, pergunta: str, resposta: Resposta) -> str:
     """Frase curta ancorada no fato da cena; texto fixo quando não há fato."""
     if resposta.abstencao or not resposta.valor:

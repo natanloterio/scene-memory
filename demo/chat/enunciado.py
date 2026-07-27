@@ -21,13 +21,31 @@ import re
 _FIM_DE_FRASE = re.compile(r"(?<=[.!?])\s+")
 
 
+def _frases(texto: str) -> list[str]:
+    return [frase.strip() for frase in _FIM_DE_FRASE.split(texto or "") if frase.strip()]
+
+
 def partes_assertivas(texto: str) -> str:
     """O texto sem as frases interrogativas. String vazia se não sobrar nada."""
-    frases = [frase.strip() for frase in _FIM_DE_FRASE.split(texto or "") if frase.strip()]
-    assertivas = [frase for frase in frases if not frase.endswith("?")]
-    return " ".join(assertivas)
+    return " ".join(frase for frase in _frases(texto) if not frase.endswith("?"))
+
+
+def partes_interrogativas(texto: str) -> str:
+    """Só as frases interrogativas — é com elas que se consulta a memória.
+
+    Perguntar com o turno inteiro faria o seletor ler também o que o turno
+    afirma, e a afirmação costuma casar com o slot errado.
+    """
+    return " ".join(frase for frase in _frases(texto) if frase.endswith("?"))
 
 
 def e_so_pergunta(texto: str) -> bool:
     """True quando o turno não afirma nada — nada a escrever na memória."""
     return bool((texto or "").strip()) and not partes_assertivas(texto)
+
+
+def pergunta_alguma_coisa(texto: str) -> bool:
+    """True quando há o que consultar. Turno puramente assertivo não consulta:
+    responder uma afirmação com uma busca na memória produz diálogo absurdo —
+    'meu nome é natan' foi respondido com 'O fato não foi informado.'"""
+    return bool(partes_interrogativas(texto))

@@ -20,7 +20,8 @@ RAIZ = AQUI.parents[1]
 sys.path.insert(0, str(AQUI))     # os módulos do demo
 sys.path.insert(0, str(RAIZ))     # o scene_memory instalável
 
-from fala import cliente_de_geracao, frase
+from enunciado import e_so_pergunta, partes_interrogativas
+from fala import cliente_de_geracao, confirma_escrita, frase
 from inspecao import diferenca, instantaneo, resumo
 from memoria import MemoriaDeConversa
 from protocolo import PROTOCOLO_CONGELADO
@@ -43,8 +44,17 @@ class Sessao:
     def processa(self, texto: str) -> dict:
         with self._lock:
             turno = self.memoria.registra_turno(texto, falante="user")
-            resposta = self.memoria.responde(texto)
-            texto_resposta = frase(self.gerador, texto, resposta)
+
+            # Afirmação escreve; pergunta lê. Um turno misto faz as duas coisas,
+            # e a consulta usa SÓ a parte interrogativa — perguntar com o turno
+            # inteiro deixa a afirmação casar com o slot errado.
+            interrogacao = partes_interrogativas(texto)
+            if interrogacao:
+                resposta = self.memoria.responde(interrogacao)
+                texto_resposta = frase(self.gerador, interrogacao, resposta)
+            else:
+                resposta = None
+                texto_resposta = confirma_escrita(turno.fatos)
 
             atual = instantaneo(self.memoria.cena)
             mudancas = diferenca(self.instantaneo_anterior, atual)
@@ -54,9 +64,11 @@ class Sessao:
                 "turno": turno.numero,
                 "pergunta": texto,
                 "resposta": texto_resposta,
+                "consultou": bool(interrogacao),
+                "so_pergunta": e_so_pergunta(texto),
                 "memoria": {"valor": resposta.valor, "slot": resposta.slot,
                             "turno_de_origem": resposta.turno_de_origem,
-                            "abstencao": resposta.abstencao},
+                            "abstencao": resposta.abstencao} if resposta else None,
                 "fatos_extraidos": [list(fato) for fato in turno.fatos],
             }
             self.historico.append(registro)

@@ -93,13 +93,21 @@ function escapa(texto) {
 
 function desenhaTurno(registro) {
   const memoria = registro.memoria;
-  const origem = memoria.abstencao
-    ? 'a cena abstém — nenhum slot responde'
-    : `slot <code>${escapa(memoria.slot ?? '?')}</code>, dito no turno ${memoria.turno_de_origem}`;
-  const fatos = registro.fatos_extraidos.length
-    ? `<div class="fatos">escreveu na memória:<ul>${registro.fatos_extraidos
-        .map(f => `<li>${escapa(f[0])} · ${escapa(f[1])} · ${escapa(f[2])}</li>`).join('')}</ul></div>`
-    : '<div class="fatos">este turno não produziu fato novo</div>';
+  const origem = !memoria
+    ? 'turno afirmativo — escreveu, não consultou'
+    : memoria.abstencao
+      ? 'a cena abstém — nenhum slot responde'
+      : `slot <code>${escapa(memoria.slot ?? '?')}</code>, dito no turno ${memoria.turno_de_origem}`;
+
+  let fatos;
+  if (registro.fatos_extraidos.length) {
+    fatos = `<div class="fatos">escreveu na memória:<ul>${registro.fatos_extraidos
+      .map(f => `<li>${escapa(f[0])} · ${escapa(f[1])} · ${escapa(f[2])}</li>`).join('')}</ul></div>`;
+  } else if (registro.so_pergunta) {
+    fatos = '<div class="fatos">pergunta — não escreve na memória</div>';
+  } else {
+    fatos = '<div class="fatos">nada extraído deste turno</div>';
+  }
 
   const bloco = document.createElement('div');
   bloco.className = 'turno';

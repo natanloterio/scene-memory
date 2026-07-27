@@ -170,6 +170,29 @@ para a relação original) é **provadamente neutro** sobre toda a medição da
 pesquisa, porque não há um único slot afetado nas 422. Não é mudança de
 protocolo disfarçada; é robustez.
 
+### 13. A leitura é de UM slot só — resposta composta é impossível
+`resolve_query_llm_select` devolve um `SlotValue`, não um conjunto. Observado:
+
+```
+t1 "meu nome é natan"        -> user|           = natan
+t2 "meu sobrenome é lotério" -> user|sobrenome  = lotério
+t3 "qual é meu nome?"        -> "Seu nome é Natan."          ✅
+t4 "qual é meu nome completo?" -> "Seu nome é Natan."        ❌ falta o sobrenome
+```
+
+O seletor escolhe o melhor slot e para aí. Nenhuma pergunta cuja resposta
+atravesse dois fatos tem como ser respondida, e o consumidor não recebe sinal
+de que a resposta está incompleta — ela chega com a mesma cara de uma completa.
+
+No benchmark isso não aparece: as perguntas do LongMemEval-S miram um fato só, e
+o caso multi-hop é experimento à parte, congelado em `feat/multihop`. Para uma
+biblioteca de memória conversacional, porém, "nome completo", "endereço" e
+"quanto gastei no total" são o pão de cada dia.
+
+Não é conserto de empacotamento — é decisão de escopo. Mas precisa estar
+declarado na API: ou a resposta admite mais de um slot, ou a documentação diz
+com todas as letras que a leitura é de fato único.
+
 ## Forma proposta para a API pública
 
 Sugestão a validar, não decisão:
