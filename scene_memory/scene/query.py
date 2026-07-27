@@ -151,11 +151,44 @@ def wants_previous(query: str) -> bool:
     return bool(_PREV_RE.search(query))
 
 
+# co-temporal enumeration separator: distinct same-ts objects are FACTS OF THE
+# SAME SESSION (an enumeration, or two extractor labels for one fact), joined —
+# not superseded, since supersession requires the passage of time (ts strictly
+# greater). Insertion order between sibling slots carries no temporal signal.
+_COTEMPORAL_SEP = "; "
+
+
+def _coalesce_group(group: list[SlotValue]) -> SlotValue:
+    """One composite SlotValue for a same-ts group: distinct objects joined in
+    mention order; the LAST mention's unit is kept (the same unit the old
+    pool[-1] pick surfaced). A single-object group passes through unchanged."""
+    distinct_objs = list(dict.fromkeys(value.obj for value in group))
+    if len(distinct_objs) == 1 and len(group) == 1:
+        return group[-1]
+    return SlotValue(obj=_COTEMPORAL_SEP.join(distinct_objs),
+                     unit=group[-1].unit)
+
+
+def _coalesce_cotemporal(pool: list[SlotValue]) -> list[SlotValue]:
+    """Collapse each run of equal-ts values in a CHRONOLOGICALLY SORTED pool
+    into one composite SlotValue (see `_coalesce_group`). Returns a NEW list —
+    the slots' own value lists are never mutated."""
+    groups: list[list[SlotValue]] = []
+    for value in pool:
+        if groups and groups[-1][-1].unit.ts == value.unit.ts:
+            groups[-1] = groups[-1] + [value]   # new list — no shared mutation
+        else:
+            groups.append([value])
+    return [_coalesce_group(group) for group in groups]
+
+
 def merged_pool(scene: Scene, best: Slot, merge_sim: float) -> list[SlotValue]:
     """The §2e merge, as a POOL: values of `best` + its sibling slots (same
     canonical subject, relation-token Jaccard >= merge_sim), chronological.
-    Exposed so the slot-reader and the session-narrowing funnel can see the
-    full history, not just the resolved value."""
+    Same-ts values are CO-TEMPORAL and coalesce into one composite value
+    (see `_coalesce_cotemporal`) — a tie on ts is an enumeration, not a
+    supersession. Exposed so the slot-reader and the session-narrowing funnel
+    can see the full history, not just the resolved value."""
     best_relation = canon.canon_relation(best.relation)
     best_subject = canon.canon_subject(best.subject)
     pool = list(best.values)
@@ -164,8 +197,8 @@ def merged_pool(scene: Scene, best: Slot, merge_sim: float) -> list[SlotValue]:
             continue
         if _relation_sim(canon.canon_relation(slot.relation), best_relation) >= merge_sim:
             pool.extend(slot.values)
-    return sorted(pool, key=lambda value: value.unit.ts)  # stable: same-ts keeps
-                                                          # extraction order
+    chronological = sorted(pool, key=lambda value: value.unit.ts)  # stable:
+    return _coalesce_cotemporal(chronological)  # same-ts keeps mention order
 
 def pick_from_pool(pool: list[SlotValue], query: str = "",
                    prev_aware: bool = False) -> SlotValue | None:

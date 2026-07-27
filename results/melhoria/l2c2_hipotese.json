@@ -1,0 +1,29 @@
+{
+  "titulo": "Coalescência co-temporal no merge de irmãos: valores de mesmo ts são enumeração, não supersessão",
+  "mecanismo": "Hoje a resolução trata TODO empate de ts como supersessão: dentro do slot, Slot.current pega a última menção; entre irmãos, merged_pool ordena estável por ts e pick pega pool[-1] — ou seja, a ordem de INSERÇÃO entre slots distintos (que não carrega nenhuma informação temporal) decide quem 'supersede' quem. Mas supersessão exige passagem de tempo: dois valores extraídos da MESMA sessão (mesmo ts) são fatos co-temporais (uma sessão que enumera várias coisas, ou dois rótulos do extrator para o mesmo fato), não uma atualização. Mudança: em merged_pool (scene_memory/scene/query.py), após ordenar o pool, coalescer os valores de ts igual em UM SlotValue composto (objs distintos unidos por '; ', ordem preservada, nova lista — sem mutação); pick_from_pool, prev-aware, seletor, menu e Slot.current ficam intactos. Efeito: o valor resolvido de um empate de ts passa a conter TODOS os fatos co-temporais em vez de um escolhido por ordem de inserção arbitrária. Justificativa write-side pura: é a semântica correta de tempo do índice, derivada da estrutura (ts) e não de nenhuma pergunta; simétrica (não dá precedência a slot algum — distinto da precedência do pick rejeitada no ciclo 3, que era assimétrica e cobria todos os ts). Quantificação offline determinística (sim no scratchpad/l2c3_sim_coalescencia.json): 10/23 B_valor_enterrado flipam dado o slot do valor enterrado (enumerações mesma-sessão, ex.: 'youtube' vs 'mindful.org' no mesmo slot e ts) e os 7 casos reproduzidos do mecanismo dominante da resolução (seletor escolheu o slot CERTO e o irmão de mesmo ts enterrou o current) flipam todos. Risco residual: preds compostos maiores podem quebrar casamentos que dependiam de pred⊆gold — o gate de controles + bootstrap cobre.",
+  "arquivos": [
+    "scene_memory/scene/query.py",
+    "tests/"
+  ],
+  "falhas_previstas": [
+    "0edc2aef",
+    "18dcd5a5",
+    "1b9b7252",
+    "1e043500",
+    "35a27287",
+    "7e00a6cb",
+    "c7cf7dfd",
+    "ceb54acb",
+    "e3fc4d6e",
+    "fca762bc",
+    "001be529",
+    "19b5f2b3",
+    "6b168ec8",
+    "8a137a7f",
+    "51c32626",
+    "5d3d2817",
+    "86f00804"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "baixo"
+}
