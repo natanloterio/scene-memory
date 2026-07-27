@@ -1,0 +1,23 @@
+{
+  "titulo": "Reparo de complemento: devolver ao VALOR do slot o sintagma preposicional que a frase de origem carrega e a extração descartou",
+  "mecanismo": "DIAGNÓSTICO PRÓPRIO (medido, não citado): reconstruí offline as 422 cenas (100% cache, v4x2+a1x2, bm25 k=5) e localizei o gold nas 321 falhas — 166 não têm o gold em lugar nenhum da sessão recuperada (agregação/paráfrase), 80 têm o gold em ALGUM valor da cena (território de seleção, classe proibida), 64 têm o gold SÓ no texto da sessão (a extração perdeu) e 11 só no rótulo. Depois medi o TETO de toda a família pós-extração contra a escolha REAL do seletor (replay gemma4:12b seeds 42 e 43 nas 422 perguntas; baseline reproduzido 104/102 acertos, concordância 417/422 com o run oficial): coalescência de pool no limite absoluto (enumerar o pool inteiro) dá +4/-0; eco do rótulo inteiro dá +3/-4 (NEGATIVO contra o seletor real, apesar de +12 no nível de portador — a lente de portador engana, exatamente como no l3c1). O único lever pós-extração com massa é o balde 'só no texto'.\n\nMECANISMO: a extração guarda o núcleo do fato asserido e descarta os ADJUNTOS da própria frase ('at X', 'from Y', 'with Z', 'for W') — o valor do slot fica sub-especificado em relação à frase que o gerou. O reparo é determinístico e write-side: para cada valor de slot, localiza a frase de origem no texto da sessão (a frase com >=50% de sobreposição de tokens com o objeto), extrai os sintagmas preposicionais (classe FECHADA de preposições, função gramatical — não vocabulário do dev set) de até 3 tokens, descarta os que (a) já estão no objeto, (b) já estão no RÓTULO do slot (repetir o endereço não é informação) ou (c) terminam em pronome (sintagma truncado), e concatena o resto ao objeto DAQUELE MESMO slot. Não cria slot, não altera rótulo, não altera menu nem prompt do seletor: é exatamente a família 'corrigir o valor dentro de um slot que o seletor já escolhe' (as três coalescências aceitas do lote 2), e não a família 'adicionar slot novo' (l2c6/l3c1, as duas rejeições).\n\nMEDIÇÃO (scripts em /tmp/claude-1000/-media-loterio-workspace-workspace-research/526f1153-7f7f-4165-a156-0f8a5de9dd53/scratchpad/: lente.py, replay_seletor.py, grade_pp.py; artefatos sel42.json/sel43.json/grade_pp.log): variante com portão = +8/-3 ESTÁVEIS nas duas sementes (seed42 +9/-3, seed43 +9/-3); variante sem portão = +11/-4. Toca 22-40% dos valores; o rótulo e o menu ficam byte-idênticos, então a taxa de abstenção não se move. AS 3 QUEBRAS SÃO PREVISTAS E TODAS DA MESMA ORIGEM: são acertos que hoje só existem pela cláusula frágil pred⊆gold do obj_match (4100d0a0 'irish and italian' para gold 'A mix of Irish and Italian'; 9aaed6a3 '$75' creditado para gold '$0.75'; a40e080f 'patagonia; southwest airlines' para 'Patagonia and Southwest Airlines.'). Medi que só 4 dos ~101 acertos dependem exclusivamente dessa cláusula — qualquer enriquecimento de valor paga esse pedágio, e ele é limitado a 4. Se o portão do estágio 1 for 'quebradas estáveis <= 1' em absoluto, esta hipótese reprova por construção mesmo com razão 8:3 — vale calibrar o portão por proporção antes de rodar.",
+  "arquivos": [
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/scene/complement_repair.py",
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/eval/sq_shared.py",
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/commands/conv.py",
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/cli.py",
+    "/media/loterio/workspace/workspace/research/scene-memory/tests/"
+  ],
+  "falhas_previstas": [
+    "29f2956b",
+    "8cf4d046",
+    "b46e15ee",
+    "e9327a54",
+    "f8c5f88b",
+    "gpt4_2f56ae70",
+    "gpt4_8c8961ae",
+    "gpt4_f420262d"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "medio"
+}

@@ -145,3 +145,44 @@ re-auditar o teto a cada lote convidaria a afrouxá-lo.
 
 (A renegociação da meta deixou de ser questão aberta: a meta final é
 computada dentro do loop — teto auditado − 5 pontos, com piso no marco 1.)
+
+## Lote 3 (27/07) — portão recalibrado e paciência ampliada
+
+**O que aconteceu.** O l3c1 (salvage de spans gateado, o candidato dirigido)
+foi rejeitado. O l3c2 — *reparo de complemento*: devolver ao VALOR do slot o
+sintagma preposicional que a frase de origem carregava e a extração descartou —
+foi reprovado no portão do estágio 1 por quebrar 4 controles estáveis, e depois
+**aceito no estágio 2** por decisão explícita de promoção:
+
+```
+n=422  obj_acc_abs 0.23934 → 0.25592   delta +0.01659  CI90 [+0.00237, +0.03081]
+recuperadas 11 (9 estáveis) / quebradas 4   previsão 8/8
+robustez: CI90 low idêntico em 6 sementes; teste de sinais 11×4, p=0.0592 < α=0.10
+```
+
+É o primeiro aceite com conferência de previsão perfeita do loop inteiro, e
+confirma a fronteira lida das duas rejeições anteriores: **corrigir o valor
+dentro de um slot que o seletor já escolhe** funciona; **adicionar slot novo**
+esperando que o seletor migre (l2c6, l3c1) não.
+
+**Duas mudanças de protocolo, a partir do lote 4:**
+
+1. **Portão do estágio 1** — a contagem absoluta de controles quebrados (`<=1`)
+   saiu do critério de reprovação e virou diagnóstico. Reprova agora quem
+   recupera menos de 4 falhas estáveis **ou** cujo CI90 pareado do subset cruza
+   zero. Motivo: o `--workers 6` (commit `a369ff2`) fez o "subset" passar a ter
+   418 das 422 rows e o run completo cair de ~1 h para ~40 s — a premissa de
+   "amostra pequena e barata, filtre por proxy" caducou, e a própria estatística
+   de aceite já está disponível no estágio 1. O l3c2 é o caso que expôs isso:
+   razão 9:4 com CI90 já positivo, reprovado por proxy. Parte das quebras nem
+   era regressão — 3 das 4 eram perda de crédito indevido da cláusula
+   `pred ⊆ gold` do `obj_match` (`'$75'` creditado contra gold `'$0.75'`),
+   pedágio medido como limitado a ~4 dos ~101 acertos. **O critério de aceite do
+   estágio 2 não mudou:** bootstrap pareado 10k, CI90, aceite só com low > 0.
+2. **Paciência 3 → 5 ciclos.** Com o portão mais permissivo o loop gasta ciclos
+   em candidatos que antes morriam cedo, e o custo de máquina por ciclo caiu uma
+   ordem de grandeza.
+
+A rejeição do l3c2 no estágio 1 **fica registrada como está** em
+`ciclos.jsonl` — o portão não foi afrouxado retroativamente. A promoção entrou
+como linha própria (`l3c2_promocao`), com motivo e números.

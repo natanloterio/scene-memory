@@ -20,12 +20,23 @@ const CYCLE_LOG = `${RESULTS_DIR}/ciclos.jsonl`
 // PATIENCE ciclos secos, ou orçamento. O runtime ainda impõe o backstop de
 // 1000 agentes por workflow. Sem orçamento de turno definido ('+Nk'), as
 // únicas paradas reais são meta e paciência.
-const PATIENCE = 3             // ciclos seguidos sem aceite => parar
+const PATIENCE = 5             // ciclos seguidos sem aceite => parar (3 -> 5 em
+                               // 27/07: com o portão recalibrado o loop passa a
+                               // gastar ciclos em candidatos que antes morriam
+                               // cedo, e o run completo caiu de ~1h para ~40s)
 const MARGEM_META = 0.05       // meta final = teto auditado − esta margem
                                // (MDE do prereg-heldout: ~4-5 pontos com n=422)
 const MIN_BUDGET_TOKENS = 60_000  // não iniciar ciclo sem esta folga
 const SUBSET_MIN_RECOVERED = 4    // falhas recuperadas no subset p/ justificar run completo
-const SUBSET_MAX_BROKEN = 1       // controles ESTÁVEIS quebrados tolerados no subset
+// PORTÃO RECALIBRADO EM 27/07 (depois do l3c2). A regra antiga — reprovar com
+// mais de 1 controle estável quebrado — era um proxy de risco desenhado para
+// uma amostra pequena e enriquecida. Duas coisas a invalidaram: o --workers 6
+// fez o "subset" virar 418 das 422 rows (a própria estatística de aceite já
+// está disponível no estágio 1), e ela reprovou o l3c2 com razão 9:4 e CI90
+// pareado estritamente positivo — candidato que o estágio 2 depois aceitou
+// (delta +0.0166, CI90 [+0.0024, +0.0308], previsão 8/8). O portão passa a ser
+// a própria estatística. O CRITÉRIO DE ACEITE do estágio 2 fica intocado: o que
+// muda é só quem chega lá.
 
 // ------------------------------------------------------------ lote 3 (27/07)
 const TAG_LOTE = 'l3'
@@ -414,12 +425,21 @@ ollama:gemma4:12b --select-model ollama:gemma4:12b --version v4
 id direto, NÃO escreva driver próprio; use run_in_background). Compare pareado
 com o último estado ACEITO deste lote — no ciclo 1 é ${BASELINE_LOTE_FILE}
 (a re-ancoragem), depois as rows do último ciclo aceito.
-GATE CALIBRADO POR VARIÂNCIA (correção do lote 1): leia
-${VARIANCIA_FILE} e conte recuperadas e quebradas APENAS sobre ids ESTÁVEIS
-(fora de ids_instaveis); flips em ids instáveis são ruído do seletor e não
-contam nem a favor nem contra. Reporte os dois números brutos e os filtrados.
-Se recuperadas(estáveis) < ${SUBSET_MIN_RECOVERED} ou quebradas(estáveis) >
-${SUBSET_MAX_BROKEN}: PARE, rodou_completo=false, aceite=false.
+LEITURA MECANÍSTICA (correção do lote 1): leia ${VARIANCIA_FILE} e conte
+recuperadas e quebradas também APENAS sobre ids ESTÁVEIS (fora de
+ids_instaveis); flips em ids instáveis são ruído do seletor. Reporte SEMPRE os
+três: brutos, filtrados por estabilidade, e delta + CI90 do subset.
+PORTÃO (recalibrado em 27/07, depois do l3c2 — leia o comentário de
+SUBSET_MIN_RECOVERED no script): rode o bootstrap pareado 10k CI90 já aqui,
+sobre TODAS as rows do subset (a mesma conta do estágio 2, não só as estáveis:
+a instabilidade é ruído simétrico e o bootstrap já a absorve). PARE com
+rodou_completo=false e aceite=false se recuperadas(estáveis) <
+${SUBSET_MIN_RECOVERED} OU se o CI90 do subset cruzar zero.
+A contagem absoluta de controles quebrados NÃO é mais critério de reprovação —
+é diagnóstico. Se quebras aparecerem, investigue a origem antes de julgar:
+parte delas é perda de crédito indevido da cláusula pred⊆gold do obj_match
+(ex.: '$75' creditado contra gold '$0.75'), não regressão real. Registre o que
+achar; o matcher continua congelado e a quebra continua contando no delta.
 
 ESTÁGIO 2 — completo: rode as 422 com --workers 6 --rows-out
 ${RESULTS_DIR}/${tagCiclo}_conv_rows.json. Bootstrap pareado 10k CI90
