@@ -10,15 +10,15 @@ on the exact regexes, cache-name schemes and division guards preserved here.
 from __future__ import annotations
 
 import re
-from typing import Callable
+from collections.abc import Callable
 
 from ..scene.answer import wants_assistant_facts
+from ..scene.assembly import build_scene
 from ..scene.scene import Scene
 from ..scene.session_facts import extract_session_facts
-from ..scene.value_repair import repair_triples
 from ..types import Example, MemoryUnit
 
-_AGG = re.compile(r"\bhow many\b|\bhow much\b|\bnumber of\b|\btotal\b", re.I)
+_AGG = re.compile(r"\bhow many\b|\bhow much\b|\bnumber of\b|\btotal\b", re.IGNORECASE)
 
 # LongMemEval abstention questions: the GOLD is "not enough information", so a
 # correct memory system must abstain — the base metric counts that abstain as a
@@ -30,10 +30,10 @@ _ABSTAIN_GOLD = "the information provided is not enough"
 # the premise fact but never the word "yes" — a representation ceiling.
 # A wh-word anywhere disqualifies ("Where do I keep…" is not yes/no).
 _YESNO_Q = re.compile(
-    r"\b(do|does|did|is|are|am|was|were|have|has|had)\s+(i|my|we|our)\b", re.I)
-_WH_Q = re.compile(r"\b(what|which|where|when|who|whom|whose|why|how)\b", re.I)
+    r"\b(do|does|did|is|are|am|was|were|have|has|had)\s+(i|my|we|our)\b", re.IGNORECASE)
+_WH_Q = re.compile(r"\b(what|which|where|when|who|whom|whose|why|how)\b", re.IGNORECASE)
 
-_NEG_OBJ = re.compile(r"\b(no|not|none|never|stopped|quit|haven't|didn't|don't)\b", re.I)
+_NEG_OBJ = re.compile(r"\b(no|not|none|never|stopped|quit|haven't|didn't|don't)\b", re.IGNORECASE)
 
 # Progress cadence: every 10 examples, 4-space indent — part of the printed
 # CLI output, so both the label format and the cadence are frozen.
@@ -110,7 +110,7 @@ def _retrieve_scene(ret, ex: Example, k: int, extract_client, version: str,
         facts = {unit.id: list(facts.get(unit.id, []))
                  + list(assistant_facts.get(unit.id, []))
                  for unit in top}                     # new dict — no mutation
-    return top, Scene.from_multi(top, repair_triples(top, facts))
+    return top, build_scene(top, facts)
 
 
 def _progress(label: str, i: int, total: int) -> None:

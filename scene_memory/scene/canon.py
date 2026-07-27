@@ -46,7 +46,19 @@ def canon_relation(relation: str) -> frozenset[str]:
 
 
 def slot_key(subject: str, relation: str) -> str:
-    relation_key = "+".join(sorted(canon_relation(relation)))
+    tokens = canon_relation(relation)
+    if not tokens:
+        # A relação inteira era função-palavra ("name", "who", "current"). A
+        # lista existe para reduzir "the name of the current head of X" a
+        # "current head" — mas quando NÃO sobra token nenhum ela apaga a
+        # identidade do slot, e fatos sem relação alguma entre si colidem na
+        # mesma chave `sujeito|`, cada um supersedendo o anterior como se fossem
+        # versões do mesmo fato. Medido nas 422: 46 slots com chave vazia, 4
+        # deles engolindo valores (em 29f2956b o nome do amigo, "alex", foi
+        # supersedido por "not stated"). Cair para os tokens crus preserva a
+        # identidade; a redução segue valendo onde ela deixa algo de pé.
+        tokens = frozenset(_TOK.findall(relation.lower()))
+    relation_key = "+".join(sorted(tokens))
     return f"{canon_subject(subject)}|{relation_key}"
 
 
