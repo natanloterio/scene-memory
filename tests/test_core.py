@@ -610,6 +610,84 @@ def test_corrupt_cache_fails_fast_with_actionable_error():
         sf._CACHE = old_cache
 
 
+def test_a1_extractor_assistente_registrado():
+    """a1 (§3c, port do branch assistant-facts): extrator dedicado aos fatos
+    do ASSISTENTE, não guiado pelo menu, orçamento recall — composto com o
+    cache v4 intacto na leitura, nunca substituindo-o."""
+    from scene_memory.scene import session_facts
+    prompt, budget = session_facts._PROMPTS["a1"]
+    assert '"s":"assistant"' in prompt
+    assert "VERBATIM" in prompt
+    assert budget == session_facts._BUDGET_RECALL
+    assert "a1" not in session_facts._GUIDED_VERSIONS
+    # v1-v4 intocados: o cache do extrator de fatos do usuário é preservado
+    assert session_facts._PROMPTS["v4"][1] == session_facts._BUDGET_RECALL
+
+
+def test_portao_enderecamento_assistente():
+    """Portão genérico de endereçamento (§3c): dispara quando a pergunta se
+    dirige ao assistente (you/your/assistant); nunca em pergunta do usuário."""
+    from scene_memory.scene.answer import wants_assistant_facts
+    assert wants_assistant_facts("What restaurant did you recommend?")
+    assert wants_assistant_facts("Which book did the assistant suggest?")
+    assert wants_assistant_facts("What was YOUR estimate?")
+    assert not wants_assistant_facts("How many bikes do I own?")
+    assert not wants_assistant_facts("What is my sister's name?")
+
+
+def test_retrieve_scene_compoe_uniao_v4_a1_sob_portao():
+    """_retrieve_scene com assistant_version: pergunta endereçada ao assistente
+    ingere a UNIÃO dos fatos v4 + a1; pergunta sobre o usuário fica no caminho
+    v4 puro (portão fechado — a1 nem é extraído)."""
+    import tempfile
+
+    from scene_memory.eval.sq_shared import _retrieve_scene
+    from scene_memory.scene import session_facts as sf
+    from scene_memory.types import Example, MemoryUnit
+
+    units = [MemoryUnit(id="s1", text="chat", ts=1)]
+
+    class _Hit:
+        unit_id = "s1"
+
+    class FakeRetriever:
+        def retrieve(self, units_arg, query, k):
+            return [_Hit()]
+
+    class FakeClient:
+        model = "fake"
+        a1_calls = 0
+
+        def complete(self, system, user):
+            if system.startswith("Extract the concrete facts the ASSISTANT"):
+                FakeClient.a1_calls += 1
+                return '{"s":"assistant","r":"restaurant recommended","o":"luigi\'s"}'
+            return '{"s":"user","r":"bikes owned","o":"four"}'
+
+    assistant_query = Example(id="e_a", query="What restaurant did you recommend?",
+                              units=units, gold_unit_ids=["s1"],
+                              gold_answer="luigi's", category="ss")
+    user_query = Example(id="e_u", query="How many bikes do I own?",
+                         units=units, gold_unit_ids=["s1"],
+                         gold_answer="four", category="ku")
+    old_cache = sf._CACHE
+    sf._CACHE = Path(tempfile.mkdtemp())
+    try:
+        _, open_gate_scene = _retrieve_scene(FakeRetriever(), assistant_query, 1,
+                                             FakeClient(), "v4",
+                                             assistant_version="a1")
+        _, closed_gate_scene = _retrieve_scene(FakeRetriever(), user_query, 1,
+                                               FakeClient(), "v4",
+                                               assistant_version="a1")
+    finally:
+        sf._CACHE = old_cache
+    open_subjects = {slot.subject for slot in open_gate_scene.slots.values()}
+    closed_subjects = {slot.subject for slot in closed_gate_scene.slots.values()}
+    assert open_subjects == {"user", "assistant"}      # união v4 + a1
+    assert closed_subjects == {"user"}                 # portão fechado: só v4
+    assert FakeClient.a1_calls == 1                    # a1 extraído SÓ no portão
+
+
 def _run_all():
     passed = 0
     for name, fn in sorted(globals().items()):

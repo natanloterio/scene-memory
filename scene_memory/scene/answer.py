@@ -19,7 +19,22 @@ X" question can still be answered — the forgetting-aware axis, for free.
 """
 from __future__ import annotations
 
+import re
+
 from .scene import Scene
+
+# Addressing gate for assistant-fact composition (§3c, ported verbatim from
+# the assistant-facts branch): assistant facts enter the pipeline only when
+# the question addresses the assistant ("you/your/assistant"). Generic by
+# construction — it keys on WHO the question addresses, not on any specific
+# question — and measured surgical there: 0/336 activations outside the
+# assistant-fact target class.
+_ASKS_ASSISTANT = re.compile(r"\byou\b|\byour\b|\byours\b|\bassistant\b", re.I)
+
+
+def wants_assistant_facts(query: str) -> bool:
+    return bool(_ASKS_ASSISTANT.search(query))
+
 
 SYSTEM = (
     "You answer a question from a list of facts about the user, shown in time "

@@ -62,6 +62,7 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
                           select_client=None, prev_aware: bool = False,
                           yesno: bool = False, strict_select: bool = False,
                           extract_passes: int = 1,
+                          assistant_version: str | None = None,
                           progress: bool = True) -> tuple[ConvResult, ConvResult]:
     """Conversational scene-query (reader-free) vs retrieve-top-1, head to head.
 
@@ -78,7 +79,8 @@ def eval_scene_query_conv(examples: list[Example], client, retriever_name: str =
     scene_rows, top1_rows = [], []
     for index, example in enumerate(examples):
         top, scene = _retrieve_scene(retriever, example, k, client, version,
-                                     passes=extract_passes)
+                                     passes=extract_passes,
+                                     assistant_version=assistant_version)
         if select_client is not None:                                    # LLM query->slot
             cur = resolve_query_llm_select(scene, example.query, select_client,
                                            merge_sim=merge_sim if merge_sim else 0.5,

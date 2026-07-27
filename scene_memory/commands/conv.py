@@ -33,9 +33,11 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
     print(f"scene-query-conv: dataset={args.dataset} n={len(examples)} k={args.k} "
           f"extractor={client.name} select={select_client.name if select_client else 'heuristic'}")
     print("  extracting per-session facts (cached, first run is slow)...\n")
+    assistant_version = None if args.assistant_version == "none" else args.assistant_version
     scene_result, top_result = eval_scene_query_conv(examples, client, retriever_name=args.retriever,
                                                      k=args.k, version=args.version,
                                                      extract_passes=args.extract_passes,
+                                                     assistant_version=assistant_version,
                                                      merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
                                                      select_client=select_client,
                                                      prev_aware=args.prev_aware,
@@ -137,6 +139,10 @@ def add_scene_query_conv_parser(sub) -> None:
                     help="honor the selector's -1 as abstention (no fallback)")
     conv_parser.add_argument("--extract-passes", type=int, default=1,
                     help="extração em N passadas com união de triplas (anti-variância)")
+    conv_parser.add_argument("--assistant-version", default="a1", choices=["a1", "none"],
+                    help="composição por falante (§3c): extrator de fatos do ASSISTENTE "
+                         "unido ao cache do usuário sob portão de endereçamento "
+                         "(you/your/assistant); 'none' desliga")
     conv_parser.add_argument("--select-model", default=None,
                     help="LLM for query->slot selection (e.g. ollama:gemma4:12b); default heuristic")
     conv_parser.add_argument("--limit", type=int, default=None)

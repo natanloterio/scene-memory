@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 from typing import Callable
 
+from ..scene.answer import wants_assistant_facts
 from ..scene.scene import Scene
 from ..scene.session_facts import extract_session_facts
 from ..types import Example, MemoryUnit
@@ -71,19 +72,35 @@ def _scene_for(units: list[MemoryUnit], triples: dict, cache: dict) -> Scene:
 
 
 def _retrieve_scene(ret, ex: Example, k: int, extract_client, version: str,
-                    passes: int = 1) -> tuple[list[MemoryUnit], Scene]:
+                    passes: int = 1,
+                    assistant_version: str | None = None) -> tuple[list[MemoryUnit], Scene]:
     """Shared retrieve -> extract -> scene pipeline of the conversational
     evals: top-k SESSIONS, query-agnostic cached fact extraction, multi-slot
     scene. Passing passes=1 explicitly yields the same cache filename as
     omitting the kwarg ({key}.{version}.{model}.json — session_facts only
     appends x{passes} for passes > 1), so unifying here keeps every existing
-    cache hit."""
+    cache hit.
+
+    assistant_version (§3c speaker-split composition): when set AND the query
+    addresses the assistant (wants_assistant_facts), the scene ingests the
+    UNION of the user extractor's facts and the assistant extractor's facts —
+    two cached extractions, one scene. Both caches stay independent files; the
+    user-fact cache is untouched. Default None keeps every existing call site
+    byte-identical."""
     ranked = ret.retrieve(ex.units, ex.query, k)
     by_id = {unit.id: unit for unit in ex.units}
     top = [by_id[result.unit_id] for result in ranked]
     facts = extract_session_facts(top, extract_client, cache_key=ex.id,
                                   version=version, passes=passes,
                                   progress=False)
+    if assistant_version and wants_assistant_facts(ex.query):
+        assistant_facts = extract_session_facts(top, extract_client,
+                                                cache_key=ex.id,
+                                                version=assistant_version,
+                                                passes=passes, progress=False)
+        facts = {unit.id: list(facts.get(unit.id, []))
+                 + list(assistant_facts.get(unit.id, []))
+                 for unit in top}                     # new dict — no mutation
     return top, Scene.from_multi(top, facts)
 
 

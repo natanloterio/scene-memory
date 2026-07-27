@@ -77,13 +77,33 @@ _SYS_V4 = _SYS_V2 + (
     "and re-statements. (4) The object must be the stated value itself — never "
     "'not stated', 'unknown', pronouns, or deictic phrases like 'this week'."
 )
-# Token budgets: v1 answers short (salient facts only); v2-v4 extract
+# a1: ASSISTANT-only extractor, composed with the untouched v4 cache at read
+# time (§3c, ported verbatim from the assistant-facts branch). v1-v4 extract
+# USER facts by design, so what the assistant recommended or named never
+# reaches a slot — a speaker-coverage gap, independent of any question. A
+# single both-speakers prompt (v5) was measured and rejected there: asking for
+# both made the extractor drop ~25% of the USER facts. Separate extractors
+# keep the v4 user-fact cache byte-intact; a1 runs only for questions that
+# address the assistant (see answer.wants_assistant_facts).
+_SYS_A1 = (
+    "Extract the concrete facts the ASSISTANT provides in this conversation — "
+    "recommendations, suggestions, names, titles, places, recipes, steps, "
+    "prices, figures it gives the user. Use 'assistant' as the subject; the "
+    "relation names the specific thing ('restaurant recommended', 'book "
+    "suggested'); the object is the value copied VERBATIM. One JSON object per "
+    'line: {"s":"assistant","r":"restaurant recommended","o":"Luigi\'s"}. '
+    "Only informative content the user might ask about later — no filler, no "
+    "questions, no facts about the user. No other text."
+)
+
+# Token budgets: v1 answers short (salient facts only); v2-v4 and a1 extract
 # exhaustively and need the larger completion budget.
 _BUDGET_PRECISION = 512
 _BUDGET_RECALL = 900
 
 _PROMPTS = {"v1": (_SYS_V1, _BUDGET_PRECISION), "v2": (_SYS_V2, _BUDGET_RECALL),
-            "v3": (_SYS_V3, _BUDGET_RECALL), "v4": (_SYS_V4, _BUDGET_RECALL)}
+            "v3": (_SYS_V3, _BUDGET_RECALL), "v4": (_SYS_V4, _BUDGET_RECALL),
+            "a1": (_SYS_A1, _BUDGET_RECALL)}
 
 _MENU_CAP = 80   # bound the prompt; ~44 slots/scene in practice
 _PROGRESS_EVERY = 25             # progress-print cadence (sessions)
