@@ -6,7 +6,6 @@ callers. `EchoClient` lets the pipeline run in tests without a network.
 """
 from __future__ import annotations
 
-import os
 from typing import Protocol
 
 
@@ -19,7 +18,7 @@ class EchoClient:
     """No-op client for offline wiring/tests. Returns empty (i.e. abstains)."""
     name = "echo"
 
-    def complete(self, system: str, user: str) -> str:  # noqa: ARG002
+    def complete(self, system: str, user: str) -> str:
         return ""
 
 

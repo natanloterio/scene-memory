@@ -49,12 +49,12 @@ _SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 # pontuação de aposto/coordenação + conjunções que abrem uma oração
 _CLAUSE_BOUNDARY = re.compile(
     r"[,;:]|\b(?:and|but|so|because|which|that|while|when|although|though|"
-    r"if|then)\b", re.I)
+    r"if|then)\b", re.IGNORECASE)
 # preposições: o rótulo que carrega um sintagma preposicional guarda o
 # complemento que deveria estar no valor
 _LABEL_COMPLEMENT = re.compile(
     r"\b(?:at|in|on|from|with|by|near|into|onto|about|for|of|to)\b\s+"
-    r"(?P<complement>.+)$", re.I)
+    r"(?P<complement>.+)$", re.IGNORECASE)
 _PUNCTUATION = re.compile(r"[^\w\s]", re.UNICODE)
 # marcador de item de enumeração: bullet, "N." ou "N)" abrindo a linha — marca
 # tipográfica de lista, não vocabulário de nenhum dev set

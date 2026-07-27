@@ -53,7 +53,7 @@ def main() -> None:
 
 # Facade: handlers moved to scene_memory.commands, but any external script
 # importing them from scene_memory.cli keeps working.
-from .commands import (  # noqa: E402, F401
+from .commands import (  # noqa: F401
     _fmt,
     _print_table,
     cmd_e2e,

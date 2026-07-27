@@ -25,22 +25,22 @@ Triple = tuple[str, str, str]
 
 # relação sem conteúdo canônico => o sinal está (ou deveria estar) no sujeito
 _SUBJECT_PATTERNS: list[tuple[re.Pattern, str]] = [
-    (re.compile(r"^(?:the )?univ(?:ersity|eristy) where (?P<s>.+?) was educated$", re.I),
+    (re.compile(r"^(?:the )?univ(?:ersity|eristy) where (?P<s>.+?) was educated$", re.IGNORECASE),
      "educated at"),
-    (re.compile(r"^(?P<s>.+?)'s child$", re.I), "child"),
-    (re.compile(r"^(?:the )?(?:name of the )?current head of state (?:of|in) (?P<s>.+)$", re.I),
+    (re.compile(r"^(?P<s>.+?)'s child$", re.IGNORECASE), "child"),
+    (re.compile(r"^(?:the )?(?:name of the )?current head of state (?:of|in) (?P<s>.+)$", re.IGNORECASE),
      "head of state"),
-    (re.compile(r"^(?:the )?(?:name of the )?current head of the (?P<s>.+?) government$", re.I),
+    (re.compile(r"^(?:the )?(?:name of the )?current head of the (?P<s>.+?) government$", re.IGNORECASE),
      "head of government"),
-    (re.compile(r"^(?:the )?company that produced (?P<s>.+)$", re.I), "produced by"),
-    (re.compile(r"^(?:the )?type of music that (?P<s>.+?) plays$", re.I), "music genre"),
+    (re.compile(r"^(?:the )?company that produced (?P<s>.+)$", re.IGNORECASE), "produced by"),
+    (re.compile(r"^(?:the )?type of music that (?P<s>.+?) plays$", re.IGNORECASE), "music genre"),
     # genérico por último: 'the R of X' -> (X, R)
-    (re.compile(r"^the (?P<r>.+?) of (?P<s>.+)$", re.I), ""),
+    (re.compile(r"^the (?P<r>.+?) of (?P<s>.+)$", re.IGNORECASE), ""),
 ]
 
 _OBJ_WRAPPER = re.compile(
     r"^the (?:sport|country|religion|city|language|continent|field|position|company)\s+of\s+",
-    re.I)
+    re.IGNORECASE)
 
 
 def _strip_object(obj: str) -> str:

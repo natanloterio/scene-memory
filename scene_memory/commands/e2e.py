@@ -36,7 +36,7 @@ def cmd_e2e(args: argparse.Namespace) -> None:
         print(f"  indexing triples with {resolver_client.name} (cached)...")
         triples = extract_triples(examples[0].units, resolver_client, variant,
                                   batch_size=args.batch, progress=not args.quiet)
-        llm_slot_fn = lambda unit: slot_of(unit, triples)  # noqa: E731
+        llm_slot_fn = lambda unit: slot_of(unit, triples)
         scene = Scene.from_triples(examples[0].units, triples)
         scene_slot_fn = scene.slot_of
         print(f"  scene: {scene.stats()}\n")

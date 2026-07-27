@@ -29,6 +29,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from .client import check_client
 from .scene.assembly import build_scene
 from .scene.query import resolve_query_llm_select
 from .scene.scene import Scene
@@ -92,6 +93,9 @@ class SceneMemory:
         `.complete(system, user)`, `.model` e `.seed`."""
         if client is None:
             raise ValueError("SceneMemory precisa de um cliente de extração")
+        check_client(client, "client")
+        if select_client is not None:
+            check_client(select_client, "select_client")
         self._cache_dir = Path(cache_dir)
         self._cache_dir.mkdir(parents=True, exist_ok=True)
         self._client = client

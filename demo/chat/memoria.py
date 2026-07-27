@@ -6,8 +6,8 @@ ts, escolher `cache_key`, lembrar de aplicar o reparo de valor, separar
 afirmação de pergunta, contornar o cache tudo-ou-nada. Cada uma virou achado, e
 cada achado fechado encolheu o arquivo.
 
-Sobra o que ainda não é da biblioteca: a nomenclatura em português do demo e o
-objeto de protocolo (achado 10). Um único import profundo, do achado 4.
+Sobra a nomenclatura em português do demo e o ajuste de orçamento do cliente
+(achado 6, ainda aberto). ZERO imports profundos: tudo vem do topo do pacote.
 Ver ACHADOS.md.
 """
 from dataclasses import dataclass
@@ -16,12 +16,7 @@ from urllib.error import URLError
 
 from protocolo import PROTOCOLO_CONGELADO, Protocolo
 
-from scene_memory import Scene, SceneMemory
-
-# ACHADO 4: o cliente é duck-typed (basta .complete/.model/.seed), o que é um
-# acerto — mas o protocolo é implícito e a única fábrica conhece só
-# ollama/openai/echo, então o demo instancia a classe concreta na mão.
-from scene_memory.reader.clients import OllamaClient
+from scene_memory import Scene, SceneMemory, make_client
 
 
 @dataclass(frozen=True)
@@ -56,8 +51,10 @@ class MemoriaDeConversa:
                  protocolo: Protocolo = PROTOCOLO_CONGELADO,
                  chave_da_conversa: str = "chat") -> None:
         self._protocolo = protocolo
-        cliente = OllamaClient(model=protocolo.modelo, host=protocolo.host,
-                               num_predict=protocolo.tokens_da_resposta)
+        cliente = make_client(f"ollama:{protocolo.modelo}")
+        # ACHADO 6 (aberto): o cliente sai afinado para EXTRAÇÃO (num_predict=32)
+        # e truncaria a frase de resposta; a biblioteca não oferece um de geração.
+        cliente.num_predict = protocolo.tokens_da_resposta
         self._memoria = SceneMemory(
             diretorio_cache, cliente, conversation_id=chave_da_conversa,
             version=protocolo.versao_extrator, passes=protocolo.passadas,

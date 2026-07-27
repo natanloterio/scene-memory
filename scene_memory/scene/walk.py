@@ -15,8 +15,14 @@ tokens + bônus wh-type no hop terminal; empate no topo = abstenção ('tie').
 from __future__ import annotations
 
 from . import canon
-from .chain import ChainResult, Hop, _content_tokens, find_anchor, \
-    relation_target_type, wh_target_type
+from .chain import (
+    ChainResult,
+    Hop,
+    _content_tokens,
+    find_anchor,
+    relation_target_type,
+    wh_target_type,
+)
 from .query import merged_pool, pick_from_pool
 from .scene import Scene
 

@@ -14,7 +14,6 @@ from __future__ import annotations
 from ..datasets.base import register
 from ..types import Example, MemoryUnit
 
-
 # Shared filler pool: generic, non-gold user statements injected into every
 # example so that top-k retrieval is actually selective (k must matter). None
 # of these answers any probe query.

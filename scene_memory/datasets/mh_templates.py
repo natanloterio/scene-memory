@@ -95,8 +95,7 @@ def parse_fact(text: str) -> tuple[str, str, str] | None:
     abreviações do valor ("Washington, D.C.." -> "Washington, D.C.").
     """
     body = text.strip()
-    if body.endswith("."):
-        body = body[:-1]
+    body = body.removesuffix(".")
     for pattern, relation in _THE_TEMPLATES:
         match = pattern.match(body)
         if match:

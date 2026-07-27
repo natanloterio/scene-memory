@@ -9,19 +9,20 @@ from urllib.error import URLError
 from memoria import Resposta
 from protocolo import Protocolo
 
-# ACHADO 6: o cliente é afinado para EXTRAÇÃO (num_predict=32), o que trunca
-# qualquer frase. Gerar texto exige construir outro cliente à mão, sabendo
-# desse detalhe — a biblioteca não oferece um cliente de geração.
-from scene_memory.reader.clients import OllamaClient
+from scene_memory import make_client
 
 _SISTEMA = ("Você responde em português, em UMA frase curta e direta. "
             "Use somente o fato fornecido. Não acrescente informação nova, "
             "não especule e não faça perguntas.")
 
 
-def cliente_de_geracao(protocolo: Protocolo) -> OllamaClient:
-    return OllamaClient(model=protocolo.modelo, host=protocolo.host,
-                        num_predict=protocolo.tokens_da_resposta)
+def cliente_de_geracao(protocolo: Protocolo):
+    """ACHADO 6 (aberto): a fábrica devolve um cliente afinado para EXTRAÇÃO
+    (num_predict=32), que trunca qualquer frase. A biblioteca não oferece um
+    cliente de geração, então o orçamento é levantado aqui, na mão."""
+    cliente = make_client(f"ollama:{protocolo.modelo}")
+    cliente.num_predict = protocolo.tokens_da_resposta
+    return cliente
 
 
 def confirma_escrita(fatos: tuple[tuple[str, str, str], ...]) -> str:
@@ -38,7 +39,7 @@ def confirma_escrita(fatos: tuple[tuple[str, str, str], ...]) -> str:
     return f"Guardei — {guardados}."
 
 
-def frase(cliente: OllamaClient, pergunta: str, resposta: Resposta) -> str:
+def frase(cliente, pergunta: str, resposta: Resposta) -> str:
     """Frase curta ancorada no fato da cena; texto fixo quando não há fato."""
     if resposta.abstencao or not resposta.valor:
         return "Não tenho isso na memória desta conversa."

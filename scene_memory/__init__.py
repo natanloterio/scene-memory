@@ -2,6 +2,9 @@
 
 Public API:
 
+- `LLMClient` / `make_client` / `register_client` — o contrato do provedor de
+  LLM, como obter um por spec ('ollama:gemma4:12b') e como plugar um que a
+  biblioteca não conhece.
 - `SceneMemory` — memória de uma conversa: entra texto, a cena se atualiza. É o
   ponto de entrada de quem só quer usar a biblioteca; ele monta MemoryUnit,
   cuida do cache, aplica o reparo e separa afirmação de pergunta.
@@ -16,13 +19,16 @@ Public API:
 O resto ainda é encanamento do harness de eval, e a lista do que falta sair de
 lá está em demo/chat/ACHADOS.md.
 """
+from .client import LLMClient, check_client
 from .memory import Recollection, SceneMemory, Turn
+from .reader.clients import make_client, register_client
 from .scene.assembly import build_scene
 from .scene.scene import Scene
 from .scene.session_facts import extract_session_facts
 from .scene.utterance import Utterance, split_utterance
 
-__all__ = ["Recollection", "Scene", "SceneMemory", "Turn", "Utterance",
-           "__version__", "build_scene", "extract_session_facts",
+__all__ = ["LLMClient", "Recollection", "Scene", "SceneMemory", "Turn",
+           "Utterance", "__version__", "build_scene", "check_client",
+           "extract_session_facts", "make_client", "register_client",
            "split_utterance"]
 __version__ = "0.0.0"

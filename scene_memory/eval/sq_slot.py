@@ -10,8 +10,13 @@ from __future__ import annotations
 from typing import NamedTuple
 
 from ..retrieve.base import make as make_retriever
-from ..scene.query import (merged_pool, pick_from_pool, relation_signal,
-                           resolve_query_heuristic, resolve_query_llm)
+from ..scene.query import (
+    merged_pool,
+    pick_from_pool,
+    relation_signal,
+    resolve_query_heuristic,
+    resolve_query_llm,
+)
 from ..types import Example
 from .e2e import substring_match
 from .sq_results import SQResult

@@ -28,7 +28,6 @@ import json
 import re
 from pathlib import Path
 
-from ..types import MemoryUnit
 from .scene import Scene
 
 _CACHE = Path(__file__).resolve().parents[2] / "data" / "relation_norm"

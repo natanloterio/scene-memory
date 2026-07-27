@@ -7,6 +7,7 @@ import json
 import os
 import urllib.error
 import urllib.request
+from collections.abc import Callable
 
 # generous: local models can be slow on first load
 _HTTP_TIMEOUT_S = 120
@@ -99,8 +100,28 @@ class OpenAIClient:
         return body["choices"][0]["message"]["content"].strip()
 
 
+# Provedores registrados por esquema. Aberto de propósito: uma biblioteca de
+# memória que só fala com dois provedores obriga todo mundo a contornar a
+# fábrica. O contrato do que se registra está em scene_memory/client.py.
+_PROVIDERS: dict[str, Callable[[str], object]] = {}
+
+
+def register_client(scheme: str, factory) -> None:
+    """Ensina `make_client` a construir 'scheme:<modelo>'.
+
+    `factory` recebe o nome do modelo (string vazia quando o spec não traz um) e
+    devolve um cliente que cumpra o contrato de LLMClient.
+    """
+    if not scheme or ":" in scheme:
+        raise ValueError(f"esquema inválido: {scheme!r} (sem ':' e não vazio)")
+    if not callable(factory):
+        raise TypeError(f"factory de {scheme!r} precisa ser chamável")
+    _PROVIDERS[scheme] = factory
+
+
 def make_client(spec: str):
-    """spec: 'ollama:<model>' | 'openai:<model>' | 'echo'."""
+    """spec: 'ollama:<model>' | 'openai:<model>' | 'echo' | qualquer esquema
+    registrado por `register_client`."""
     if spec == "echo" or not spec:
         from .base import EchoClient
         return EchoClient()
@@ -109,4 +130,8 @@ def make_client(spec: str):
         return OllamaClient(model=model or "qwen2.5:0.5b")
     if kind == "openai":
         return OpenAIClient(model=model or "gpt-4o-mini")
-    raise ValueError(f"unknown client spec {spec!r}")
+    if kind in _PROVIDERS:
+        return _PROVIDERS[kind](model)
+    conhecidos = ", ".join(sorted({"ollama", "openai", "echo", *_PROVIDERS}))
+    raise ValueError(f"unknown client spec {spec!r} (conhecidos: {conhecidos}; "
+                     f"registre o seu com register_client)")

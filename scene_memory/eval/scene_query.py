@@ -38,9 +38,9 @@ from ..scene.scene import Scene  # noqa: F401
 from ..scene.session_facts import extract_session_facts  # noqa: F401
 from ..types import Example, MemoryUnit  # noqa: F401
 from .e2e import obj_match, substring_match, substring_match_relaxed  # noqa: F401
-from .sq_conv import eval_scene_query_conv  # noqa: F401
-from .sq_reader import eval_scene_reader, eval_slot_reader  # noqa: F401
-from .sq_results import (  # noqa: F401
+from .sq_conv import eval_scene_query_conv
+from .sq_reader import eval_scene_reader, eval_slot_reader
+from .sq_results import (
     ConvResult,
     NarrowResult,
     ReaderResult,
@@ -48,7 +48,7 @@ from .sq_results import (  # noqa: F401
     SlotReaderResult,
     SQResult,
 )
-from .sq_route import eval_routed, eval_scene_narrow  # noqa: F401
+from .sq_route import eval_routed, eval_scene_narrow
 from .sq_shared import (  # noqa: F401
     _ABSTAIN_GOLD,
     _AGG,
@@ -64,10 +64,19 @@ from .sq_shared import (  # noqa: F401
 from .sq_slot import _aggregate, eval_retrieve_top1, eval_scene_query  # noqa: F401
 
 __all__ = [
-    "SQResult", "ConvResult", "SlotReaderResult", "NarrowResult",
-    "RouteResult", "ReaderResult",
-    "gold_wants_abstain", "derive_yesno",
-    "eval_scene_query", "eval_scene_query_conv", "eval_slot_reader",
-    "eval_scene_narrow", "eval_routed", "eval_scene_reader",
+    "ConvResult",
+    "NarrowResult",
+    "ReaderResult",
+    "RouteResult",
+    "SQResult",
+    "SlotReaderResult",
+    "derive_yesno",
     "eval_retrieve_top1",
+    "eval_routed",
+    "eval_scene_narrow",
+    "eval_scene_query",
+    "eval_scene_query_conv",
+    "eval_scene_reader",
+    "eval_slot_reader",
+    "gold_wants_abstain",
 ]

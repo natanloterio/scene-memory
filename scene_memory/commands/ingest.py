@@ -12,8 +12,8 @@ import argparse
 import json
 from pathlib import Path
 
-from ._common import dump_json
 from ..types import MemoryUnit
+from ._common import dump_json
 
 
 def _load_sessions(path: str) -> list[MemoryUnit]:

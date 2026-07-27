@@ -29,7 +29,7 @@ from .scene import Scene
 # construction — it keys on WHO the question addresses, not on any specific
 # question — and measured surgical there: 0/336 activations outside the
 # assistant-fact target class.
-_ASKS_ASSISTANT = re.compile(r"\byou\b|\byour\b|\byours\b|\bassistant\b", re.I)
+_ASKS_ASSISTANT = re.compile(r"\byou\b|\byour\b|\byours\b|\bassistant\b", re.IGNORECASE)
 
 
 def wants_assistant_facts(query: str) -> bool:
@@ -48,7 +48,7 @@ SYSTEM = (
 # slots into every scene tripled it (~592 -> ~1886 words) and diluted the
 # user-fact questions (KU 0.641 -> 0.590 measured). Read-side gate: assistant
 # slots render only when the question addresses the assistant ("you/your").
-_ASKS_ASSISTANT = re.compile(r"\byou\b|\byour\b|\byours\b|\bassistant\b", re.I)
+_ASKS_ASSISTANT = re.compile(r"\byou\b|\byour\b|\byours\b|\bassistant\b", re.IGNORECASE)
 
 
 def wants_assistant_facts(query: str) -> bool:

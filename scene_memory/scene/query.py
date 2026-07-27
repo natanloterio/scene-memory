@@ -34,7 +34,7 @@ _QUERY_STOP = canon._STOP | {
     "how", "many", "much", "what", "which", "where", "when", "who", "whom",
     "whose", "why", "do", "does", "did", "have", "has", "had", "my", "i", "me",
     "mine", "we", "us", "our", "number", "total", "currently", "now", "recent",
-    "recently", "last", "get", "got", "my", "so", "far",
+    "recently", "last", "get", "got", "so", "far",
 }
 
 _Q_SYS = ("Extract the (subject, relation) the question ASKS ABOUT. The relation "
@@ -145,7 +145,7 @@ def _relation_sim(a: frozenset, b: frozenset) -> float:
 # "last"/"recent" stay out (they usually mean the current value).
 _PREV_RE = re.compile(
     r"\b(previous(ly)?|former(ly)?|prior|originally|initially|used to)\b"
-    r"|\bat first\b|\bbefore\b", re.I)
+    r"|\bat first\b|\bbefore\b", re.IGNORECASE)
 
 
 def wants_previous(query: str) -> bool:

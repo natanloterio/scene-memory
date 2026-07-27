@@ -56,10 +56,18 @@ não pode receber o reparo.
 Verificado sem LLM, que é o que remove a dúvida: as cenas montadas pelos dois
 caminhos são idênticas em **422 de 422**, slot a slot, valor a valor.
 
-### 4. O protocolo do cliente é implícito
-Não há `Protocol`/ABC declarando o contrato do cliente, e `make_client` só
-conhece `ollama:`, `openai:` e `echo`. Quem quiser plugar outro provedor
-descobre o contrato por engenharia reversa.
+### 4. O protocolo do cliente era implícito — RESOLVIDO
+Não havia `Protocol` declarando o contrato, e `make_client` só conhecia
+`ollama:`, `openai:` e `echo` — plugar outro provedor exigia engenharia reversa
+do extrator.
+
+**Resolvido:** `scene_memory/client.py` declara `LLMClient` e o que é
+obrigatório (`model`, `complete`) contra o que é honrado se existir (`seed`,
+`num_predict` — o `OpenAIClient` não tem nenhum dos dois e funciona).
+`check_client` valida na fronteira, com o que falta nomeado, em vez de estourar
+um AttributeError no meio da montagem do cache; `SceneMemory` o chama na
+construção. `register_client(esquema, factory)` abre a fábrica, e
+`make_client` passou a ser público.
 
 ### 5. O cache era tudo-ou-nada, e o default não é instalável — RESOLVIDO
 `extract_session_facts` cacheia por arquivo `(cache_key, version, passes,
