@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 
 from . import canon
 from .scene import Scene, Slot, SlotValue
@@ -226,21 +227,21 @@ def _is_disjoint_phrase_pair(obj_a: str, obj_b: str) -> bool:
     return _token_jaccard(tokens_a, tokens_b) < _ENUM_MAX_JACCARD
 
 
-def _coalesce_disjoint(pool: list[SlotValue]) -> list[SlotValue]:
-    """Fold OLDER values lexically disjoint from the current one into the
-    current composite ('; ', chronological order preserved). Older values
-    that share lexicon with the current (revisions) stay superseded, in
-    place, so prev-aware picks still see them. Returns a NEW list."""
+def _fold_older_into_current(pool: list[SlotValue],
+                             enumerates: Callable[[str, str], bool],
+                             ) -> list[SlotValue]:
+    """Fold every OLDER value that `enumerates(older_obj, current_obj)` accepts
+    into the current composite ('; ', chronological order preserved). Older
+    values it rejects (genuine revisions) stay superseded, in place, so
+    prev-aware picks still see them. Returns a NEW list."""
     if len(pool) < 2:
         return pool
     current = pool[-1]
     enumerated: list[SlotValue] = []
     superseded: list[SlotValue] = []
     for older in pool[:-1]:
-        if _is_disjoint_phrase_pair(older.obj, current.obj):
-            enumerated.append(older)
-        else:
-            superseded.append(older)
+        target = enumerated if enumerates(older.obj, current.obj) else superseded
+        target.append(older)
     if not enumerated:
         return pool
     distinct_objs = list(dict.fromkeys(
@@ -250,24 +251,90 @@ def _coalesce_disjoint(pool: list[SlotValue]) -> list[SlotValue]:
     return superseded + [composite]
 
 
+def _coalesce_disjoint(pool: list[SlotValue]) -> list[SlotValue]:
+    """Older values lexically disjoint from the current one are enumeration,
+    not supersession (see `_is_disjoint_phrase_pair`)."""
+    return _fold_older_into_current(pool, _is_disjoint_phrase_pair)
+
+
+# measure enumeration (third granularity of the same principle): a scalar
+# REVISION restates the same measurement ("worn 4 times" -> "worn 6 times this
+# month"), so its non-numeric context is identical or nested. Two values whose
+# numbers differ AND whose non-numeric contexts each carry a qualifier the other
+# lacks ("25 km on the trail loop" vs "10 km on the track") are two DISTINCT
+# measurements the extractor filed under one generic label — they coexist.
+def _numeric_tokens(tokens: set[str]) -> set[str]:
+    return {token for token in tokens if any(char.isdigit() for char in token)}
+
+
+def _are_distinct_measures(obj_a: str, obj_b: str) -> bool:
+    tokens_a = _stemmed_content_tokens(obj_a)
+    tokens_b = _stemmed_content_tokens(obj_b)
+    numbers_a, numbers_b = _numeric_tokens(tokens_a), _numeric_tokens(tokens_b)
+    if not numbers_a or not numbers_b or numbers_a == numbers_b:
+        return False
+    context_a, context_b = tokens_a - numbers_a, tokens_b - numbers_b
+    if not context_a or not context_b:
+        return False
+    return not (context_a <= context_b or context_b <= context_a)
+
+
+def _coalesce_measures(pool: list[SlotValue]) -> list[SlotValue]:
+    return _fold_older_into_current(pool, _are_distinct_measures)
+
+
+# co-temporal sibling (second granularity): a slot the Jaccard gate rejects is
+# still the SAME act of speech when it speaks at the same ts — the definition of
+# enumeration already used by `_coalesce_cotemporal`. Restricted to a SPEAKER
+# subject: there the relation is a label the extractor invented for an utterance,
+# so two labels of one turn are one fact split in two. For a NAMED referent the
+# relation IS the attribute's identity, and two attributes of one entity are two
+# facts — the guard that keeps the conflict floor intact.
+_SPEAKER_SUBJECTS = frozenset({"user", "assistant"})
+
+
+def _headed(value: SlotValue) -> SlotValue:
+    """The value reduced to its head (what precedes the first '; ') — a weak
+    sibling contributes its core, not the repairs appended to it."""
+    head = value.obj.split(_COTEMPORAL_SEP)[0]
+    return value if head == value.obj else SlotValue(obj=head, unit=value.unit)
+
+
+def _sibling_values(slot: Slot, best_relation: frozenset, best_subject: str,
+                    best_timestamps: set[int], merge_sim: float) -> list[SlotValue]:
+    """What a same-subject sibling contributes to the pool: all of its values
+    when the relation Jaccard clears `merge_sim`; otherwise, for a speaker
+    subject sharing at least one relation token, its CO-TEMPORAL values by
+    their head; nothing otherwise."""
+    relation = canon.canon_relation(slot.relation)
+    if _relation_sim(relation, best_relation) >= merge_sim:
+        return list(slot.values)
+    if best_subject not in _SPEAKER_SUBJECTS or not relation & best_relation:
+        return []
+    return [_headed(value) for value in slot.values
+            if value.unit.ts in best_timestamps]
+
+
 def merged_pool(scene: Scene, best: Slot, merge_sim: float) -> list[SlotValue]:
-    """The §2e merge, as a POOL: values of `best` + its sibling slots (same
-    canonical subject, relation-token Jaccard >= merge_sim), chronological.
+    """The §2e merge, as a POOL: values of `best` + what its sibling slots
+    contribute (same canonical subject — see `_sibling_values`), chronological.
     Same-ts values are CO-TEMPORAL and coalesce into one composite value
     (see `_coalesce_cotemporal`) — a tie on ts is an enumeration, not a
     supersession. Exposed so the slot-reader and the session-narrowing funnel
     can see the full history, not just the resolved value."""
     best_relation = canon.canon_relation(best.relation)
     best_subject = canon.canon_subject(best.subject)
+    best_timestamps = {value.unit.ts for value in best.values}
     pool = list(best.values)
     for slot in scene.slots.values():
         if slot is best or canon.canon_subject(slot.subject) != best_subject:
             continue
-        if _relation_sim(canon.canon_relation(slot.relation), best_relation) >= merge_sim:
-            pool.extend(slot.values)
+        pool.extend(_sibling_values(slot, best_relation, best_subject,
+                                    best_timestamps, merge_sim))
     chronological = sorted(pool, key=lambda value: value.unit.ts)  # stable:
     cotemporal = _coalesce_cotemporal(chronological)  # same-ts keeps order
-    return _coalesce_disjoint(cotemporal)  # disjoint long phrases enumerate
+    enumerated = _coalesce_disjoint(cotemporal)  # disjoint long phrases enumerate
+    return _coalesce_measures(enumerated)  # distinct measurements coexist
 
 def pick_from_pool(pool: list[SlotValue], query: str = "",
                    prev_aware: bool = False) -> SlotValue | None:

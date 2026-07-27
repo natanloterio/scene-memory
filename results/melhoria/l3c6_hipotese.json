@@ -1,0 +1,24 @@
+{
+  "titulo": "Recomposição da enumeração partida: supersessão exige revisão do MESMO fato (item, irmão co-temporal, medida)",
+  "mecanismo": "Princípio único, já aceito no código pelo l2c2 ('ts igual é enumeração, não supersessão'), aplicado nas três granularidades em que o extrator parte UM ato de fala e o read-side trata os pedaços como se um sobrescrevesse o outro. (1) ITEM: quando a linha de origem do objeto é um item de enumeração (marcador de bullet ou 'N.'/'N)' no início da linha), o valor recupera o CORPO do item, não só a oração do cabeçalho — o extrator emite uma tripla por item e guarda o título, descartando o corpo. Reusa _source_sentence/_coverage/_appended do value_repair; janela = a linha do item, fronteira estrutural e não lexical. (2) IRMÃO CO-TEMPORAL: em merged_pool, um slot do MESMO sujeito canônico com pelo menos um token de relação em comum mas Jaccard < merge_sim (hoje nunca funde) entra no pool pelo NÚCLEO do seu valor quando tem valor no MESMO ts do slot escolhido. Duplo portão: sujeito FALANTE (user/assistant), onde a relação é um rótulo inventado para uma fala, e não um referente nomeado, onde a relação É a identidade do atributo — é o portão que o c5 mediu como necessário para o piso congelado do conflict_mh_6k; e co-temporalidade, que é a própria definição de enumeração já usada no código. (3) MEDIDA: no pool, um valor mais antigo coexiste com o atual (composto '; ') quando ambos carregam número, os números diferem e nenhum conjunto de tokens de conteúdo NÃO-numéricos contém o outro — revisão escalar tem contexto idêntico ou aninhado ('quatro vezes' -> 'seis vezes'), medidas distintas trazem qualificadores que o outro não tem. Tudo query-agnóstico, pós-extração, chaves de slot e menu byte-idênticos. MEDIÇÃO NA BANCADA (422 cenas 100% do cache, escolha REAL do seletor de escolhas.seed42.json, concordância com l3c3_conv_rows = 0.9905): +10/-0 brutas, +9/-0 fora dos 27 ids instáveis; isca (20 golds alheios/pergunta) 1.85% -> 2.47%; mediana do valor resolvido 26 -> 37 palavras. Controle de SOMBRA (a resposta da baseline paddeada com valores de slots SORTEADOS da mesma cena até o mesmo tamanho): recupera 4.3 em média nas 3 sementes, e 7 dos 10 ganhos nenhuma semente da sombra alcança. Nota de validade que quero registrada: só o teto de recência (enumerar TODO o pool sempre) rende +3, então a família 'pick/recência' está esgotada; e o teto do resíduo de extração (devolver ao valor as frases da unidade que nenhuma tripla cobriu, unidade sub-extraída) rende +82 com isca 23% e mediana 2345 palavras — a reductio de que o obj_match paga por texto, medida e descartada neste ciclo.",
+  "arquivos": [
+    "scene_memory/scene/value_repair.py",
+    "scene_memory/scene/query.py",
+    "tests/test_value_repair.py",
+    "tests/test_core.py"
+  ],
+  "falhas_previstas": [
+    "099778bb",
+    "1d4da289",
+    "311778f1",
+    "36b9f61e",
+    "51b23612",
+    "8aef76bc",
+    "b759caee",
+    "c14c00dd",
+    "gpt4_8c8961ae",
+    "gpt4_e414231f"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "medio"
+}

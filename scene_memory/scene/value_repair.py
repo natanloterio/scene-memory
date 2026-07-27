@@ -6,7 +6,7 @@ refere, o lugar do evento, o nome do item recomendado. O que responde a pergunta
 sobra no TEXTO da unidade que sustenta o slot — perda de write-side, que nenhuma
 escolha de slot alcança.
 
-Duas correções, um passe, query-agnósticas (nada aqui olha para a pergunta):
+Três correções, um passe, query-agnósticas (nada aqui olha para a pergunta):
 
 1. JANELA DE ORAÇÃO — localiza no texto da unidade a frase de origem do objeto
    (a de maior cobertura dos tokens do objeto, >= 50%) e, dentro dela, a oração
@@ -19,6 +19,13 @@ Duas correções, um passe, query-agnósticas (nada aqui olha para a pergunta):
    preposicional (classe fechada de preposições) cujo conteúdo não está no valor,
    o complemento é ecoado no valor. São os fatos em que a extração inverteu os
    papéis: deixou a proposição no rótulo e um comentário no valor.
+
+3. CORPO DO ITEM DE ENUMERAÇÃO — quando a LINHA de origem do valor é um item de
+   enumeração (bullet, "N." ou "N)"), o valor recupera o CORPO do item. O
+   extrator emite uma tripla por item e guarda o TÍTULO, descartando o corpo —
+   que é justamente o que o item asserta. Aqui a janela é a linha inteira:
+   fronteira ESTRUTURAL (o item é a unidade que o autor delimitou), não a
+   fronteira lexical da oração, que corta o item no seu cabeçalho.
 
 Em ambos os casos só se anexa quando o trecho traz radical de conteúdo NOVO, com
 o mesmo separador '; ' das coalescências aceitas (l2c2/l2c3). SUJEITO E RELAÇÃO
@@ -49,6 +56,9 @@ _LABEL_COMPLEMENT = re.compile(
     r"\b(?:at|in|on|from|with|by|near|into|onto|about|for|of|to)\b\s+"
     r"(?P<complement>.+)$", re.I)
 _PUNCTUATION = re.compile(r"[^\w\s]", re.UNICODE)
+# marcador de item de enumeração: bullet, "N." ou "N)" abrindo a linha — marca
+# tipográfica de lista, não vocabulário de nenhum dev set
+_ITEM_MARKER = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
 
 # fração dos tokens do objeto que a frase/oração precisa conter para ser tida
 # como sua origem — metade: o extrator reescreve parte do span que copiou
@@ -100,6 +110,37 @@ def _clause_window(obj: str, sentence: str) -> str | None:
     return " ".join(clauses[max(0, best_index - 1): best_index + 1])
 
 
+def _value_head(obj: str) -> str:
+    """O núcleo do valor: o que precede o primeiro separador de composição — o
+    span que o extrator copiou, antes de qualquer reparo já anexado."""
+    return obj.split(VALUE_SEP)[0]
+
+
+def _source_line(head: str, text: str) -> str | None:
+    """A LINHA do texto que mais cobre os tokens do núcleo — None quando
+    nenhuma alcança `_MIN_COVERAGE`. A linha é a unidade que o autor delimitou
+    quando escreveu uma lista; a frase, não."""
+    head_tokens = _tokens(head)
+    if not head_tokens:
+        return None
+    best: str | None = None
+    best_coverage = 0.0
+    for line in (text or "").split("\n"):
+        coverage = _coverage(line, head_tokens)
+        if coverage > best_coverage:
+            best, best_coverage = line.strip(), coverage
+    return best if best_coverage >= _MIN_COVERAGE else None
+
+
+def _item_body(obj: str, text: str) -> str | None:
+    """O corpo do item de enumeração de onde o valor veio — None quando a linha
+    de origem não é um item (aí não há enumeração partida a recompor)."""
+    line = _source_line(_value_head(obj), text)
+    if line is None or not _ITEM_MARKER.match(line):
+        return None
+    return _ITEM_MARKER.sub("", line)
+
+
 def _appended(obj: str, fragment: str | None) -> str:
     """Concatena `fragment` ao objeto SÓ quando ele traz conteúdo novo."""
     if not fragment or _stems(fragment) <= _stems(obj):
@@ -108,9 +149,10 @@ def _appended(obj: str, fragment: str | None) -> str:
 
 
 def repair_value(relation: str, obj: str, text: str) -> str:
-    """O valor recupera (1) os modificadores da sua própria oração de origem e
-    (2) o complemento preposicional que ficou no RÓTULO. A relação entra apenas
-    como LEITURA — quem a carrega (o slot) não é tocado."""
+    """O valor recupera (1) os modificadores da sua própria oração de origem,
+    (2) o complemento preposicional que ficou no RÓTULO e (3) o corpo do item de
+    enumeração de onde veio. A relação entra apenas como LEITURA — quem a
+    carrega (o slot) não é tocado."""
     if not obj:
         return obj
     sentence = _source_sentence(obj, text)
@@ -118,7 +160,7 @@ def repair_value(relation: str, obj: str, text: str) -> str:
     label_complement = _LABEL_COMPLEMENT.search(relation or "")
     if label_complement:
         repaired = _appended(repaired, label_complement.group("complement").strip())
-    return repaired
+    return _appended(repaired, _item_body(obj, text))
 
 
 def repair_triples(units: list[MemoryUnit],

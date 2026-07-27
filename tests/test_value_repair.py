@@ -78,6 +78,61 @@ def test_empty_object_passes_through():
     assert repair_value("bikes owned", "", "I have four bikes.") == ""
 
 
+def test_enumeration_item_value_recovers_the_body_of_its_item():
+    # o extrator emitiu uma tripla por item e guardou o TÍTULO do item; o corpo,
+    # que é o que o item asserta, ficou no texto
+    text = ("Here are the two routes we compared:\n"
+            "- Iron Hill Trail: eleven kilometers with a steep final climb\n"
+            "- Cedar Loop: a flat five kilometer walk by the river")
+    assert repair_value("recommended hike", "iron hill trail", text) == (
+        "iron hill trail; "
+        "iron hill trail: eleven kilometers with a steep final climb")
+
+
+def test_numbered_item_marker_is_recognized_as_an_item():
+    # "N." e "N)" abrem item tanto quanto o bullet; o corpo recuperado é o do
+    # item DE ONDE o valor veio, nunca o do item vizinho
+    text = ("Weekend plan:\n"
+            "1. Sourdough starter: feed it twice a day for a week\n"
+            "2) Bike service: new brake pads before the coastal ride")
+    repaired = repair_value("weekend task", "bike service", text)
+    assert repaired == ("bike service; 2) bike service; "
+                        "bike service: new brake pads before the coastal ride")
+    assert "sourdough" not in repaired
+
+
+def test_plain_prose_line_is_not_recovered_as_an_item():
+    # sem marcador não há item: a janela de oração continua sendo a única
+    # fronteira, e a linha inteira NÃO é anexada
+    text = ("We compared the venues carefully.\n"
+            "The harbour hall costs two thousand euros for the evening.")
+    assert repair_value("venue cost", "two thousand euros", text) == (
+        "two thousand euros; "
+        "the harbour hall costs two thousand euros for the evening.")
+
+
+def test_item_body_already_in_the_value_is_not_appended_twice():
+    text = "- Cedar Loop: a flat five kilometer walk"
+    assert repair_value("recommended hike",
+                        "cedar loop: a flat five kilometer walk", text) == (
+        "cedar loop: a flat five kilometer walk")
+
+
+def test_item_lookup_keys_on_the_head_of_a_composed_value():
+    # o valor já composto ('; ') é localizado pelo NÚCLEO — o que o extrator
+    # copiou da linha do item, não a composição inteira
+    text = "- Cedar Loop: a flat five kilometer walk by the river"
+    assert repair_value("hike option", "cedar loop; iron hill", text) == (
+        "cedar loop; iron hill; "
+        "cedar loop: a flat five kilometer walk by the river")
+
+
+def test_value_absent_from_every_line_recovers_no_item():
+    text = "- Cedar Loop: a flat five kilometer walk by the river"
+    assert repair_value("recommended hike", "seventeen tandem bicycles",
+                        text) == "seventeen tandem bicycles"
+
+
 def test_repair_triples_uses_the_text_of_the_asserting_unit():
     units = [MemoryUnit(id="a", text="The flight lands at 7pm on Tuesday.", ts=1),
              MemoryUnit(id="b", text="The rent is 900 euros a month.", ts=2)]
