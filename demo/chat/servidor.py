@@ -20,12 +20,12 @@ RAIZ = AQUI.parents[1]
 sys.path.insert(0, str(AQUI))     # os módulos do demo
 sys.path.insert(0, str(RAIZ))     # o scene_memory instalável
 
-from arbitro import separa
-from enunciado import parece_misturar_afirmacao
 from fala import cliente_de_geracao, confirma_escrita, frase
 from inspecao import diferenca, instantaneo, resumo
 from memoria import MemoriaDeConversa
 from protocolo import PROTOCOLO_CONGELADO
+
+from scene_memory import split_utterance
 
 LIMITE_DO_CORPO = 64 * 1024      # turno de chat não passa disso; corta abuso trivial
 
@@ -49,12 +49,12 @@ class Sessao:
             # deixa a afirmação casar com o slot errado. O corte é por pontuação,
             # com o árbitro entrando só quando ela não basta ("me mudei para
             # porto, onde eu moro?" — uma frase só, e as duas coisas dentro).
-            divisao = separa(self.gerador, texto, parece_misturar_afirmacao(texto))
+            divisao = split_utterance(texto, self.gerador)
             turno = self.memoria.registra_turno(texto, falante="user",
-                                                afirmado=divisao.afirma)
-            if divisao.pergunta:
-                resposta = self.memoria.responde(divisao.pergunta)
-                texto_resposta = frase(self.gerador, divisao.pergunta, resposta)
+                                                afirmado=divisao.asserted)
+            if divisao.asked:
+                resposta = self.memoria.responde(divisao.asked)
+                texto_resposta = frase(self.gerador, divisao.asked, resposta)
             else:
                 resposta = None
                 texto_resposta = confirma_escrita(turno.fatos)
@@ -67,9 +67,8 @@ class Sessao:
                 "turno": turno.numero,
                 "pergunta": texto,
                 "resposta": texto_resposta,
-                "consultou": bool(divisao.pergunta),
-                "so_pergunta": not divisao.afirma,
-                "arbitrado": parece_misturar_afirmacao(texto),
+                "consultou": bool(divisao.asked),
+                "so_pergunta": divisao.is_question_only,
                 "memoria": {"valor": resposta.valor, "slot": resposta.slot,
                             "turno_de_origem": resposta.turno_de_origem,
                             "abstencao": resposta.abstencao} if resposta else None,

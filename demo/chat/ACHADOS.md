@@ -68,7 +68,7 @@ o próprio docstring do `ingest` já admite.
 para gerar a frase de resposta corta no meio. Gerar texto exige construir outro
 cliente à mão sabendo desse detalhe.
 
-### 7. A biblioteca não separa o que se escreve do que se pergunta
+### 7. A biblioteca não separava o que se escreve do que se pergunta — RESOLVIDO
 Num chat, o mesmo texto é turno de conversa *e* possível pergunta. **Pergunta
 não afirma nada**, mas o extrator não sabe disso e inventa fato a partir dela.
 
@@ -86,7 +86,7 @@ informou o seu nome"* com uma coisa que ela mesma inventou.
 
 Mitigar respondendo contra a cena anterior ao turno não resolve — só adia o
 estrago em um turno. A correção é na causa: o demo passou a ingerir **apenas a
-parte assertiva** do turno (`enunciado.py`, corte por pontuação, não por
+parte assertiva** do turno (corte por pontuação, não por
 vocabulário), então `"Fui ao médico ontem. O que você acha?"` ainda escreve a
 ida ao médico e turno que é só pergunta não chega a chamar o modelo.
 
@@ -94,16 +94,22 @@ E pontuação não basta. `"me mudei para porto, onde eu moro?"` é **uma frase
 só** — o corte a lê como pergunta pura e a mudança para o Porto se perde. Não
 há regra de pontuação que resolva, e lista de palavras interrogativas seria a
 tabela de keywords que a pesquisa já provou ser overfit. O demo passou a chamar
-o próprio modelo como árbitro (`arbitro.py`), só nos turnos que a pontuação
+o próprio modelo como árbitro, só nos turnos que a pontuação
 marca como duvidosos, com duas guardas: se o árbitro devolver texto que não
 está no original, ou se falhar, o turno conta como pergunta pura — perde-se uma
 afirmação, nunca se escreve invenção.
 
-**O tamanho disto é a questão de API:** separar afirmação de pergunta exigiu um
-módulo, uma chamada extra de LLM e quatro testes, e é pré-requisito de
-QUALQUER consumidor conversacional. Ou a biblioteca oferece isso, ou todo mundo
-que a usar vai reimplementá-lo — pior, e provavelmente sem perceber que
-precisava.
+**Resolvido na biblioteca** (`scene_memory/scene/utterance.py`, exportado como
+`split_utterance` / `Utterance`): separar afirmação de pergunta exigiu um
+módulo, uma chamada opcional de LLM e onze testes, e é pré-requisito de QUALQUER
+consumidor conversacional — sem isso todo mundo reimplementaria, provavelmente
+sem perceber que precisava. O demo apagou as suas duas cópias locais e passou a
+consumir do topo do pacote, que é a prova de que o achado fechou.
+
+Sem cliente, `split_utterance` é só a pontuação: determinístico, sem custo, e
+correto na maioria dos turnos. Com cliente, os ambíguos vão ao árbitro. Nada no
+caminho medido da pesquisa importa o módulo, então o protocolo congelado segue
+intocado — é adição, não mudança.
 
 No eval o problema não existe porque corpus e query são separados por
 construção — mais um caso em que o benchmark protege o pipeline de uma entrada

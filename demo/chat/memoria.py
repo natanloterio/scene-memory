@@ -10,10 +10,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.error import URLError
 
-from enunciado import partes_assertivas
 from protocolo import PROTOCOLO_CONGELADO, Protocolo
 
-from scene_memory import Scene, extract_session_facts  # a superfície pública inteira
+from scene_memory import Scene, extract_session_facts, split_utterance
 
 # ACHADO 4: o cliente de LLM é duck-typed (basta .complete/.model/.seed), o que
 # é um acerto — mas o protocolo é implícito e a única fábrica conhece apenas
@@ -97,12 +96,13 @@ class MemoriaDeConversa:
         """Ingere um turno: extrai os fatos AFIRMADOS nele e reconstrói a cena.
 
         Só a parte assertiva vira memória. Pergunta não afirma nada, e ingerir
-        uma faz o extrator inventar fato — ver enunciado.py. Turno que é só
-        pergunta não chega a chamar o modelo.
+        uma faz o extrator inventar fato — ver scene_memory.split_utterance.
+        Turno que é só pergunta não chega a chamar o modelo.
 
-        afirmado: a parte assertiva já separada pelo chamador (o servidor usa o
-        árbitro para os turnos que a pontuação não resolve). None = separar aqui
-        pela pontuação; string vazia = o chamador decidiu que nada é afirmado.
+        afirmado: a parte assertiva já separada pelo chamador (o servidor passa
+        um cliente ao split_utterance para arbitrar os turnos que a pontuação
+        não resolve). None = separar aqui, sem árbitro; string vazia = o
+        chamador decidiu que nada é afirmado.
         """
         texto_limpo = (texto or "").strip()
         if not texto_limpo:
@@ -112,7 +112,7 @@ class MemoriaDeConversa:
 
         numero = len(self._turnos) + 1
         if afirmado is None:
-            afirmado = partes_assertivas(texto_limpo)
+            afirmado = split_utterance(texto_limpo).asserted
         # a unidade guarda o texto ASSERTIVO: é dele que o reparo de valor puxa
         # os modificadores da oração de origem, e a pergunta não pode entrar aí
         unidade = MemoryUnit(id=f"t{numero}", text=afirmado or texto_limpo,
