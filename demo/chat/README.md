@@ -21,11 +21,11 @@ Não é produto: é **instrumento**. A biblioteca vai ser publicada um dia, e a
 de fora e ver o que ele precisa contornar. A regra do exercício: importar só do
 topo `scene_memory`; todo import mais fundo vira item em [ACHADOS.md](ACHADOS.md).
 
-Foram treze achados; quatro já subiram para a biblioteca — `split_utterance`
-(o 7), `build_scene` (o 3), `SlotValue.display` (o 8) e a chave de slot que não
-colide (o 12). Dos que restam, o de maior peso é o **13**: a leitura devolve um
-slot só, então nenhuma pergunta cuja resposta atravesse dois fatos tem como ser
-respondida.
+Foram treze achados e nove já subiram para a biblioteca, o último deles o
+`SceneMemory`: entra texto, a cena se atualiza. O adaptador do demo encolheu de
+~200 para 93 linhas e ficou com **um** import profundo. Dos que restam, o de
+maior peso é o **13**: a leitura devolve um slot só, então nenhuma pergunta cuja
+resposta atravesse dois fatos tem como ser respondida.
 
 ## O que olhar quando rodar
 

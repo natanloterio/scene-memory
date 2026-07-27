@@ -2,6 +2,9 @@
 
 Public API:
 
+- `SceneMemory` — memória de uma conversa: entra texto, a cena se atualiza. É o
+  ponto de entrada de quem só quer usar a biblioteca; ele monta MemoryUnit,
+  cuida do cache, aplica o reparo e separa afirmação de pergunta.
 - `split_utterance` / `Utterance` — o que um turno AFIRMA e o que ele PERGUNTA.
   Primeiro passo de qualquer consumidor conversacional: ingerir uma pergunta faz
   o extrator inventar fato a partir dela (medido em demo/chat/ACHADOS.md).
@@ -13,11 +16,13 @@ Public API:
 O resto ainda é encanamento do harness de eval, e a lista do que falta sair de
 lá está em demo/chat/ACHADOS.md.
 """
+from .memory import Recollection, SceneMemory, Turn
 from .scene.assembly import build_scene
 from .scene.scene import Scene
 from .scene.session_facts import extract_session_facts
 from .scene.utterance import Utterance, split_utterance
 
-__all__ = ["Scene", "Utterance", "__version__", "build_scene",
-           "extract_session_facts", "split_utterance"]
+__all__ = ["Recollection", "Scene", "SceneMemory", "Turn", "Utterance",
+           "__version__", "build_scene", "extract_session_facts",
+           "split_utterance"]
 __version__ = "0.0.0"

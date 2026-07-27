@@ -166,8 +166,13 @@ def _coalesce_group(group: list[SlotValue]) -> SlotValue:
     distinct_objs = list(dict.fromkeys(value.obj for value in group))
     if len(distinct_objs) == 1 and len(group) == 1:
         return group[-1]
+    # `core` acompanha: sem ele o valor sintetizado perde o núcleo e um
+    # consumidor exibe a concatenação dos valores ENRIQUECIDOS. `obj` fica
+    # byte-idêntico — o matcher não vê diferença.
     return SlotValue(obj=_COTEMPORAL_SEP.join(distinct_objs),
-                     unit=group[-1].unit)
+                     unit=group[-1].unit,
+                     core=_COTEMPORAL_SEP.join(
+                         dict.fromkeys(value.display for value in group)))
 
 
 def _coalesce_cotemporal(pool: list[SlotValue]) -> list[SlotValue]:
@@ -247,7 +252,9 @@ def _fold_older_into_current(pool: list[SlotValue],
     distinct_objs = list(dict.fromkeys(
         [value.obj for value in enumerated] + [current.obj]))
     composite = SlotValue(obj=_COTEMPORAL_SEP.join(distinct_objs),
-                          unit=current.unit)
+                          unit=current.unit,
+                          core=_COTEMPORAL_SEP.join(dict.fromkeys(
+                              [value.display for value in enumerated] + [current.display])))
     return superseded + [composite]
 
 
@@ -297,7 +304,7 @@ def _headed(value: SlotValue) -> SlotValue:
     """The value reduced to its head (what precedes the first '; ') — a weak
     sibling contributes its core, not the repairs appended to it."""
     head = value.obj.split(_COTEMPORAL_SEP)[0]
-    return value if head == value.obj else SlotValue(obj=head, unit=value.unit)
+    return value if head == value.obj else SlotValue(obj=head, unit=value.unit, core=head)
 
 
 def _sibling_values(slot: Slot, best_relation: frozenset, best_subject: str,

@@ -230,21 +230,39 @@ def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
             raise RuntimeError(
                 f"corrupt session-facts cache {cache} (unexpected shape); "
                 f"delete the file to re-extract")
-        return {unit_id: [tuple(triple) for triple in triple_list]
-                for unit_id, triple_list in raw.items()}
-
-    if hasattr(client, "num_predict"):
-        client.num_predict = max(getattr(client, "num_predict", 0), budget)
+        cached = {unit_id: [tuple(triple) for triple in triple_list]
+                  for unit_id, triple_list in raw.items()}
+    else:
+        cached = {}
 
     # v3/v4 are order-dependent: chronological, so earlier labels anchor later
     # ones (updates come later in time). v1/v2 keep the given order (cache parity).
     guided = version in _GUIDED_VERSIONS
     ordered = sorted(units, key=lambda unit: unit.ts) if guided else units
-    facts: dict[str, list] = {}
+
+    # INCREMENTAL: até 27/07 um cache existente era devolvido INTEIRO e as
+    # unidades novas eram ignoradas em silêncio — um chat que fosse acrescentando
+    # turnos congelava a memória no primeiro e não reclamava. Agora só as
+    # faltantes vão ao modelo. Quando o cache já cobre tudo (o caso do eval,
+    # medido: 422 de 422), o retorno é o de sempre, byte a byte.
+    missing = [unit for unit in ordered if unit.id not in cached]
+    if not missing:
+        return cached
+
+    if hasattr(client, "num_predict"):
+        client.num_predict = max(getattr(client, "num_predict", 0), budget)
+
+    facts: dict[str, list] = dict(cached)
     menu: list[tuple[str, str]] = []
     seen: set[tuple[str, str]] = set()
     base_seed = getattr(client, "seed", None)
     for index, unit in enumerate(ordered):
+        if unit.id in cached:
+            # replay do menu sobre o que já está em cache: a ancoragem de
+            # rótulos é o mecanismo do v3/v4, e extrair a unidade nova com menu
+            # vazio a deixaria inventar rótulo novo para um fato já nomeado.
+            _update_menu(menu, seen, cached[unit.id])
+            continue
         prefix = _menu_block(menu) if guided else ""
         prompt = f"{prefix}Conversation:\n{unit.text}\n\nFacts:"
         facts[unit.id] = _extract_one(client, sys_prompt, prompt, passes, base_seed)

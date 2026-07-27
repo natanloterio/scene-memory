@@ -44,14 +44,10 @@ class Sessao:
 
     def processa(self, texto: str) -> dict:
         with self._lock:
-            # Afirmação escreve; pergunta lê. Um turno misto faz as duas coisas,
-            # e cada lado usa a sua fatia do texto: consultar com o turno inteiro
-            # deixa a afirmação casar com o slot errado. O corte é por pontuação,
-            # com o árbitro entrando só quando ela não basta ("me mudei para
-            # porto, onde eu moro?" — uma frase só, e as duas coisas dentro).
+            # Afirmação escreve; pergunta lê — a separação é da biblioteca
+            # agora (split_utterance), e o registro do turno já a aplica.
             divisao = split_utterance(texto, self.gerador)
-            turno = self.memoria.registra_turno(texto, falante="user",
-                                                afirmado=divisao.asserted)
+            turno = self.memoria.registra_turno(texto, falante="user")
             if divisao.asked:
                 resposta = self.memoria.responde(divisao.asked)
                 texto_resposta = frase(self.gerador, divisao.asked, resposta)

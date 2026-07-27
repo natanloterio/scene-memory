@@ -1,12 +1,12 @@
-"""Tests: adaptador e inspeção do chat de demo (demo/chat/).
+"""Tests: protocolo e inspeção do chat de demo (demo/chat/).
 
-Nada aqui toca o Ollama: cobre validação de fronteira, imutabilidade do
-protocolo e a classificação de mudanças da cena — que é o que o painel mostra.
+A mecânica de memória migrou para a biblioteca e é coberta em
+test_scene_memory.py; aqui fica o que é do demo — o objeto de protocolo e a
+classificação de mudanças que o painel mostra.
 
 Run with `python3 tests/test_chat_demo.py` or pytest.
 """
 import sys
-import tempfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -14,7 +14,6 @@ sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "demo" / "chat"))
 
 from inspecao import diferenca, instantaneo, resumo
-from memoria import MemoriaDeConversa
 from protocolo import PROTOCOLO_CONGELADO
 
 from scene_memory.scene.scene import Scene, Slot, SlotValue
@@ -31,10 +30,6 @@ def _cena(*valores_por_turno):
                           unit=MemoryUnit(id=f"t{turno}", text="", ts=turno))
                 for valor, turno in valores_por_turno])
     return scene
-
-
-def _memoria():
-    return MemoriaDeConversa(Path(tempfile.mkdtemp()), PROTOCOLO_CONGELADO)
 
 
 def test_protocolo_com_devolve_copia_sem_mutar():
@@ -77,48 +72,6 @@ def test_resumo_conta_slots_e_atualizacoes():
     assert contadores["slots"] == 1
     assert contadores["com_valor"] == 1
     assert contadores["atualizados"] == 1
-
-
-def test_registra_turno_recusa_texto_vazio():
-    for vazio in ("", "   "):
-        try:
-            _memoria().registra_turno(vazio)
-        except ValueError as erro:
-            assert "vazio" in str(erro)
-        else:
-            raise AssertionError("esperava ValueError para turno vazio")
-
-
-def test_registra_turno_recusa_falante_invalido():
-    try:
-        _memoria().registra_turno("oi", falante="sistema")
-    except ValueError as erro:
-        assert "falante" in str(erro)
-    else:
-        raise AssertionError("esperava ValueError para falante inválido")
-
-
-def test_registra_turno_de_pergunta_nao_escreve_fato():
-    """E não chega a chamar o modelo: sem parte assertiva, não há extração."""
-    turno = _memoria().registra_turno("como que eu me chamo?")
-    assert turno.fatos == ()
-
-
-def test_responde_abstem_com_cena_vazia():
-    """Sem cena não há a quem perguntar — e isso não pode virar chamada ao LLM
-    nem exceção: o primeiro turno de qualquer conversa passa por aqui."""
-    resposta = _memoria().responde("onde eu moro?")
-    assert resposta.abstencao is True
-    assert resposta.valor is None
-
-
-def test_responde_recusa_pergunta_vazia():
-    try:
-        _memoria().responde("  ")
-    except ValueError as erro:
-        assert "vazia" in str(erro)
-    else:
-        raise AssertionError("esperava ValueError para pergunta vazia")
 
 
 if __name__ == "__main__":

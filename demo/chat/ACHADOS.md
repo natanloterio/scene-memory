@@ -22,15 +22,22 @@ Estado em 27/07/2026, contra o commit `ab84f85`.
 
 ## Achados
 
-### 1. O tipo de entrada não é exportado
+### 1. O tipo de entrada não era exportado — RESOLVIDO
 `extract_session_facts` recebe `list[MemoryUnit]`, e `MemoryUnit` está em
-`scene_memory.types`. Não existe caminho público para construir a entrada da
+`scene_memory.types`. Não existia caminho público para construir a entrada da
 única função pública.
 
-### 2. A leitura não é pública
+**Resolvido por eliminação:** `SceneMemory.remember(texto)` recebe TEXTO e monta
+a unidade — id, ts e falante — por dentro. Consumidor nenhum precisa mais
+conhecer o tipo.
+
+### 2. A leitura não era pública — RESOLVIDO
 O `__init__` exporta `Scene` e `extract_session_facts` — como *escrever*. Nada
 sobre como *perguntar*. `resolve_query_llm_select` está em
-`scene_memory.scene.query`. A biblioteca publica metade do ciclo.
+`scene_memory.scene.query`. A biblioteca publicava metade do ciclo.
+
+**Resolvido:** `SceneMemory.ask(pergunta)` devolve uma `Recollection` com o
+valor legível, o valor que o matcher veria, o slot e o turno de origem.
 
 ### 3. Os mecanismos aceitos estavam fora do caminho público — RESOLVIDO
 Todo o ganho da pesquisa (composição por falante, coalescências, reparo de
@@ -54,16 +61,27 @@ Não há `Protocol`/ABC declarando o contrato do cliente, e `make_client` só
 conhece `ollama:`, `openai:` e `echo`. Quem quiser plugar outro provedor
 descobre o contrato por engenharia reversa.
 
-### 5. O cache é tudo-ou-nada, e o default não é instalável
+### 5. O cache era tudo-ou-nada, e o default não é instalável — RESOLVIDO
 `extract_session_facts` cacheia por arquivo `(cache_key, version, passes,
 model)`. Se o arquivo existe, ele é devolvido **inteiro** e as unidades novas
 são **ignoradas em silêncio**. Um chat que passe a lista crescente de turnos com
 uma chave fixa congela a memória no primeiro turno e nunca reclama.
 
-O demo contorna com uma chave por turno endereçada pelo hash do texto — e
-numerar não serve: a conversa seguinte reusaria os fatos da anterior no turno de
-mesmo número. Isso é trabalho que a biblioteca deveria fazer (cache incremental,
-endereçado por conteúdo).
+**Resolvido:** `extract_session_facts` passou a extrair só as unidades que
+faltam, mesclando no arquivo existente. E preserva a ancoragem: a extração v3/v4
+é GUIADA — cada unidade recebe um menu dos rótulos já vistos —, então o menu é
+reconstruído a partir do cache antes de extrair as novas. Sem isso, cada turno
+sairia com menu vazio e o extrator inventaria rótulo novo para fato já nomeado.
+
+Foi exatamente esse o bug do demo enquanto ele extraía turno a turno com uma
+chave por turno: "me mudei para o Porto" criava `user|location` em vez de
+atualizar `user|residence`. Com o menu preservado, o turno passou a escrever
+`residence · porto` e a supersessão aconteceu — o achado 9 desaparece no caso
+entre turnos (permanece quando o extrator emite os dois rótulos na MESMA
+unidade, como `name` e `nome` juntos).
+
+Medido: nas 422 do dev set o cache já cobre tudo (422 de 422), então o caminho
+do eval devolve o cache inteiro como antes, byte a byte.
 
 Somado: `_CACHE` default aponta para `<repo>/data/session_facts`, resolvido a
 partir do arquivo do módulo. Instalado como wheel esse caminho não é gravável —
@@ -168,11 +186,13 @@ persegue, e a hipótese que atacava isso (coeficiente de cobertura, l3c4/l3c5) f
 a que não passou. Vale como caso de teste vivo para o próximo lote — muito mais
 legível que um id do LongMemEval.
 
-### 10. Seis parâmetros de protocolo crus, em duas assinaturas
+### 10. Seis parâmetros de protocolo crus, em duas assinaturas — RESOLVIDO
 `version`, `passes`, `assistant_version` na escrita; `merge_sim`, `prev_aware`,
-`strict` na leitura. Ninguém de fora sabe o que é `v4` ou `a1`. O demo propõe uma
-forma em `protocolo.py`: um objeto congelado com os defaults da pesquisa, e
-`.com(...)` para variar sem mutar.
+`strict` na leitura. Ninguém de fora sabe o que é `v4` ou `a1`.
+
+**Resolvido:** `SceneMemory` tem todos como keyword-only com o protocolo
+congelado por default — quem não souber o que está fazendo não escolhe nada, e
+mudar continua sendo decisão explícita.
 
 ### 11. A composição por falante (`a1`) é inalcançável
 Ela é condicional à pergunta (`wants_assistant_facts`) e vive dentro de

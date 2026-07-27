@@ -1,0 +1,157 @@
+"""Tests: SceneMemory — entra texto, a cena se atualiza.
+
+Sem rede: o cliente é um dublê que devolve triplas em JSON, no formato que o
+extrator já espera, e que ACUSA se for chamado quando não deveria.
+
+Run with `python3 tests/test_scene_memory.py` or pytest.
+"""
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scene_memory import SceneMemory  # noqa: E402
+
+
+class _ClienteDeTriplas:
+    """Devolve as triplas combinadas por trecho do texto; conta as chamadas."""
+    model = "stub"
+    seed = 42
+    num_predict = 256
+
+    def __init__(self, por_trecho=None):
+        self._por_trecho = por_trecho or {}
+        self.chamadas = 0
+
+    def complete(self, system, user):
+        self.chamadas += 1
+        for trecho, triplas in self._por_trecho.items():
+            if trecho in user:
+                return "\n".join(json.dumps({"s": s, "r": r, "o": o}) for s, r, o in triplas)
+        return ""
+
+
+class _ClienteQueAcusa:
+    """Qualquer chamada é falha do teste."""
+    model = "stub"
+    seed = 42
+    num_predict = 256
+
+    def complete(self, system, user):
+        raise AssertionError("o modelo não devia ter sido chamado neste turno")
+
+
+def _memoria(cliente):
+    return SceneMemory(Path(tempfile.mkdtemp()), cliente)
+
+
+def test_texto_entra_e_a_cena_se_atualiza():
+    """O ciclo que a biblioteca passou a oferecer: nada de MemoryUnit ou cache_key."""
+    cliente = _ClienteDeTriplas({"lisboa": [("user", "residence", "lisboa")]})
+    memoria = _memoria(cliente)
+
+    turno = memoria.remember("eu moro em lisboa")
+    assert turno.facts == (("user", "residence", "lisboa"),)
+    assert memoria.scene.slots["user|residence"].current.display == "lisboa"
+
+
+def test_turno_seguinte_supersede_em_vez_de_criar_slot():
+    """A ancoragem de rótulos é o mecanismo do v4 — e depende de os turnos
+    compartilharem UMA chave de cache, não uma por turno."""
+    cliente = _ClienteDeTriplas({"lisboa": [("user", "residence", "lisboa")],
+                                 "porto": [("user", "residence", "porto")]})
+    memoria = _memoria(cliente)
+    memoria.remember("eu moro em lisboa")
+    memoria.remember("me mudei para porto")
+
+    slot = memoria.scene.slots["user|residence"]
+    assert slot.current.display == "porto"
+    assert [valor.display for valor in slot.superseded] == ["lisboa"]
+
+
+def test_pergunta_nao_escreve_e_nem_chama_o_modelo():
+    """Ingerir pergunta faz o extrator inventar fato; aqui ela nem chega lá."""
+    memoria = _memoria(_ClienteQueAcusa())
+    turno = memoria.remember("como que eu me chamo?", arbitrate=False)
+
+    assert turno.wrote_nothing
+    assert memoria.scene.slots == {}
+
+
+def test_extracao_so_roda_para_o_turno_novo():
+    """Cache incremental: re-extrair a conversa inteira a cada turno seria
+    quadrático, e devolver o cache velho inteiro (o comportamento antigo)
+    congelaria a memória no primeiro turno."""
+    cliente = _ClienteDeTriplas({"lisboa": [("user", "residence", "lisboa")],
+                                 "gato": [("user", "pet", "bigode")]})
+    memoria = _memoria(cliente)
+    memoria.remember("eu moro em lisboa")
+    apos_primeiro = cliente.chamadas
+    memoria.remember("meu gato se chama bigode")
+
+    # uma extração por passada do protocolo (2), só do turno novo — se o
+    # primeiro fosse re-extraído seriam 4
+    assert cliente.chamadas - apos_primeiro == 2
+    assert set(memoria.scene.slots) == {"user|residence", "user|pet"}
+
+
+def test_ask_abstem_com_cena_vazia():
+    """Primeiro turno de qualquer conversa passa por aqui: nem erro, nem chamada."""
+    recordacao = _memoria(_ClienteQueAcusa()).ask("onde eu moro?")
+    assert recordacao.abstained is True
+    assert recordacao.value is None
+
+
+def test_valida_entradas_na_fronteira():
+    memoria = _memoria(_ClienteQueAcusa())
+    for vazio in ("", "   "):
+        try:
+            memoria.remember(vazio)
+        except ValueError as erro:
+            assert "vazio" in str(erro)
+        else:
+            raise AssertionError("esperava ValueError para turno vazio")
+    try:
+        memoria.remember("oi", speaker="sistema")
+    except ValueError as erro:
+        assert "speaker" in str(erro)
+    else:
+        raise AssertionError("esperava ValueError para speaker inválido")
+    try:
+        memoria.ask("  ")
+    except ValueError as erro:
+        assert "vazia" in str(erro)
+    else:
+        raise AssertionError("esperava ValueError para pergunta vazia")
+
+
+def test_precisa_de_cliente():
+    try:
+        SceneMemory(Path(tempfile.mkdtemp()), None)
+    except ValueError as erro:
+        assert "cliente" in str(erro)
+    else:
+        raise AssertionError("esperava ValueError sem cliente")
+
+
+def test_estado_e_substituido_nao_mutado():
+    """Erro no meio de um turno não pode deixar a memória pela metade."""
+    cliente = _ClienteDeTriplas({"lisboa": [("user", "residence", "lisboa")]})
+    memoria = _memoria(cliente)
+    memoria.remember("eu moro em lisboa")
+    cena_antiga = memoria.scene
+    turnos_antigos = memoria.turns
+
+    memoria.remember("eu moro em lisboa de novo")
+    assert memoria.scene is not cena_antiga
+    assert turnos_antigos == memoria.turns[:1]
+
+
+if __name__ == "__main__":
+    for nome, funcao in sorted(dict(globals()).items()):
+        if nome.startswith("test_"):
+            funcao()
+            print(f"ok {nome}")
+    print("todos passaram")
