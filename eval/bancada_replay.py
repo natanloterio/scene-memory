@@ -25,22 +25,26 @@ import json
 import pickle
 import sys
 import time
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Callable, NamedTuple
+from typing import NamedTuple
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
-from scene_memory.datasets.base import load as load_dataset            # noqa: E402
-from scene_memory.eval.e2e import (_val_tokens, obj_match,             # noqa: E402
-                                   substring_match_relaxed)
-from scene_memory.eval.sq_shared import _retrieve_scene                # noqa: E402
-from scene_memory.reader.clients import OllamaClient                   # noqa: E402
-from scene_memory.retrieve.base import make as make_retriever          # noqa: E402
-from scene_memory.scene.query import (merged_pool, pick_from_pool,     # noqa: E402
-                                      resolve_query_merged, select_slot_llm)
-from scene_memory.scene.scene import Scene, Slot, SlotValue            # noqa: E402
+from scene_memory.datasets.base import load as load_dataset
+from scene_memory.eval.e2e import _val_tokens, obj_match, substring_match_relaxed
+from scene_memory.eval.sq_shared import _retrieve_scene
+from scene_memory.reader.clients import OllamaClient
+from scene_memory.retrieve.base import make as make_retriever
+from scene_memory.scene.query import (
+    merged_pool,
+    pick_from_pool,
+    resolve_query_merged,
+    select_slot_llm,
+)
+from scene_memory.scene.scene import Scene, Slot, SlotValue
 
 # Protocolo congelado do lote — mudar qualquer um destes invalida a comparação
 # pareada com a baseline, não só o cache.

@@ -1,0 +1,69 @@
+# Chat de demo — a cena ao vivo
+
+Um chat mínimo contra um LLM local, com a **cena do scene-memory ao lado**: dá
+para ver cada slot nascendo, recebendo valor novo e sendo supersedido, turno a
+turno, e de onde veio cada resposta.
+
+```bash
+ollama serve                                  # em outro terminal
+python3 demo/chat/servidor.py                 # http://127.0.0.1:8000
+```
+
+Opções: `--porta`, `--modelo`, `--host-ollama`, `--passadas`, `--cache`.
+
+Só stdlib. O núcleo do `scene_memory` não tem dependências e o demo não vai ser
+a porta de entrada delas.
+
+## Por que ele existe
+
+Não é produto: é **instrumento**. A biblioteca vai ser publicada um dia, e a
+única forma honesta de descobrir onde a API não fecha é escrever um consumidor
+de fora e ver o que ele precisa contornar. A regra do exercício: importar só do
+topo `scene_memory`; todo import mais fundo vira item em [ACHADOS.md](ACHADOS.md).
+
+Foram onze achados, e o mais grave é que **todo o ganho da pesquisa está fora do
+caminho público** — quem seguir a API documentada monta a cena sem o
+`repair_triples` e recebe o pipeline de antes de tudo.
+
+## O que olhar quando rodar
+
+Uma conversa de cinco turnos já mostra o essencial:
+
+1. *"Eu moro em Lisboa e trabalho como engenheiro de software."*
+2. *"Meu gato se chama Bigode."*
+3. *"Na verdade me mudei para o Porto no mês passado."*
+4. *"Onde eu moro agora?"* → **Porto**
+5. *"Qual é a minha cidade de residência?"* → **Lisboa**
+
+As duas últimas se contradizem, e o painel mostra por quê: o turno 3 não
+atualizou `user|residence`, criou `user|location`. O extrator nomeou a mesma
+relação de dois jeitos e a supersessão nunca aconteceu. É a fronteira que o loop
+de melhoria persegue, visível em cinco turnos em vez de num id de benchmark.
+
+## Como está montado
+
+| arquivo | papel |
+|---|---|
+| `protocolo.py` | os parâmetros do pipeline num objeto só, com o protocolo congelado como default |
+| `memoria.py` | adaptador conversa ↔ scene_memory; é aqui que os achados estão marcados no código |
+| `inspecao.py` | cena → estrutura serializável, com o diff de cada turno |
+| `fala.py` | a frase de resposta, ancorada **só** no fato que a cena devolveu |
+| `servidor.py` | HTTP mínimo: `GET /`, `GET /estado`, `POST /turno` |
+| `pagina.html` | conversa à esquerda, cena à direita |
+
+Quem responde é a cena; o LLM só põe em português o fato que ela devolveu. Se a
+cena abstém, o chat diz que não sabe — não inventa, porque não há fato para
+frasear.
+
+## Limites (de propósito)
+
+- Um usuário, uma conversa, estado em memória. Reiniciar zera a conversa (o
+  cache de extração por turno sobrevive, então recontar a mesma coisa é grátis).
+- Sem retrieval: a cena é montada sobre **todos** os turnos. No eval há bm25
+  top-5 porque lá são ~500 sessões; aqui não faria sentido até o histórico
+  crescer.
+- Roda `v4` com 2 passadas — o protocolo congelado, duas chamadas ao modelo por
+  turno. `--passadas 1` responde mais rápido, mas é **outro** write-side e deixa
+  de ser comparável com a pesquisa.
+- Não usa a composição por falante (`a1`): ela é inalcançável de fora
+  (achado 11), então o demo roda um write-side diferente do medido.

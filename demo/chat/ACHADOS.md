@@ -1,0 +1,145 @@
+# Achados de API — o que o demo descobriu consumindo a biblioteca de fora
+
+O chat em `demo/chat/` existe como **instrumento**: é o primeiro consumidor do
+`scene_memory` escrito de fora, sob a regra de importar só do topo do pacote.
+Cada vez que ele precisou descer abaixo dessa linha, ou contornar um
+comportamento, virou um item aqui. Esta lista é o insumo do redesenho do
+`__init__.py` — cada achado nasceu de um uso real, não de especulação.
+
+Estado em 27/07/2026, contra o commit `ab84f85`.
+
+## O que está certo (não mexer)
+
+- **O cliente de LLM é duck-typed.** Basta expor `.complete(system, user)`,
+  `.model` e `.seed`. A bancada de replay (`eval/bancada_replay.py`) já explora
+  isso com um cliente que recusa chamadas, e funciona. "Traga seu próprio LLM"
+  já é verdade — falta declarar (ver achado 4).
+- **`repair_triples` devolve dicionário novo**, sem mutar o cache do chamador.
+  O demo depende disso para reconstruir a cena a cada turno.
+- **A `Scene` já é inspecionável de fábrica**: `slots`, `slot.current`,
+  `slot.superseded`, `conflicts()`, `open_slots()`, `stats()`. O painel do demo
+  é quase só serialização disso. Esta parte está pronta para consumidor.
+
+## Achados
+
+### 1. O tipo de entrada não é exportado
+`extract_session_facts` recebe `list[MemoryUnit]`, e `MemoryUnit` está em
+`scene_memory.types`. Não existe caminho público para construir a entrada da
+única função pública.
+
+### 2. A leitura não é pública
+O `__init__` exporta `Scene` e `extract_session_facts` — como *escrever*. Nada
+sobre como *perguntar*. `resolve_query_llm_select` está em
+`scene_memory.scene.query`. A biblioteca publica metade do ciclo.
+
+### 3. Os mecanismos aceitos estão fora do caminho público — o mais grave
+Todo o ganho da pesquisa (composição por falante, coalescências, reparo de
+oração, recomposição da enumeração — de 13.7% a 29.6%) está em `repair_triples`
+(`scene_memory/scene/value_repair.py`), aplicado dentro de `_retrieve_scene`,
+função **privada do harness de eval**. Quem seguir a API pública documentada
+monta a cena com `Scene.from_multi(units, facts)` e recebe o pipeline de antes
+da pesquisa toda, sem aviso.
+
+> Consequência de desenho: montar a cena precisa ser UMA chamada que já inclui o
+> reparo, ou o default público é a versão pior do sistema.
+
+### 4. O protocolo do cliente é implícito
+Não há `Protocol`/ABC declarando o contrato do cliente, e `make_client` só
+conhece `ollama:`, `openai:` e `echo`. Quem quiser plugar outro provedor
+descobre o contrato por engenharia reversa.
+
+### 5. O cache é tudo-ou-nada, e o default não é instalável
+`extract_session_facts` cacheia por arquivo `(cache_key, version, passes,
+model)`. Se o arquivo existe, ele é devolvido **inteiro** e as unidades novas
+são **ignoradas em silêncio**. Um chat que passe a lista crescente de turnos com
+uma chave fixa congela a memória no primeiro turno e nunca reclama.
+
+O demo contorna com uma chave por turno endereçada pelo hash do texto — e
+numerar não serve: a conversa seguinte reusaria os fatos da anterior no turno de
+mesmo número. Isso é trabalho que a biblioteca deveria fazer (cache incremental,
+endereçado por conteúdo).
+
+Somado: `_CACHE` default aponta para `<repo>/data/session_facts`, resolvido a
+partir do arquivo do módulo. Instalado como wheel esse caminho não é gravável —
+o próprio docstring do `ingest` já admite.
+
+### 6. O cliente é afinado para extração e trunca geração
+`OllamaClient` tem `num_predict=32`, dimensionado para devolver triplas. Reusá-lo
+para gerar a frase de resposta corta no meio. Gerar texto exige construir outro
+cliente à mão sabendo desse detalhe.
+
+### 7. A biblioteca não separa o que se escreve do que se pergunta
+Num chat, o mesmo texto é turno de conversa *e* possível pergunta. Ingerir a
+pergunta faz o extrator tirar "fatos" dela, e o seletor então escolhe o slot que
+a própria pergunta acabou de criar.
+
+Medido: `"Qual é a minha cidade de residência?"` criou `user|city+residence` e
+foi respondida por ele — *"Sua cidade de residência não foi informada."* O demo
+passou a responder contra a cena anterior ao turno. No eval o problema não
+existe porque corpus e query são separados por construção.
+
+### 8. O valor do slot é otimizado para o matcher, não para exibição
+`repair_triples` concatena ao valor os modificadores da oração de origem. Isso
+sobe a acurácia contra o `obj_match` lexical do benchmark, mas o que sai é:
+
+```
+user|residence -> "lisboa; eu moro em lisboa e trabalho como engenheiro de software."
+```
+
+Nenhum consumidor mostra isso a um usuário. A biblioteca precisa distinguir o
+**valor canônico** (para exibir) do **valor enriquecido** (para casar), ou os
+ganhos da pesquisa ficam impublicáveis fora do benchmark.
+
+### 9. Slot partido: relação renomeada não supersede
+O caso mais interessante, reproduzido numa conversa de 5 turnos:
+
+| turno | texto | efeito na cena |
+|---|---|---|
+| 1 | "Eu moro em Lisboa…" | cria `user\|residence = lisboa` |
+| 3 | "Na verdade me mudei para o Porto…" | cria `user\|location = porto` — **slot novo** |
+
+O extrator nomeou a mesma relação de dois jeitos, então não houve supersessão: a
+cena guarda os dois como fatos correntes. E o resultado depende da formulação da
+pergunta:
+
+- *"Onde eu moro agora?"* → **Porto** (`user|location`, turno 3) ✅
+- *"Qual é a minha cidade de residência?"* → **Lisboa** (`user|residence`, turno 1) ❌
+
+Mesma conversa, mesmo fato, duas respostas contraditórias. O merge de irmãos do
+`merged_pool` não salva porque decide por Jaccard dos tokens da relação, e
+`residence` e `location` não compartilham nenhum.
+
+Isto não é bug do demo: é exatamente a fronteira que o loop `melhoria-leitor`
+persegue, e a hipótese que atacava isso (coeficiente de cobertura, l3c4/l3c5) foi
+a que não passou. Vale como caso de teste vivo para o próximo lote — muito mais
+legível que um id do LongMemEval.
+
+### 10. Seis parâmetros de protocolo crus, em duas assinaturas
+`version`, `passes`, `assistant_version` na escrita; `merge_sim`, `prev_aware`,
+`strict` na leitura. Ninguém de fora sabe o que é `v4` ou `a1`. O demo propõe uma
+forma em `protocolo.py`: um objeto congelado com os defaults da pesquisa, e
+`.com(...)` para variar sem mutar.
+
+### 11. A composição por falante (`a1`) é inalcançável
+Ela é condicional à pergunta (`wants_assistant_facts`) e vive dentro de
+`_retrieve_scene`. Um consumidor não tem como ativá-la sem reimplementar a
+lógica do harness. O demo não a usa — e portanto roda um write-side diferente do
+medido na pesquisa.
+
+## Forma proposta para a API pública
+
+Sugestão a validar, não decisão:
+
+```python
+from scene_memory import SceneMemory, Protocolo
+
+memoria = SceneMemory(cache_dir=..., protocolo=Protocolo())   # defaults = protocolo congelado
+memoria.escreve(texto, falante="user", ts=...)                # incremental, cache por conteúdo
+resposta = memoria.pergunta("onde eu moro?")                  # -> valor, slot, unidade de origem
+memoria.cena                                                   # inspeção já pronta
+```
+
+Isso resolve 1, 2, 3, 5, 7 e 10 de uma vez, porque o objeto passa a ser dono do
+cache, do reparo e da separação escrita/leitura. Ficam de fora — e merecem
+decisão própria — os achados 8 (valor canônico vs enriquecido) e 9 (slot
+partido), que são de pesquisa, não de empacotamento.

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scene-memory — chat com a cena ao vivo</title>
+<style>
+  :root {
+    --fundo: #fbfbfa; --painel: #fff; --borda: #e3e1dc; --texto: #23211d;
+    --suave: #6f6a61; --novo: #1f7a4d; --atualizado: #b06a00; --destaque: #2f6fb0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #16171a; --painel: #1d1f23; --borda: #32353b; --texto: #e6e4e0;
+      --suave: #9a958c; --novo: #55c48c; --atualizado: #e0a24a; --destaque: #7cb0e0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif;
+    height: 100vh; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr);
+  }
+  @media (max-width: 900px) { body { grid-template-columns: 1fr; height: auto; } }
+  section { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  section + section { border-left: 1px solid var(--borda); }
+  h1 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+       color: var(--suave); margin: 0; padding: 14px 18px; border-bottom: 1px solid var(--borda); }
+  h1 span { text-transform: none; letter-spacing: 0; float: right; font-weight: 400; }
+  .rolagem { flex: 1; overflow-y: auto; padding: 18px; min-height: 0; }
+
+  .turno { margin-bottom: 20px; }
+  .balao { padding: 9px 13px; border-radius: 12px; max-width: 85%; white-space: pre-wrap; }
+  .eu { background: var(--destaque); color: #fff; margin-left: auto; border-bottom-right-radius: 3px; }
+  .ela { background: var(--painel); border: 1px solid var(--borda); border-bottom-left-radius: 3px; }
+  .meta { font-size: 12px; color: var(--suave); margin-top: 7px; }
+  .meta code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+  .fatos { margin-top: 6px; font-size: 12px; color: var(--suave); }
+  .fatos li { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--suave); font-size: 11px;
+       text-transform: uppercase; letter-spacing: .05em; padding: 0 8px 8px; }
+  td { padding: 7px 8px; border-top: 1px solid var(--borda); vertical-align: top; }
+  td.chave { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
+             color: var(--suave); word-break: break-word; }
+  tr.novo td.chave, tr.novo td.valor { color: var(--novo); }
+  tr.atualizado td.chave, tr.atualizado td.valor { color: var(--atualizado); }
+  .tag { font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
+         border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; margin-left: 6px; }
+  .historico { color: var(--suave); font-size: 11.5px; margin-top: 3px; text-decoration: line-through; }
+  .vazio { color: var(--suave); padding: 18px; }
+
+  form { display: flex; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--borda); }
+  input { flex: 1; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 8px;
+          background: var(--painel); color: var(--texto); font: inherit; }
+  button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--destaque);
+           color: #fff; font: inherit; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  .erro { color: #c0392b; padding: 0 18px 12px; font-size: 13px; }
+</style>
+</head>
+<body>
+<section>
+  <h1>conversa <span id="protocolo"></span></h1>
+  <div class="rolagem" id="conversa"></div>
+  <div class="erro" id="erro" hidden></div>
+  <form id="form">
+    <input id="entrada" placeholder="conte algo, ou pergunte…" autocomplete="off" autofocus>
+    <button id="enviar">enviar</button>
+  </form>
+</section>
+
+<section>
+  <h1>cena <span id="resumo"></span></h1>
+  <div class="rolagem" id="cena"><p class="vazio">A cena está vazia. O primeiro turno cria os slots.</p></div>
+</section>
+
+<script>
+const elConversa = document.getElementById('conversa');
+const elCena = document.getElementById('cena');
+const elResumo = document.getElementById('resumo');
+const elProtocolo = document.getElementById('protocolo');
+const elErro = document.getElementById('erro');
+const elForm = document.getElementById('form');
+const elEntrada = document.getElementById('entrada');
+const elEnviar = document.getElementById('enviar');
+
+function escapa(texto) {
+  return String(texto ?? '').replace(/[&<>"]/g, c => (
+    {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function desenhaTurno(registro) {
+  const memoria = registro.memoria;
+  const origem = memoria.abstencao
+    ? 'a cena abstém — nenhum slot responde'
+    : `slot <code>${escapa(memoria.slot ?? '?')}</code>, dito no turno ${memoria.turno_de_origem}`;
+  const fatos = registro.fatos_extraidos.length
+    ? `<div class="fatos">escreveu na memória:<ul>${registro.fatos_extraidos
+        .map(f => `<li>${escapa(f[0])} · ${escapa(f[1])} · ${escapa(f[2])}</li>`).join('')}</ul></div>`
+    : '<div class="fatos">este turno não produziu fato novo</div>';
+
+  const bloco = document.createElement('div');
+  bloco.className = 'turno';
+  bloco.innerHTML =
+    `<div class="balao eu">${escapa(registro.pergunta)}</div>${fatos}` +
+    `<div class="balao ela" style="margin-top:10px">${escapa(registro.resposta)}</div>` +
+    `<div class="meta">${origem}</div>`;
+  elConversa.appendChild(bloco);
+  elConversa.scrollTop = elConversa.scrollHeight;
+}
+
+function desenhaCena(cena, mudancas, resumo) {
+  elResumo.textContent = `${resumo.slots} slots · ${resumo.com_valor} com valor · ${resumo.atualizados} atualizados`;
+  const chaves = Object.keys(cena);
+  if (!chaves.length) return;
+  const ordem = { novo: 0, atualizado: 1, inalterado: 2 };
+  chaves.sort((a, b) => (ordem[mudancas[a]] ?? 2) - (ordem[mudancas[b]] ?? 2) || a.localeCompare(b));
+
+  const linhas = chaves.map(chave => {
+    const slot = cena[chave];
+    const estado = mudancas[chave] ?? 'inalterado';
+    const tag = estado === 'inalterado' ? '' : `<span class="tag">${estado}</span>`;
+    const historico = slot.historico.length
+      ? `<div class="historico">${slot.historico
+          .map(h => `${escapa(h.valor)} (turno ${h.turno})`).join(' · ')}</div>` : '';
+    return `<tr class="${estado}">
+      <td class="chave">${escapa(chave)}${tag}</td>
+      <td class="valor">${escapa(slot.valor_atual ?? '—')}${historico}</td>
+      <td style="color:var(--suave)">${slot.turno_do_valor ?? ''}</td></tr>`;
+  }).join('');
+
+  elCena.innerHTML = `<table><thead><tr><th>slot</th><th>valor atual</th><th>turno</th></tr></thead>
+    <tbody>${linhas}</tbody></table>`;
+}
+
+async function enviar(evento) {
+  evento.preventDefault();
+  const texto = elEntrada.value.trim();
+  if (!texto) return;
+  elEntrada.value = '';
+  elEnviar.disabled = true;
+  elEnviar.textContent = 'extraindo…';
+  elErro.hidden = true;
+  try {
+    const resposta = await fetch('/turno', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({texto}),
+    });
+    const dados = await resposta.json();
+    if (!resposta.ok) throw new Error(dados.erro || `HTTP ${resposta.status}`);
+    desenhaTurno(dados.registro);
+    desenhaCena(dados.cena, dados.mudancas, dados.resumo);
+  } catch (erro) {
+    elErro.textContent = erro.message;
+    elErro.hidden = false;
+    elEntrada.value = texto;
+  } finally {
+    elEnviar.disabled = false;
+    elEnviar.textContent = 'enviar';
+    elEntrada.focus();
+  }
+}
+
+elForm.addEventListener('submit', enviar);
+
+fetch('/estado').then(r => r.json()).then(dados => {
+  const p = dados.protocolo;
+  elProtocolo.textContent = `${p.modelo} · ${p.versao_extrator} ×${p.passadas}`;
+  dados.historico.forEach(desenhaTurno);
+  desenhaCena(dados.cena, dados.mudancas, dados.resumo);
+});
+</script>
+</body>
+</html>

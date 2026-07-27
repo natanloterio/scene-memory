@@ -13,10 +13,16 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "eval"))
 
-from bancada_replay import (Efeito, Escolha, caminho_match,  # noqa: E402
-                            cena_transformada, resposta_da_escolha)
-from scene_memory.scene.scene import Scene, Slot, SlotValue  # noqa: E402
-from scene_memory.types import MemoryUnit  # noqa: E402
+from bancada_replay import (
+    Efeito,
+    Escolha,
+    caminho_match,
+    cena_transformada,
+    resposta_da_escolha,
+)
+
+from scene_memory.scene.scene import Scene, Slot, SlotValue
+from scene_memory.types import MemoryUnit
 
 
 def _cena_de_um_slot(chave="ana|mora em", obj="Lisboa"):
