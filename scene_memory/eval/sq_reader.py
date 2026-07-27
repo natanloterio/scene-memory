@@ -77,21 +77,51 @@ def eval_slot_reader(examples: list[Example], extract_client, select_client,
                             by_kind, words / max(1, n))
 
 
+def _compose_assistant(retriever, example, k, extract_client, user_version,
+                       assistant_version, extract_passes):
+    """Scene from the union of the USER extractor's facts and the ASSISTANT
+    extractor's facts, per unit — two cached extractions, one scene."""
+    from ..scene.scene import Scene
+    from ..scene.session_facts import extract_session_facts
+    ranked = retriever.retrieve(example.units, example.query, k)
+    by_id = {unit.id: unit for unit in example.units}
+    top = [by_id[result.unit_id] for result in ranked]
+    user_facts = extract_session_facts(top, extract_client, cache_key=example.id,
+                                       version=user_version, passes=extract_passes,
+                                       progress=False)
+    assistant_facts = extract_session_facts(top, extract_client, cache_key=example.id,
+                                            version=assistant_version,
+                                            passes=extract_passes, progress=False)
+    merged = {unit.id: list(user_facts.get(unit.id, []))
+              + list(assistant_facts.get(unit.id, []))
+              for unit in top}
+    return Scene.from_multi(top, merged)
+
+
 def eval_scene_reader(examples: list[Example], extract_client, read_client,
                       retriever_name: str = "bm25", k: int = 5, version: str = "v2",
-                      extract_passes: int = 1,
+                      extract_passes: int = 1, gate_assistant: bool = False,
+                      assistant_version: str | None = None,
                       matcher=substring_match_relaxed, progress: bool = True) -> ReaderResult:
     """Read the COMPRESSED scene (not the raw sessions) and generate the answer.
     Judge-free (substring match), but NOT reader-free — the point is that reading
     the deconflicted scene beats reading the raw top-k at a fraction of the input."""
-    from ..scene.answer import render_scene
+    from ..scene.answer import render_scene, wants_assistant_facts
     retriever = make_retriever(retriever_name)
     rows, words = [], 0
     for index, example in enumerate(examples):
         _, scene = _retrieve_scene(retriever, example, k, extract_client, version,
                                    passes=extract_passes)
-        words += len(render_scene(scene).split())
-        ans = answer_from_scene(scene, example.query, read_client)
+        include = (not gate_assistant) or wants_assistant_facts(example.query)
+        if assistant_version and include:
+            # speaker-split composition (§3c): user facts stay on the untouched
+            # v4 cache; assistant facts come from the a1 extractor, fetched ONLY
+            # for questions that address the assistant.
+            scene = _compose_assistant(retriever, example, k, extract_client,
+                                       version, assistant_version, extract_passes)
+        words += len(render_scene(scene, include_assistant=include).split())
+        ans = answer_from_scene(scene, example.query, read_client,
+                                gate_assistant=gate_assistant)
         rows.append(_ReadRow(kind=_kind(example.query),
                              hit=matcher(ans, example.gold_answer or "")))
         if progress:

@@ -1,0 +1,19 @@
+{
+  "titulo": "Coalescência por disjunção lexical no merged_pool: valores longos sem sobreposição são enumeração, não supersessão",
+  "mecanismo": "Extensão do mecanismo aceito no l2c2 (empate de ts é enumeração): supersessão exige que o valor novo seja uma REVISÃO do mesmo atributo, e revisões compartilham léxico (o referente reaparece: título, lugar, contagem-alvo). Quando dois valores de um slot/irmãos são frases longas (>=3 tokens de conteúdo pós-stem em ambos) com Jaccard de tokens < 0.25, eles descrevem fatos distintos que o extrator co-rotulou num balde genérico ('experience past', 'recommended restaurant') — recência entre eles é ruído de sessão, não atualização. No merged_pool, após a coalescência co-temporal existente, valores antigos disjuntos do current entram no composto do current (join '; ', ordem preservada) em vez de serem supersedidos. Objetos curtos (contagens 'three'->'four', valores escalares) ficam fora pelo guard de comprimento, preservando a supersessão genuína. Determinístico, pós-extração, seletor e menu intocados. Verificado offline na cena reconstruída dos caches congelados: 11 falhas estruturalmente recuperadas, 7 genuínas (inclui os dois exemplares do diagnóstico: 8550ddae, e 86f00804 onde o seletor já escolhia o slot certo e o merge de irmãos resolvia para o valor errado).",
+  "arquivos": [
+    "scene_memory/scene/query.py",
+    "tests/test_coalesce_disjuncao.py"
+  ],
+  "falhas_previstas": [
+    "8550ddae",
+    "e01b8e2f",
+    "86f00804",
+    "gpt4_2ba83207",
+    "gpt4_59149c78",
+    "gpt4_5438fa52",
+    "8464fc84"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "baixo"
+}

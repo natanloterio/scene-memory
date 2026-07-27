@@ -1,0 +1,39 @@
+{
+  "titulo": "Composição por falante: união v4+a1 (fatos do assistente) na construção da cena, com portão de endereçamento",
+  "mecanismo": "O extrator v4 cobre por design apenas fatos afirmados pelo USUÁRIO; conteúdo afirmado pelo assistente (recomendações, nomes, números que ele fornece) nunca vira tripla, então o slot correto não existe na cena — lacuna de cobertura por falante, independente de qualquer pergunta. Correção já validada exploratoriamente no branch assistant-facts (0.284→0.329, README §3c): extrator a1 dedicado ao assistente, composto com o cache v4 intacto na leitura, ativado por portão de endereçamento genérico (a pergunta se dirige ao assistente: you/your/assistant) — cirúrgico por construção (0/336 ativações fora do alvo). Port para o funil deste ciclo: em sq_shared._retrieve_scene, quando o portão dispara, Scene.from_multi ingere a união dos caches v4x2 e a1x2. Custo declarado: v4x2 preservado byte-a-byte; a1x2 JÁ cacheado para 34/35 ids-alvo e para todo o conjunto de ativação do portão (68 chaves); só 58470ed2 exige extração aditiva de um conjunto top-5 (minutos, não horas). Previsão verificada mecanicamente antes do run: com o matcher congelado obj_match, 25/35 ss-assistant da classe C_extracao_perdeu têm o gold como objeto literal no cache a1x2 — o slot certo passa a EXISTIR; a conversão final depende do seletor congelado, então parte pode não converter (contrafactual do ciclo 1: seleção imperfeita).",
+  "arquivos": [
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/scene/session_facts.py",
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/eval/sq_shared.py",
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/scene/answer.py",
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/commands/conv.py"
+  ],
+  "falhas_previstas": [
+    "0e5e2d1a",
+    "18dcd5a5",
+    "1903aded",
+    "1b9b7252",
+    "1de5cff2",
+    "3249768e",
+    "41275add",
+    "6ae235be",
+    "70b3e69b",
+    "7161e7e2",
+    "778164c6",
+    "7e00a6cb",
+    "8464fc84",
+    "8b9d4367",
+    "8cf51dda",
+    "c7cf7dfd",
+    "c8f1aeed",
+    "cc539528",
+    "ceb54acb",
+    "dc439ea3",
+    "e3fc4d6e",
+    "e8a79c70",
+    "e982271f",
+    "fca762bc",
+    "fea54f57"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "baixo"
+}

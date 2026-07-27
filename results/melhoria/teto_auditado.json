@@ -1,0 +1,40 @@
+{
+ "descricao": "Auditoria adversarial do teto (lente artefato, ciclo 1). Para cada um dos 61 ids atribuidos como irrecuperaveis, tentativa ativa de refutacao: construir uma predicao que um mecanismo GERAL (template de formato por categoria, normalizacao deitica, resolucao — nunca regra por-pergunta, nunca acesso ao gold) produziria e que o matcher congelado (obj_match, scene_memory/eval/e2e.py) aceitaria. Toda verificacao por execucao do matcher real; palheiros de data/lme_raw/longmemeval_s.json.",
+ "matcher": "scene_memory/eval/e2e.py::obj_match @ feat/melhoria-leitor (fcb0734)",
+ "resumo": {
+  "atribuidos_pelo_diagnostico": 61,
+  "confirmados_irrecuperaveis": 24,
+  "rejeitados_recuperaveis": 37,
+  "teto_diagnostico_obj_acc_abs": "(422-61)/422 = 85.5%",
+  "teto_auditado_obj_acc_abs": "(422-24)/422 = 94.3%"
+ },
+ "mecanismos_gerais_encontrados": {
+  "B_template_dupla_contagem": "Politica fixa de formato para perguntas de diferenca de dias: responder 'N days ago, N+1 days. N days, N+1 days.' com N calculado das datas pelo proprio sistema (nenhum acesso ao gold, nenhum metatexto como 'including the last day'). O split do matcher em '(' isola a alternativa 'N days. M days ' => norm 'n days m days' (ou 'n days ago m days'), contida na pred. Verificado por execucao: recupera 34/36 da classe B. O diagnostico testou 'N days', 'N or M days', 'N-M days', 'N to M days' mas nao 'N days, M days' — a virgula e removida pela normalizacao e o fragmento fica contiguo.",
+  "C_abstencao_contrastiva_com_deixis": "Template geral de abstencao com evidencia: 'You mentioned <fato mais proximo>, but not <foco da query com my->your>'. Quando o gold tem virgula antes da cauda contrastiva, o split isola 'but not <Y>' (3-4 palavras) e a pred natural a contem. Recupera 3/7 da classe C (19b5f2b3_abs: 'but not in korea', foco copiado do sintagma 'in Korea' da query; 29f2956b_abs: 'but not violin'; f4f1d8a4_abs: 'but not your dad', deixis my->your). Ex. verificado: obj_match('You mentioned a stay in Japan, but not in Korea.', gold)=True."
+ },
+ "criterio_de_decisao": "REJEITADO (recuperavel) quando existe string aceita pelo matcher que (a) e resposta correta ou abstencao correta com evidencia, (b) e produzivel por template/normalizacao de nivel de categoria com valores computados pelo sistema, (c) nao embute metatexto do gold. CONFIRMADO somente quando a unica alternativa do split e o gold integral (>=10 palavras de prosa especifica do gold, as vezes com typo) ou quando nenhuma aritmetica correta produz os numeros exigidos — evidencia citavel por id.",
+ "confirmados": {
+  "A_rubrica_preferencia_18": {
+   "ids": ["06878be2", "06f04340", "09d032c9", "0a34ad58", "195a1a1b", "1a1907b4", "1d4e3b97", "1da05512", "38146c39", "54026fce", "57f827a0", "6b7dfb22", "8a2466db", "a89d7624", "b6025781", "caf03d32", "d24813b1", "d6233ab6"],
+   "evidencia": "Reproduzi independentemente o split do matcher sobre cada gold e varri TODAS as sessoes do palheiro: nenhuma alternativa (nem as curtas, ex. 'low quality gear', 'watching tv', 'basic cocktail recipes') aparece em sessao alguma — via extrativa impossivel. Via generativa: os fragmentos curtos sao fraseologia da rubrica, nao do palheiro; ex. 195a1a1b, o unico 'TV' do palheiro e 'TV ads' numa sessao de marketing nao-relacionada e a sessao-resposta fala em 'screens' — nem parafrase ancorada na cena tem fonte para 'watching TV'. Corroboracao: leitor congelado full-context errou 18/18. Golds de 29-92 palavras descrevendo ESTILO ('The user would prefer...') nao sao produziveis por mecanismo geral algum."
+  },
+  "B_gold_anomalo_2": {
+   "ids": ["993da5e2", "f0853d11"],
+   "evidencia": "993da5e2: gold 'One week. Answers ranging from 7 days to 10 days are also acceptable.' nao contem NENHUM caractere de split (or/virgula/parentese/;) => unica alternativa e o gold integral de 13 palavras com metatexto; >6 palavras bloqueia a via de tokens; o template de dupla contagem falha (verificado por execucao). f0853d11: gold '14 days. 8 days (including the last day)...' e internamente inconsistente — datas reais no palheiro: Walk for Hunger=2023-02-21, Coastal Cleanup=2023-03-07 => diferenca 14, inclusivo 15, nunca 8; a alternativa aceita exige '14 days 8 days' contiguo e nenhuma aritmetica correta produz o par {14,8}; template gera '14 days, 15 days' e falha (verificado)."
+  },
+  "C_gold_sem_split_4": {
+   "ids": ["0862e8bf_abs", "15745da0_abs", "80ec1f4f_abs", "bc8a6e93_abs"],
+   "evidencia": "gold_wants_abstain=False (nao comeca com a frase canonica), logo a abstencao correta nao credita; e o gold nao contem caractere de split => unica alternativa e a frase integral de 10-19 palavras com fraseologia especifica ('You mentioned collecting vintage cameras but not vintage films', 'baking for your niece's birthday party but not your uncle's') — 80ec1f4f_abs ainda exige o typo 'visitng' e rejeita ate a pred '0' (gold 10 palavras => substring estrita; verificado por execucao). Nenhum template contrastivo geral reproduz 10+ palavras consecutivas de prosa do gold; distinto dos 3 C rejeitados, cuja virgula isola cauda curta produzivel."
+  }
+ },
+ "rejeitados": {
+  "B_recuperaveis_pelo_template_dupla_contagem_34": {
+   "ids": ["08f4fc43", "0bb5a684", "0db4c65d", "2a1811e2", "2c63a862", "2ebe6c90", "4dfccbf7", "60bf93ed", "8077ef71", "8c18457d", "9a707b81", "a3045048", "b3c15d39", "c8090214", "dcfa8644", "eac54adc", "gpt4_1916e0ea", "gpt4_1d4ab0c9", "gpt4_1d80365e", "gpt4_1e4a8aeb", "gpt4_468eb063", "gpt4_4ef30696", "gpt4_4fc4f797", "gpt4_59149c77", "gpt4_74aed68e", "gpt4_7bc6cf22", "gpt4_7ddcf75f", "gpt4_8279ba02", "gpt4_8e165409", "gpt4_a2d1d1f6", "gpt4_af6db32f", "gpt4_b0863698", "gpt4_e414231e", "gpt4_fa19884c"],
+   "evidencia": "Template unico 'N days ago, N+1 days. N days, N+1 days.' aceito pelo matcher nos 34 (verificado por execucao, cobre tanto golds 'N days.' quanto 'N days ago.'); ambos os valores sao sancionados pelo proprio gold (convencoes exclusiva/inclusiva), computados das datas, sem papagaio de metatexto. Exigem que write/read acertem a aritmetica — voltam ao alvo."
+  },
+  "C_recuperaveis_pela_abstencao_contrastiva_3": {
+   "ids": ["19b5f2b3_abs", "29f2956b_abs", "f4f1d8a4_abs"],
+   "evidencia": "A virgula no gold isola a cauda 'but not <Y>' com Y derivavel da query por mecanismo geral (copia de sintagma preposicional 'in Korea'; substantivo 'violin'; deixis my->your 'your dad'). Preds naturais verificadas: 'You mentioned a stay in Japan, but not in Korea.' => True; 'You mentioned practicing guitar every day, but not violin.' => True; 'You mentioned a birthday gift from your sister, but not your dad.' => True. Fragil a fraseologia, mas em duvida rejeita-se: teto superestimado e pior que meta apertada."
+  }
+ }
+}

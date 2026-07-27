@@ -700,3 +700,31 @@ def _run_all():
 
 if __name__ == "__main__":
     _run_all()
+
+
+def test_a1_extrator_so_assistente():
+    """a1 (§3c alavanca 2): registrado, não-guiado, sujeito 'assistant';
+    v5 (prompt único) foi medido e removido — não deve existir."""
+    from scene_memory.scene import session_facts
+    prompt, budget = session_facts._PROMPTS["a1"]
+    assert "assistant" in prompt.lower()
+    assert "v5" not in session_facts._PROMPTS
+    assert "a1" not in session_facts._GUIDED_VERSIONS
+
+
+def test_gate_assistant_filtra_por_enderecamento():
+    """Portão de leitura (§3c): slots do assistente só aparecem quando a
+    pergunta se dirige a ele; sem o portão o render é o mesmo de sempre."""
+    from scene_memory.scene.answer import render_scene, wants_assistant_facts
+    from scene_memory.scene.scene import Scene
+    from scene_memory.types import MemoryUnit
+    units = [MemoryUnit(id="u1", text="", session_id="s", ts=1)]
+    facts = {"u1": [("user", "bikes owned", "four"),
+                    ("assistant", "restaurant recommended", "luigi's")]}
+    scene = Scene.from_multi(units, facts)
+    assert wants_assistant_facts("What restaurant did you recommend?")
+    assert not wants_assistant_facts("How many bikes do I own?")
+    full = render_scene(scene)
+    gated = render_scene(scene, include_assistant=False)
+    assert "luigi's" in full and "luigi's" not in gated
+    assert "bikes owned" in gated
