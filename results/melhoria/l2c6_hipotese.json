@@ -1,0 +1,32 @@
+{
+  "titulo": "Salvage determinístico de spans nomeados dos turnos do usuário (composição read-time, padrão a1)",
+  "mecanismo": "O extrator v4 tem um vão de recall sistemático em valores que são NOMES (locais, marcas, títulos, datas mês-dia): ou dropa o fato ou empurra o nome para a relação e deixa eco no valor. Mecanismo geral: um passe determinístico (regex, sem LLM) sobre os turnos 'user:' das sessões do top-5 captura spans nomeados — sequências capitalizadas (permitindo of/the/in/and internos), spans entre aspas e datas mês+dia — e emite fatos (user, tokens-de-conteúdo-da-frase-menos-o-span, span). Composição na cena em _retrieve_scene pela MESMA união do precedente aceito l2c1 (a1): cache v4x2 byte-intacto. Portão de dedup anti-inflação: pula span cujos tokens já estão cobertos pelos valores extraídos da mesma sessão. Simulação cache-only nas 322 falhas: 19 falhas passam a ter valor casável que hoje não existe em slot algum (15 com a relação do salvage compartilhando token stemmed com a query — proxy de selecionabilidade) e 14 falhas de seleção ganham um portador do gold com rótulo derivado da própria frase (o menu passa a ter uma entrada cujo rótulo é o contexto da menção). Zero regressão pool-level nos 96 hits atuais. Risco declarado: menu cresce ~28 slots (média, sobre 45) — mesmo vetor do l2c1 aceito, mas maior; o ponto de operação da abstenção deve ser monitorado no estágio 1. Alternativas de merge foram refutadas por execução antes desta escolha (ponte transitiva: 0 novos; ponte por contenção: 0; strip de numerais: 0).",
+  "arquivos": [
+    "scene_memory/scene/salvage.py",
+    "scene_memory/eval/sq_shared.py",
+    "tests/test_salvage.py"
+  ],
+  "falhas_previstas": [
+    "3b6f954b",
+    "8ebdbe50",
+    "d52b4f67",
+    "c14c00dd",
+    "gpt4_5501fe77",
+    "gpt4_4929293a",
+    "b46e15ee",
+    "gpt4_b5700ca0",
+    "gpt4_2487a7cb",
+    "gpt4_5dcc0aab",
+    "gpt4_2d58bcd6",
+    "gpt4_483dd43c",
+    "gpt4_8c8961ae",
+    "gpt4_93f6379c",
+    "d596882b",
+    "a96c20ee",
+    "1e043500",
+    "c5e8278d",
+    "gpt4_2312f94c"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "medio"
+}
