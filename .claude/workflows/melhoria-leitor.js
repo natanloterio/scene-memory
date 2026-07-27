@@ -27,6 +27,14 @@ const PATIENCE = 5             // ciclos seguidos sem aceite => parar (3 -> 5 em
 const MARGEM_META = 0.05       // meta final = teto auditado − esta margem
                                // (MDE do prereg-heldout: ~4-5 pontos com n=422)
 const MIN_BUDGET_TOKENS = 60_000  // não iniciar ciclo sem esta folga
+
+// Bancada de replay offline (27/07): reconstrói as cenas do cache e repete o
+// seletor real, para MEDIR candidatos antes de propor. Vive em data/ (fora do
+// git, como os outros caches) e persiste entre ciclos — reconstruir as 422
+// cenas leva minutos e não muda dentro de um lote.
+const BANCADA_DIR = `${REPO}/data/bancada`
+const CONCORDANCIA_MINIMA_BANCADA = 0.95  // replay vs rows oficiais; abaixo disso a bancada não modela o pipeline
+const NET_MINIMO_BANCADA = 5              // ganhos−perdas medidos; abaixo disso o CI90 do estágio 1 cruza zero
 const SUBSET_MIN_RECOVERED = 4    // falhas recuperadas no subset p/ justificar run completo
 // PORTÃO RECALIBRADO EM 27/07 (depois do l3c2). A regra antiga — reprovar com
 // mais de 1 controle estável quebrado — era um proxy de risco desenhado para
@@ -155,14 +163,28 @@ const HYPOTHESES_SCHEMA = {
       maxItems: 3,
       items: {
         type: 'object',
-        required: ['titulo', 'mecanismo', 'arquivos', 'falhas_previstas', 'invalida_cache_extracao', 'risco_overfit'],
+        required: ['titulo', 'mecanismo', 'arquivos', 'falhas_previstas', 'invalida_cache_extracao', 'risco_overfit', 'medicao'],
         properties: {
           titulo: { type: 'string' },
           mecanismo: { type: 'string', description: 'a mudança geral, justificada sem citar perguntas' },
           arquivos: { type: 'array', items: { type: 'string' } },
-          falhas_previstas: { type: 'array', items: { type: 'string' }, description: 'ids que deveriam passar a acertar (previsão registrada ANTES do run)' },
+          falhas_previstas: { type: 'array', items: { type: 'string' }, description: 'ids que a BANCADA mediu como ganho — não os que você acha que deveriam ganhar' },
           invalida_cache_extracao: { type: 'boolean' },
           risco_overfit: { type: 'string', enum: ['baixo', 'medio', 'alto'] },
+          medicao: {
+            type: 'object',
+            description: 'resultado do replay offline contra o seletor real; sem isto a hipótese não é considerada',
+            required: ['sementes', 'concordancia_bancada', 'ganhos', 'perdas', 'net_medido', 'variantes_descartadas', 'origem_das_perdas'],
+            properties: {
+              sementes: { type: 'array', items: { type: 'integer' }, description: 'sementes do replay (mínimo 2)' },
+              concordancia_bancada: { type: 'number', description: 'fração de ids em que o replay reproduz as rows oficiais da baseline' },
+              ganhos: { type: 'array', items: { type: 'string' }, description: 'ids que passaram a acertar em TODAS as sementes' },
+              perdas: { type: 'array', items: { type: 'string' }, description: 'ids que deixaram de acertar em ALGUMA semente (pior caso)' },
+              net_medido: { type: 'integer', description: 'ganhos − perdas no pior caso entre as sementes' },
+              variantes_descartadas: { type: 'string', description: 'as outras variantes do mesmo mecanismo que você mediu e por que perderam' },
+              origem_das_perdas: { type: 'string', description: 'por id: regressão real vs perda de crédito indevido da cláusula pred⊆gold do obj_match' },
+            },
+          },
         },
       },
     },
@@ -373,31 +395,101 @@ Histórico de ciclos anteriores (hipóteses já tentadas — NÃO repita rejeita
 ${JSON.stringify(historico, null, 2)}
 ${ciclo === 1 ? LICOES_ANTERIORES : `${LICOES_ANTERIORES}\n${LICAO_POS_L3C1}`}
 ${GUARDRAILS}
-Proponha até 3 hipóteses de correção GENERALIZÁVEIS, ranqueadas por
-(falhas explicadas ÷ risco). Para cada uma registre a previsão de quais ids
-passariam a acertar — essa previsão será conferida após o run.
-Falhas do modo 'artefato' são teto, não alvo: ignore-as.`,
+BANCADA DE REPLAY — OBRIGATÓRIA. Nenhuma hipótese sai desta fase sem medição.
+O que separou o único aceite do lote 3 (previsão 8/8) das quatro rejeições
+(4/17, 0/18, 0/13) não foi ler melhor o diagnóstico: foi MEDIR antes de propor.
+Antes de escrever qualquer hipótese:
+1. Reconstrua as 422 cenas a partir do CACHE (bm25 k=5, v4, 2 passadas, a1) —
+   100% cache, zero chamada de extração. Persista a bancada em ${BANCADA_DIR}
+   e REUTILIZE se já existir: ela não muda dentro de um lote e reconstruir
+   custa minutos por ciclo.
+2. Replay do seletor REAL (ollama:gemma4:12b, strict-select) sobre as 422, em
+   pelo menos DUAS sementes; persista as escolhas por semente.
+3. VALIDE a bancada antes de confiar nela: reproduza a baseline e reporte a
+   concordância id a id com ${BASELINE_LOTE_FILE}. Abaixo de
+   ${CONCORDANCIA_MINIMA_BANCADA} a bancada não modela o pipeline — diga isso
+   e NÃO apresente as medições como evidência.
+4. Rode cada candidato ponta a ponta na bancada: ganhos e perdas com os ids
+   nomeados, por semente. Só proponha o que for estável nas DUAS sementes.
+
+PROIBIDO COMO EVIDÊNCIA: "o gold passou a existir em algum valor da cena".
+Isso é a lente de PORTADOR — necessária e muito longe de suficiente, porque não
+modela se o seletor vai endereçar aquele slot. O histórico é inequívoco: o l3c1
+previu 17 portadores e recuperou 4; e um candidato medido no l3c2 dava +12 por
+portador e −4 (NEGATIVO) contra o seletor real. Portador não é previsão.
+
+MEÇA A FAMÍLIA, NÃO O PALPITE: teste pelo menos 3 variantes do mesmo mecanismo
+(com portão / sem portão, limiar apertado / frouxo, escopo estreito / largo) e
+proponha a melhor MEDIDA, relatando as descartadas e por quê.
+
+MÍNIMO DETECTÁVEL: net medido abaixo de ${NET_MINIMO_BANCADA} é ciclo gasto —
+o CI90 pareado cruza zero (referência: net de 7 em 422 deu CI90 low +0.0024, no
+limite). Se o mecanismo for real mas pequeno, AGREGUE mecanismos correlatos no
+mesmo candidato em vez de gastar um ciclo com ele sozinho — foi exatamente o
+que faltou ao l2c5, real e pequeno demais isolado.
+
+CUSTO EM CONTROLES: enumere as perdas medidas e classifique a origem de cada
+uma — regressão real, ou perda de crédito indevido da cláusula pred⊆gold do
+obj_match (ex.: '$75' creditado contra gold '$0.75'). As duas contam no delta;
+só a primeira é motivo para redesenhar o mecanismo.
+
+Proponha até 3 hipóteses de correção GENERALIZÁVEIS. 'falhas_previstas' são os
+ids que a bancada MEDIU como ganho, não os que você acha que deveriam ganhar.
+Falhas do modo 'artefato' são teto, não alvo: ignore-as.
+Se a bancada não sustentar nenhum candidato acima do mínimo, devolva lista
+vazia — ciclo seco honesto vale mais que hipótese não medida.`,
     { label: `hipoteses:${tagCiclo}`, phase: 'Hipóteses', schema: HYPOTHESES_SCHEMA, effort: 'high' })
 
-  if (!hipoteses || hipoteses.hipoteses.length === 0) {
-    log(`Ciclo ${ciclo}: nenhuma hipótese viável; contando como ciclo seco.`)
+  // A escolha sai da MEDIÇÃO, não da ordem em que o agente escreveu as
+  // hipóteses: descarta bancada que não reproduz o pipeline e candidato abaixo
+  // do mínimo detectável, e ranqueia o resto por net medido.
+  const propostas = hipoteses ? hipoteses.hipoteses : []
+  const medicaoUtil = proposta => {
+    const medicao = proposta.medicao
+    if (!medicao) return null
+    if (medicao.concordancia_bancada < CONCORDANCIA_MINIMA_BANCADA) return null
+    if (medicao.net_medido < NET_MINIMO_BANCADA) return null
+    return medicao
+  }
+  for (const proposta of propostas.filter(candidata => !medicaoUtil(candidata))) {
+    const medicao = proposta.medicao
+    log(`Ciclo ${ciclo}: descartada "${proposta.titulo}" — ${medicao
+      ? `concordância da bancada ${medicao.concordancia_bancada}, net medido ${medicao.net_medido}`
+      : 'sem medição de bancada'}.`)
+  }
+  const viaveis = propostas
+    .filter(proposta => medicaoUtil(proposta))
+    .sort((primeira, segunda) => segunda.medicao.net_medido - primeira.medicao.net_medido)
+
+  if (viaveis.length === 0) {
+    log(`Ciclo ${ciclo}: nenhuma hipótese medida acima do mínimo; contando como ciclo seco.`)
     ciclosSemAceite += 1
     if (ciclosSemAceite >= PATIENCE) break
     continue
   }
-  const escolhida = hipoteses.hipoteses[0]
-  log(`Hipótese do ciclo ${ciclo}: ${escolhida.titulo} (${escolhida.falhas_previstas.length} falhas previstas, cache ${escolhida.invalida_cache_extracao ? 'INVALIDADO — caro' : 'preservado'})`)
+  const escolhida = viaveis[0]
+  log(`Hipótese do ciclo ${ciclo}: ${escolhida.titulo} (net medido ${escolhida.medicao.net_medido} em ${escolhida.medicao.sementes.length} sementes, ${escolhida.falhas_previstas.length} ids previstos, cache ${escolhida.invalida_cache_extracao ? 'INVALIDADO — caro' : 'preservado'})`)
 
   const implementacao = await agent(`
 Repo: ${REPO}, branch ${BRANCH}. Implemente APENAS esta hipótese:
 ${JSON.stringify(escolhida, null, 2)}
 ANTES de qualquer código: salve o JSON completo da hipótese acima (incluindo
-falhas_previstas) em ${RESULTS_DIR}/${tagCiclo}_hipotese.json — o avaliador
-vai conferir a previsão contra esse arquivo (correção do lote 1, onde a
-previsão se perdeu e a conferência ficou impossível).
+falhas_previstas e medicao) em ${RESULTS_DIR}/${tagCiclo}_hipotese.json — o
+avaliador vai conferir a previsão contra esse arquivo (correção do lote 1, onde
+a previsão se perdeu e a conferência ficou impossível).
+IMPLEMENTE A VARIANTE MEDIDA, não uma versão melhorada dela. O campo 'medicao'
+traz o resultado do replay de uma variante específica (portão, limiar, escopo);
+uma "limpeza" que mude qualquer um desses parâmetros invalida a previsão e
+transforma o ciclo em palpite. Se ao concretizar você achar que outra variante
+é melhor, reporte isso em notas — não a substitua por conta própria. Os scripts
+da bancada ficam em ${BANCADA_DIR}: reuse-os para conferir que o código commitado
+reproduz o net medido antes de fechar o commit.
 ${GUARDRAILS}
 TDD: teste primeiro (RED), implementação mínima (GREEN), rode
-python3 -m pytest tests/ -x -q. Um único commit convencional
+${REPO}/.venv/bin/python3 -m pytest tests/ -x -q. Use ESSE interpretador: o
+python3 do PATH é o venv do diretório-pai e não tem pytest instalado, então
+'python3 -m pytest' falha com ModuleNotFoundError e você concluiria que os
+testes quebraram sem ter rodado nenhum. Um único commit convencional
 (feat:/fix:) descrevendo o mecanismo. Se os testes não passarem ou a hipótese
 violar um guardrail ao concretizar, NÃO commite: git checkout . e reporte
 implementada=false com o motivo em notas.`,
@@ -448,6 +540,11 @@ ${RESULTS_DIR}/${tagCiclo}_conv_rows.json. Bootstrap pareado 10k CI90
 ${BASELINE_LOTE_FILE}). aceite=true SÓ se ci90_low > 0.
 Confira a previsão da hipótese: quantos dos ids previstos de fato viraram
 acerto (registre no resumo).
+CALIBRAÇÃO DA BANCADA (registre sempre, aceite ou rejeite): compare o net
+MEDIDO no replay offline (campo 'medicao' da hipótese) com o net REAL deste
+run, e liste os ids em que os dois discordaram. É esse número que diz se a
+bancada está modelando o pipeline ou nos enganando — sem ele o ciclo seguinte
+volta a propor no escuro.
 goal_atingido=true se obj_acc_novo >= ${metaFinal.toFixed(4)} (meta = teto
 auditado − margem). Se obj_acc_novo cruzar ${baseline.acc_leitor.toFixed(4)}
 (acc do leitor), registre o marco no resumo — é o primeiro marco, não o goal.
