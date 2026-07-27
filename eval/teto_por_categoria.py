@@ -35,7 +35,7 @@ class CachedOnlyClient:
 
 with open(f"{REPO}/results/master_sceneread_rows.json", encoding="utf-8") as handle:
     read_rows = {row["id"]: row for row in json.load(handle)["rows"]}
-with open(f"{REPO}/.claude/worktrees/frozen-prereg/results/frozen_e2e_topk_rows.json",
+with open(f"{REPO}/results/frozen_e2e_topk_rows.json",
           encoding="utf-8") as handle:
     topk_rows = {row["id"]: row for row in json.load(handle)["rows"]}
 

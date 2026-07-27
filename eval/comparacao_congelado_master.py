@@ -7,7 +7,7 @@ import json
 import random
 
 REPO = "/media/loterio/workspace/workspace/research/scene-memory"
-FROZEN_RESULTS = f"{REPO}/.claude/worktrees/frozen-prereg/results"
+FROZEN_RESULTS = f"{REPO}/results"
 MASTER_RESULTS = f"{REPO}/results"
 BOOTSTRAP_SAMPLES = 10_000
 NON_INFERIORITY_MARGIN = -0.03

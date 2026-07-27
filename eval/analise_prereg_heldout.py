@@ -6,8 +6,7 @@ Nada aqui escolhe hipótese ou margem: tudo veio congelado do pré-registro.
 import json
 import random
 
-RESULTS = ("/media/loterio/workspace/workspace/research/scene-memory/"
-           ".claude/worktrees/frozen-prereg/results")
+RESULTS = "/media/loterio/workspace/workspace/research/scene-memory/results"
 BOOTSTRAP_SAMPLES = 10_000
 CI_LOW_PERCENTILE, CI_HIGH_PERCENTILE = 5, 95     # CI90
 NON_INFERIORITY_MARGIN = -0.03                     # H1 e H4
