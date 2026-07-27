@@ -270,7 +270,7 @@ lista medida de instáveis; `gpt4_5438fa52` flipou também num run de código
 PROVADAMENTE idêntico). Zero mudanças estáveis atribuíveis. Não passa o critério
 de aceite do loop e não tenta: é conserto de corrupção a custo medido nulo.
 
-### 13. A leitura é de UM slot só — resposta composta é impossível
+### 13. A leitura é de UM slot só — SINALIZADO (composição segue fora de escopo)
 `resolve_query_llm_select` devolve um `SlotValue`, não um conjunto. Observado:
 
 ```
@@ -289,9 +289,24 @@ o caso multi-hop é experimento à parte, congelado em `feat/multihop`. Para uma
 biblioteca de memória conversacional, porém, "nome completo", "endereço" e
 "quanto gastei no total" são o pão de cada dia.
 
-Não é conserto de empacotamento — é decisão de escopo. Mas precisa estar
-declarado na API: ou a resposta admite mais de um slot, ou a documentação diz
-com todas as letras que a leitura é de fato único.
+Não é conserto de empacotamento — é decisão de escopo, e ela foi tomada em duas
+partes.
+
+**Feito:** a metade enganosa fechou. `Recollection.may_be_partial` fica
+verdadeiro quando a pergunta casa outros slots além do respondido, e
+`other_matching_slots` os nomeia. O consumidor deixa de receber resposta pela
+metade com cara de completa. O sinal é determinístico e sem LLM — reusa o mesmo
+escore de sobreposição de tokens do resolvedor heurístico, exposto como
+`matching_slots`.
+
+Medido no demo: *"qual é meu sobrenome?"* → `parcial=False`; *"qual é meu nome e
+meu sobrenome?"* → `parcial=True, outros=['user|sobrenome']`. O sinal é
+específico; marcar toda resposta o tornaria ruído.
+
+**Fora de escopo, por decisão:** compor a resposta a partir de vários slots. É o
+caminho multi-hop, experimento à parte e congelado na `feat/multihop` — entra
+como hipótese de um lote do loop, com comparação pareada, não como mudança de
+biblioteca.
 
 ## Forma proposta para a API pública
 

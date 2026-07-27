@@ -33,7 +33,7 @@ from pathlib import Path
 from .client import check_client
 from .scene.answer import wants_assistant_facts
 from .scene.assembly import build_scene
-from .scene.query import resolve_query_llm_select
+from .scene.query import matching_slots, resolve_query_llm_select
 from .scene.scene import Scene
 from .scene.session_facts import extract_session_facts
 from .scene.utterance import split_utterance
@@ -66,16 +66,30 @@ class Turn:
 
 @dataclass(frozen=True)
 class Recollection:
-    """O que a memória responde, e de onde isso veio."""
+    """O que a memória responde, de onde isso veio, e o que ficou de fora."""
     value: str | None
     matched: str | None
     slot: str | None
     turn: int | None
+    other_matching_slots: tuple[str, ...] = ()
 
     @property
     def abstained(self) -> bool:
         """A cena não tinha slot para a pergunta — distinto de 'não sei'."""
         return self.value is None
+
+    @property
+    def may_be_partial(self) -> bool:
+        """A leitura devolve UM slot. Quando a pergunta casa outros, a resposta
+        cobre só parte do que foi perguntado.
+
+        "qual é meu nome completo?" casa `user|name` e `user|sobrenome` e volta
+        com um deles. A biblioteca não compõe resposta entre slots (isso é o
+        caminho multi-hop, experimento à parte); o mínimo honesto é DIZER que a
+        resposta pode estar incompleta, em vez de entregá-la com cara de
+        completa.
+        """
+        return bool(self.other_matching_slots)
 
 
 class SceneMemory:
@@ -184,6 +198,12 @@ class SceneMemory:
         `value` é o texto legível; `matched` é o valor enriquecido que o matcher
         veria. São diferentes porque o reparo de valor arrasta a oração de
         origem para dentro do objeto.
+
+        LEITURA DE UM SLOT SÓ. A resolução escolhe o melhor slot e para aí:
+        nenhuma pergunta cuja resposta atravesse dois fatos é respondida por
+        inteiro. Quando outros slots também casam a pergunta,
+        `may_be_partial` fica verdadeiro e `other_matching_slots` os nomeia —
+        para o chamador poder dizer isso a quem perguntou.
         """
         clean = (question or "").strip()
         if not clean:
@@ -197,9 +217,12 @@ class SceneMemory:
             prev_aware=self._prev_aware, strict=self._strict)
         if found is None:
             return Recollection(value=None, matched=None, slot=None, turn=None)
+        answered = scene.slot_of(found.unit) or None
+        outros = tuple(slot.key for slot in matching_slots(scene, clean)
+                       if slot.key != answered)
         return Recollection(value=found.display, matched=found.obj,
-                            slot=scene.slot_of(found.unit) or None,
-                            turn=found.unit.ts)
+                            slot=answered, turn=found.unit.ts,
+                            other_matching_slots=outros)
 
     def _scene_for(self, question: str) -> Scene:
         """A cena que responde ESTA pergunta — com composição por falante quando

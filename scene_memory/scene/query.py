@@ -111,6 +111,25 @@ def _slot_match_score(slot: Slot, query_tokens: set[str], min_overlap: int) -> t
             current_value.unit.ts if current_value else _TS_NO_CURRENT)
 
 
+def matching_slots(scene: Scene, query: str, min_overlap: int = 1) -> list[Slot]:
+    """TODOS os slots cuja relação casa a pergunta, não só o melhor.
+
+    A resolução devolve um slot só. Quando a pergunta casa mais de um, a
+    resposta cobre apenas parte do que foi perguntado — "qual é meu nome
+    completo?" casa `user|name` e `user|sobrenome` e responde um deles. Isto
+    existe para que o chamador possa DIZER isso, em vez de entregar uma resposta
+    parcial com cara de completa.
+
+    Determinístico e sem LLM: é o mesmo escore de sobreposição de tokens que o
+    resolvedor heurístico usa para ranquear.
+    """
+    query_token_set = _query_tokens(query)
+    if not query_token_set:
+        return []
+    return [slot for slot in scene.slots.values()
+            if _slot_match_score(slot, query_token_set, min_overlap) is not None]
+
+
 def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> Slot | None:
     """Match the query to a slot by RELATION-token overlap against the raw query.
 

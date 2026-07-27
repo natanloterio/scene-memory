@@ -23,8 +23,10 @@ topo `scene_memory`; todo import mais fundo vira item em [ACHADOS.md](ACHADOS.md
 
 Foram treze achados e doze já subiram para a biblioteca. O demo inteiro passou a
 importar **só do topo do pacote**: zero imports profundos, que era a métrica do
-exercício. Resta o **13**: a leitura devolve um slot só, então nenhuma pergunta cuja
-resposta atravesse dois fatos tem como ser respondida.
+exercício. Os treze foram endereçados. O último, o **13**, só em parte: a leitura continua
+devolvendo um slot só — compor resposta entre fatos é o caminho multi-hop, que é
+experimento à parte —, mas ela agora **avisa** quando a pergunta casa outros
+slots, em vez de entregar meia resposta com cara de inteira.
 
 ## O que olhar quando rodar
 

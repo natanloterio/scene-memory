@@ -67,7 +67,9 @@ class Sessao:
                 "so_pergunta": divisao.is_question_only,
                 "memoria": {"valor": resposta.valor, "slot": resposta.slot,
                             "turno_de_origem": resposta.turno_de_origem,
-                            "abstencao": resposta.abstencao} if resposta else None,
+                            "abstencao": resposta.abstencao,
+                            "parcial": resposta.parcial,
+                            "outros_slots": list(resposta.outros_slots)} if resposta else None,
                 "fatos_extraidos": [list(fato) for fato in turno.fatos],
             }
             self.historico.append(registro)

@@ -34,6 +34,12 @@ class Resposta:
     slot: str | None
     turno_de_origem: int | None
     abstencao: bool
+    outros_slots: tuple[str, ...] = ()
+
+    @property
+    def parcial(self) -> bool:
+        """A leitura é de um slot só: outros casaram e ficaram de fora."""
+        return bool(self.outros_slots)
 
 
 def _erro_de_ollama(erro: Exception, protocolo: Protocolo) -> RuntimeError:
@@ -84,4 +90,5 @@ class MemoriaDeConversa:
             raise _erro_de_ollama(erro, self._protocolo) from erro
         return Resposta(valor=recordacao.value, slot=recordacao.slot,
                         turno_de_origem=recordacao.turn,
-                        abstencao=recordacao.abstained)
+                        abstencao=recordacao.abstained,
+                        outros_slots=recordacao.other_matching_slots)

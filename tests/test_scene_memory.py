@@ -217,6 +217,56 @@ def test_composicao_desligavel():
     assert "a1" not in cliente.versoes_vistas
 
 
+class _ClienteDeNome:
+    """Extrai nome e sobrenome; na leitura, escolhe sempre o primeiro do menu."""
+    model = "stub"
+    seed = 42
+    num_predict = 256
+
+    def complete(self, system, user):
+        if "menu" in system.lower() or "number" in system.lower():
+            return "1"                       # o seletor escolhe o slot 1
+        if "sobrenome" in user:
+            return json.dumps({"s": "user", "r": "sobrenome", "o": "loterio"})
+        if "nome" in user:
+            return json.dumps({"s": "user", "r": "nome", "o": "natan"})
+        return ""
+
+
+def _memoria_com_nome_partido():
+    memoria = _memoria(_ClienteDeNome())
+    memoria.remember("meu nome e natan")
+    memoria.remember("meu sobrenome e loterio")
+    return memoria
+
+
+def test_resposta_parcial_e_sinalizada():
+    """'nome completo' casa dois slots e a leitura devolve um. Entregar isso
+    com cara de resposta completa é o que a sinalização evita."""
+    memoria = _memoria_com_nome_partido()
+    assert set(memoria.scene.slots) == {"user|nome", "user|sobrenome"}
+
+    recordacao = memoria.ask("qual e meu nome e meu sobrenome?")
+    assert recordacao.may_be_partial is True
+    assert recordacao.other_matching_slots
+    assert recordacao.slot not in recordacao.other_matching_slots
+
+
+def test_resposta_de_slot_unico_nao_e_marcada_como_parcial():
+    """O sinal tem de ser específico: marcar tudo o tornaria ruído."""
+    memoria = _memoria_com_nome_partido()
+    recordacao = memoria.ask("qual e meu sobrenome?")
+
+    assert recordacao.may_be_partial is False
+    assert recordacao.other_matching_slots == ()
+
+
+def test_abstencao_nao_e_parcial():
+    recordacao = _memoria(_ClienteQueAcusa()).ask("onde eu moro?")
+    assert recordacao.abstained is True
+    assert recordacao.may_be_partial is False
+
+
 if __name__ == "__main__":
     for nome, funcao in sorted(dict(globals()).items()):
         if nome.startswith("test_"):
