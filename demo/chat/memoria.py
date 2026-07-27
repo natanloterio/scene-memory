@@ -6,9 +6,8 @@ ts, escolher `cache_key`, lembrar de aplicar o reparo de valor, separar
 afirmação de pergunta, contornar o cache tudo-ou-nada. Cada uma virou achado, e
 cada achado fechado encolheu o arquivo.
 
-Sobra a nomenclatura em português do demo e o ajuste de orçamento do cliente
-(achado 6, ainda aberto). ZERO imports profundos: tudo vem do topo do pacote.
-Ver ACHADOS.md.
+Sobra a nomenclatura em português do demo e o objeto de protocolo. ZERO imports
+profundos: tudo vem do topo do pacote. Ver ACHADOS.md.
 """
 from dataclasses import dataclass
 from pathlib import Path
@@ -51,10 +50,8 @@ class MemoriaDeConversa:
                  protocolo: Protocolo = PROTOCOLO_CONGELADO,
                  chave_da_conversa: str = "chat") -> None:
         self._protocolo = protocolo
-        cliente = make_client(f"ollama:{protocolo.modelo}")
-        # ACHADO 6 (aberto): o cliente sai afinado para EXTRAÇÃO (num_predict=32)
-        # e truncaria a frase de resposta; a biblioteca não oferece um de geração.
-        cliente.num_predict = protocolo.tokens_da_resposta
+        cliente = make_client(f"ollama:{protocolo.modelo}",
+                              max_tokens=protocolo.tokens_da_resposta)
         self._memoria = SceneMemory(
             diretorio_cache, cliente, conversation_id=chave_da_conversa,
             version=protocolo.versao_extrator, passes=protocolo.passadas,

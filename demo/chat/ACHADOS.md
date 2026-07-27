@@ -95,10 +95,18 @@ Somado: `_CACHE` default aponta para `<repo>/data/session_facts`, resolvido a
 partir do arquivo do módulo. Instalado como wheel esse caminho não é gravável —
 o próprio docstring do `ingest` já admite.
 
-### 6. O cliente é afinado para extração e trunca geração
+### 6. O cliente era afinado para extração e truncava geração — RESOLVIDO
 `OllamaClient` tem `num_predict=32`, dimensionado para devolver triplas. Reusá-lo
-para gerar a frase de resposta corta no meio. Gerar texto exige construir outro
-cliente à mão sabendo desse detalhe.
+para gerar a frase de resposta cortava no meio, sem erro nenhum.
+
+**Resolvido:** `make_client(spec, max_tokens=...)`. O nome do teto é problema da
+biblioteca, não de quem chama — Ollama diz `num_predict`, OpenAI diz
+`max_tokens`, e `set_token_budget` acha o que existir. Pedir teto a um provedor
+que não modela nenhum é **erro**, não no-op: ignorar em silêncio devolveria
+exatamente a frase truncada que o parâmetro existe para evitar.
+
+O default continua o de extração, de propósito — é o caminho medido. Quem vai
+gerar texto pede o teto explicitamente.
 
 ### 7. A biblioteca não separava o que se escreve do que se pergunta — RESOLVIDO
 Num chat, o mesmo texto é turno de conversa *e* possível pergunta. **Pergunta

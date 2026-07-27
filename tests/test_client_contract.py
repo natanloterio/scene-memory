@@ -59,6 +59,7 @@ def test_scene_memory_valida_o_cliente_na_construcao():
 
 
 def test_provedor_registrado_fica_disponivel_na_fabrica():
+    register_client("semteto", lambda modelo: _SemTeto())
     register_client("meuprovedor", lambda modelo: _ClienteMinimo())
     cliente = make_client("meuprovedor:qualquer")
     assert isinstance(cliente, _ClienteMinimo)
@@ -87,6 +88,60 @@ def test_registro_recusa_esquema_ou_factory_invalidos():
         assert "chamável" in str(erro)
     else:
         raise AssertionError("esperava TypeError para factory não chamável")
+
+
+class _SemTeto:
+    """Provedor que não modela teto de saída."""
+    model = "sem-teto"
+
+    def complete(self, system, user):
+        return ""
+
+
+def test_teto_de_saida_e_pedido_explicitamente():
+    """O default é dimensionado para EXTRAÇÃO (~32 tokens) e cortaria uma frase."""
+    from scene_memory.reader.clients import OllamaClient
+
+    extracao = make_client("ollama:gemma4:12b")
+    geracao = make_client("ollama:gemma4:12b", max_tokens=160)
+    assert isinstance(extracao, OllamaClient)
+    assert extracao.num_predict == 32
+    assert geracao.num_predict == 160
+
+
+def test_teto_encontra_o_nome_que_o_provedor_usa():
+    """Ollama diz num_predict, OpenAI diz max_tokens — quem chama não devia
+    precisar saber disso."""
+    from scene_memory import set_token_budget
+
+    class SoMaxTokens:
+        model = "x"
+        max_tokens = 32
+        def complete(self, system, user): return ""
+
+    assert set_token_budget(SoMaxTokens(), 200).max_tokens == 200
+
+
+def test_provedor_sem_teto_erra_em_vez_de_ignorar():
+    """Ignorar em silêncio devolveria a frase cortada — o defeito que o
+    parâmetro existe para evitar."""
+    try:
+        make_client("semteto:x", max_tokens=200)
+    except TypeError as erro:
+        assert "truncada" in str(erro) or "silêncio" in str(erro)
+    else:
+        raise AssertionError("esperava TypeError para provedor sem teto")
+
+
+def test_teto_invalido_e_recusado():
+    from scene_memory import set_token_budget
+    for invalido in (0, -1, "muitos"):
+        try:
+            set_token_budget(_ClienteMinimo(), invalido)
+        except (ValueError, TypeError):
+            pass
+        else:
+            raise AssertionError(f"esperava erro para max_tokens={invalido!r}")
 
 
 if __name__ == "__main__":

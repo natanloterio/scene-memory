@@ -17,12 +17,10 @@ _SISTEMA = ("Você responde em português, em UMA frase curta e direta. "
 
 
 def cliente_de_geracao(protocolo: Protocolo):
-    """ACHADO 6 (aberto): a fábrica devolve um cliente afinado para EXTRAÇÃO
-    (num_predict=32), que trunca qualquer frase. A biblioteca não oferece um
-    cliente de geração, então o orçamento é levantado aqui, na mão."""
-    cliente = make_client(f"ollama:{protocolo.modelo}")
-    cliente.num_predict = protocolo.tokens_da_resposta
-    return cliente
+    """O default dos clientes é dimensionado para extração e cortaria a frase;
+    aqui o teto é pedido explicitamente."""
+    return make_client(f"ollama:{protocolo.modelo}",
+                       max_tokens=protocolo.tokens_da_resposta)
 
 
 def confirma_escrita(fatos: tuple[tuple[str, str, str], ...]) -> str:

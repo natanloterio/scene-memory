@@ -119,19 +119,55 @@ def register_client(scheme: str, factory) -> None:
     _PROVIDERS[scheme] = factory
 
 
-def make_client(spec: str):
+# Cada provedor chama o teto de saída pelo seu nome. A biblioteca honra o que
+# existir, e é isso que `set_token_budget` faz — em vez de o chamador ter de
+# saber que Ollama diz num_predict e OpenAI diz max_tokens.
+_TOKEN_BUDGET_ATTRS = ("num_predict", "max_tokens")
+
+
+def set_token_budget(client, max_tokens: int):
+    """Ajusta o teto de saída do cliente, seja qual for o nome que ele usa.
+
+    O default dos clientes é dimensionado para EXTRAÇÃO (devolver triplas, ~32
+    tokens). Reusá-los para gerar uma frase corta a resposta no meio, sem erro
+    nenhum — o modo de falha que este ajuste existe para evitar. Por isso, pedir
+    orçamento a um provedor que não modela teto é ERRO, não no-op silencioso.
+    """
+    if max_tokens is None:
+        return client
+    if not isinstance(max_tokens, int) or max_tokens <= 0:
+        raise ValueError(f"max_tokens deve ser inteiro positivo, não {max_tokens!r}")
+    for atributo in _TOKEN_BUDGET_ATTRS:
+        if hasattr(client, atributo):
+            setattr(client, atributo, max_tokens)
+            return client
+    raise TypeError(
+        f"{type(client).__name__} não expõe teto de saída "
+        f"({' nem '.join(_TOKEN_BUDGET_ATTRS)}), então max_tokens={max_tokens} "
+        f"seria ignorado em silêncio — e resposta truncada sem aviso é o defeito "
+        f"que este parâmetro evita. Exponha um dos dois ou omita max_tokens.")
+
+
+def make_client(spec: str, *, max_tokens: int | None = None):
     """spec: 'ollama:<model>' | 'openai:<model>' | 'echo' | qualquer esquema
-    registrado por `register_client`."""
+    registrado por `register_client`.
+
+    max_tokens: teto de saída. Omitido, vem o default do provedor — dimensionado
+    para EXTRAÇÃO. Para gerar texto, peça o teto explicitamente; sem ele a frase
+    volta cortada e nada avisa.
+    """
     if spec == "echo" or not spec:
         from .base import EchoClient
         return EchoClient()
     kind, _, model = spec.partition(":")
     if kind == "ollama":
-        return OllamaClient(model=model or "qwen2.5:0.5b")
-    if kind == "openai":
-        return OpenAIClient(model=model or "gpt-4o-mini")
-    if kind in _PROVIDERS:
-        return _PROVIDERS[kind](model)
-    conhecidos = ", ".join(sorted({"ollama", "openai", "echo", *_PROVIDERS}))
-    raise ValueError(f"unknown client spec {spec!r} (conhecidos: {conhecidos}; "
-                     f"registre o seu com register_client)")
+        client = OllamaClient(model=model or "qwen2.5:0.5b")
+    elif kind == "openai":
+        client = OpenAIClient(model=model or "gpt-4o-mini")
+    elif kind in _PROVIDERS:
+        client = _PROVIDERS[kind](model)
+    else:
+        conhecidos = ", ".join(sorted({"ollama", "openai", "echo", *_PROVIDERS}))
+        raise ValueError(f"unknown client spec {spec!r} (conhecidos: {conhecidos}; "
+                         f"registre o seu com register_client)")
+    return set_token_budget(client, max_tokens)

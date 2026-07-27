@@ -18,9 +18,13 @@ O contrato, agora explícito:
       .seed : int | None            a extração varia a semente entre passadas
                                     para unir triplas; sem ele as N passadas
                                     ficam idênticas e a união não rende nada
-      .num_predict : int            a extração o levanta para caber as triplas;
-                                    sem ele, um teto baixo do provedor corta a
-                                    resposta no meio, em silêncio
+      .num_predict : int            teto de saída no dialeto Ollama
+      .max_tokens : int             o mesmo, no dialeto OpenAI
+
+`make_client(spec, max_tokens=...)` e `set_token_budget` ajustam o que existir,
+para que o chamador não precise saber qual dialeto o provedor fala. O default
+dos clientes é dimensionado para EXTRAÇÃO (~32 tokens): quem for gerar texto
+pede o teto explicitamente, senão a resposta volta cortada sem aviso.
 
 Erros de rede devem virar `OSError` (ou subclasse) ou `RuntimeError`: é o que os
 chamadores capturam para transformar em mensagem acionável.

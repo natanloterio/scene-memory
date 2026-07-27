@@ -21,11 +21,10 @@ Não é produto: é **instrumento**. A biblioteca vai ser publicada um dia, e a
 de fora e ver o que ele precisa contornar. A regra do exercício: importar só do
 topo `scene_memory`; todo import mais fundo vira item em [ACHADOS.md](ACHADOS.md).
 
-Foram treze achados e onze já subiram para a biblioteca. O demo inteiro passou a
+Foram treze achados e doze já subiram para a biblioteca. O demo inteiro passou a
 importar **só do topo do pacote**: zero imports profundos, que era a métrica do
-exercício. Restam o **6** (não há cliente de geração, só o de extração) e o
-**13**, o de maior peso: a leitura devolve um slot só, então nenhuma pergunta
-cuja resposta atravesse dois fatos tem como ser respondida.
+exercício. Resta o **13**: a leitura devolve um slot só, então nenhuma pergunta cuja
+resposta atravesse dois fatos tem como ser respondida.
 
 ## O que olhar quando rodar
 
