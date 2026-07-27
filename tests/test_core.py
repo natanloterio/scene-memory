@@ -821,3 +821,117 @@ def test_cli_ingest_valida_input_na_borda(tmp_path):
     args = parser.parse_args(["ingest", "--input", str(input_path)])
     with pytest.raises(SystemExit, match="id"):
         args.func(args)
+
+
+def test_conv_row_pair_equivale_ao_eval_agregado(tmp_path):
+    """Refactor neutro: o agregado do eval congelado deve ser reprodutível
+    pergunta a pergunta via conv_row_pair (a função por-exemplo extraída)."""
+    from scene_memory import datasets
+    from scene_memory.eval.sq_conv import (_agg_conv, conv_row_pair,
+                                           eval_scene_query_conv)
+    from scene_memory.reader.base import EchoClient
+    from scene_memory.retrieve.base import make as make_retriever
+    from scene_memory.scene import session_facts as sf
+
+    examples = datasets.load("probe")
+    old_cache = sf._CACHE
+    sf._CACHE = tmp_path
+    try:
+        official_scene, official_top1 = eval_scene_query_conv(
+            examples, EchoClient(), progress=False)
+        retriever = make_retriever("bm25")
+        pairs = [conv_row_pair(retriever, example, EchoClient()) for example in examples]
+    finally:
+        sf._CACHE = old_cache
+    assert _agg_conv("scene-query", [pair[0] for pair in pairs]) == official_scene
+    assert _agg_conv("top1:bm25", [pair[1] for pair in pairs]) == official_top1
+
+
+def test_conv_workers_paralelo_e_deterministico(tmp_path):
+    """workers=1 e workers=3 produzem resultado IDÊNTICO — o sharding é
+    enabler neutro: muda wall-clock, nunca o resultado nem a ordem das rows."""
+    from scene_memory import datasets
+    from scene_memory.eval.sq_conv import eval_scene_query_conv_rows
+    from scene_memory.reader.base import EchoClient
+    from scene_memory.scene import session_facts as sf
+
+    examples = datasets.load("probe")
+    old_cache = sf._CACHE
+    sf._CACHE = tmp_path
+    try:
+        solo = eval_scene_query_conv_rows(examples, lambda: EchoClient(),
+                                          workers=1, progress=False)
+        tres = eval_scene_query_conv_rows(examples, lambda: EchoClient(),
+                                          workers=3, progress=False)
+    finally:
+        sf._CACHE = old_cache
+    assert solo == tres
+    scene_result, top1_result, rows = solo
+    assert len(rows) == len(examples)
+    assert [row["id"] for row in rows] == [example.id for example in examples]
+    assert {"id", "category", "kind", "session_hit", "obj_hit",
+            "abstained", "abstain_credit"} <= set(rows[0])
+
+
+def test_cli_conv_aceita_workers_e_rows_out(tmp_path, monkeypatch):
+    """Flags aditivas no comando congelado: --workers paraleliza e --rows-out
+    grava o formato de rows por id que os evals pareados consomem."""
+    import argparse
+    import json
+
+    import scene_memory.reader.clients as clients
+    from scene_memory.commands import add_scene_query_conv_parser
+    from scene_memory.reader.base import EchoClient
+    from scene_memory.scene import session_facts as sf
+
+    monkeypatch.setattr(clients, "make_client", lambda spec: EchoClient())
+    old_cache = sf._CACHE
+    sf._CACHE = tmp_path
+    rows_path = tmp_path / "rows.json"
+    try:
+        parser = argparse.ArgumentParser()
+        add_scene_query_conv_parser(parser.add_subparsers())
+        args = parser.parse_args(["scene-query-conv", "--dataset", "probe",
+                                  "--workers", "3", "--quiet",
+                                  "--rows-out", str(rows_path)])
+        args.func(args)
+    finally:
+        sf._CACHE = old_cache
+    payload = json.loads(rows_path.read_text(encoding="utf-8"))
+    assert set(payload) == {"obj_acc", "obj_acc_abs", "abstain", "session_acc",
+                            "by_kind", "rows"}
+    assert len(payload["rows"]) == 12
+
+
+def test_cli_conv_ids_file_filtra_subset(tmp_path, monkeypatch):
+    """--ids-file roda só os ids listados (ordem do dataset preservada) — o
+    enabler dos runs de subset do loop de melhoria."""
+    import argparse
+    import json
+
+    import scene_memory.reader.clients as clients
+    from scene_memory import datasets
+    from scene_memory.commands import add_scene_query_conv_parser
+    from scene_memory.reader.base import EchoClient
+    from scene_memory.scene import session_facts as sf
+
+    monkeypatch.setattr(clients, "make_client", lambda spec: EchoClient())
+    todos = [example.id for example in datasets.load("probe")]
+    escolhidos = [todos[3], todos[0], todos[7]]        # fora de ordem de propósito
+    ids_path = tmp_path / "ids.json"
+    ids_path.write_text(json.dumps(escolhidos), encoding="utf-8")
+    rows_path = tmp_path / "rows.json"
+
+    old_cache = sf._CACHE
+    sf._CACHE = tmp_path
+    try:
+        parser = argparse.ArgumentParser()
+        add_scene_query_conv_parser(parser.add_subparsers())
+        args = parser.parse_args(["scene-query-conv", "--dataset", "probe",
+                                  "--ids-file", str(ids_path), "--quiet",
+                                  "--rows-out", str(rows_path)])
+        args.func(args)
+    finally:
+        sf._CACHE = old_cache
+    payload = json.loads(rows_path.read_text(encoding="utf-8"))
+    assert [row["id"] for row in payload["rows"]] == [todos[0], todos[3], todos[7]]

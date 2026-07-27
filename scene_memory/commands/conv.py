@@ -28,22 +28,62 @@ def cmd_scene_query_conv(args: argparse.Namespace) -> None:
     from ..reader.clients import make_client
 
     examples = load_limited(args.dataset, args.limit)
+    ids_file = getattr(args, "ids_file", None)
+    if ids_file:
+        import json as json_module
+        from pathlib import Path
+        try:
+            wanted_ids = set(json_module.loads(Path(ids_file).read_text(encoding="utf-8")))
+        except (OSError, json_module.JSONDecodeError) as err:
+            raise SystemExit(f"scene-query-conv: cannot read --ids-file {ids_file}: {err}") from err
+        examples = [example for example in examples if example.id in wanted_ids]
+        missing = wanted_ids - {example.id for example in examples}
+        if missing:
+            raise SystemExit(f"scene-query-conv: --ids-file has {len(missing)} ids "
+                             f"absent from {args.dataset} (e.g. {sorted(missing)[:3]})")
     client = make_client(args.resolver_model)
     select_client = make_client(args.select_model) if args.select_model else None
     print(f"scene-query-conv: dataset={args.dataset} n={len(examples)} k={args.k} "
           f"extractor={client.name} select={select_client.name if select_client else 'heuristic'}")
     print("  extracting per-session facts (cached, first run is slow)...\n")
     assistant_version = None if args.assistant_version == "none" else args.assistant_version
-    scene_result, top_result = eval_scene_query_conv(examples, client, retriever_name=args.retriever,
-                                                     k=args.k, version=args.version,
-                                                     extract_passes=args.extract_passes,
-                                                     assistant_version=assistant_version,
-                                                     merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
-                                                     select_client=select_client,
-                                                     prev_aware=args.prev_aware,
-                                                     yesno=args.yesno,
-                                                     strict_select=args.strict_select,
-                                                     progress=not args.quiet)
+    workers = getattr(args, "workers", 1)
+    rows_out = getattr(args, "rows_out", None)
+    if workers > 1 or rows_out:
+        # Caminho paralelo/rows: mesmo scoring (conv_row_pair), clientes por
+        # worker. O caminho sequencial congelado abaixo fica intocado.
+        from dataclasses import asdict as as_dict
+        from ..eval.sq_conv import eval_scene_query_conv_rows
+        select_factory = ((lambda: make_client(args.select_model))
+                         if args.select_model else None)
+        scene_result, top_result, rows = eval_scene_query_conv_rows(
+            examples, lambda: make_client(args.resolver_model),
+            retriever_name=args.retriever, k=args.k, version=args.version,
+            extract_passes=args.extract_passes,
+            assistant_version=assistant_version,
+            merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
+            select_factory=select_factory, prev_aware=args.prev_aware,
+            yesno=args.yesno, strict_select=args.strict_select,
+            workers=workers, progress=not args.quiet)
+        if rows_out:
+            scene_dict = as_dict(scene_result)
+            dump_json(rows_out, {"obj_acc": scene_dict["obj_acc"],
+                                 "obj_acc_abs": scene_dict["obj_acc_abs"],
+                                 "abstain": scene_dict["abstain"],
+                                 "session_acc": scene_dict["session_acc"],
+                                 "by_kind": scene_dict["by_kind"],
+                                 "rows": rows})
+    else:
+        scene_result, top_result = eval_scene_query_conv(examples, client, retriever_name=args.retriever,
+                                                         k=args.k, version=args.version,
+                                                         extract_passes=args.extract_passes,
+                                                         assistant_version=assistant_version,
+                                                         merge_sim=args.merge_sim if args.merge_sim >= 0 else None,
+                                                         select_client=select_client,
+                                                         prev_aware=args.prev_aware,
+                                                         yesno=args.yesno,
+                                                         strict_select=args.strict_select,
+                                                         progress=not args.quiet)
     print()
     for result in (top_result, scene_result):
         count_stats = result.by_kind.get("count", {})
@@ -146,6 +186,12 @@ def add_scene_query_conv_parser(sub) -> None:
     conv_parser.add_argument("--select-model", default=None,
                     help="LLM for query->slot selection (e.g. ollama:gemma4:12b); default heuristic")
     conv_parser.add_argument("--limit", type=int, default=None)
+    conv_parser.add_argument("--ids-file", default=None,
+                             help="JSON com lista de ids: roda só esse subset (ordem do dataset)")
+    conv_parser.add_argument("--workers", type=int, default=1,
+                             help="perguntas em paralelo contra o Ollama (enabler neutro: mesmo scoring)")
+    conv_parser.add_argument("--rows-out", default=None,
+                             help="grava rows por id (formato dos evals pareados)")
     conv_parser.add_argument("--quiet", action="store_true")
     conv_parser.add_argument("--out", default=None)
     conv_parser.set_defaults(func=cmd_scene_query_conv)
