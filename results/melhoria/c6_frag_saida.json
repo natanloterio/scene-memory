@@ -1,0 +1,690 @@
+{
+ "0edc2aef": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|desired+features+hotel"
+  ]
+ },
+ "1c0ddc50": {
+  "classe": "MENU",
+  "modo_c6": "C_inalcancavel",
+  "estrato": "valor_longo",
+  "query": "Can you suggest some activities I can do during my commute to work?",
+  "gold": "The user would prefer suggestions related to listening to new podcasts or audiobooks, especially the genre beyond true c",
+  "slot_escolhido": "assistant|activity+suggested",
+  "valor_devolvido": "take a dolphin-watching tour, go kayaking, or try your hand at surfing or paddleboarding.; beach volleyball or games (portable volleyball ne",
+  "laudos": [
+   {
+    "portador": "user|genres+listened+podcast",
+    "mesmo_sujeito": false,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "1e043500": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|habit+listening"
+  ]
+ },
+ "27016adc": {
+  "classe": "MENU",
+  "modo_c6": "C_inalcancavel",
+  "estrato": "valor_1token",
+  "query": "What percentage of the countryside property's price is the cost of the renovations I plan to do on my current house?",
+  "gold": "10%",
+  "slot_escolhido": "user|cost+estimated+renovation",
+  "valor_devolvido": "around $20,000; my renovations i estimate will cost around $20",
+  "laudos": [
+   {
+    "portador": "user|california+duration+road+trip",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|experience+first+location+surfing",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "35a27287": {
+  "classe": "IRMAO_PARTIDO",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_longo",
+  "query": "Can you recommend some interesting cultural events happening around me this weekend?",
+  "gold": "The user would prefer responses that suggest cultural events where they can practice their language skills, particularly",
+  "slot_escolhido": "assistant|event+recommended",
+  "valor_devolvido": "comida di buteco; medellín language exchange (facebook group); language exchange medellín (meetup group)",
+  "laudos": [
+   {
+    "portador": "assistant|event+suggested+type",
+    "mesmo_sujeito": true,
+    "jaccard": 0.25,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": true
+   }
+  ]
+ },
+ "3f1e9474": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "sarah|relationship"
+  ]
+ },
+ "51a45a95": {
+  "classe": "MENU",
+  "modo_c6": "C_inalcancavel",
+  "estrato": "valor_1token",
+  "query": "Where did I redeem a $5 coupon on coffee creamer?",
+  "gold": "Target",
+  "slot_escolhido": "user|coffee+coupon+creamer+redeemed",
+  "valor_devolvido": "$5 coupon last sunday; user i actually redeemed a $5 coupon on coffee creamer last sunday",
+  "laudos": [
+   {
+    "portador": "user|app+household+items+money+saving+used",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|frequency+shopping+target",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|bought+items+target",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "71017277": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|chandelier+crystal+source",
+   "user|chandelier+crystal+history"
+  ]
+ },
+ "7161e7e2": {
+  "classe": "MENU",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_longo",
+  "query": "I'm checking our previous chat about the shift rotation sheet for GM social media agents. Can you remind me what was the rotation for Admon on a Sunday?",
+  "gold": "Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.",
+  "slot_escolhido": "user|details+shift",
+  "valor_devolvido": "8 am till 4 pm - 12 pm till 8 pm - 4 pm till 12 am - 12 am till 8 am; 4 shifts as follows \"8 am till 4 pm - 12 pm till 8 pm - 4 pm till 12 a",
+  "laudos": [
+   {
+    "portador": "assistant|1+rotation+saturday+sheet+shift+sunday+week",
+    "mesmo_sujeito": false,
+    "jaccard": 0.125,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": true
+   }
+  ]
+ },
+ "726462e0": {
+  "classe": "IRMAO_PARTIDO",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_1token",
+  "query": "What was the discount I got on my first purchase from the new clothing brand?",
+  "gold": "10%",
+  "slot_escolhido": "user|past+purchase",
+  "valor_devolvido": "givenchy gown from neiman marcus; i used to splurge on luxury items like givenchy gown from neiman marcus",
+  "laudos": [
+   {
+    "portador": "user|action+past",
+    "mesmo_sujeito": true,
+    "jaccard": 0.333,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|discount+order+target",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "user|aldi+frequency+shopping",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|aldi+average+spend",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "7405e8b1": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|app+card+linked+loyalty+walgreens"
+  ]
+ },
+ "778164c6": {
+  "classe": "IRMAO_PARTIDO",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_longo",
+  "query": "I was looking back at our previous conversation about Caribbean dishes and I was wondering, what was the name of that Jamaican dish you recommended I try with s",
+  "gold": "Grilled Snapper with Mango Salsa",
+  "slot_escolhido": "assistant|dish+recommended",
+  "valor_devolvido": "khachapuri; khachapuri - this is a traditional georgian dish; adjaran khachapuri; adjaran khachapuri - this is a variation of khachapuri; lo",
+  "laudos": [
+   {
+    "portador": "assistant|dish+listed",
+    "mesmo_sujeito": true,
+    "jaccard": 0.333,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": true
+   }
+  ]
+ },
+ "9a707b82": {
+  "classe": "MENU",
+  "modo_c6": "C_inalcancavel",
+  "estrato": "valor_2a3tokens",
+  "query": "I mentioned cooking something for my friend a couple of days ago. What was it?",
+  "gold": "a chocolate cake",
+  "slot_escolhido": "user|dish+planned",
+  "valor_devolvido": "chicken soup with fresh ginger",
+  "laudos": [
+   {
+    "portador": "user|baking+event+recent",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "a96c20ee": {
+  "classe": "IRMAO_PARTIDO",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_2a3tokens",
+  "query": "At which university did I present a poster on my thesis research?",
+  "gold": "Harvard University",
+  "slot_escolhido": "user|presentation+research+venue",
+  "valor_devolvido": "first research conference; i've been interested in this field for a i actually just presented a poster on my thesis research on it at my fir",
+  "laudos": [
+   {
+    "portador": "user|attended+conference+research",
+    "mesmo_sujeito": true,
+    "jaccard": 0.2,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "user|observed+projects",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "b0479f84": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|documentaries+recently+watched"
+  ]
+ },
+ "c14c00dd": {
+  "classe": "IRMAO_PARTIDO",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_2a3tokens",
+  "query": "What brand of shampoo do I currently use?",
+  "gold": "Trader Joe's",
+  "slot_escolhido": "user|care+hair+product",
+  "valor_devolvido": "lavender scented shampoo; user i've been using a lavender scented shampoo; not stated; by implementing these tips you'll not only reduce was",
+  "laudos": [
+   {
+    "portador": "user|location+purchased+shampoo",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "user|hair+location+product+purchased",
+    "mesmo_sujeito": true,
+    "jaccard": 0.4,
+    "cobertura": false,
+    "overlap": 2,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "c8c3f81d": {
+  "classe": "MENU",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_1token",
+  "query": "What brand are my favorite running shoes?",
+  "gold": "Nike",
+  "slot_escolhido": "user|items+owned",
+  "valor_devolvido": "new merrell boots; i've been meaning to get a new pair to go with my new merrell boots.; new black leather boots; by the way i'm really exci",
+  "laudos": [
+   {
+    "portador": "user|interest+shoe+specific+type",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|brand+experience+past",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "user|activity",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|planned+purchase",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "f4f1d8a4": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|attended+event",
+   "user|date+event"
+  ]
+ },
+ "fca70973": {
+  "classe": "MENU",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_longo",
+  "query": "I am planning another theme park weekend; do you have any suggestions?",
+  "gold": "The user would prefer theme park suggestions that cater to their interest in both thrill rides and special events, utili",
+  "slot_escolhido": "user|interest",
+  "valor_devolvido": "upcoming theme park events; user i'm looking for some recommendations on upcoming theme park events.; thrill rides, unique food experiences,",
+  "laudos": [
+   {
+    "portador": "user|parks+theme+visited",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "assistant|berry+event+farm+knott",
+    "mesmo_sujeito": false,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "assistant|event+flags+magic+mountain+six",
+    "mesmo_sujeito": false,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "assistant|berry+farm+food+item+knott",
+    "mesmo_sujeito": false,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "fca762bc": {
+  "classe": "IRMAO_PARTIDO",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_1token",
+  "query": "I wanted to follow up on our previous conversation about language learning apps. You mentioned a few options, and I was wondering if you could remind me of the ",
+  "gold": "Memrise",
+  "slot_escolhido": "assistant|app+language+learning+suggested",
+  "valor_devolvido": "duolingo; you can take online classes or use language learning apps like duolingo.",
+  "laudos": [
+   {
+    "portador": "assistant|app+recommended",
+    "mesmo_sujeito": true,
+    "jaccard": 0.2,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": true
+   }
+  ]
+ },
+ "gpt4_2312f94c": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|device+type",
+   "user|model+smartphone",
+   "user|date+purchase+smartphone",
+   "user|purchase+smartphone+source"
+  ]
+ },
+ "gpt4_2ba83207": {
+  "classe": "MENU",
+  "modo_c6": "C_inalcancavel",
+  "estrato": "valor_2a3tokens",
+  "query": "Which grocery store did I spend the most money at in the past month?",
+  "gold": "Thrive Market",
+  "slot_escolhido": "user|location+shopping",
+  "valor_devolvido": "publix; user i'm planning to shop at publix this week; walmart; exactly a week ago spent around $120 at walmart; trader joe's, walmart; my s",
+  "laudos": [
+   {
+    "portador": "thrive market order|date",
+    "mesmo_sujeito": false,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "thrive market order|amount+spent",
+    "mesmo_sujeito": false,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|future+plan+purchase",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|possessions",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "gpt4_2d58bcd6": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "hate u give|status",
+   "user|book+club+membership",
+   "user|finishing+give+hate+timing+u",
+   "sapiens: a brief history of humankind|status"
+  ]
+ },
+ "gpt4_4929293a": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "michael|attended+event+user"
+  ]
+ },
+ "gpt4_5501fe77": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "tiktok|follower+growth"
+  ]
+ },
+ "gpt4_65aabe59": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|date+installation+smart+thermostat"
+  ]
+ },
+ "gpt4_76048e76": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|bike+status",
+   "user|bikes+carry",
+   "user|bike+model+rack+selected",
+   "user|choosing+kuat+reason+transfer"
+  ]
+ },
+ "gpt4_7de946e7": {
+  "classe": "MENU",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_2a3tokens",
+  "query": "Which health issue did I deal with first, the persistent cough or the skin tag removal?",
+  "gold": "Persistent cough",
+  "slot_escolhido": "user|history+medical",
+  "valor_devolvido": "had a skin tag removed from my neck; i recently had a skin tag removed from my neck",
+  "laudos": [
+   {
+    "portador": "user|cough+duration+persistent",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "dr. smith|professional+role",
+    "mesmo_sujeito": false,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "gpt4_93f6379c": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "user|book+club",
+   "user|book+club+date+joined"
+  ]
+ },
+ "gpt4_9a159967": {
+  "classe": "MENU",
+  "modo_c6": "C_inalcancavel",
+  "estrato": "valor_2a3tokens",
+  "query": "Which airline did I fly with the most in March and April?",
+  "gold": "United Airlines",
+  "slot_escolhido": "user|experience+flight+past",
+  "valor_devolvido": "took a direct flight from my hometown to las vegas for a conference in march, from the 15th to the 18th; like i took a direct flight from my",
+  "laudos": [
+   {
+    "portador": "user|airlines+loyalty+united",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|accumulated+airlines+american+miles+united",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "gpt4_d9af6064": {
+  "classe": "IRMAO_PARTIDO",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_2a3tokens",
+  "query": "Which device did I set up first, the smart thermostat or the new router?",
+  "gold": "new router",
+  "slot_escolhido": "user|date+setup+smart+thermostat",
+  "valor_devolvido": "2/10; by the way i finally set up my smart thermostat on 2/10",
+  "laudos": [
+   {
+    "portador": "user|date+purchase+router",
+    "mesmo_sujeito": true,
+    "jaccard": 0.167,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "user|router+status",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": true
+   }
+  ]
+ },
+ "gpt4_e414231f": {
+  "classe": "IRMAO_PARTIDO",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_2a3tokens",
+  "query": "Which bike did I fixed or serviced the past weekend?",
+  "gold": "road bike",
+  "slot_escolhido": "user|bike+history+maintenance+mountain",
+  "valor_devolvido": "fixed the flat tire on my mountain bike a few weeks ago. replaced the inner tube, cleaned the chain; i finally got around to fixing flat tir",
+  "laudos": [
+   {
+    "portador": "user|bike+issue+maintenance+road",
+    "mesmo_sujeito": true,
+    "jaccard": 0.333,
+    "cobertura": false,
+    "overlap": 2,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "user|bike+intended+road+upgrade",
+    "mesmo_sujeito": true,
+    "jaccard": 0.143,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "user|model+pedal+selected",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "road bike|maintenance+planned",
+    "mesmo_sujeito": false,
+    "jaccard": 0.2,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": false
+   }
+  ]
+ },
+ "gpt4_ec93e27f": {
+  "classe": "IRMAO_PARTIDO",
+  "modo_c6": "SELECAO",
+  "estrato": "valor_1token",
+  "query": "Which mode of transport did I use most recently, a bus or a train?",
+  "gold": "train",
+  "slot_escolhido": "user|experience+recent+travel",
+  "valor_devolvido": "just got back from a bus ride to attend a friend's wedding today; by the way i just got back from a bus ride to attend a friend's wedding to",
+  "laudos": [
+   {
+    "portador": "user|airport+narita+planned+transportation",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": false
+   },
+   {
+    "portador": "user|duration+recent+ride+train",
+    "mesmo_sujeito": true,
+    "jaccard": 0.167,
+    "cobertura": false,
+    "overlap": 1,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "user|date+family+ride+train",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": true
+   },
+   {
+    "portador": "user|duration+family+ride+train",
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "cobertura": false,
+    "overlap": 0,
+    "sinal_da_query": true
+   }
+  ]
+ },
+ "gpt4_fe651585": {
+  "classe": "SEM_SLOT",
+  "none_explicito": true,
+  "portadores": [
+   "cousin alex|adoption+status",
+   "user|friends+names",
+   "user|catch+last+weekend"
+  ]
+ }
+}

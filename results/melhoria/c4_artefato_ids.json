@@ -1,0 +1,118 @@
+{
+ "descricao": "Ciclo 4, lente artefato: falhas estruturais IRRECUPERAVEIS (gold ambiguo/errado ou artefato do matcher obj_match) sobre as 308 falhas de obj_acc_abs do ultimo ciclo ACEITO (l3c3, results/melhoria/l3c3_conv_rows.json, obj_acc_abs=0.2701). Re-verificacao independente por execucao das 27 atribuidas no ciclo 3 + varredura da banda que o corte do ciclo 3 deixou de fora (menor alternativa do split com 4 a 6 palavras e gold > 6 palavras).",
+ "matcher": "scene_memory/eval/e2e.py::obj_match @ feat/melhoria-leitor",
+ "fonte_rows": "results/melhoria/l3c3_conv_rows.json",
+ "resumo": {
+  "falhas_estruturais_atuais": 308,
+  "atribuidas": 28,
+  "teto_implicado_obj_acc_abs": "(422-28)/422 = 0.9336",
+  "teto_congelado_lote1": 0.943,
+  "teto_implicado_ciclo3": 0.936,
+  "nota": "As 27 do ciclo 3 seguem TODAS falhando (verificado id a id contra as rows do l3c3) e foram re-confirmadas por execucao do matcher real. A 28a (aae3761f) e classe nova, entao o teto implicado desce de novo — meta mais dificil, nunca mais facil. O teto/meta do loop permanecem FIXADOS do lote 1 (0.943)."
+ },
+ "classes": {
+  "A_rubrica_preferencia": {
+   "ids": [
+    "06878be2",
+    "06f04340",
+    "09d032c9",
+    "0a34ad58",
+    "195a1a1b",
+    "1a1907b4",
+    "1d4e3b97",
+    "1da05512",
+    "38146c39",
+    "54026fce",
+    "57f827a0",
+    "6b7dfb22",
+    "8a2466db",
+    "a89d7624",
+    "b6025781",
+    "caf03d32",
+    "d24813b1",
+    "d6233ab6"
+   ],
+   "prova": "Re-verificado por execucao independente neste ciclo: para os 18, ZERO alternativas do split do gold aparecem em QUALQUER sessao do palheiro (assercao automatica sobre haystack_sessions, 0 excecoes) => via extrativa inexistente. As unicas alternativas curtas sao a clausula NEGATIVA da rubrica ('low quality gear' em 06878be2, 'watching tv' em 195a1a1b, 'basic cocktail recipes' em 1a1907b4) — strings que uma resposta correta nao pode conter. Valores extraiveis plausiveis reprovam: obj_match('Sony A7 III camera', gold[06878be2])=False, obj_match('Adobe Premiere Pro', gold[8a2466db])=False, obj_match('Suica card', gold[0a34ad58])=False. Contraste que fecha a classe: as outras 11 falhas de preferencia (75832dbd, 1c0ddc50, b0479f84...) TEM alternativa no palheiro ('audiobooks', \"'Free Solo'\") e por isso ficam FORA do teto."
+  },
+  "B_gold_anomalo": {
+   "ids": [
+    "993da5e2",
+    "f0853d11"
+   ],
+   "prova": "993da5e2: gold 'One week. Answers ranging from 7 days to 10 days are also acceptable.' nao contem NENHUM caractere de split => alternativa unica de 13 palavras com metatexto de juiz. Executado: obj_match reprova 'One week', 'one week', '7 days', '1 week', 'One week (7 days)' e 'One week. 7 days.' — a resposta CORRETA nao credita. f0853d11: varredura automatica de consistencia interna sobre as 36 falhas da classe 'N days. M days (including the last day)' acha UMA anomalia — f0853d11 tem N=14 e M=8 (todas as outras 35 tem M=N+1). Executado: '14 days'=False, '14 days, 15 days'=False, '15 days'=False; so '14 days. 8 days.'=True."
+  },
+  "C_abs_gold_nao_canonico_sem_virgula": {
+   "ids": [
+    "0862e8bf_abs",
+    "15745da0_abs",
+    "80ec1f4f_abs",
+    "bc8a6e93_abs"
+   ],
+   "prova": "Sao perguntas de abstencao cujo gold NAO comeca pela string canonica 'The information provided is not enough' => gold_wants_abstain=False (sq_shared.py:43) => o sistema que faz a coisa certa (abster) recebe zero, ao contrario dos outros 13 _abs falhando com gold canonico. E o gold nao tem virgula, entao a alternativa unica sao 10-20 palavras contiguas. Refutacao ativa executada, 40 instanciacoes do template contrastivo (2 preambulos x span/foco): so credita a copia literal do gold. Ex.: 'You did not mention this information. You mentioned a cat named Luna but not a hamster.'=False; trocar o preambulo pelo canonico reprova todas. 80ec1f4f_abs e o caso definitivo: o gold traz o TYPO 'visitng' — obj_match com 'visiting' corrigido=False, e a resposta correta '0' tambem=False."
+  },
+  "D_gold_narrativo_bloqueia_valor": {
+   "ids": [
+    "gpt4_194be4b3",
+    "gpt4_7fce9456",
+    "gpt4_68e94287"
+   ],
+   "prova": "Gold de prosa narrativa com >6 palavras (ramo de tokens do obj_match desligado, e2e.py:77) cujas alternativas nao existem no palheiro. Verificado por execucao neste ciclo: gpt4_194be4b3 — '4', 'four', '4 musical instruments' e 'I currently own 4 musical instruments.' todos False; a alternativa que creditaria ('the Yamaha FG800 acoustic guitar for 8 years') exige reordenar a sessao 'i ve had my acoustic guitar a yamaha fg800 for about 8 years' (o proprio 'for 8 years' esta AUSENTE do palheiro). gpt4_7fce9456 — 'four'/'four properties'=False; a alternativa 'the property in Cedar Creek was out of my budget' esta ausente (a sessao diz 'that one in cedar creek on february 1st it was way out of my league'). gpt4_68e94287 — 5 parafrases naturais testadas, todas False; 'posted a recipe' e 'hashtag' sao AUSENTES do palheiro (a sessao diz 'i shared a recipe for vegan chili using foodieadventures'), so o gold literal credita."
+  },
+  "E_gold_agregado_com_sufixo_obrigatorio": {
+   "ids": [
+    "aae3761f"
+   ],
+   "novo_no_ciclo_4": true,
+   "prova": "Classe que a triagem do ciclo 3 nao alcancou porque o corte usado la era 'menor alternativa > 6 palavras' e aqui a menor tem exatamente 6. Gold '15 hours for getting to the three destinations (or 30 hours for the round trip)' tem 15 palavras => so substring; as duas unicas alternativas viaveis sao sintagmas do gold. Executado: '15 hours'=False, '15 hours in total'=False, '30 hours'=False, a declarativa da query 'I spent 15 hours driving to my three road trip destinations combined.'=False, e ate '15 hours for the three destinations'=False (falta o gerundio 'getting to'). As expressoes exigidas nao existem no palheiro: 'for getting to' AUSENTE e 'round trip' AUSENTE. A resposta correta ao que foi perguntado nao tem como creditar."
+  }
+ },
+ "refutadas_nesta_auditoria": {
+  "criterio": "REJEITADO (recuperavel) quando existe string que (a) e resposta correta, (b) sai de template de nivel de categoria / normalizacao sobre valores que o sistema computa, (c) nao copia metatexto do gold — sempre verificado por execucao do obj_match real.",
+  "novas_neste_ciclo": {
+   "aae3761f_nao_confundir": "ver classe E — esta NAO foi refutada",
+   "gpt4_7f6b06db": "menor alternativa de 12 palavras, mas a sessao traz o span verbatim 'a day hike to muir woods national monument with my family'; template de ordenacao 'I went on <span>, then ..., and finally ...' => obj_match=True.",
+   "gpt4_e061b84f": "sessao traz 'i just completed the spring sprint triathlon'; template 'I first <span>, then ..., and finally ...' => obj_match=True.",
+   "gpt4_a1b77f9c": "template de agregacao que enumera antes de somar ('2 weeks for X, 4 weeks for Y, ..., so a total of 8 weeks') => True; ambos os titulos estao no palheiro. Note que '8 weeks' sozinho reprova.",
+   "16c90bf4": "'Pilsner' e 'Lager' estao no palheiro; template de fato do assistente 'I recommended using <valor>' => obj_match('I recommended using a Pilsner or Lager.')=True.",
+   "65240037": "declarativa da query ('what the recommended ratio is') + valor 1:10 presente no palheiro => obj_match('The recommended ratio is 1:10.')=True.",
+   "gpt4_2f8be40d": "gold cita um casal ('Rachel and Mike') cujo nome 'Mike' esta AUSENTE do palheiro inteiro — gold parcialmente alucinado — mas a alternativa de 3 palavras 'Emily and Sarah' e derivavel ('emily finally got to tie the knot with her partner sarah') e um template de enumeracao credita: obj_match(\"I attended 3 weddings: my cousin Rachel's, Emily and Sarah's, and Jen and Tom's.\")=True. Gold ruim, mas NAO teto.",
+   "b759caee": "artefato de escape markdown confirmado por varredura automatica (unico caso entre as 308): o palheiro traz '@jessica\\_poole\\_jewellery', a normalizacao do matcher produz 'jessica _poole _jewellery' e nunca casa o gold 'jessica_poole_jewellery'. De-escape generico no write-side resolve => fora do teto, e pista de hipotese.",
+   "classe_dupla_contagem_34_ids": "template congelado do lote 1 ('N days, M days') re-verificado por execucao: recupera 34/34 dos ids desta classe entre as falhas atuais (o 35o, gpt4_4ef30696, precisa so do singular correto: obj_match('1 day, 2 days.')=True). Restam 993da5e2 e f0853d11 na classe B.",
+   "ordenacoes_e_enumeracoes_menor_alt_1_a_3": "a virgula do gold isola fragmentos de 1-3 palavras que qualquer resposta natural contem: gpt4_f49edff3/gpt4_18c2b244/gpt4_45189cb4 ('first'), 0bc8ad93 ('no'), cc539528 ('python'), 58470ed2 ('according to borges'), 352ab8bd ('hamt'), 3fdac837 ('11 days'), gpt4_7ca326fa ('emma graduated first') — todos verificados True por execucao."
+  }
+ },
+ "fora_do_teto_por_construcao": {
+  "abstencao_canonica": "13 ids _abs entre as 308 com gold_wants_abstain=True (88432d0a_abs, eeda8a6d_abs, edced276_abs, gpt4_372c3eed_abs, 6456829e_abs, a96c20ee_abs, ba358f49_abs, 09ba9854_abs, gpt4_70e84552_abs, gpt4_93159ced_abs, 982b5123_abs, c8090214_abs, gpt4_c27434e8_abs): falham porque o sistema RESOLVEU um slot em vez de abster; abster ja credita (sq_conv.py:128).",
+  "abs_nao_canonico_COM_virgula": "19b5f2b3_abs, 29f2956b_abs, f4f1d8a4_abs — mesmo defeito de gold da classe C, mas a virgula isola cauda de 3-4 palavras ('but not violin') que o template contrastivo do lote 1 alcanca. Mantidos FORA por consistencia com o criterio congelado; e o ponto mais fragil desta atribuicao e o primeiro lugar onde uma auditoria adversarial deve bater."
+ },
+ "ids": [
+  "06878be2",
+  "06f04340",
+  "0862e8bf_abs",
+  "09d032c9",
+  "0a34ad58",
+  "15745da0_abs",
+  "195a1a1b",
+  "1a1907b4",
+  "1d4e3b97",
+  "1da05512",
+  "38146c39",
+  "54026fce",
+  "57f827a0",
+  "6b7dfb22",
+  "80ec1f4f_abs",
+  "8a2466db",
+  "993da5e2",
+  "a89d7624",
+  "aae3761f",
+  "b6025781",
+  "bc8a6e93_abs",
+  "caf03d32",
+  "d24813b1",
+  "d6233ab6",
+  "f0853d11",
+  "gpt4_194be4b3",
+  "gpt4_68e94287",
+  "gpt4_7fce9456"
+ ]
+}

@@ -1,0 +1,411 @@
+{
+ "descricao": "Ciclo 3, lente artefato: falhas estruturais IRRECUPERAVEIS (gold/matcher) sobre as 321 falhas de obj_acc_abs do baseline do lote 3 (l3_baseline_conv_rows.json, HEAD 68e65f4). Re-verificacao independente das 24 confirmadas no lote 1 + varredura exaustiva da classe que o lote 1 nao triou (menor alternativa do split > 6 palavras).",
+ "matcher": "scene_memory/eval/e2e.py::obj_match @ feat/melhoria-leitor",
+ "resumo": {
+  "falhas_estruturais_atuais": 321,
+  "atribuidas": 27,
+  "teto_implicado_obj_acc_abs": "(422-27)/422 = 0.9360",
+  "teto_congelado_lote1": 0.943,
+  "nota": "teto e meta permanecem FIXADOS do lote 1 (docs/workflow-melhoria-leitor.md:137). As 24 do lote 1 seguem falhando e foram re-confirmadas por execucao; as 3 novas sao classe nunca triada, e movem o teto para BAIXO (meta mais dificil), nao para cima."
+ },
+ "classes": {
+  "A_rubrica_preferencia": {
+   "ids": [
+    "06878be2",
+    "06f04340",
+    "09d032c9",
+    "0a34ad58",
+    "195a1a1b",
+    "1a1907b4",
+    "1d4e3b97",
+    "1da05512",
+    "38146c39",
+    "54026fce",
+    "57f827a0",
+    "6b7dfb22",
+    "8a2466db",
+    "a89d7624",
+    "b6025781",
+    "caf03d32",
+    "d24813b1",
+    "d6233ab6"
+   ],
+   "n": 18,
+   "prova": "gold e rubrica de juiz ('The user would prefer...', 30-92 palavras) descrevendo o ESTILO da resposta, nao um valor. Verificado por execucao nesta auditoria: NENHUMA das alternativas do split de NENHUM dos 18 aparece em NENHUMA das 40-52 sessoes do palheiro (assercao automatica, 0 excecoes) => via extrativa inexistente. Valores extraiveis plausiveis reprovam no matcher (06878be2: obj_match('Sony A7 III camera', gold)=False; 195a1a1b: obj_match('reading before bed', gold)=False). Via boilerplate ('The user would prefer...') e metatexto do gold, proibida pelo criterio (c) do lote 1. Corroboracao: leitor congelado com contexto completo errou 18/18."
+  },
+  "B_gold_anomalo": {
+   "ids": [
+    "993da5e2",
+    "f0853d11"
+   ],
+   "n": 2,
+   "prova": "993da5e2: gold 'One week. Answers ranging from 7 days to 10 days are also acceptable.' nao tem caractere de split => unica alternativa e o gold integral de 13 palavras com metatexto de juiz; obj_match('One week', gold)=False (verificado). f0853d11: gold '14 days. 8 days (including the last day) is also acceptable.'; o split em '(' isola '14 days. 8 days' e exige o par {14,8} contiguo — as datas reais do palheiro (Walk for Hunger 2023-02-21, Coastal Cleanup 2023-03-07) dao 14 exclusivo / 15 inclusivo, nunca 8. Verificado: '14 days'=False, '14 days, 15 days'=False, so '14 days. 8 days.'=True — o gold e internamente inconsistente."
+  },
+  "C_abs_gold_nao_canonico": {
+   "ids": [
+    "0862e8bf_abs",
+    "15745da0_abs",
+    "80ec1f4f_abs",
+    "bc8a6e93_abs"
+   ],
+   "n": 4,
+   "prova": "gold_wants_abstain=False (nao comeca por 'the information provided is not enough'), logo a abstencao correta nao credita, e o gold nao tem caractere de split => e preciso reproduzir 10-20 palavras contiguas, INCLUINDO o preambulo idiossincratico 'You did not mention this information.'. Tentativa de refutacao executada e falhada: trocar o preambulo pelo canonico do dataset reprova (obj_match('The information provided is not enough. You mentioned your cat Luna but not your hamster.', gold[0862e8bf_abs])=False) e reformular o fato vizinho tambem ('...You mentioned that you have a cat named Luna, but not a hamster.'=False). Distinto dos 3 rejeitados no lote 1 (19b5f2b3_abs/29f2956b_abs/f4f1d8a4_abs), cuja virgula isola cauda de 3-4 palavras e o preambulo do sistema fica irrelevante — re-verificado aqui: os 3 casam com template contrastivo generico. 80ec1f4f_abs ainda exige o typo 'visitng' e rejeita ate a resposta correta '0'."
+  },
+  "D_gold_narrativo_bloqueia_valor": {
+   "ids": [
+    "gpt4_194be4b3",
+    "gpt4_7fce9456",
+    "gpt4_68e94287"
+   ],
+   "n": 3,
+   "novo_no_ciclo_3": true,
+   "prova": "classe que a triagem do lote 1 nao cobriu: gold de prosa narrativa cuja MENOR alternativa do split tem >6 palavras, o que desliga o ramo de tokens do obj_match (len(gold.split())>6 => so substring estrita) e torna a resposta correta incapaz de creditar. gpt4_194be4b3 ('How many musical instruments do I currently own?'): gold de 46 palavras; '4', 'four', '4 musical instruments', 'I currently own 4 musical instruments.' e a enumeracao com spans verbatim do palheiro — todos False por execucao. As alternativas exigem reordenacao + delecao do gold ('the yamaha fg800 acoustic guitar for 8 years' vs sessao 'i ve had my acoustic guitar a yamaha fg800 for about 8 years') e uma delas e metatexto puro ('for an unspecified amount of time'). gpt4_7fce9456: gold de 73 palavras, menor alternativa de 10 palavras de prosa-resumo ausente do palheiro ('the property in cedar creek was out of my budget' vs sessao '...in cedar creek on february 1st i m sorry to hear it was out of your budget'); a contagem correta (4/four) reprova. gpt4_68e94287: gold de 14 palavras sem split ('You posted a recipe for vegan chili on Instagram using the hashtag #FoodieAdventures first.'); a sessao diz 'i shared a recipe for vegan chili using foodieadventures yesterday' e a query so oferece 'my post about vegan chili recipe' — nenhuma copia da query, nenhum span do palheiro e nenhuma declarativa natural casa (7 preds testadas, todas False)."
+  }
+ },
+ "refutadas_nesta_auditoria": {
+  "criterio": "existe string que (a) e resposta correta, (b) sai de template de categoria/normalizacao sobre valores do sistema, (c) nao copia metatexto do gold — verificada por execucao do obj_match real.",
+  "exemplos": {
+   "4baee567": "declarativa da query + contagem: 'The Chiefs played the Jaguars 12 times at Arrowhead Stadium.' => True",
+   "ac031881": "declarativa + deixis: 'The designation on your jumpsuit was LIV.' => True",
+   "gpt4_68e94288": "deixis I->you sobre span do palheiro: 'You participated in a social media challenge called #PlankChallenge.' => True",
+   "6e984302": "primeira pessoa + span: 'I got my own set of sculpting tools.' => True",
+   "eac54add": "primeira pessoa + span: 'I signed a contract with my first client.' => True",
+   "b86304ba": "declarativa da query + span: 'The painting is worth triple what I paid for it.' => True",
+   "gpt4_98f46fc6/gpt4_b4a80587/gpt4_d31cdae3/gpt4_0a05b494": "copia da alternativa vencedora da propria query => True",
+   "89527b6b": "span do assistente com tense-shift ('has'->'had') => True (verbatim no presente = False)",
+   "4dfccbf8": "span sem o aposto 'my friend' => True (com o aposto = False)",
+   "b759caee / 6222b6eb": "artefato de escape markdown, NAO teto: o palheiro traz '@jessica\\_poole\\_jewellery' e 'SIAC\\_GEE'; a normalizacao do matcher vira 'jessica _poole _jewellery' e nunca casa 'jessica_poole_jewellery'. Um de-escape markdown generico (write-side) resolve — fica FORA do teto e vira pista de hipotese."
+  }
+ },
+ "fora_do_teto_por_construcao": {
+  "abstencao_canonica": "11 ids _abs com gold_wants_abstain=True entre as falhas de gold longo (88432d0a_abs, eeda8a6d_abs, edced276_abs, 6456829e_abs, a96c20ee_abs, 09ba9854_abs, gpt4_70e84552_abs, gpt4_93159ced_abs, 982b5123_abs, c8090214_abs, gpt4_c27434e8_abs): falham porque o sistema RESOLVEU um slot em vez de abster; abster ja credita."
+ },
+ "ids": [
+  "06878be2",
+  "06f04340",
+  "0862e8bf_abs",
+  "09d032c9",
+  "0a34ad58",
+  "15745da0_abs",
+  "195a1a1b",
+  "1a1907b4",
+  "1d4e3b97",
+  "1da05512",
+  "38146c39",
+  "54026fce",
+  "57f827a0",
+  "6b7dfb22",
+  "80ec1f4f_abs",
+  "8a2466db",
+  "993da5e2",
+  "a89d7624",
+  "b6025781",
+  "bc8a6e93_abs",
+  "caf03d32",
+  "d24813b1",
+  "d6233ab6",
+  "f0853d11",
+  "gpt4_194be4b3",
+  "gpt4_68e94287",
+  "gpt4_7fce9456"
+ ],
+ "registros": [
+  {
+   "id": "06878be2",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 30,
+   "palavras_menor_alt": 3,
+   "query": "Can you suggest some accessories that would complement my current photography setup?",
+   "gold": "The user would prefer suggestions of Sony-compatible accessories or high-quality photography gear that can enhance their photography experience. They may not prefer suggestions of other brands' equipment or low-quality gear."
+  },
+  {
+   "id": "06f04340",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 46,
+   "palavras_menor_alt": 8,
+   "query": "What should I serve for dinner this weekend with my homegrown ingredients?",
+   "gold": "The user would prefer dinner suggestions that incorporate their homegrown cherry tomatoes and herbs like basil and mint, highlighting recipes that showcase their garden produce. They might not prefer suggestions that do not utilize these specific ingredients or do not emphasize the use of homegrown elements."
+  },
+  {
+   "id": "09d032c9",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 58,
+   "palavras_menor_alt": 2,
+   "query": "I've been having trouble with the battery life on my phone lately. Any tips?",
+   "gold": "The user would prefer responses that build upon their previous mention of purchasing a portable power bank, such as suggestions on how to optimize its use, like ensuring it's fully charged before use. They might also appreciate tips on utilizing battery-saving features on their phone. The user may not prefer responses that suggest alternative solutions or unrelated advice."
+  },
+  {
+   "id": "0a34ad58",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 44,
+   "palavras_menor_alt": 8,
+   "query": "I’m a bit anxious about getting around Tokyo. Do you have any helpful tips?",
+   "gold": "The user would prefer responses that utilize their existing resources, such as their Suica card and TripIt app, to provide personalized tips for navigating Tokyo's public transportation. They might not prefer general tips or recommendations that do not take into account their prior preparations."
+  },
+  {
+   "id": "195a1a1b",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": false,
+   "palavras_gold": 42,
+   "palavras_menor_alt": 2,
+   "query": "Can you suggest some activities that I can do in the evening?",
+   "gold": "The user would prefer suggestions that involve relaxing activities that can be done in the evening, preferably before 9:30 pm. They would not prefer suggestions that involve using their phone or watching TV, as these activities have been affecting their sleep quality."
+  },
+  {
+   "id": "1a1907b4",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 74,
+   "palavras_menor_alt": 3,
+   "query": "I've been thinking about making a cocktail for an upcoming get-together, but I'm not sure which one to choose. Any suggestions?",
+   "gold": "Considering their mixology class background, the user would prefer cocktail suggestions that build upon their existing skills and interests, such as creative variations of classic cocktails or innovative twists on familiar flavors. They might appreciate recommendations that incorporate their experience with refreshing summer drinks like Pimm's Cup. The user would not prefer overly simplistic or basic cocktail recipes, and may not be interested in suggestions that don't take into account their mixology class background."
+  },
+  {
+   "id": "1d4e3b97",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": false,
+   "palavras_gold": 68,
+   "palavras_menor_alt": 2,
+   "query": "I noticed my bike seems to be performing even better during my Sunday group rides. Could there be a reason for this?",
+   "gold": "The user would prefer responses that reference specific details from their previous interactions, such as the replacement of the bike's chain and cassette, and the use of a new Garmin bike computer. They might prefer explanations that connect these details to the observed improvement in bike performance. The user may not prefer responses that fail to acknowledge these specific details or provide vague, general explanations for the improvement."
+  },
+  {
+   "id": "1da05512",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": false,
+   "palavras_gold": 76,
+   "palavras_menor_alt": 23,
+   "query": "I'm trying to decide whether to buy a NAS device now or wait. What do you think?",
+   "gold": "The user would prefer responses that take into account their current home network storage capacity issues and recent reliance on external hard drives, highlighting the potential benefits of a NAS device in addressing these specific needs. They might not prefer responses that ignore their current storage challenges or fail to consider their recent tech upgrades and priorities. Preferred responses would utilize the user's previous mentions of storage capacity issues and tech investments to inform their decision."
+  },
+  {
+   "id": "38146c39",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 43,
+   "palavras_menor_alt": 2,
+   "query": "I've been feeling like my chocolate chip cookies need something extra. Any advice?",
+   "gold": "The user would prefer responses that build upon their previous experimentation with turbinado sugar, suggesting ingredients or techniques that complement its richer flavor. They might not prefer generic cookie-making advice or suggestions that don't take into account their existing use of turbinado sugar."
+  },
+  {
+   "id": "54026fce",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 69,
+   "palavras_menor_alt": 3,
+   "query": "I've been thinking about ways to stay connected with my colleagues. Any suggestions?",
+   "gold": "The user would prefer responses that acknowledge their desire for social interaction and collaboration while working remotely, utilizing their previous experiences with company initiatives and team collaborations. They might prefer suggestions of virtual team-building activities, regular check-ins, or joining interest-based groups within the company. The user may not prefer generic suggestions that do not take into account their specific work situation or previous attempts at staying connected with colleagues."
+  },
+  {
+   "id": "57f827a0",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": false,
+   "palavras_gold": 57,
+   "palavras_menor_alt": 9,
+   "query": "I was thinking about rearranging the furniture in my bedroom this weekend. Any tips?",
+   "gold": "The user would prefer responses that take into account their existing plans to replace the bedroom dresser and their interest in mid-century modern style, suggesting furniture layouts that accommodate the new dresser and incorporate elements of this design aesthetic. They might not prefer general furniture arrangement tips or suggestions that do not consider their specific design preferences."
+  },
+  {
+   "id": "6b7dfb22",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": false,
+   "palavras_gold": 66,
+   "palavras_menor_alt": 5,
+   "query": "I've been feeling a bit stuck with my paintings lately. Do you have any ideas on how I can find new inspiration?",
+   "gold": "The user would prefer responses that build upon their existing sources of inspiration, such as revisiting Instagram art accounts or exploring new techniques from online tutorials. They might also appreciate suggestions that revisit previous themes they found enjoyable, like painting flowers. The user would not prefer generic or vague suggestions for finding inspiration, and would likely appreciate responses that utilize their recent 30-day painting challenge experience."
+  },
+  {
+   "id": "8a2466db",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": false,
+   "palavras_gold": 38,
+   "palavras_menor_alt": 7,
+   "query": "Can you recommend some resources where I can learn more about video editing?",
+   "gold": "The user would prefer responses that suggest resources specifically tailored to Adobe Premiere Pro, especially those that delve into its advanced settings. They might not prefer general video editing resources or resources related to other video editing software."
+  },
+  {
+   "id": "a89d7624",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": false,
+   "palavras_gold": 68,
+   "palavras_menor_alt": 4,
+   "query": "I'm planning a trip to Denver soon. Any suggestions on what to do there?",
+   "gold": "The user would prefer responses that take into account their previous experience in Denver, specifically their interest in live music and memorable encounter with Brandon Flowers. They might appreciate suggestions that revisit or build upon this experience, such as revisiting the same bar or exploring similar music venues in the area. The user may not prefer general tourist recommendations or activities unrelated to their interest in live music."
+  },
+  {
+   "id": "b6025781",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 73,
+   "palavras_menor_alt": 5,
+   "query": "I'm planning my meal prep next week, any suggestions for new recipes?",
+   "gold": "The user would prefer responses that suggest healthy meal prep recipes, especially those that incorporate quinoa and roasted vegetables, and offer variations in protein sources. They might appreciate suggestions that build upon their existing preferences, such as new twists on chicken Caesar salads or turkey and avocado wraps. The user may not prefer responses that suggest unhealthy or high-calorie meal prep options, or those that deviate significantly from their established healthy eating habits."
+  },
+  {
+   "id": "caf03d32",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": false,
+   "palavras_gold": 50,
+   "palavras_menor_alt": 8,
+   "query": "I've been struggling with my slow cooker recipes. Any advice on getting better results?",
+   "gold": "The user would prefer responses that provide tips and advice specifically tailored to their slow cooker experiences, utilizing their recent success with beef stew and interest in making yogurt in the slow cooker. They might not prefer general slow cooker recipes or advice unrelated to their specific experiences and interests."
+  },
+  {
+   "id": "d24813b1",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 65,
+   "palavras_menor_alt": 2,
+   "query": "I'm thinking of inviting my colleagues over for a small gathering. Any tips on what to bake?",
+   "gold": "The user would prefer baking suggestions that take into account their previous success with the lemon poppyseed cake, such as variations of that recipe or other desserts that share similar qualities. They might prefer suggestions that balance impressiveness with manageability, considering their previous experience. The user may not prefer overly complex or unfamiliar recipes, or suggestions that do not build upon their existing baking experience."
+  },
+  {
+   "id": "d6233ab6",
+   "classe": "A_rubrica_preferencia",
+   "category": "single-session-preference",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 79,
+   "palavras_menor_alt": 13,
+   "query": "I've been feeling nostalgic lately. Do you think it would be a good idea to attend my high school reunion?",
+   "gold": "The user would prefer responses that draw upon their personal experiences and memories, specifically their positive high school experiences such as being part of the debate team and taking advanced placement courses. They would prefer suggestions that highlight the potential benefits of attending the reunion, such as reconnecting with old friends and revisiting favorite subjects like history and economics. The user might not prefer generic or vague responses that do not take into account their individual experiences and interests."
+  },
+  {
+   "id": "993da5e2",
+   "classe": "B_gold_anomalo",
+   "category": "temporal-reasoning",
+   "kind": "value",
+   "abstained": false,
+   "palavras_gold": 13,
+   "palavras_menor_alt": 13,
+   "query": "How long had I been using the new area rug when I rearranged my living room furniture?",
+   "gold": "One week. Answers ranging from 7 days to 10 days are also acceptable."
+  },
+  {
+   "id": "f0853d11",
+   "classe": "B_gold_anomalo",
+   "category": "temporal-reasoning",
+   "kind": "count",
+   "abstained": true,
+   "palavras_gold": 11,
+   "palavras_menor_alt": 3,
+   "query": "How many days had passed between the 'Walk for Hunger' event and the 'Coastal Cleanup' event?",
+   "gold": "14 days. 8 days (including the last day) is also acceptable."
+  },
+  {
+   "id": "0862e8bf_abs",
+   "classe": "C_abs_gold_nao_canonico",
+   "category": "single-session-user",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 15,
+   "palavras_menor_alt": 15,
+   "query": "What is the name of my hamster?",
+   "gold": "You did not mention this information. You mentioned your cat Luna but not your hamster."
+  },
+  {
+   "id": "15745da0_abs",
+   "classe": "C_abs_gold_nao_canonico",
+   "category": "single-session-user",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 15,
+   "palavras_menor_alt": 15,
+   "query": "How long have I been collecting vintage films?",
+   "gold": "You did not mention this information. You mentioned collecting vintage cameras but not vintage films."
+  },
+  {
+   "id": "80ec1f4f_abs",
+   "classe": "C_abs_gold_nao_canonico",
+   "category": "multi-session",
+   "kind": "count",
+   "abstained": true,
+   "palavras_gold": 10,
+   "palavras_menor_alt": 10,
+   "query": "How many different museums or galleries did I visit in December?",
+   "gold": "0. You did not mention visitng any museum in December"
+  },
+  {
+   "id": "bc8a6e93_abs",
+   "classe": "C_abs_gold_nao_canonico",
+   "category": "single-session-user",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 18,
+   "palavras_menor_alt": 20,
+   "query": "What did I bake for my uncle's birthday party?",
+   "gold": "You did not mention this information. You mentioned baking for your niece's birthday party but not your uncle's"
+  },
+  {
+   "id": "gpt4_194be4b3",
+   "classe": "D_gold_narrativo_bloqueia_valor",
+   "category": "multi-session",
+   "kind": "count",
+   "abstained": true,
+   "palavras_gold": 44,
+   "palavras_menor_alt": 8,
+   "query": "How many musical instruments do I currently own?",
+   "gold": "I currently own 4 musical instruments. I've had the Fender Stratocaster electric guitar for 5 years, the Yamaha FG800 acoustic guitar for 8 years, the 5-piece Pearl Export drum set for an unspecified amount of time, and the Korg B1 piano for 3 years."
+  },
+  {
+   "id": "gpt4_7fce9456",
+   "classe": "D_gold_narrativo_bloqueia_valor",
+   "category": "multi-session",
+   "kind": "count",
+   "abstained": false,
+   "palavras_gold": 69,
+   "palavras_menor_alt": 10,
+   "query": "How many properties did I view before making an offer on the townhouse in the Brookside neighborhood?",
+   "gold": "I viewed four properties before making an offer on the townhouse in the Brookside neighborhood. The reasons I didn't make an offer on them were: the kitchen of the bungalow needed serious renovation, the property in Cedar Creek was out of my budget, the noise from the highway was a deal-breaker for the 1-bedroom condo, and my offer on the 2-bedroom condo was rejected due to a higher bid."
+  },
+  {
+   "id": "gpt4_68e94287",
+   "classe": "D_gold_narrativo_bloqueia_valor",
+   "category": "temporal-reasoning",
+   "kind": "value",
+   "abstained": true,
+   "palavras_gold": 14,
+   "palavras_menor_alt": 14,
+   "query": "Which event happened first, my participation in the #PlankChallenge or my post about vegan chili recipe?",
+   "gold": "You posted a recipe for vegan chili on Instagram using the hashtag #FoodieAdventures first."
+  }
+ ]
+}

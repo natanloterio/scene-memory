@@ -1,0 +1,16 @@
+{
+  "taxa_slot_creditado_base": 0.020170467260553517,
+  "mediana_palavras_do_valor_base": 6,
+  "taxa_slot_creditado_reparada": 0.029684219380242332,
+  "mediana_palavras_do_valor_reparada": 22,
+  "credito_cruzado_base": 0.01580135440180587,
+  "credito_cruzado_base_bruto": [
+    98,
+    6202
+  ],
+  "credito_cruzado_reparada": 0.017736214124475975,
+  "credito_cruzado_reparada_bruto": [
+    110,
+    6202
+  ]
+}

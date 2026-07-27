@@ -1,0 +1,140 @@
+{
+ "descricao": "Ciclo 5, lente artefato: falhas estruturais IRRECUPERAVEIS (gold ambiguo/errado ou artefato do matcher obj_match) sobre as 308 falhas de obj_acc_abs do ultimo ciclo ACEITO (l3c3, results/melhoria/l3c3_conv_rows.json, obj_acc_abs=0.2701). Re-verificacao INDEPENDENTE por execucao das 28 do ciclo 4 + varredura exaustiva das 308 por crivo mecanico novo (montabilidade da alternativa a partir de spans da QUERY e do PALHEIRO). Conjunto inalterado: 28.",
+ "matcher": "scene_memory/eval/e2e.py::obj_match @ feat/melhoria-leitor",
+ "fonte_rows": "results/melhoria/l3c3_conv_rows.json",
+ "bancada": "eval/bancada_replay.py — 422 cenas do cache + escolhas reais do seletor (seed 42); concordancia com as rows oficiais = 0.9597",
+ "resumo": {
+  "falhas_estruturais_atuais": 308,
+  "atribuidas": 28,
+  "novas_neste_ciclo": 0,
+  "removidas_neste_ciclo": 0,
+  "teto_implicado_obj_acc_abs": "(422-28)/422 = 0.9336",
+  "teto_congelado_lote1": 0.943,
+  "nota": "A varredura deste ciclo levantou 32 candidatos novos pelo filtro grosso e REFUTOU todos os 32 por mecanismo geral; o crivo fino (montagem por <=2 spans de query/palheiro + cola funcional) sobrou apenas 6222b6eb e 89527b6b, ambos tambem refutados. O teto/meta do loop seguem FIXADOS do lote 1 (0.943)."
+ },
+ "classes": {
+  "A_rubrica_de_preferencia": [
+   "06878be2",
+   "06f04340",
+   "09d032c9",
+   "0a34ad58",
+   "195a1a1b",
+   "1a1907b4",
+   "1d4e3b97",
+   "1da05512",
+   "38146c39",
+   "54026fce",
+   "57f827a0",
+   "6b7dfb22",
+   "8a2466db",
+   "a89d7624",
+   "b6025781",
+   "caf03d32",
+   "d24813b1",
+   "d6233ab6"
+  ],
+  "B_gold_anomalo": [
+   "993da5e2",
+   "f0853d11"
+  ],
+  "C_abs_gold_nao_canonico_sem_virgula": [
+   "0862e8bf_abs",
+   "15745da0_abs",
+   "80ec1f4f_abs",
+   "bc8a6e93_abs"
+  ],
+  "D_gold_narrativo_bloqueia_o_valor": [
+   "gpt4_194be4b3",
+   "gpt4_7fce9456",
+   "gpt4_68e94287"
+  ],
+  "E_gold_agregado_com_sufixo_obrigatorio": [
+   "aae3761f"
+  ]
+ },
+ "ids": [
+  "06878be2",
+  "06f04340",
+  "0862e8bf_abs",
+  "09d032c9",
+  "0a34ad58",
+  "15745da0_abs",
+  "195a1a1b",
+  "1a1907b4",
+  "1d4e3b97",
+  "1da05512",
+  "38146c39",
+  "54026fce",
+  "57f827a0",
+  "6b7dfb22",
+  "80ec1f4f_abs",
+  "8a2466db",
+  "993da5e2",
+  "a89d7624",
+  "aae3761f",
+  "b6025781",
+  "bc8a6e93_abs",
+  "caf03d32",
+  "d24813b1",
+  "d6233ab6",
+  "f0853d11",
+  "gpt4_194be4b3",
+  "gpt4_68e94287",
+  "gpt4_7fce9456"
+ ],
+ "provas_novas_deste_ciclo": {
+  "abstencao_correta_penalizada": "0862e8bf_abs, 15745da0_abs e bc8a6e93_abs tem abstained=True nas rows oficiais — o pipeline FEZ a coisa certa (nao resolveu slot) e recebeu zero, porque o gold nao comeca pela string canonica e gold_wants_abstain (sq_shared.py:43) devolve False. Contraste que fecha: as 13 falhas _abs de gold CANONICO tem abstained=False (0/13 abstiveram) — essas sao recuperaveis por portao, nao artefato.",
+  "sem_portador_na_cena": "Varredura de TODOS os valores de slot das 28 cenas (media 84 valores/cena, ate 275): obj_match(valor, gold) e False para 0 valores em 28/28. A falha nao e de selecao.",
+  "leitor_congelado_tambem_erra": "cycle0_baseline.json hit_leitor: False em 28/28. O leitor (acc 0.2844) e o ALVO do loop; nenhum destes 28 esta dentro do alvo.",
+  "aritmetica_de_f0853d11": "Datas lidas do palheiro: 'Walk for Hunger' 5K = February 21st; 'Coastal Cleanup' = March 7th => 14 dias exclusivo, 15 inclusivo. O gold pede o par {14, 8}. Executado: '14 days', '15 days', '14 days, 15 days', '14 days. 15 days.', 'two weeks' — todos False. Anomalia UNICA: dos 35 golds do padrao 'N days. M days (including the last day)' entre as 308, 34 tem M=N+1 e so f0853d11 tem M!=N+1.",
+  "contraste_da_classe_A": "29 falhas de single-session-preference; 18 sem NENHUMA alternativa do split em sessao alguma do palheiro (atribuidas) e 11 COM alternativa extraivel (75832dbd->'articles', b0479f84->\"'Free Solo'\", fca70973->\"Knott's Berry Farm\", 1c0ddc50->'audiobooks', ...) que ficam FORA do teto. Golds das 18: 30 a 79 palavras, todos >6 => so a via substring existe."
+ },
+ "refutados_neste_ciclo": {
+  "criterio": "REJEITADO quando alguma alternativa do split e montavel por mecanismo GERAL: (M1) span copiado da query com deixis/declarativizacao, (M2) span contiguo do palheiro (o que value_repair ja faz), (M3) template de formato por categoria com valor computado pelo sistema, (M4) eco do sujeito do slot. Em duvida, rejeita-se.",
+  "por_M1_declarativizacao_da_query": {
+   "4baee567": "gold 'The Chiefs played the Jaguars 12 times at Arrowhead Stadium.' = declarativizacao literal da query 'how many times did the Chiefs play the Jaguars at Arrowhead Stadium?' + valor.",
+   "65240037": "a query contem 'the recommended ratio is' verbatim; 'The recommended ratio is 1:10' e alternativa do split e credita.",
+   "ac031881": "query 'what the designation on my jumpsuit was' + deixis my->your + valor 'LIV' = o gold inteiro.",
+   "6222b6eb": "query contem 'is implemented in the SIAC_GEE tool' e nomeia '6S ... algorithms'; obj_match('The 6S algorithm is implemented in the SIAC_GEE tool.', gold)=True.",
+   "gpt4_b4a80587/gpt4_d31cdae3/gpt4_0a05b494": "comparativas cujo gold e o proprio sintagma da query ('The arrival of the new prime lens', 'The family road trip across the American Southwest', \"the woman selling jam at the farmer's market\") — copia do vencedor da query credita."
+  },
+  "por_M2_span_do_palheiro_mais_eco_de_sujeito": {
+   "eac54add": "'signed a contract with my first client' e span contiguo do palheiro (7 de 8 tokens do gold); falta so o 'I'.",
+   "6e984302": "'got my own set of sculpting tools' e span do palheiro (7 de 8).",
+   "gpt4_68e94288": "'participated in a social media challenge called #PlankChallenge' e span do palheiro (8 de 9); falta so o 'You'.",
+   "4dfccbf8": "'started taking ukulele lessons with' no palheiro + 'Rachel' na query.",
+   "b86304ba": "o proprio pred ja e 'worth triple what i paid for it'; falta 'the painting is', que e o sujeito do slot / span da query.",
+   "89527b6b": "o palheiro diz literalmente 'the plesiosaur has a blue scaly body' (gold: 'had'); e a cena nem carrega a cor — slot 'plesiosaur|features+physical' = 'long neck and powerful flippers...'. E falha de escrita, nao de matcher."
+  },
+  "por_M3_template_de_categoria": {
+   "gpt4_7f6b06db/gpt4_e061b84f": "ordenacoes cujo gold parte em virgulas: 'and finally I started my solo camping trip to Yosemite National Park.' (10 de 12 tokens sao span do palheiro) e 'I first completed the Spring Sprint Triathlon' (5 de 7). Template 'I first <span>, then <span>, and finally <span>' credita.",
+   "gpt4_a1b77f9c": "gold parte em virgulas em '2 weeks for The Nightingale' (titulo na query, numero computado) — template de decomposicao de agregado credita.",
+   "16c90bf4": "alternativa 'Lager for the recipe' tem todos os tokens em query/palheiro; fragil, mas em duvida rejeita-se."
+  },
+  "por_gold_canonico_de_abstencao": {
+   "ids": [
+    "88432d0a_abs",
+    "eeda8a6d_abs",
+    "edced276_abs",
+    "6456829e_abs",
+    "a96c20ee_abs",
+    "ba358f49_abs",
+    "09ba9854_abs",
+    "gpt4_70e84552_abs",
+    "gpt4_93159ced_abs",
+    "982b5123_abs",
+    "c8090214_abs",
+    "gpt4_c27434e8_abs"
+   ],
+   "prova": "gold_wants_abstain=True e abstained=False em todos — bastaria abster para creditar. Recuperavel por portao."
+  },
+  "mantidos_rejeitados_do_lote_1": {
+   "ids": [
+    "19b5f2b3_abs",
+    "29f2956b_abs",
+    "f4f1d8a4_abs"
+   ],
+   "prova": "Tambem sao _abs de gold nao canonico e tambem abstiveram (abstained=True), mas o gold TEM virgula antes da cauda contrastiva, o que isola 'but not in Korea' / 'but not violin' / 'but not your dad' — 3 a 4 palavras produziveis pelo template contrastivo geral ja aceito no teto_auditado.json. Distincao mecanica frente aos 4 confirmados: ausencia de virgula no gold."
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "descricao": "Ciclo 6 do melhoria-leitor — lente WRITE-SIDE reconstruida sobre as falhas do HEAD (d37c5e6, l3c3 aceito). Instrumento independente do c4 e do c5: cenas 100% do cache da bancada, escolha REAL do seletor (escolhas.seed42.json), UM diagnostico por falha em ordem de exclusao, predicado de presenca endurecido contra a fenda de alternativas do substring_match_relaxed, e piso de isca por estrato.",
+ "commit": "d37c5e6",
+ "referencia_rows": "results/melhoria/l3c3_conv_rows.json",
+ "concordancia_bancada_x_rows": "418/422 = 0.9905",
+ "n_total": 422,
+ "n_falhas": 308,
+ "obj_acc_abs": 0.27014218009478674,
+ "particao_do_denominador": {
+  "contagem": 152,
+  "gold_abstencao": 13,
+  "valor": 143
+ },
+ "estratos_cegos": {
+  "contagem": "medido == piso digito a digito (RETRIEVAL 60/60, A_extracao 27/28, C 9/8, SELECAO 5/2) — a lente nao ve nada ali; replica o achado do c5 com instrumento novo",
+  "gold_abstencao": "100% RETRIEVAL por construcao (o gold 'not enough information' nao existe em texto nenhum)"
+ },
+ "reparticao_das_143_falhas_de_valor": {
+  "RETRIEVAL_gold_fora_das_unidades_do_top5": 81,
+  "A_extracao_bruto": 24,
+  "A_extracao_apos_predicado_duro": 13,
+  "A_extracao_apos_auditoria": 9,
+  "B_rotulo": 1,
+  "C_inalcancavel_bruto": 13,
+  "SELECAO_bruto": 21,
+  "E_supersessao_bruto": 3,
+  "refino_de_C_mais_SELECAO": {
+   "SEM_SLOT_seletor_respondeu_-1": 15,
+   "MENU_portador_alcancavel": 10,
+   "IRMAO_PARTIDO": 9
+  }
+ },
+ "n_write_side_atribuido": 19,
+ "atribuidas": {
+  "A_extracao_descartou_a_oracao": [
+   "2bf43736",
+   "3e321797",
+   "51b23612",
+   "5809eb10",
+   "58470ed2",
+   "8aef76bc",
+   "d52b4f67",
+   "d596882b",
+   "eaca4986"
+  ],
+  "C_irmao_partido_o_merge_nao_alcanca": [
+   "726462e0",
+   "778164c6",
+   "a96c20ee",
+   "c14c00dd",
+   "fca762bc",
+   "gpt4_e414231f",
+   "gpt4_ec93e27f"
+  ],
+  "E_um_slot_para_dois_atributos": [
+   "099778bb",
+   "gpt4_f420262d"
+  ],
+  "B_resposta_so_existe_como_rotulo": [
+   "gpt4_483dd43c"
+  ]
+ },
+ "rejeitadas_na_auditoria": {
+  "casamento_espurio_do_predicado": {
+   "d905b33f": "gold '20%' casou com o '20' da regra 50/30/20 de orcamento de mercado",
+   "73d42213": "gold '9:00 AM' casou com o horario de ATENDIMENTO da clinica, nao com a chegada do usuario",
+   "cc539528": "gold 'Ruby, Python, or PHP' casou por alternativa em 'kaggle - python for data science' — um dos ganhos que o l3c5 contabilizou"
+  },
+  "precisa_de_comparacao_write_side_necessario_mas_insuficiente": {
+   "gpt4_213fd887": "o fato ESTA na cena (user|volleyball activity -> playing in a recreational league); falta comparar ts",
+   "gpt4_88806d6e": "idem, ordem de encontros",
+   "gpt4_d9af6064": "os dois fatos existem em slots por-dispositivo (user|date+setup+smart+thermostat e user|date+purchase+router); falta a comparacao"
+  },
+  "gold_e_rubrica_de_preferencia": {
+   "35a27287": "gold 'The user would prefer responses that...' — nenhum fato unico e a resposta"
+  }
+ },
+ "read_side_nao_e_meu": {
+  "SEM_SLOT": "15 falhas em que o seletor respondeu -1 explicito com o gold vivo num valor da cena — calibracao do seletor",
+  "MENU": "10 falhas em que o slot portador tem sinal da query e sujeito/relacao disjuntos do escolhido — escolha errada no menu"
+ },
+ "prevalencia_estrutural": {
+  "slots_por_cena_mediana": 42,
+  "pares_quase_irmaos_por_cena_mediana": 48,
+  "cenas_com_ao_menos_um_par": "421/422",
+  "nota": "par quase-irmao = mesmo sujeito canonico, overlap de tokens de relacao > 0 e jaccard < 0.5 (o corte de irmandade). A fragmentacao e sistemica; so custa acerto quando a pergunta cai sobre um par partido."
+ },
+ "corroboracao_independente": {
+  "teste": "trocar a irmandade de jaccard>=0.5 por overlap>=1 e perguntar se o gold ENTRA no pool do slot que o seletor realmente escolheu",
+  "medido": "10/143 = 7.0%",
+  "piso_de_isca": "8/2860 = 0.3%",
+  "ids": [
+   "35a27287",
+   "726462e0",
+   "778164c6",
+   "a96c20ee",
+   "b759caee",
+   "c14c00dd",
+   "fca762bc",
+   "gpt4_d9af6064",
+   "gpt4_e414231f",
+   "gpt4_ec93e27f"
+  ],
+  "leitura": "9 dos 10 sao exatamente o balde IRMAO_PARTIDO, achado por um criterio diferente (laudo rotulo-a-rotulo). E 6 deles (35a27287, 726462e0, 778164c6, c14c00dd, fca762bc, gpt4_ec93e27f) foram RECUPERADOS de fato pelo l3c5 contra o seletor real — evidencia medida, nao inferida, de que o fato estava partido."
+ },
+ "cruzamento_com_o_ciclo_5": {
+  "c5_atribuiu": 35,
+  "c6_atribui": 19,
+  "interseccao_bruta_antes_da_auditoria": 22,
+  "nota": "os 13 ids que o c5 chamou de B/C e o c6 nao conta caem em SELECAO/SEM_SLOT: sob predicado estrito o gold VIVE num valor de slot, e o rotulo desse slot tem sinal da query — logo o menu alcancava e a escolha e que errou."
+ },
+ "artefatos": {
+  "diagnostico_por_id": "c6_lente_saida.json",
+  "laudo_rotulo_a_rotulo": "c6_frag_saida.json",
+  "scripts": [
+   "c6_lente.py",
+   "c6_frag.py",
+   "c6_extracao.py",
+   "c6_prevalencia.py",
+   "c6_partido.py"
+  ]
+ }
+}

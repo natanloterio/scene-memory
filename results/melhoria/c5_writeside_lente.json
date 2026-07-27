@@ -1,0 +1,179 @@
+{
+ "descricao": "Ciclo 5 do melhoria-leitor — lente WRITE-SIDE reconstruida do zero sobre as mesmas falhas do HEAD (d37c5e6, l3c3 aceito). Instrumento independente do ciclo 4: cenas 100% do cache da bancada, escolha real do seletor (escolhas.seed42.json), predicado de presenca ESTRITO (substring relaxado, sem containment de tokens) e piso de isca medido POR ESTRATO.",
+ "commit": "d37c5e6",
+ "referencia_rows": "results/melhoria/l3c3_conv_rows.json",
+ "n_total": 422,
+ "n_falhas": 308,
+ "obj_acc_abs": 0.27014218009478674,
+ "particao_do_denominador": {
+  "contagem_agregacao": 152,
+  "gold_abstencao_reconhecida": 13,
+  "valor": 143
+ },
+ "piso_de_isca_por_estrato": {
+  "nota": "medido% / piso de isca% (20 iscas por pergunta, golds do MESMO estrato, semente 42)",
+  "valor_1token": {
+   "n": 24,
+   "gold_na_evidencia": "62/19",
+   "portador_ancorado": "42/5",
+   "evidencia_sem_portador": "21/14",
+   "gold_no_rotulo": "25/0"
+  },
+  "valor_2a3tokens": {
+   "n": 36,
+   "gold_na_evidencia": "61/4",
+   "portador_ancorado": "28/2",
+   "evidencia_sem_portador": "33/2",
+   "gold_no_rotulo": "19/0"
+  },
+  "valor_longo": {
+   "n": 83,
+   "gold_na_evidencia": "30/9",
+   "portador_ancorado": "10/2",
+   "evidencia_sem_portador": "20/7",
+   "gold_no_rotulo": "2/1"
+  },
+  "contagem": {
+   "n": 152,
+   "gold_na_evidencia": "40/40",
+   "portador_ancorado": "12/12",
+   "evidencia_sem_portador": "28/28",
+   "gold_no_rotulo": "1/2"
+  },
+  "gold_abstencao": {
+   "n": 13,
+   "gold_na_evidencia": "0/5",
+   "portador_ancorado": "0/2",
+   "evidencia_sem_portador": "0/3",
+   "gold_no_rotulo": "0/0"
+  },
+  "leitura": "no estrato CONTAGEM o medido e o piso coincidem digito a digito em todos os testes: a lente write-side e cega ali e as 152 perguntas de contagem saem da atribuicao por construcao, nao por julgamento. Nos estratos de valor curto o teste de gold_no_rotulo tem piso 0% — e o sinal mais limpo do instrumento."
+ },
+ "n_write_side_atribuido": 35,
+ "atribuidas": {
+  "A_extracao_descartou_a_oracao": {
+   "puras": [
+    "d52b4f67",
+    "f4f1d8a4",
+    "58470ed2",
+    "1d4da289",
+    "8aef76bc",
+    "2bf43736",
+    "d596882b",
+    "51b23612",
+    "3e321797",
+    "5809eb10",
+    "eaca4986"
+   ],
+   "necessaria_mas_insuficiente_precisa_de_comparacao": [
+    "gpt4_4929293a",
+    "gpt4_d9af6064",
+    "gpt4_88806d6e",
+    "gpt4_213fd887"
+   ]
+  },
+  "B_papeis_invertidos_resposta_so_existe_como_rotulo": {
+   "ids": [
+    "3f1e9474",
+    "gpt4_5501fe77",
+    "gpt4_2d58bcd6",
+    "gpt4_65aabe59",
+    "gpt4_483dd43c",
+    "gpt4_9a159967",
+    "gpt4_7de946e7",
+    "gpt4_fe651585",
+    "gpt4_ec93e27f"
+   ]
+  },
+  "C_merge_nao_une_irmaos_do_mesmo_referente": {
+   "ids": [
+    "726462e0",
+    "c8c3f81d",
+    "c14c00dd",
+    "a96c20ee",
+    "fca762bc",
+    "778164c6",
+    "51a45a95",
+    "gpt4_2ba83207"
+   ]
+  },
+  "D_rotulo_generico_que_a_query_nao_alcanca": {
+   "ids": [
+    "1e043500"
+   ]
+  },
+  "E_supersessao_escolhe_o_valor_errado_no_slot_certo": {
+   "ids": [
+    "099778bb",
+    "gpt4_f420262d"
+   ]
+  }
+ },
+ "contagem_nao_e_write_side": {
+  "n_falhas_de_contagem": 159,
+  "unidades_gold_no_top5": "316/378 (83.6%)",
+  "das_recuperadas_com_slot_ligado_a_query": "301/316 (95.3%)",
+  "piso_de_isca_query_de_outra_pergunta": "29.7%",
+  "perguntas_com_lacuna_write_side_real": 14,
+  "perguntas_com_lacuna_so_de_retrieval": 41,
+  "reconciliacao_com_o_ciclo_4": "o c4 reportou write_side_tier2=50; a soma das duas lacunas aqui da 55, das quais 41 sao sessao gold FORA do top-5 do bm25 (retrieval) e so 14 sao sessao recuperada que nao gerou slot ligado a query. O tier2 do c4 conta retrieval como write-side."
+ },
+ "defeito_lateral_placeholders": {
+  "valores_placeholder": "1197/28337 (4.22%) dos valores extraidos sao 'not stated'/'unknown'/'n/a'",
+  "slots_inteiramente_placeholder": 42,
+  "falhas_em_que_a_resposta_e_um_placeholder": [
+   "c14c00dd",
+   "gpt4_6ed717ea",
+   "c9f37c46"
+  ]
+ },
+ "rejeitadas_na_auditoria": {
+  "gold_e_rubrica_de_preferencia_ou_narrativa_de_ordem": [
+   "32260d93",
+   "afdc33df",
+   "95228167",
+   "07b6f563",
+   "b0479f84",
+   "1c0ddc50",
+   "0edc2aef",
+   "35a27287",
+   "fca70973",
+   "gpt4_f49edff3",
+   "gpt4_18c2b244",
+   "gpt4_45189cb4"
+  ],
+  "casamento_espurio_de_numero_ou_token": [
+   "73d42213",
+   "d905b33f",
+   "0bc8ad93",
+   "27016adc",
+   "7405e8b1",
+   "cc539528",
+   "352ab8bd",
+   "8752c811"
+  ],
+  "fato_presente_e_alcancavel_falha_e_de_selecao_ou_derivacao": [
+   "9a707b82",
+   "gpt4_93f6379c",
+   "gpt4_2312f94c",
+   "gpt4_76048e76",
+   "gpt4_e414231f",
+   "7161e7e2",
+   "71017277"
+  ]
+ },
+ "concordancia_com_o_ciclo_4": {
+  "W0_papeis_invertidos": "7/7 identicos, derivados por instrumento independente",
+  "divergencia": "o c4 confirmou 34 no total; este ciclo confirma 35 com composicao diferente — 9 dos 13 W1/W2 do c4 sobrevivem, e a classe de fragmentacao de merge (C) e maior aqui porque o c4 so classificou como write-side o portador SEM sinal de relacao, deixando de fora os casos em que o portador e alcancavel mas um IRMAO nao unido vence a escolha."
+ },
+ "concentracao": {
+  "single_session_assistant": "9 das 15 falhas da classe A sao single-session-assistant: o extrator a1 produz triplas de categoria->item de alto nivel por turno do assistente e descarta o item especifico que a pergunta pede.",
+  "registros_por_classe": {
+   "A_extracao_descartou_a_oracao": 15,
+   "B_papeis_invertidos_resposta_so_existe_como_rotulo": 9,
+   "C_merge_nao_une_irmaos_do_mesmo_referente": 8,
+   "D_rotulo_generico_que_a_query_nao_alcanca": 1,
+   "E_supersessao_escolhe_o_valor_errado_no_slot_certo": 2
+  }
+ }
+}

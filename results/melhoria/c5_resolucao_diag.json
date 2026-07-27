@@ -1,0 +1,493 @@
+{
+ "descricao": "Ciclo 5 lote 3, lente RESOLUCAO sobre o estado ACEITO do l3c3 (HEAD d37c5e6). Cenas remontadas 100% do cache COM o reparo de oracao; escolha REAL do seletor (semente 42 gravada) reproduzida e re-medida nas sementes 7 e 123 nos candidatos.",
+ "fonte_rows": "results/melhoria/l3c3_conv_rows.json",
+ "protocolo": "lme_heldout_s, bm25 k=5, v4x2 + a1x2 gemma4:12b, merge_sim 0.5, prev_aware=True, strict_select=True; entregabilidade = obj_match(pick do slot, gold) == obj_hit, logo 'algum slot entrega' == 'um seletor-oraculo acertaria a linha'.",
+ "validacao_da_bancada": {
+  "concordancia_obj_hit": 0.990521327014218,
+  "n": 422,
+  "divergentes": [
+   "1568498a",
+   "cc539528",
+   "e01b8e2f",
+   "gpt4_5438fa52"
+  ]
+ },
+ "ARMADILHA_DO_CACHE": {
+  "o_que": "data/bancada/cenas.lme_heldout_s.bm25k5.v4x2.a1.pkl esta PRE-l3c3 (mtime 14:27, anterior ao commit d37c5e6 das 14:38). carrega_cenas() sem reconstruir=True devolve cenas SEM o reparo de oracao.",
+  "prova": "mediana de palavras por valor 2 no pickle vs 19 remontando a mesma cena (29f2956b); concordancia com l3c3_conv_rows cai para 0.9597 (17 divergentes) e as 12 linhas que o l3c3 recuperou + a quebra 9aaed6a3 sao exatamente 13 dessas 17 divergencias.",
+  "impacto": "qualquer candidato medido hoje por eval/bancada_replay.carrega_cenas() e medido no estado PRE-l3c3, em silencio — a bancada nao tem guarda de versao. Esta analise usou o pickle remontado do ciclo 4 (scratchpad/cenas_head.pkl), que reproduz 0.9905."
+ },
+ "funil": {
+  "falhas_estruturais_l3c3": 308,
+  "caminho_slot_escolhido": 203,
+  "caminho_abstencao_estrita": 105,
+  "gold_pede_abstencao_e_o_pipeline_respondeu": 13,
+  "algum_slot_entregaria_sob_oraculo": 77,
+  "pick_errado_dentro_do_slot_escolhido": [
+   "099778bb",
+   "d682f1a2",
+   "gpt4_f420262d"
+  ],
+  "atribuidas_apos_auditoria": 15
+ },
+ "peneira_dos_77_entregaveis": {
+  "comparativo_ou_superlativo": 22,
+  "contagem_com_casamento_numerico_coincidente": 26,
+  "preferencia_com_gold_rubrica": 5,
+  "rejeitados_na_auditoria_caso_a_caso": 10,
+  "atribuidos": 14,
+  "nota": "o 15o atribuido (099778bb) e falha de PICK e nao aparece no funil de entregabilidade: o pick do slot certo devolve o valor errado, entao nenhum slot 'entrega' pelo criterio.",
+  "criterio_comparativo": "pergunta pede ordem/maximo entre alternativas nomeadas; nenhum slot isolado responde e o credito do oraculo vem de um valor que MENCIONA a alternativa (varios sao despejos com as DUAS alternativas dentro).",
+  "criterio_preferencia": "gold-rubrica de 3 a 5 oracoes: substring_match_relaxed parte o gold em 'or', '/', '(', ')', ';' e ',', entao qualquer fragmento credita. Em 1c0ddc50 o fragmento que credita e 'self-improvement', que a propria rubrica marca como NAO preferido; nos outros 4 (0edc2aef, 35a27287, b0479f84, fca70973) o fragmento e positivo e a evidencia esta mesmo na cena — ficam fora por credito fragil, nao por ausencia de evidencia."
+ },
+ "por_submodo": {
+  "selecao_llm": 11,
+  "abstencao_indevida": 2,
+  "pick_recencia": 2
+ },
+ "por_categoria": {
+  "single-session-user": 6,
+  "single-session-assistant": 4,
+  "temporal-reasoning": 3,
+  "multi-session": 2
+ },
+ "mecanismo": {
+  "rotulos_gemeos_do_mesmo_fato": "nas 11 falhas de selecao_llm o Jaccard da relacao entre o slot escolhido e o alvo e NO MAXIMO 0.333 (< merge_sim 0.5) em 11/11, e o sujeito canonico e o MESMO em 9/11 — o merge de irmaos nunca os une, entao a desambiguacao cai inteira no texto do rotulo. Exemplos: 311778f1 'documentaries+netflix+watched' (escolhido) x 'last+month+netflix+screen+time' (alvo, Jaccard 0.143); b759caee 'assistant|2+designer' x 'assistant|1+designer' (Jaccard 0.333, so o numero separa).",
+  "posicao_no_menu": "o alvo esta ANTES do escolhido em 5 das 13 com slot escolhido e DEPOIS em 8 — a posicao nao separa, entao nao e truncamento nem vies posicional.",
+  "pick_por_recencia": "nos 2 casos de pick o slot escolhido esta CERTO e o pool tem o valor que casa, mas pick_from_pool devolve o mais novo: 099778bb tem '20 ... women occupy 20 of the leadership positions' (ts 6) sobreposto por '100 ... total of 100 leadership positions' (ts 43) — dois fatos distintos tratados como supersessao; gpt4_f420262d tem a mesma frase re-extraida duas vezes, e a versao mais nova (ts 20) PERDEU o nome da companhia aerea.",
+  "abstencao_indevida": "1e043500 e 71017277 abstem com -1 explicito nas 3 sementes, com o gold literal no valor de um slot ('summer vibes playlist on spotify'; 'from my aunt today')."
+ },
+ "estabilidade_do_seletor": {
+  "sementes": [
+   42,
+   7,
+   123
+  ],
+  "candidatos_testados": 30,
+  "acertam_em_alguma_semente_nova": [],
+  "slot_identico_nas_3_sementes_entre_as_atribuidas": 13,
+  "atribuidas_com_caminho_instavel": [
+   "9a707b82",
+   "ec81a493"
+  ],
+  "nota": "nenhum dos 30 candidatos acerta em 7 ou 123: a atribuicao nao se apoia em ruido do seletor. b759caee, descartada no ciclo 4 por trocar de slot E acertar, aqui fica identica ('assistant|2+designer') nas 3 sementes e nunca acerta."
+ },
+ "comparacao_com_o_ciclo_4": {
+  "atribuidas_c4": 13,
+  "mantidas": [
+   "311778f1",
+   "726462e0",
+   "778164c6",
+   "9a707b82",
+   "a96c20ee",
+   "c8c3f81d",
+   "ec81a493",
+   "1e043500",
+   "71017277",
+   "099778bb",
+   "c14c00dd",
+   "fca762bc",
+   "gpt4_f420262d"
+  ],
+  "novas": [
+   "b759caee",
+   "7161e7e2"
+  ],
+  "removidas": [],
+  "leitura": "o estado nao mudou entre os ciclos 4 e 5 (HEAD continua d37c5e6, l3c4 nao foi aceito), entao as 13 do ciclo 4 sao re-verificadas uma a uma e continuam falhando; as 2 novas sao ganho de auditoria, nao mudanca de estado. O modo resolucao segue estavel em 13-15 de 422 (3.1-3.6 pts) e continua quase disjunto do write-side."
+ },
+ "atribuidas": [
+  "099778bb",
+  "1e043500",
+  "311778f1",
+  "71017277",
+  "7161e7e2",
+  "726462e0",
+  "778164c6",
+  "9a707b82",
+  "a96c20ee",
+  "b759caee",
+  "c14c00dd",
+  "c8c3f81d",
+  "ec81a493",
+  "fca762bc",
+  "gpt4_f420262d"
+ ],
+ "detalhe": {
+  "311778f1": {
+   "categoria": "single-session-user",
+   "kind": "count",
+   "submodo": "selecao_llm",
+   "query": "How many hours did I spend watching documentaries on Netflix last month?",
+   "gold": "10",
+   "respondeu": "a lot, especially on space exploration and artificial intelligence",
+   "slot_escolhido": "user|documentaries+netflix+watched",
+   "slot_alvo": "user|last+month+netflix+screen+time",
+   "valor_do_alvo": "10 hours; i was wondering you could help me track my screen time on netflix - i think i spent 10 hours last month watching documentaries.",
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 0.143,
+   "posicao_no_menu": [
+    4,
+    1,
+    65
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "user|documentaries+netflix+watched",
+    "7": "user|documentaries+netflix+watched",
+    "123": "user|documentaries+netflix+watched"
+   },
+   "nota": null
+  },
+  "726462e0": {
+   "categoria": "single-session-user",
+   "kind": "value",
+   "submodo": "selecao_llm",
+   "query": "What was the discount I got on my first purchase from the new clothing brand?",
+   "gold": "10%",
+   "respondeu": "givenchy gown from neiman marcus; i used to splurge on luxury items like givenchy gown from neiman marcus",
+   "slot_escolhido": "user|past+purchase",
+   "slot_alvo": "user|action+past",
+   "valor_do_alvo": "getting a 10% discount on my first purchase from that new clothing brand last month; speaking of first purchases i remember getting a 10% discount on my first purchase from",
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 0.333,
+   "posicao_no_menu": [
+    4,
+    48,
+    63
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "user|past+purchase",
+    "7": "user|past+purchase",
+    "123": "user|past+purchase"
+   },
+   "nota": null
+  },
+  "c14c00dd": {
+   "categoria": "single-session-user",
+   "kind": "value",
+   "submodo": "selecao_llm",
+   "query": "What brand of shampoo do I currently use?",
+   "gold": "Trader Joe's",
+   "respondeu": "lavender scented shampoo; user i've been using a lavender scented shampoo; not stated; by implementing these tips you'll not only reduce waste at your stall",
+   "slot_escolhido": "user|care+hair+product",
+   "slot_alvo": "user|location+purchased+shampoo",
+   "valor_do_alvo": "trader joe's; i've been using a lavender scented shampoo i picked up on a whim at trader joe's; not stated; by implementing these tips you'll not only reduce waste at your stall",
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 0.0,
+   "posicao_no_menu": [
+    4,
+    3,
+    24
+   ],
+   "alvo_entregava_pre_reparo_l3c3": false,
+   "slot_por_semente": {
+    "42": "user|care+hair+product",
+    "7": "user|care+hair+product",
+    "123": "user|care+hair+product"
+   },
+   "nota": "oportunidade CRIADA pelo l3c3: antes do reparo o valor do slot alvo era 'not stated'"
+  },
+  "c8c3f81d": {
+   "categoria": "single-session-user",
+   "kind": "value",
+   "submodo": "selecao_llm",
+   "query": "What brand are my favorite running shoes?",
+   "gold": "Nike",
+   "respondeu": "new merrell boots; i've been meaning to get a new pair to go with my new merrell boots.; new black leather boots; by the way i'm really excited to wear my new black leather boots for the first time tonight; new pair of sandals; speaking of new shoes i just got a new pair of sandals; a pair of shoes; i'm also thinking of getting a new pair of shoes to match my outfit.",
+   "slot_escolhido": "user|items+owned",
+   "slot_alvo": "user|brand+experience+past",
+   "valor_do_alvo": "good experience with nike; i've had a good experience with nike in the past; brand; good experience with nike in the past; i've had a good experience with nike in the past; brand; nike has been my favourite brand so far for running shoes; user nike has been my favourite brand",
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 0.0,
+   "posicao_no_menu": [
+    1,
+    8,
+    30
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "user|items+owned",
+    "7": "user|items+owned",
+    "123": "user|items+owned"
+   },
+   "nota": null
+  },
+  "a96c20ee": {
+   "categoria": "multi-session",
+   "kind": "value",
+   "submodo": "selecao_llm",
+   "query": "At which university did I present a poster on my thesis research?",
+   "gold": "Harvard University",
+   "respondeu": "first research conference; i've been interested in this field for a i actually just presented a poster on my thesis research on it at my first research conference over the summer.; over the summer; i've been interested in this field for a i actually just presented a poster on my thesis research on it at my first research conference over the summer.",
+   "slot_escolhido": "user|presentation+research+venue",
+   "slot_alvo": "user|attended+conference+research",
+   "valor_do_alvo": "harvard university; by the way i've been to harvard university to attednd my first research conference",
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 0.2,
+   "posicao_no_menu": [
+    22,
+    6,
+    72
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "user|presentation+research+venue",
+    "7": "user|presentation+research+venue",
+    "123": "user|presentation+research+venue"
+   },
+   "nota": null
+  },
+  "b759caee": {
+   "categoria": "single-session-assistant",
+   "kind": "value",
+   "submodo": "selecao_llm",
+   "query": "I was looking back at our previous conversation about buying unique engagement rings directly from designers. Can you remind me of the Instagram handle of the UK-based designer who works with unusual gemstones?",
+   "gold": "@jessica_poole_jewellery",
+   "respondeu": "rachel boston (@rachelbostonjewellery)",
+   "slot_escolhido": "assistant|2+designer",
+   "slot_alvo": "assistant|1+designer",
+   "valor_do_alvo": "jessica poole (@jessica_poole_jewellery); jessica poole (@jessica\\_poole\\_jewellery)",
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 0.333,
+   "posicao_no_menu": [
+    1,
+    2,
+    84
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "assistant|2+designer",
+    "7": "assistant|2+designer",
+    "123": "assistant|2+designer"
+   },
+   "nota": null
+  },
+  "778164c6": {
+   "categoria": "single-session-assistant",
+   "kind": "value",
+   "submodo": "selecao_llm",
+   "query": "I was looking back at our previous conversation about Caribbean dishes and I was wondering, what was the name of that Jamaican dish you recommended I try with snapper that has fruit in it?",
+   "gold": "Grilled Snapper with Mango Salsa",
+   "respondeu": "khachapuri; khachapuri - this is a traditional georgian dish; adjaran khachapuri; adjaran khachapuri - this is a variation of khachapuri; lobio; lobio - this is a georgian bean dish; shashlik; shashlik - this is a popular russian",
+   "slot_escolhido": "assistant|dish+recommended",
+   "slot_alvo": "assistant|dish+listed",
+   "valor_do_alvo": "escovitch fish; escovitch fish - a jamaican dish where fried snapper is topped with a spicy pickled vegetable sauce.; fish curry; fish curry - a trinidadian dish; conch & snapper stew; conch & snapper stew - a dish from the bahamas; grilled snapper with mango salsa; grilled snapper with mango salsa - a popular dish in many caribbean countries where grilled snapper is topped with a fruity; fish and fungi; jerk chicken; jerk chicken - a spicy; arroz con pollo; arroz con pollo - a puerto rican dish; callaloo; callaloo - a popular trinidadian soup made with leafy greens; cubano sandwich; cubano sandwich - a cuban sandwich made with cuban bread; tostones; tostones - fried plantains; ackee and saltfish; curry goat; curry goat - a flavorful curry made with tender goat meat; festival and fried fish; festival fried fish - festival is a popular jamaican festival; brown stew chicken; brown stew chicken - chicken is marinated in a sweet; oxtail stew; oxtail stew - oxtail is slow-cooked in a rich",
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 0.333,
+   "posicao_no_menu": [
+    3,
+    10,
+    116
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "assistant|dish+recommended",
+    "7": "assistant|dish+recommended",
+    "123": "assistant|dish+recommended"
+   },
+   "nota": "credito por CONTENCAO: o alvo e uma enumeracao de 170 palavras que contem 'grilled snapper with mango salsa'"
+  },
+  "fca762bc": {
+   "categoria": "single-session-assistant",
+   "kind": "value",
+   "submodo": "selecao_llm",
+   "query": "I wanted to follow up on our previous conversation about language learning apps. You mentioned a few options, and I was wondering if you could remind me of the one that uses mnemonics to help learners memorize words and phrases?",
+   "gold": "Memrise",
+   "respondeu": "duolingo; you can take online classes or use language learning apps like duolingo.",
+   "slot_escolhido": "assistant|app+language+learning+suggested",
+   "slot_alvo": "assistant|app+recommended",
+   "valor_do_alvo": "duolingo; duolingo - it is one of the most popular language learning apps with gamified exercises to learn new words; rosetta stone; rosetta stone - rosetta stone offers immersive language lessons with speech recognition software to practice speaking.; babbel; babbel - babbel provides personalized language lessons in bite-sized chunks; memrise; memrise - memrise uses mnemonics to help learners memorize words; lingodeer; lingodeer - lingodeer is a language learning app",
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 0.2,
+   "posicao_no_menu": [
+    4,
+    20,
+    65
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "assistant|app+language+learning+suggested",
+    "7": "assistant|app+language+learning+suggested",
+    "123": "assistant|app+language+learning+suggested"
+   },
+   "nota": "credito por CONTENCAO: enumeracao de 69 palavras que contem 'memrise - memrise uses mnemonics'"
+  },
+  "7161e7e2": {
+   "categoria": "single-session-assistant",
+   "kind": "value",
+   "submodo": "selecao_llm",
+   "query": "I'm checking our previous chat about the shift rotation sheet for GM social media agents. Can you remind me what was the rotation for Admon on a Sunday?",
+   "gold": "Admon was assigned to the 8 am - 4 pm (Day Shift) on Sundays.",
+   "respondeu": "8 am till 4 pm - 12 pm till 8 pm - 4 pm till 12 am - 12 am till 8 am; 4 shifts as follows \"8 am till 4 pm - 12 pm till 8 pm - 4 pm till 12 am - 12 am till 8 am \"",
+   "slot_escolhido": "user|details+shift",
+   "slot_alvo": "assistant|1+rotation+saturday+sheet+shift+sunday+week",
+   "valor_do_alvo": "|  | 8 am - 4 pm (day shift) | 12 pm - 8 pm (afternoon shift) | 4 pm - 12 am (evening shift) | 12 am - 8 am (night shift) |\n| --- | --- | --- | --- | --- |\n| sunday | admon | magdy | ehab | sara |\n| monday | mostafa | nemr | adam | admon |\n| tuesday | magdy | ehab | sara | mostafa |\n| wednesday | nemr | adam | admon | magdy |\n| thursday | ehab | sara | mostafa | nemr |\n| friday | admon | magdy | ehab | sara |\n| saturday | adam | mostafa | nemr | admon |",
+   "mesmo_sujeito_canonico": false,
+   "jaccard_relacao_alvo_escolhido": 0.125,
+   "posicao_no_menu": [
+    21,
+    12,
+    91
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "user|details+shift",
+    "7": "user|details+shift",
+    "123": "user|details+shift"
+   },
+   "nota": "conteudo genuino (a tabela tem 'sunday | admon' na coluna 8am-4pm) mas o credito do obj_match vem da alternativa solta 'Day Shift' do gold"
+  },
+  "9a707b82": {
+   "categoria": "temporal-reasoning",
+   "kind": "value",
+   "submodo": "selecao_llm",
+   "query": "I mentioned cooking something for my friend a couple of days ago. What was it?",
+   "gold": "a chocolate cake",
+   "respondeu": "chicken soup with fresh ginger",
+   "slot_escolhido": "user|dish+planned",
+   "slot_alvo": "user|baking+event+recent",
+   "valor_do_alvo": "baked a chocolate cake for my friend's birthday party last weekend; by the way i just baked a chocolate cake for my friend's birthday party last weekend",
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 0.0,
+   "posicao_no_menu": [
+    32,
+    7,
+    50
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "user|dish+planned",
+    "7": null,
+    "123": null
+   },
+   "nota": "submodo oscila: semente 42 escolhe slot errado, 7 e 123 abstem — a FALHA e estavel, o caminho nao"
+  },
+  "ec81a493": {
+   "categoria": "single-session-user",
+   "kind": "count",
+   "submodo": "selecao_llm",
+   "query": "How many copies of my favorite artist's debut album were released worldwide?",
+   "gold": "500",
+   "respondeu": "signed poster that came with my favorite artist's debut album; like the signed poster came with my favorite artist's debut album - it's such a unique piece.",
+   "slot_escolhido": "user|description+item",
+   "slot_alvo": "poster|scarcity",
+   "valor_do_alvo": "limited edition of only 500 copies worldwide; i was thinking of displaying my signed poster from my favorite artist's debut album is a limited edition of only 500 copies worldwide",
+   "mesmo_sujeito_canonico": false,
+   "jaccard_relacao_alvo_escolhido": 0.0,
+   "posicao_no_menu": [
+    2,
+    1,
+    21
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": "user|description+item",
+    "7": null,
+    "123": null
+   },
+   "nota": "submodo oscila: semente 42 escolhe slot errado, 7 e 123 abstem — a FALHA e estavel, o caminho nao"
+  },
+  "1e043500": {
+   "categoria": "single-session-user",
+   "kind": "value",
+   "submodo": "abstencao_indevida",
+   "query": "What is the name of the playlist I created on Spotify?",
+   "gold": "Summer Vibes",
+   "respondeu": null,
+   "slot_escolhido": null,
+   "slot_alvo": "user|habit+listening",
+   "valor_do_alvo": "summer vibes playlist on spotify; by the way i've been listening to this one playlist on spotify; music in the ambient and lo-fi genres",
+   "mesmo_sujeito_canonico": null,
+   "jaccard_relacao_alvo_escolhido": null,
+   "posicao_no_menu": [
+    1,
+    null,
+    35
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": null,
+    "7": null,
+    "123": null
+   },
+   "nota": null
+  },
+  "71017277": {
+   "categoria": "temporal-reasoning",
+   "kind": "value",
+   "submodo": "abstencao_indevida",
+   "query": "I received a piece of jewelry last Saturday from whom?",
+   "gold": "my aunt",
+   "respondeu": null,
+   "slot_escolhido": null,
+   "slot_alvo": "user|chandelier+crystal+source",
+   "valor_do_alvo": "from my aunt today; by the way i also got a stunning crystal chandelier from my aunt today; used to belong to my great-grandmother; i also got a stunning crystal chandelier from my aunt today used to belong to my great-grandmother - it's got intricate etchings; it's got intricate etchings and sparkling droplets that catch the light",
+   "mesmo_sujeito_canonico": null,
+   "jaccard_relacao_alvo_escolhido": null,
+   "posicao_no_menu": [
+    27,
+    null,
+    59
+   ],
+   "alvo_entregava_pre_reparo_l3c3": true,
+   "slot_por_semente": {
+    "42": null,
+    "7": null,
+    "123": null
+   },
+   "nota": "resposta certa por referente parcialmente errado: o unico presente do 'aunt' no palheiro e um lustre de cristal, nao uma joia; o gold 'my aunt' esta literal no valor"
+  },
+  "099778bb": {
+   "categoria": "multi-session",
+   "kind": "value",
+   "submodo": "pick_recencia",
+   "query": "What percentage of leadership positions do women hold in the my company?",
+   "gold": "20%",
+   "respondeu": "100; i realized we have a total of 100 leadership positions across the company.; women",
+   "slot_escolhido": "company|held+leadership+positions+women",
+   "slot_alvo": "company|held+leadership+positions+women",
+   "valor_do_alvo": null,
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 1.0,
+   "posicao_no_menu": [
+    0,
+    0,
+    15
+   ],
+   "alvo_entregava_pre_reparo_l3c3": false,
+   "slot_por_semente": {
+    "42": "company|held+leadership+positions+women",
+    "7": "company|held+leadership+positions+women",
+    "123": "company|held+leadership+positions+women"
+   },
+   "nota": null
+  },
+  "gpt4_f420262d": {
+   "categoria": "temporal-reasoning",
+   "kind": "value",
+   "submodo": "pick_recencia",
+   "query": "What was the airline that I flied with on Valentine's day?",
+   "gold": "American Airlines",
+   "respondeu": "flight from new york to los angeles on february 10th; like terrible in-flight entertainment system on my flight from new york to los angeles on february 10th?",
+   "slot_escolhido": "user|experience+past+travel",
+   "slot_alvo": "user|experience+past+travel",
+   "valor_do_alvo": null,
+   "mesmo_sujeito_canonico": true,
+   "jaccard_relacao_alvo_escolhido": 1.0,
+   "posicao_no_menu": [
+    13,
+    13,
+    46
+   ],
+   "alvo_entregava_pre_reparo_l3c3": false,
+   "slot_por_semente": {
+    "42": "user|experience+past+travel",
+    "7": "user|experience+past+travel",
+    "123": "user|experience+past+travel"
+   },
+   "nota": null
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+  "linhas": [
+    {
+      "id": "29f2956b",
+      "gold": "30 minutes",
+      "clausula_novo": "substring_relaxado",
+      "clausula_base": null,
+      "palavras_base": 2,
+      "palavras_novo": 55
+    },
+    {
+      "id": "8cf4d046",
+      "gold": "3.83",
+      "clausula_novo": "numeros_do_gold_contidos",
+      "clausula_base": null,
+      "palavras_base": 4,
+      "palavras_novo": 49
+    },
+    {
+      "id": "8ebdbe50",
+      "gold": "Data Science",
+      "clausula_novo": "substring_relaxado",
+      "clausula_base": null,
+      "palavras_base": 5,
+      "palavras_novo": 37
+    },
+    {
+      "id": "ad7109d1",
+      "gold": "500 Mbps",
+      "clausula_novo": "substring_relaxado",
+      "clausula_base": null,
+      "palavras_base": 2,
+      "palavras_novo": 20
+    },
+    {
+      "id": "b46e15ee",
+      "gold": "the 'Walk for Hunger' charity event",
+      "clausula_novo": "substring_relaxado",
+      "clausula_base": null,
+      "palavras_base": 32,
+      "palavras_novo": 45
+    },
+    {
+      "id": "c5e8278d",
+      "gold": "Johnson",
+      "clausula_novo": "substring_relaxado",
+      "clausula_base": "substring_relaxado",
+      "palavras_base": 1,
+      "palavras_novo": 15
+    },
+    {
+      "id": "e9327a54",
+      "gold": "The Sugar Factory at Icon Park.",
+      "clausula_novo": "gold_contido_no_predito",
+      "clausula_base": null,
+      "palavras_base": 26,
+      "palavras_novo": 134
+    },
+    {
+      "id": "gpt4_2f56ae70",
+      "gold": "Disney+",
+      "clausula_novo": "substring_relaxado",
+      "clausula_base": null,
+      "palavras_base": 5,
+      "palavras_novo": 40
+    },
+    {
+      "id": "gpt4_385a5000",
+      "gold": "Tomatoes",
+      "clausula_novo": "substring_relaxado",
+      "clausula_base": null,
+      "palavras_base": 2,
+      "palavras_novo": 21
+    },
+    {
+      "id": "gpt4_5dcc0aab",
+      "gold": "white Adidas sneakers",
+      "clausula_novo": "substring_relaxado",
+      "clausula_base": null,
+      "palavras_base": 46,
+      "palavras_novo": 41
+    },
+    {
+      "id": "gpt4_b5700ca0",
+      "gold": "the Episcopal Church",
+      "clausula_novo": "substring_relaxado",
+      "clausula_base": null,
+      "palavras_base": 7,
+      "palavras_novo": 25
+    },
+    {
+      "id": "gpt4_c27434e8",
+      "gold": "Japanese Zero fighter plane model",
+      "clausula_novo": "numeros_do_gold_contidos",
+      "clausula_base": null,
+      "palavras_base": 4,
+      "palavras_novo": 49
+    }
+  ],
+  "contagem": {
+    "substring_relaxado": 9,
+    "numeros_do_gold_contidos": 2,
+    "gold_contido_no_predito": 1
+  }
+}

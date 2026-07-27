@@ -1,0 +1,739 @@
+{
+ "protocolo": "grade offline contra a ESCOLHA REAL do seletor gravada em sel42.json/sel43.json (replay gemma4:12b seeds 42 e 43 das 422 perguntas, feito no ciclo l3c2); cenas reconstruídas cache-only (v4x2+a1x2, bm25 k=5, merge_sim 0.5, prev_aware); baseline reproduzida 104 (seed42) / 102 (seed43) acertos de 422. ESTÁVEL = flip nas DUAS seeds.",
+ "baseline": {
+  "seed42": 104,
+  "seed43": 102
+ },
+ "tetos_medidos": {
+  "pool_do_slot_escolhido": 4,
+  "rotulo_do_slot_escolhido": 3,
+  "pool_mais_rotulo": 7,
+  "texto_da_unidade_do_slot_escolhido": 91,
+  "frase_de_origem_do_valor": 17,
+  "algum_slot_da_cena_(selection-side,_proibido)": 76,
+  "acertos_que_dependem_só_da_cláusula_pred⊆gold_(pedágio)": [
+   "3d86fd0a",
+   "4100d0a0",
+   "9aaed6a3",
+   "a40e080f"
+  ]
+ },
+ "variantes": {
+  "A_pool_enumerado": {
+   "estaveis": [
+    4,
+    0
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "29f2956b",
+    "gpt4_2f56ae70",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [],
+   "seed42": [
+    4,
+    0
+   ],
+   "seed43": [
+    4,
+    0
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "B_deescape": {
+   "estaveis": [
+    0,
+    0
+   ],
+   "ganhos_estaveis": [],
+   "quebras_estaveis": [],
+   "seed42": [
+    0,
+    0
+   ],
+   "seed43": [
+    0,
+    0
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "C1_eco_rotulo_inteiro": {
+   "estaveis": [
+    3,
+    4
+   ],
+   "ganhos_estaveis": [
+    "8ebdbe50",
+    "gpt4_5dcc0aab",
+    "gpt4_b5700ca0"
+   ],
+   "quebras_estaveis": [
+    "3d86fd0a",
+    "4100d0a0",
+    "9aaed6a3",
+    "efc3f7c2"
+   ],
+   "seed42": [
+    3,
+    4
+   ],
+   "seed43": [
+    4,
+    4
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "C2_eco_pp_rotulo": {
+   "estaveis": [
+    2,
+    1
+   ],
+   "ganhos_estaveis": [
+    "8ebdbe50",
+    "gpt4_b5700ca0"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3"
+   ],
+   "seed42": [
+    2,
+    1
+   ],
+   "seed43": [
+    2,
+    1
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "C3_eco_modificador": {
+   "estaveis": [
+    2,
+    2
+   ],
+   "ganhos_estaveis": [
+    "8ebdbe50",
+    "gpt4_5dcc0aab"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3",
+    "efc3f7c2"
+   ],
+   "seed42": [
+    2,
+    2
+   ],
+   "seed43": [
+    3,
+    2
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "D_ponte_objeto": {
+   "estaveis": [
+    0,
+    0
+   ],
+   "ganhos_estaveis": [],
+   "quebras_estaveis": [],
+   "seed42": [
+    0,
+    0
+   ],
+   "seed43": [
+    0,
+    0
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "E1_contencao": {
+   "estaveis": [
+    0,
+    0
+   ],
+   "ganhos_estaveis": [],
+   "quebras_estaveis": [],
+   "seed42": [
+    0,
+    0
+   ],
+   "seed43": [
+    0,
+    0
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "E2_contencao_enum": {
+   "estaveis": [
+    4,
+    0
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "29f2956b",
+    "gpt4_2f56ae70",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [],
+   "seed42": [
+    4,
+    0
+   ],
+   "seed43": [
+    4,
+    0
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "F1_cross_falante": {
+   "estaveis": [
+    0,
+    0
+   ],
+   "ganhos_estaveis": [],
+   "quebras_estaveis": [],
+   "seed42": [
+    0,
+    0
+   ],
+   "seed43": [
+    0,
+    0
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "F2_cross_falante_enum": {
+   "estaveis": [
+    4,
+    0
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "29f2956b",
+    "gpt4_2f56ae70",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [],
+   "seed42": [
+    4,
+    0
+   ],
+   "seed43": [
+    4,
+    0
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "AC_enum_mais_eco_pp": {
+   "estaveis": [
+    6,
+    1
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "29f2956b",
+    "8ebdbe50",
+    "gpt4_2f56ae70",
+    "gpt4_b5700ca0",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3"
+   ],
+   "seed42": [
+    6,
+    1
+   ],
+   "seed43": [
+    6,
+    1
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "A_check": {
+   "estaveis": [
+    4,
+    0
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "29f2956b",
+    "gpt4_2f56ae70",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [],
+   "seed42": [
+    4,
+    0
+   ],
+   "seed43": [
+    4,
+    0
+   ],
+   "valores_tocados": null,
+   "valores_total": null
+  },
+  "S1_frase_inteira": {
+   "estaveis": [
+    18,
+    2
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "0edc2aef",
+    "1d4da289",
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "b46e15ee",
+    "c14c00dd",
+    "e9327a54",
+    "f8c5f88b",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_8c8961ae",
+    "gpt4_b5700ca0",
+    "gpt4_c27434e8",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "4100d0a0",
+    "9aaed6a3"
+   ],
+   "seed42": [
+    19,
+    2
+   ],
+   "seed43": [
+    20,
+    2
+   ],
+   "valores_tocados": 27490,
+   "valores_total": 28337
+  },
+  "S2_nomes": {
+   "estaveis": [
+    5,
+    4
+   ],
+   "ganhos_estaveis": [
+    "1d4da289",
+    "29f2956b",
+    "8ebdbe50",
+    "gpt4_c27434e8",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "3d86fd0a",
+    "4100d0a0",
+    "9aaed6a3",
+    "a40e080f"
+   ],
+   "seed42": [
+    6,
+    4
+   ],
+   "seed43": [
+    7,
+    4
+   ],
+   "valores_tocados": 20411,
+   "valores_total": 28337
+  },
+  "S3_spans_l2c6": {
+   "estaveis": [
+    5,
+    3
+   ],
+   "ganhos_estaveis": [
+    "1d4da289",
+    "29f2956b",
+    "8ebdbe50",
+    "gpt4_c27434e8",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "3d86fd0a",
+    "9aaed6a3",
+    "a40e080f"
+   ],
+   "seed42": [
+    5,
+    3
+   ],
+   "seed43": [
+    7,
+    3
+   ],
+   "valores_tocados": 11186,
+   "valores_total": 28337
+  },
+  "S4_spans_quant": {
+   "estaveis": [
+    7,
+    3
+   ],
+   "ganhos_estaveis": [
+    "1d4da289",
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "gpt4_c27434e8",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "3d86fd0a",
+    "9aaed6a3",
+    "a40e080f"
+   ],
+   "seed42": [
+    7,
+    3
+   ],
+   "seed43": [
+    9,
+    3
+   ],
+   "valores_tocados": 12417,
+   "valores_total": 28337
+  },
+  "S3_mais_ecoPP_enum": {
+   "estaveis": [
+    8,
+    2
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "1d4da289",
+    "29f2956b",
+    "8ebdbe50",
+    "c14c00dd",
+    "gpt4_2f56ae70",
+    "gpt4_c27434e8",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "3d86fd0a",
+    "9aaed6a3"
+   ],
+   "seed42": [
+    9,
+    2
+   ],
+   "seed43": [
+    10,
+    2
+   ],
+   "valores_tocados": 15323,
+   "valores_total": 28337
+  },
+  "S4_mais_ecoPP_enum": {
+   "estaveis": [
+    10,
+    2
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "1d4da289",
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "c14c00dd",
+    "gpt4_2f56ae70",
+    "gpt4_c27434e8",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "3d86fd0a",
+    "9aaed6a3"
+   ],
+   "seed42": [
+    11,
+    2
+   ],
+   "seed43": [
+    12,
+    2
+   ],
+   "valores_tocados": 16288,
+   "valores_total": 28337
+  },
+  "T1_oracao": {
+   "estaveis": [
+    6,
+    2
+   ],
+   "ganhos_estaveis": [
+    "29f2956b",
+    "b46e15ee",
+    "e9327a54",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3",
+    "a40e080f"
+   ],
+   "seed42": [
+    6,
+    2
+   ],
+   "seed43": [
+    6,
+    2
+   ],
+   "valores_tocados": 16708,
+   "valores_total": 28337
+  },
+  "T2_oracao_vizinha": {
+   "estaveis": [
+    12,
+    2
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "b46e15ee",
+    "e9327a54",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_b5700ca0",
+    "gpt4_c27434e8"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3",
+    "a40e080f"
+   ],
+   "seed42": [
+    12,
+    2
+   ],
+   "seed43": [
+    13,
+    2
+   ],
+   "valores_tocados": 19573,
+   "valores_total": 28337
+  },
+  "T1_mais_ecoPP": {
+   "estaveis": [
+    8,
+    1
+   ],
+   "ganhos_estaveis": [
+    "29f2956b",
+    "8ebdbe50",
+    "b46e15ee",
+    "e9327a54",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_b5700ca0"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3"
+   ],
+   "seed42": [
+    8,
+    1
+   ],
+   "seed43": [
+    8,
+    1
+   ],
+   "valores_tocados": 19626,
+   "valores_total": 28337
+  },
+  "T1_mais_ecoPP_enum": {
+   "estaveis": [
+    11,
+    1
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "29f2956b",
+    "8ebdbe50",
+    "b46e15ee",
+    "d682f1a2",
+    "e9327a54",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_b5700ca0",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3"
+   ],
+   "seed42": [
+    11,
+    1
+   ],
+   "seed43": [
+    11,
+    1
+   ],
+   "valores_tocados": 19626,
+   "valores_total": 28337
+  },
+  "T2_mais_ecoPP_enum": {
+   "estaveis": [
+    14,
+    1
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "b46e15ee",
+    "d682f1a2",
+    "e9327a54",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_b5700ca0",
+    "gpt4_c27434e8",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3"
+   ],
+   "seed42": [
+    14,
+    1
+   ],
+   "seed43": [
+    15,
+    1
+   ],
+   "valores_tocados": 21637,
+   "valores_total": 28337
+  },
+  "S1_frase_ref": {
+   "estaveis": [
+    18,
+    2
+   ],
+   "ganhos_estaveis": [
+    "099778bb",
+    "0edc2aef",
+    "1d4da289",
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "b46e15ee",
+    "c14c00dd",
+    "e9327a54",
+    "f8c5f88b",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_8c8961ae",
+    "gpt4_b5700ca0",
+    "gpt4_c27434e8",
+    "gpt4_f420262d"
+   ],
+   "quebras_estaveis": [
+    "4100d0a0",
+    "9aaed6a3"
+   ],
+   "seed42": [
+    19,
+    2
+   ],
+   "seed43": [
+    20,
+    2
+   ],
+   "valores_tocados": 26149,
+   "valores_total": 28337
+  },
+  "T2_mais_ecoPP": {
+   "estaveis": [
+    11,
+    1
+   ],
+   "ganhos_estaveis": [
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "b46e15ee",
+    "e9327a54",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_b5700ca0",
+    "gpt4_c27434e8"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3"
+   ],
+   "seed42": [
+    11,
+    1
+   ],
+   "seed43": [
+    12,
+    1
+   ],
+   "valores_tocados": 21637,
+   "valores_total": 28337
+  },
+  "REF_oracao_vizinha_mais_ecoPP": {
+   "estaveis": [
+    11,
+    1
+   ],
+   "ganhos_estaveis": [
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "b46e15ee",
+    "e9327a54",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_b5700ca0",
+    "gpt4_c27434e8"
+   ],
+   "quebras_estaveis": [
+    "9aaed6a3"
+   ],
+   "seed42": [
+    11,
+    1
+   ],
+   "seed43": [
+    12,
+    1
+   ],
+   "valores_tocados": 21717,
+   "valores_total": 28337
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "titulo": "Irmandade de slots por COBERTURA (overlap coefficient) com o irmão fraco entrando pelo núcleo",
+  "mecanismo": "O merge de irmãos do merged_pool decide irmandade por Jaccard dos tokens da relação. Jaccard pune assimetria de comprimento: dois rótulos do MESMO referente com 3 e 5 tokens que compartilham o token discriminante teto em 0.33 e nunca se unem, então a desambiguação cai inteira no texto do rótulo. A correção é o coeficiente de cobertura |A∩B|/min(|A|,|B|) — a métrica padrão para conjuntos de tamanhos desiguais — REUSANDO a constante merge_sim=0.5 já existente (nenhuma constante nova, nenhum vocabulário). Para não pagar a ampliação em texto, o irmão admitido SÓ pela cobertura entra no pool pelo NÚCLEO do valor (o span extraído, antes do '; ' que o reparo l3c3 anexa): a enumeração guarda referentes, não a oração de origem repetida. Chaves de slot, menu e prompt do seletor ficam byte-idênticos — é a família 'corrigir o valor dentro de um slot que o seletor já escolhe'.\n\nMEDIDO na bancada de replay no HEAD (cenas reconstruídas 100% do cache, escolha real do seletor de escolhas.seed42.json, concordância 0.9905 com l3c3_conv_rows.json, 108/422 acertos de base): +9/-1. Estáveis (fora dos 27 de variancia_seletor_l3.json): +7/-1.\n\nCUSTOS DECLARADOS, TODOS MEDIDOS. (a) Verbosidade: mediana de palavras da resposta 18->21, média 29.6->43.0. (b) Isca (gold de outra pergunta, 20 iscas/pergunta, semente 42, n=8440): falso positivo 1.49%->1.93%, +0.44 pt contra ~2.1 pts de ganho — razão ~5x, bem pior que os ~16x do l3c3; parte do ganho é crédito por containment. (c) Raio: 153/422 respostas mudam de string para +9/-1 líquido — a maioria muda de errado para errado. (d) Auditoria qualitativa dos ganhos: 4 são recuperação genuína (o valor do irmão carrega a resposta), 2 são enumeração da família já aceita (l2c2/l2c3), e ao menos 3 creditam por o predito CONTER a resposta dentro de um despejo (inclusive uma pergunta comparativa em que o predito contém as duas alternativas e uma da classe artefato). A variante SEM a compressão por núcleo mede +13/-0 e é tentadora, mas as 4 recuperações extras são exatamente despejos comparativos, média de palavras 60.6 e isca 2.07% — foi descartada de propósito: é a restrição de desenho que o ciclo 3 recomendou, não uma direção a otimizar. (e) A única quebra (60d45044) é o vetor do l2c6 em miniatura: o núcleo de um irmão fraco vence a recência.\n\nMEDIDO E DESCARTADO no mesmo passe, para não gastar ciclo: eco do SUJEITO no valor (o modo de papéis invertidos do diagnóstico, com e sem portão de valor polar) mede +0/-0 — o portador existir na cena não move o seletor nem o pick; irmandade por SUJEITO CONTIDO ('x' e 'x order' como mesmo referente) mede exatamente os mesmos 9 ganhos, zero incremento; irmandade por token raro da relação (df<=2 e df<=3 na cena) mede +3/-1 e +6/-1, dominada pela cobertura.",
+  "arquivos": [
+    "scene_memory/scene/query.py",
+    "tests/test_core.py"
+  ],
+  "falhas_previstas": [
+    "35a27287",
+    "726462e0",
+    "778164c6",
+    "c14c00dd",
+    "gpt4_b5700ca9",
+    "gpt4_ec93e27f",
+    "gpt4_f420262d",
+    "b759caee",
+    "fca762bc"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "medio"
+}

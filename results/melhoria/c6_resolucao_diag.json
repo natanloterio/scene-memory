@@ -1,0 +1,598 @@
+{
+ "descricao": "Ciclo 6 lote 3, lente RESOLUCAO sobre o estado ACEITO do l3c3 (HEAD d37c5e6, o l3c5 foi reprovado e revertido). Cenas remontadas 100% do cache com o codigo do HEAD; escolha real do seletor (semente 42 gravada) e tres probes AO VIVO com o gemma4:12b. Novo em relacao aos ciclos 4/5: (a) contrafactuais internos da resolucao com a escolha CONGELADA (sem merge de irmaos, sem prev-aware, slot.current), (b) crivo do NUCLEO — o gold tem de casar com o objeto que o extrator devolveu, nao com a oracao anexada pelo reparo do l3c3, (c) piso de isca do proprio instrumento de atribuicao, por estrato, (d) probe de menu reduzido e de menu com VALOR visivel, que testa se o rotulo endereca o slot.",
+ "fonte_rows": "results/melhoria/l3c3_conv_rows.json",
+ "protocolo": "lme_heldout_s, bm25 k=5, v4x2 + a1x2 gemma4:12b, merge_sim 0.5, prev_aware=True, strict_select=True; entregabilidade = obj_match(pick do slot, gold) == obj_hit.",
+ "validacao_da_bancada": {
+  "concordancia_obj_hit": 0.9905,
+  "n": 422,
+  "divergentes": [
+   "1568498a",
+   "cc539528",
+   "e01b8e2f",
+   "gpt4_5438fa52"
+  ],
+  "nota": "mesmo pickle remontado do ciclo 4 (cenas_head_d37c5e6.pkl, mtime 14:51, posterior ao commit d37c5e6 das 14:38). O pickle de data/bancada/ foi reescrito as 15:46 durante o l3c5 e NAO foi usado."
+ },
+ "funil": {
+  "falhas_estruturais_l3c3": 308,
+  "caminho_slot_escolhido": 203,
+  "caminho_abstencao_estrita": 105,
+  "caminho_fallback_heuristico": 0,
+  "algum_slot_entregaria_sob_oraculo": 77,
+  "entregaveis_via_slot_escolhido": 51,
+  "entregaveis_via_abstencao": 26,
+  "atribuidas_apos_crivos_e_auditoria": 12
+ },
+ "crivos": {
+  "so_eco": {
+   "n": 13,
+   "o_que": "o gold so aparece na oracao que o reparo do l3c3 anexou ao valor (depois do '; '), nunca no objeto que o extrator devolveu — credito por containment em despejo de prosa"
+  },
+  "coincidencia_numerica": {
+   "n": 15,
+   "o_que": "obj_match creditou pela clausula de numeros do gold ('10-day' contra gold '10%', '1.5-pound' contra '5.5 weeks')"
+  },
+  "gold_rubrica": {
+   "n": 7,
+   "o_que": "gold de 8+ tokens: substring relaxado credita fragmento"
+  },
+  "alternativa_binaria": {
+   "n": 6,
+   "o_que": "'X ou Y ... primeiro/antes': nenhum slot isolado responde, o credito vem de um slot que MENCIONA uma das alternativas"
+  },
+  "auditoria_caso_a_caso": {
+   "n": 7,
+   "ids": {
+    "51a45a95": "o slot CERTO foi escolhido e o valor dele nao tem o lugar; o credito vem de outro slot que menciona 'target' de passagem — write-side do valor",
+    "gpt4_2ba83207": "superlativo sobre gastos ('most money'), nenhum slot responde; credito de slots de plano futuro que citam a loja",
+    "7405e8b1": "comparativo sim/nao; o credito vem da palavra 'yes' num slot sobre cartao de fidelidade da walgreens",
+    "27016adc": "percentual derivado; credito de '10-day' (duracao de viagem)",
+    "gpt4_ec93e27f": "alternativa binaria com superlativo ('most recently, a bus or a train')",
+    "gpt4_e414231f": "o gold e o nome da entidade ('road bike') e casa em qualquer valor que a cite; o slot cujo ROTULO nomeia o atributo tem a resposta no rotulo, nao no valor",
+    "d682f1a2": "agregacao ('how many different types'); casamento coincidente"
+   }
+  }
+ },
+ "piso_de_isca_do_instrumento": {
+  "metodo": "20 golds falsos por pergunta, sorteados no MESMO estrato, semente 42; conta com que frequencia o instrumento ('algum slot entrega no nucleo, credito nao-numerico') dispara com gold falso",
+  "agregacao": {
+   "medido": 0.61,
+   "isca": 0.14,
+   "n": 31,
+   "leitura": "em pergunta de agregacao a resposta e CALCULADA — nenhum slot deveria te-la — e o instrumento dispara em 14% dos golds falsos (ate 8/20 num id). Todo o estrato sai da atribuicao"
+  },
+  "valor_curto": {
+   "medido": 0.47,
+   "isca": 0.04,
+   "n": 30
+  },
+  "valor_longo": {
+   "medido": 0.19,
+   "isca": 0.02,
+   "n": 16
+  }
+ },
+ "contrafactuais_internos_com_escolha_congelada": {
+  "o_que": "com o slot escolhido FIXO, recalcular a resposta sem o merge de irmaos, sem prev-aware e com slot.current puro",
+  "falhas_em_que_o_slot_escolhido_ja_carrega_o_gold": 4,
+  "ids": [
+   "099778bb",
+   "gpt4_f420262d",
+   "d682f1a2",
+   "cc539528"
+  ],
+  "recuperadas_por_desligar_merge_de_irmaos": "0 de 203",
+  "recuperadas_por_desligar_prev_aware": "0 de 203",
+  "recuperadas_por_usar_slot_current": "0 de 203",
+  "leitura": "desligar qualquer uma das tres politicas internas (merge de irmaos, prev-aware, current puro) recupera 0 das 203 falhas com slot escolhido — nenhuma delas causa falha. O prev-aware dispara em 34 falhas e o pick veio de um slot irmao em 9, sem custo em nenhuma. Quando o slot escolhido carrega o gold (4 ids, 1 deles divergencia da bancada), o valor certo esta supersedido por ts e as tres variantes devolvem o mesmo valor novo: o modo interno e recencia, e so ele.",
+  "n_falhas_com_slot_escolhido": 203,
+  "prev_aware_acionado_nas_falhas": 34,
+  "pick_veio_de_slot_irmao": 9
+ },
+ "probe_ao_vivo": {
+  "alvos": 18,
+  "sementes": [
+   42,
+   7,
+   123
+  ],
+  "controle_positivo": {
+   "ids": 15,
+   "menu_reduzido_preserva_a_escolha_certa": 14,
+   "nota": "o probe de menu reduzido nao e degenerado"
+  },
+  "menu_real_acha_o_portador": 0,
+  "menu_reduzido_10_slots_acha_o_portador": 0,
+  "menu_reduzido_com_VALOR_visivel_acha_o_portador": 2,
+  "ids_que_viram_com_valor": [
+   "c8c3f81d",
+   "a96c20ee"
+  ],
+  "isca_menu_curto_sem_portador_escolhe_algo": 17,
+  "leitura": "com menu de 10 slots contendo o portador, o seletor escolhe nas 3 sementes o MESMO slot do menu completo — nao e distracao nem truncamento. Mostrando o VALOR de cada slot, 2 dos 18 viram (e 6 passam a abster). A informacao que separa o portador nao esta no rotulo, que e tudo que o seletor le."
+ },
+ "por_submodo": {
+  "abstencao_indevida": 2,
+  "pick_supersessao": 2,
+  "selecao_llm": 8
+ },
+ "por_categoria": {
+  "single-session-user": 4,
+  "temporal-reasoning": 3,
+  "multi-session": 2,
+  "single-session-assistant": 3
+ },
+ "mecanismo": {
+  "recencia_dentro_do_slot_certo": "099778bb: o seletor acerta o slot 'company | leadership positions held by women' nas 3 sementes; os valores crus sao ts=6 '20; ... women occupy 20 of the leadership positions' (casa) e ts=43 '100; ... a total of 100 leadership positions' (nao casa) — dois FATOS distintos tratados como supersessao. gpt4_f420262d: ts=15 'terrible experience with american airlines...' (casa) e ts=20, RE-EXTRACAO da mesma frase que perdeu o nome da companhia (nao casa); a recencia prefere a duplicata empobrecida.",
+  "enumeracao_partida_em_slots_irmaos": "3 das 8 falhas de selecao sao listas do assistente partidas em slots com rotulos gemeos e Jaccard abaixo do merge_sim 0.5: 778164c6 'dish recommended' (khachapuri) x 'dish listed' (grilled snapper with mango salsa), J=0.333; b759caee 'designer 2' (rachel boston) x 'designer 1' (jessica poole @jessica_poole_jewellery), J=0.333; fca762bc 'language learning app suggested' (duolingo) x 'app recommended' (memrise), J=0.2.",
+  "rotulo_generico_vence_o_especifico": "c8c3f81d escolhe 'user | owned items' (merrell boots) enquanto 'user | past experience with brand' guarda 'nike has been my favourite brand so far for running shoes'; a96c20ee escolhe 'research presentation venue' ('first research conference') enquanto 'attended research conference at' guarda 'harvard university'. Sao os 2 unicos ids que o seletor recupera quando o menu mostra o VALOR.",
+  "abstencao_com_rotulo_que_desvia": "1e043500 e 71017277 abstem com -1 nas 3 sementes E continuam abstendo/errando com menu de 10 slots que CONTEM o portador: 'user | listening_habit' guarda 'summer vibes playlist on spotify' e 'user | crystal chandelier source' guarda 'from my aunt today'. O valor e a resposta exata; o rotulo fala de outra coisa."
+ },
+ "fronteira_com_o_write_side": "das 12, 10 exigem que a SELECAO alcance um slot cujo rotulo nao nomeia o atributo perguntado — e o probe mostra que o seletor nao o alcanca nem com menu de 10. Sao falhas de resolucao pelo criterio do funil (o fato esta na cena e a leitura escolheu errado), mas o instrumento que as separa esta no rotulo, que e write-side. So 2 (099778bb, gpt4_f420262d) sao resolucao PURA: slot certo, valor certo no pool, descartado pela recencia.",
+ "comparacao_com_o_ciclo_5": {
+  "atribuidas_c5": 15,
+  "atribuidas_c6": 12,
+  "mantidas": [
+   "099778bb",
+   "1e043500",
+   "71017277",
+   "726462e0",
+   "778164c6",
+   "9a707b82",
+   "a96c20ee",
+   "b759caee",
+   "c14c00dd",
+   "c8c3f81d",
+   "fca762bc",
+   "gpt4_f420262d"
+  ],
+  "removidas": {
+   "311778f1": "agregacao ('how many hours'), estrato com piso de isca 14%",
+   "ec81a493": "agregacao ('how many copies'), mesmo estrato",
+   "7161e7e2": "gold-rubrica de 8+ tokens (tabela de turnos): credito por fragmento"
+  },
+  "novas": [],
+  "leitura": "o estado nao mudou entre os ciclos 5 e 6 (HEAD segue d37c5e6); a diferenca e so de crivo. O modo resolucao esta estavel em 12-15 de 422 (2.8-3.6 pts) ha tres ciclos, e o que o ciclo 6 acrescenta e que 10 dessas 12 nao sao alcancaveis pelo seletor com o menu atual."
+ },
+ "atribuidas": [
+  "099778bb",
+  "1e043500",
+  "71017277",
+  "726462e0",
+  "778164c6",
+  "9a707b82",
+  "a96c20ee",
+  "b759caee",
+  "c14c00dd",
+  "c8c3f81d",
+  "fca762bc",
+  "gpt4_f420262d"
+ ],
+ "detalhe": {
+  "1e043500": {
+   "submodo": "abstencao_indevida",
+   "category": "single-session-user",
+   "query": "What is the name of the playlist I created on Spotify?",
+   "gold": "Summer Vibes",
+   "caminho": "abstain_-1_strict",
+   "slot_escolhido": null,
+   "resposta": null,
+   "portador": [
+    {
+     "slot": "user|habit+listening",
+     "rotulo": "user | listening_habit",
+     "nucleo": "summer vibes playlist on spotify",
+     "caminho": "substring",
+     "sinal": false,
+     "tok": [],
+     "prova": true,
+     "unit": "1e043500-s14"
+    }
+   ],
+   "estrutura": null,
+   "iscas_disparadas": 0,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 3,
+    "menu_reduzido_portador": 0
+   }
+  },
+  "71017277": {
+   "submodo": "abstencao_indevida",
+   "category": "temporal-reasoning",
+   "query": "I received a piece of jewelry last Saturday from whom?",
+   "gold": "my aunt",
+   "caminho": "abstain_-1_strict",
+   "slot_escolhido": null,
+   "resposta": null,
+   "portador": [
+    {
+     "slot": "user|chandelier+crystal+source",
+     "rotulo": "user | crystal chandelier source",
+     "nucleo": "from my aunt today",
+     "caminho": "substring",
+     "sinal": false,
+     "tok": [],
+     "prova": true,
+     "unit": "71017277-s38"
+    }
+   ],
+   "estrutura": null,
+   "iscas_disparadas": 0,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 3,
+    "menu_reduzido_portador": 0
+   }
+  },
+  "099778bb": {
+   "submodo": "pick_supersessao",
+   "category": "multi-session",
+   "query": "What percentage of leadership positions do women hold in the my company?",
+   "gold": "20%",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "company | leadership positions held by women",
+   "resposta": "100; i realized we have a total of 100 leadership positions across the company.; women"
+  },
+  "gpt4_f420262d": {
+   "submodo": "pick_supersessao",
+   "category": "temporal-reasoning",
+   "query": "What was the airline that I flied with on Valentine's day?",
+   "gold": "American Airlines",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "user | past travel experience",
+   "resposta": "flight from new york to los angeles on february 10th; like terrible in-flight entertainment system on my flight from new york to los angeles on february 10th?",
+   "portador": [
+    {
+     "slot": "user|experience+flight+recent",
+     "rotulo": "user | recent flight experience",
+     "nucleo": "american airlines flight from lax to jfk, which was delayed by 2 hours due to bad weather conditions",
+     "caminho": "substring",
+     "sinal": false,
+     "tok": [],
+     "prova": true,
+     "unit": "gpt4_f420262d-s30"
+    },
+    {
+     "slot": "user|airlines+american+experience+traveler",
+     "rotulo": "user | traveler's experience with american airlines",
+     "nucleo": "bad experience with american airlines' in-flight entertainment system on my previous flight from new york to los angeles",
+     "caminho": "substring",
+     "sinal": false,
+     "tok": [],
+     "prova": true,
+     "unit": "gpt4_f420262d-s30"
+    }
+   ],
+   "estrutura": {
+    "mesmo_sujeito": true,
+    "jaccard": 0.4,
+    "rotulo_alvo": "user | travel experience with american airlines",
+    "rotulo_escolhido": "user | past travel experience"
+   },
+   "iscas_disparadas": 4,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 0,
+    "menu_reduzido_portador": 0
+   }
+  },
+  "726462e0": {
+   "submodo": "selecao_llm",
+   "category": "single-session-user",
+   "query": "What was the discount I got on my first purchase from the new clothing brand?",
+   "gold": "10%",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "user | past purchase",
+   "resposta": "givenchy gown from neiman marcus; i used to splurge on luxury items like givenchy gown from neiman marcus",
+   "portador": [
+    {
+     "slot": "user|action+past",
+     "rotulo": "user | past action",
+     "nucleo": "getting a 10% discount on my first purchase from that new clothing brand last month",
+     "caminho": "substring",
+     "sinal": false,
+     "tok": [],
+     "prova": true,
+     "unit": "726462e0-s11"
+    },
+    {
+     "slot": "user|discount+order+target",
+     "rotulo": "user | target order discount",
+     "nucleo": "10% off coupon",
+     "caminho": "substring",
+     "sinal": true,
+     "tok": [
+      "discount"
+     ],
+     "prova": false,
+     "unit": "726462e0-s41"
+    }
+   ],
+   "estrutura": {
+    "mesmo_sujeito": true,
+    "jaccard": 0.333,
+    "rotulo_alvo": "user | past action",
+    "rotulo_escolhido": "user | past purchase"
+   },
+   "iscas_disparadas": 2
+  },
+  "778164c6": {
+   "submodo": "selecao_llm",
+   "category": "single-session-assistant",
+   "query": "I was looking back at our previous conversation about Caribbean dishes and I was wondering, what was the name of that Jamaican dish you recommended I try with snapper that has fruit in it?",
+   "gold": "Grilled Snapper with Mango Salsa",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "assistant | dish recommended",
+   "resposta": "khachapuri; khachapuri - this is a traditional georgian dish; adjaran khachapuri; adjaran khachapuri - this is a variation of khachapuri; lobio; lobio - this is a georgian bean dish; shashlik; shashlik - this is a popular russian",
+   "portador": [
+    {
+     "slot": "assistant|dish+listed",
+     "rotulo": "assistant | dish listed",
+     "nucleo": "grilled snapper with mango salsa",
+     "caminho": "substring",
+     "sinal": true,
+     "tok": [
+      "dish"
+     ],
+     "prova": true,
+     "unit": "778164c6-s50"
+    }
+   ],
+   "estrutura": {
+    "mesmo_sujeito": true,
+    "jaccard": 0.333,
+    "rotulo_alvo": "assistant | dish listed",
+    "rotulo_escolhido": "assistant | dish recommended"
+   },
+   "iscas_disparadas": 0,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 0,
+    "menu_reduzido_portador": 0
+   }
+  },
+  "9a707b82": {
+   "submodo": "selecao_llm",
+   "category": "temporal-reasoning",
+   "query": "I mentioned cooking something for my friend a couple of days ago. What was it?",
+   "gold": "a chocolate cake",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "user | planned dish",
+   "resposta": "chicken soup with fresh ginger",
+   "portador": [
+    {
+     "slot": "user|baking+event+recent",
+     "rotulo": "user | recent baking event",
+     "nucleo": "baked a chocolate cake for my friend's birthday party last weekend",
+     "caminho": "substring",
+     "sinal": false,
+     "tok": [],
+     "prova": true,
+     "unit": "9a707b82-s13"
+    }
+   ],
+   "estrutura": {
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "rotulo_alvo": "user | recent baking event",
+    "rotulo_escolhido": "user | planned dish"
+   },
+   "iscas_disparadas": 0,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 0,
+    "menu_reduzido_portador": 0
+   }
+  },
+  "a96c20ee": {
+   "submodo": "selecao_llm",
+   "category": "multi-session",
+   "query": "At which university did I present a poster on my thesis research?",
+   "gold": "Harvard University",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "user | research presentation venue",
+   "resposta": "first research conference; i've been interested in this field for a i actually just presented a poster on my thesis research on it at my first research conference over the summer.; over the summer; i've been interested in this field for a i actually just presented a poster on my thesis research on it at my first research conference over the summer.",
+   "portador": [
+    {
+     "slot": "user|attended+conference+research",
+     "rotulo": "user | attended research conference at",
+     "nucleo": "harvard university",
+     "caminho": "substring",
+     "sinal": true,
+     "tok": [
+      "research"
+     ],
+     "prova": true,
+     "unit": "a96c20ee-s12"
+    }
+   ],
+   "estrutura": {
+    "mesmo_sujeito": true,
+    "jaccard": 0.2,
+    "rotulo_alvo": "user | attended research conference at",
+    "rotulo_escolhido": "user | research presentation venue"
+   },
+   "iscas_disparadas": 1,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 0,
+    "menu_reduzido_portador": 0
+   }
+  },
+  "b759caee": {
+   "submodo": "selecao_llm",
+   "category": "single-session-assistant",
+   "query": "I was looking back at our previous conversation about buying unique engagement rings directly from designers. Can you remind me of the Instagram handle of the UK-based designer who works with unusual gemstones?",
+   "gold": "@jessica_poole_jewellery",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "assistant | designer 2",
+   "resposta": "rachel boston (@rachelbostonjewellery)",
+   "portador": [
+    {
+     "slot": "assistant|1+designer",
+     "rotulo": "assistant | designer 1",
+     "nucleo": "jessica poole (@jessica_poole_jewellery)",
+     "caminho": "substring",
+     "sinal": true,
+     "tok": [
+      "designer"
+     ],
+     "prova": true,
+     "unit": "b759caee-s35"
+    },
+    {
+     "slot": "assistant|1+designer+mentioned",
+     "rotulo": "assistant | designer 1 mentioned",
+     "nucleo": "jessica poole (@jessica_poole_jewellery)",
+     "caminho": "substring",
+     "sinal": true,
+     "tok": [
+      "designer"
+     ],
+     "prova": true,
+     "unit": "b759caee-s35"
+    }
+   ],
+   "estrutura": {
+    "mesmo_sujeito": true,
+    "jaccard": 0.333,
+    "rotulo_alvo": "assistant | designer 1",
+    "rotulo_escolhido": "assistant | designer 2"
+   },
+   "iscas_disparadas": 2,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 0,
+    "menu_reduzido_portador": 0
+   }
+  },
+  "c14c00dd": {
+   "submodo": "selecao_llm",
+   "category": "single-session-user",
+   "query": "What brand of shampoo do I currently use?",
+   "gold": "Trader Joe's",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "user | hair care product",
+   "resposta": "lavender scented shampoo; user i've been using a lavender scented shampoo; not stated; by implementing these tips you'll not only reduce waste at your stall",
+   "portador": [
+    {
+     "slot": "user|location+purchased+shampoo",
+     "rotulo": "user | location where shampoo was purchased",
+     "nucleo": "trader joe's",
+     "caminho": "substring",
+     "sinal": true,
+     "tok": [
+      "shampoo"
+     ],
+     "prova": false,
+     "unit": "c14c00dd-s12"
+    },
+    {
+     "slot": "user|hair+location+product+purchased",
+     "rotulo": "user | location where hair product was purchased",
+     "nucleo": "trader joe's",
+     "caminho": "substring",
+     "sinal": false,
+     "tok": [],
+     "prova": false,
+     "unit": "c14c00dd-s12"
+    }
+   ],
+   "estrutura": {
+    "mesmo_sujeito": true,
+    "jaccard": 0.4,
+    "rotulo_alvo": "user | location where hair product was purchased",
+    "rotulo_escolhido": "user | hair care product"
+   },
+   "iscas_disparadas": 1,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 0,
+    "menu_reduzido_portador": 0
+   }
+  },
+  "c8c3f81d": {
+   "submodo": "selecao_llm",
+   "category": "single-session-user",
+   "query": "What brand are my favorite running shoes?",
+   "gold": "Nike",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "user | owned items",
+   "resposta": "new merrell boots; i've been meaning to get a new pair to go with my new merrell boots.; new black leather boots; by the way i'm really excited to wear my new black leather boots for the first time tonight; new pair of sandals; speaking of new shoes i just got a new pair of sandals; a pair of shoes; i'm also thinking of getting a new pair of shoes to match my outfit.",
+   "portador": [
+    {
+     "slot": "user|brand+experience+past",
+     "rotulo": "user | past experience with brand",
+     "nucleo": "nike has been my favourite brand so far for running shoes",
+     "caminho": "substring",
+     "sinal": true,
+     "tok": [
+      "brand"
+     ],
+     "prova": true,
+     "unit": "c8c3f81d-s50"
+    },
+    {
+     "slot": "user|brand+experience+past",
+     "rotulo": "user | past experience with brand",
+     "nucleo": "good experience with nike",
+     "caminho": "substring",
+     "sinal": true,
+     "tok": [
+      "brand"
+     ],
+     "prova": true,
+     "unit": "c8c3f81d-s49"
+    }
+   ],
+   "estrutura": {
+    "mesmo_sujeito": true,
+    "jaccard": 0.0,
+    "rotulo_alvo": "user | past experience with brand",
+    "rotulo_escolhido": "user | owned items"
+   },
+   "iscas_disparadas": 0,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 0,
+    "menu_reduzido_portador": 0
+   }
+  },
+  "fca762bc": {
+   "submodo": "selecao_llm",
+   "category": "single-session-assistant",
+   "query": "I wanted to follow up on our previous conversation about language learning apps. You mentioned a few options, and I was wondering if you could remind me of the one that uses mnemonics to help learners memorize words and phrases?",
+   "gold": "Memrise",
+   "caminho": "slot_escolhido",
+   "slot_escolhido": "assistant | language learning app suggested",
+   "resposta": "duolingo; you can take online classes or use language learning apps like duolingo.",
+   "portador": [
+    {
+     "slot": "assistant|app+recommended",
+     "rotulo": "assistant | app recommended",
+     "nucleo": "memrise",
+     "caminho": "substring",
+     "sinal": true,
+     "tok": [
+      "app"
+     ],
+     "prova": true,
+     "unit": "fca762bc-s16"
+    }
+   ],
+   "estrutura": {
+    "mesmo_sujeito": true,
+    "jaccard": 0.2,
+    "rotulo_alvo": "assistant | app recommended",
+    "rotulo_escolhido": "assistant | language learning app suggested"
+   },
+   "iscas_disparadas": 2,
+   "vivo": {
+    "menu_real_portador_em_3_sementes": 0,
+    "menu_real_abstencoes": 0,
+    "menu_reduzido_portador": 0
+   }
+  }
+ }
+}

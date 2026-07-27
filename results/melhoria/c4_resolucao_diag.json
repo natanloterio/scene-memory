@@ -1,0 +1,501 @@
+{
+ "descricao": "Ciclo 4 lote 3, lente RESOLUCAO sobre o estado ACEITO do l3c3 (HEAD d37c5e6, com reparo de oracao). Cenas remontadas 100% do cache com o codigo do HEAD; pick REAL de todos os slots das 308 falhas estruturais; escolha do seletor reproduzida em 3 sementes (42 gravada + 7 e 123 ao vivo).",
+ "fonte_rows": "results/melhoria/l3c3_conv_rows.json",
+ "protocolo": "lme_heldout_s, bm25 k=5, v4x2 + a1x2 gemma4:12b, merge_sim 0.5, prev_aware=True, strict_select=True; entregabilidade = obj_match(pick do slot, gold), que e exatamente o obj_hit — logo 'algum slot entrega' == 'um seletor-oraculo acertaria a linha'.",
+ "validacao_da_bancada": {
+  "concordancia_obj_hit": 0.9905,
+  "n": 422,
+  "divergentes": [
+   "e01b8e2f",
+   "gpt4_5438fa52",
+   "cc539528",
+   "1568498a"
+  ]
+ },
+ "funil": {
+  "falhas_estruturais_l3c3": 308,
+  "nada_na_cena_entrega_o_gold": 230,
+  "algum_slot_entregaria": 78,
+  "com_prova_de_evidencia_e_casamento_forte": 39,
+  "estaveis_nas_3_sementes": 38,
+  "atribuidas_apos_auditoria_semantica": 13
+ },
+ "por_submodo": {
+  "selecao_llm": 9,
+  "abstencao_indevida": 2,
+  "pick": 2
+ },
+ "por_categoria": {
+  "single-session-user": 6,
+  "temporal-reasoning": 3,
+  "multi-session": 2,
+  "single-session-assistant": 2
+ },
+ "caminho_do_seletor_nas_falhas": {
+  "slot_escolhido": 203,
+  "abstain_-1_strict": 105
+ },
+ "mecanismo": {
+  "rotulos_gemeos_do_mesmo_fato": "9 das 10 atribuidas com slot escolhido tem o slot alvo sob o MESMO sujeito canonico; nas 10, TODOS os slots alvo tem Jaccard de relacao < merge_sim 0.5 contra o escolhido — o merge de irmaos nunca os une, entao a desambiguacao cai inteira no texto do rotulo.",
+  "posicao_no_menu": "nas 9 falhas de selecao_llm o alvo esta ANTES do escolhido em 4 (726462e0, c8c3f81d, 778164c6, fca762bc) e DEPOIS em 5 — a posicao no menu nao separa, entao nao e truncamento nem vies posicional; e o texto do rotulo."
+ },
+ "controle_de_validade_do_proprio_funil": {
+  "motivo": "o reparo do l3c3 alonga o valor (mediana 6 -> 22 palavras), entao 'algum slot entregaria' pode ser verbosidade, nao slot certo.",
+  "entregaveis_ja_nas_cenas_pre_reparo": 58,
+  "entregaveis_so_apos_o_reparo": 20,
+  "efeito_na_atribuicao": "11 das 13 atribuidas ja eram entregaveis ANTES do reparo; as 2 restantes (099778bb, gpt4_f420262d) sao falhas de PICK, em que o valor certo esta no pool do slot ja escolhido."
+ },
+ "estabilidade_do_seletor": {
+  "sementes": [
+   42,
+   123,
+   7
+  ],
+  "candidatos_testados": 78,
+  "acertam_em_alguma_semente_nova": [
+   "cc539528",
+   "b759caee"
+  ],
+  "slot_identico_nas_3_sementes_entre_as_atribuidas": 12,
+  "nota": "ec81a493 troca para -1 na semente 123 (continua falhando); b759caee troca de slot E acerta, por isso foi descartada."
+ },
+ "atribuidas": [
+  "099778bb",
+  "1e043500",
+  "311778f1",
+  "71017277",
+  "726462e0",
+  "778164c6",
+  "9a707b82",
+  "a96c20ee",
+  "c14c00dd",
+  "c8c3f81d",
+  "ec81a493",
+  "fca762bc",
+  "gpt4_f420262d"
+ ],
+ "descartadas": {
+  "51a45a95": "o seletor escolheu o slot CERTO ('user|coffee+coupon+creamer+redeemed'), mas o valor nao carrega o lugar; 'Target' so aparece em slots de outros fatos da mesma sessao (app cartwheel, frequencia de compras) — perda write-side, nao de selecao.",
+  "f4f1d8a4": "gold 'my sister' so aparece no APENDICE do reparo de oracao em slots alheios (user|attended+event, user|date+event); nenhum slot asserta quem deu o mixer.",
+  "3f1e9474": "gold 'Sarah' esta no SUJEITO do slot ('sarah|relationship'), nunca no valor ('friend'); um seletor-oraculo responderia 'friend' e erraria.",
+  "gpt4_e414231f": "'road bike' so entra pelo apendice do reparo; o valor extraido do slot e 'clipless pedals' / 'at the local bike shop'.",
+  "9ee3ecd6": "gold '100' (curto) casado por '**laneige water bank moisturizing cream** (100 points)'; nenhum slot asserta 'pontos necessarios'.",
+  "b759caee": "instavel: na semente 123 o seletor troca para 'assistant|3+designer+mentioned' e ACERTA o gold; a falha nao e mecanismo estavel.",
+  "agregacao_e_comparacao": [
+   "00ca467f",
+   "81507db6",
+   "85fa3a3f",
+   "a3332713",
+   "a346bb18",
+   "b46e15ed",
+   "cc06de0d",
+   "gpt4_31ff4165",
+   "gpt4_2ba83207",
+   "gpt4_5501fe77",
+   "gpt4_9a159967",
+   "gpt4_ec93e27f",
+   "gpt4_4929293a",
+   "gpt4_76048e76",
+   "gpt4_2312f94c",
+   "gpt4_2d58bcd6",
+   "gpt4_65aabe59",
+   "gpt4_d9af6064",
+   "gpt4_7de946e7",
+   "gpt4_93f6379c",
+   "gpt4_fe651585"
+  ]
+ },
+ "comparacao_com_o_ciclo_3": {
+  "atribuidas_c3": 14,
+  "recuperadas_pelo_write_side_l3c3": [
+   "ad7109d1",
+   "c5e8278d"
+  ],
+  "mantidas": [
+   "311778f1",
+   "726462e0",
+   "778164c6",
+   "9a707b82",
+   "a96c20ee",
+   "c8c3f81d",
+   "ec81a493",
+   "1e043500",
+   "71017277",
+   "099778bb",
+   "c14c00dd"
+  ],
+  "removidas_por_auditoria_mais_dura": [
+   "51a45a95"
+  ],
+  "novas": [
+   "fca762bc",
+   "gpt4_f420262d"
+  ],
+  "leitura": "o modo resolucao e ESTAVEL em ~13-14 perguntas de 422 (3.1-3.3 pts) e nao encolheu com o ganho write-side do l3c3: os dois modos tocam conjuntos quase disjuntos (so ad7109d1 e c5e8278d migraram)."
+ },
+ "detalhe": {
+  "311778f1": {
+   "category": "single-session-user",
+   "kind": "count",
+   "query": "How many hours did I spend watching documentaries on Netflix last month?",
+   "gold": "10",
+   "submodo": "selecao_llm",
+   "n_slots_menu": 65,
+   "slot_escolhido": "user|documentaries+netflix+watched",
+   "posicao_escolhido": 1,
+   "none_explicito": false,
+   "resposta_devolvida": "a lot, especially on space exploration and artificial intelligence",
+   "slots_alvo": [
+    {
+     "posicao_menu": 4,
+     "slot": "user|last+month+netflix+screen+time",
+     "pick": "10 hours; i was wondering you could help me track my screen time on netflix - i think i spent 10 hours last month watching documentaries."
+    },
+    {
+     "posicao_menu": 62,
+     "slot": "user|coupon+digital+discount",
+     "pick": "10% off my entire purchase; day it was from a digital coupon on my grocery store app for 10% off my entire purchase."
+    }
+   ],
+   "escolha_semente_7": "user|documentaries+netflix+watched",
+   "escolha_semente_123": "user|documentaries+netflix+watched",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "menu de 65; escolheu #1 'user|documentaries+netflix+watched' -> 'a lot, especially on space exploration' enquanto #4 'user|last+month+netflix+screen+time' -> '10 hours' (gold 10). Rotulos gemeos do MESMO fato."
+  },
+  "726462e0": {
+   "category": "single-session-user",
+   "kind": "value",
+   "query": "What was the discount I got on my first purchase from the new clothing brand?",
+   "gold": "10%",
+   "submodo": "selecao_llm",
+   "n_slots_menu": 63,
+   "slot_escolhido": "user|past+purchase",
+   "posicao_escolhido": 48,
+   "none_explicito": false,
+   "resposta_devolvida": "givenchy gown from neiman marcus; i used to splurge on luxury items like givenchy gown from neiman marcus",
+   "slots_alvo": [
+    {
+     "posicao_menu": 4,
+     "slot": "user|action+past",
+     "pick": "getting a 10% discount on my first purchase from that new clothing brand last month; speaking of first purchases i remember getting a 10% discount on my first purchase from"
+    },
+    {
+     "posicao_menu": 27,
+     "slot": "user|date+order+target",
+     "pick": "monday morning; i ordered some groceries online from target were delivered on monday morning.; 10% off coupon; i used a 10% off coupon on; around $8; order i ended up saving around $8."
+    },
+    {
+     "posicao_menu": 28,
+     "slot": "user|discount+order+target",
+     "pick": "10% off coupon; i used a 10% off coupon on; monday morning; i ordered some groceries online from target were delivered on monday morning.; around $8; order i ended up saving around $8."
+    },
+    {
+     "posicao_menu": 29,
+     "slot": "user|order+savings+target",
+     "pick": "around $8; order i ended up saving around $8.; monday morning; i ordered some groceries online from target were delivered on monday morning.; 10% off coupon; i used a 10% off coupon on"
+    }
+   ],
+   "escolha_semente_7": "user|past+purchase",
+   "escolha_semente_123": "user|past+purchase",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "menu de 63; escolheu #48 'user|past+purchase' -> 'givenchy gown from neiman marcus' enquanto #4 'user|action+past' -> 'getting a 10% discount on my first purchase from that new clothing brand' (gold 10%)."
+  },
+  "a96c20ee": {
+   "category": "multi-session",
+   "kind": "value",
+   "query": "At which university did I present a poster on my thesis research?",
+   "gold": "Harvard University",
+   "submodo": "selecao_llm",
+   "n_slots_menu": 72,
+   "slot_escolhido": "user|presentation+research+venue",
+   "posicao_escolhido": 6,
+   "none_explicito": false,
+   "resposta_devolvida": "first research conference; i've been interested in this field for a i actually just presented a poster on my thesis research on it at my first research conference over the summer.; over the summer; i've been interested in this field for a i actually just presented a poster on my thesis research on it at my first research conference over the summer.",
+   "slots_alvo": [
+    {
+     "posicao_menu": 22,
+     "slot": "user|attended+conference+research",
+     "pick": "harvard university; by the way i've been to harvard university to attednd my first research conference"
+    },
+    {
+     "posicao_menu": 23,
+     "slot": "user|observed+projects",
+     "pick": "ai in education; i've been to harvard university to attednd my first research conference saw some interesting projects on ai in education."
+    }
+   ],
+   "escolha_semente_7": "user|presentation+research+venue",
+   "escolha_semente_123": "user|presentation+research+venue",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "menu de 72; escolheu #6 'user|presentation+research+venue' -> 'first research conference' enquanto #22 'user|attended+conference+research' -> 'harvard university' (gold Harvard University). O rotulo com 'venue' ganhou; o valor com o lugar estava no gemeo."
+  },
+  "9a707b82": {
+   "category": "temporal-reasoning",
+   "kind": "value",
+   "query": "I mentioned cooking something for my friend a couple of days ago. What was it?",
+   "gold": "a chocolate cake",
+   "submodo": "selecao_llm",
+   "n_slots_menu": 50,
+   "slot_escolhido": "user|dish+planned",
+   "posicao_escolhido": 7,
+   "none_explicito": false,
+   "resposta_devolvida": "chicken soup with fresh ginger",
+   "slots_alvo": [
+    {
+     "posicao_menu": 32,
+     "slot": "user|baking+event+recent",
+     "pick": "baked a chocolate cake for my friend's birthday party last weekend; by the way i just baked a chocolate cake for my friend's birthday party last weekend"
+    }
+   ],
+   "escolha_semente_7": "user|dish+planned",
+   "escolha_semente_123": "user|dish+planned",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "menu de 50; escolheu #7 'user|dish+planned' -> 'chicken soup with fresh ginger' enquanto #32 'user|baking+event+recent' -> 'baked a chocolate cake for my friend's birthday party last weekend' (gold a chocolate cake)."
+  },
+  "ec81a493": {
+   "category": "single-session-user",
+   "kind": "count",
+   "query": "How many copies of my favorite artist's debut album were released worldwide?",
+   "gold": "500",
+   "submodo": "selecao_llm",
+   "n_slots_menu": 21,
+   "slot_escolhido": "user|description+item",
+   "posicao_escolhido": 1,
+   "none_explicito": false,
+   "resposta_devolvida": "signed poster that came with my favorite artist's debut album; like the signed poster came with my favorite artist's debut album - it's such a unique piece.",
+   "slots_alvo": [
+    {
+     "posicao_menu": 2,
+     "slot": "poster|scarcity",
+     "pick": "limited edition of only 500 copies worldwide; i was thinking of displaying my signed poster from my favorite artist's debut album is a limited edition of only 500 copies worldwide"
+    },
+    {
+     "posicao_menu": 7,
+     "slot": "signed poster|scarcity",
+     "pick": "limited edition of only 500 copies worldwide; i was thinking of displaying my signed poster from my favorite artist's debut album is a limited edition of only 500 copies worldwide"
+    }
+   ],
+   "escolha_semente_7": "user|description+item",
+   "escolha_semente_123": null,
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "menu de 21; escolheu #1 'user|description+item' -> 'signed poster that came with my favorite artist's debut album' enquanto #2 'poster|scarcity' -> 'limited edition of only 500 copies worldwide' (gold 500)."
+  },
+  "c8c3f81d": {
+   "category": "single-session-user",
+   "kind": "value",
+   "query": "What brand are my favorite running shoes?",
+   "gold": "Nike",
+   "submodo": "selecao_llm",
+   "n_slots_menu": 30,
+   "slot_escolhido": "user|items+owned",
+   "posicao_escolhido": 8,
+   "none_explicito": false,
+   "resposta_devolvida": "new merrell boots; i've been meaning to get a new pair to go with my new merrell boots.; new black leather boots; by the way i'm really excited to wear my new black leather boots for the first time tonight; new pair of sandals; speaking of new shoes i just got a new pair of sandals; a pair of shoes; i'm also thinking of getting a new pair of shoes to match my outfit.",
+   "slots_alvo": [
+    {
+     "posicao_menu": 0,
+     "slot": "user|interest+shoe+specific+type",
+     "pick": "reebok's crossfit shoes; i've had a good experience with nike in the past i've been hearing good things about reebok's crossfit shoes.; specific shoe type; running shoes; asics specializes in running "
+    },
+    {
+     "posicao_menu": 1,
+     "slot": "user|brand+experience+past",
+     "pick": "good experience with nike; i've had a good experience with nike in the past; brand; good experience with nike in the past; i've had a good experience with nike in the past; brand; nike has been my fav"
+    },
+    {
+     "posicao_menu": 2,
+     "slot": "user|activity",
+     "pick": "taking long walks in the nearby park; i've been enjoying the outdoors a lot lately - in fact i started taking long walks in the nearby park back in october; cycling; outdoor activities; i was wonderin"
+    },
+    {
+     "posicao_menu": 3,
+     "slot": "user|planned+purchase",
+     "pick": "some new casual shoes; i was just cleaning out my closet realized i need to get some new casual shoes too; a new pair of nike running shoes, specifically the same model as my current ones; i'm looking"
+    }
+   ],
+   "escolha_semente_7": "user|items+owned",
+   "escolha_semente_123": "user|items+owned",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "menu de 30; escolheu #8 'user|items+owned' -> 'new merrell boots' enquanto #1 'user|brand+experience+past' -> 'good experience with nike' (gold Nike; o usuario diz 'a new pair of Nike running shoes ... for my daily 5K runs')."
+  },
+  "c14c00dd": {
+   "category": "single-session-user",
+   "kind": "value",
+   "query": "What brand of shampoo do I currently use?",
+   "gold": "Trader Joe's",
+   "submodo": "selecao_llm",
+   "n_slots_menu": 24,
+   "slot_escolhido": "user|care+hair+product",
+   "posicao_escolhido": 3,
+   "none_explicito": false,
+   "resposta_devolvida": "lavender scented shampoo; user i've been using a lavender scented shampoo; not stated; by implementing these tips you'll not only reduce waste at your stall",
+   "slots_alvo": [
+    {
+     "posicao_menu": 4,
+     "slot": "user|location+purchased+shampoo",
+     "pick": "trader joe's; i've been using a lavender scented shampoo i picked up on a whim at trader joe's; not stated; by implementing these tips you'll not only reduce waste at your stall"
+    },
+    {
+     "posicao_menu": 9,
+     "slot": "user|hair+location+product+purchased",
+     "pick": "trader joe's; i've been using a lavender scented shampoo i picked up on a whim at trader joe's; not stated; by implementing these tips you'll not only reduce waste at your stall"
+    }
+   ],
+   "escolha_semente_7": "user|care+hair+product",
+   "escolha_semente_123": "user|care+hair+product",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "menu de 24; escolheu #3 'user|care+hair+product' enquanto #4 'user|location+purchased+shampoo' -> \"trader joe's\" (gold Trader Joe's). Prova de evidencia negativa so porque o fato foi extraido da mencao duplicada em c14c00dd-s35, nao da unidade rotulada s12."
+  },
+  "778164c6": {
+   "category": "single-session-assistant",
+   "kind": "value",
+   "query": "I was looking back at our previous conversation about Caribbean dishes and I was wondering, what was the name of that Jamaican dish you recommended I try with snapper that has fruit in it?",
+   "gold": "Grilled Snapper with Mango Salsa",
+   "submodo": "selecao_llm",
+   "n_slots_menu": 116,
+   "slot_escolhido": "assistant|dish+recommended",
+   "posicao_escolhido": 10,
+   "none_explicito": false,
+   "resposta_devolvida": "khachapuri; khachapuri - this is a traditional georgian dish; adjaran khachapuri; adjaran khachapuri - this is a variation of khachapuri; lobio; lobio - this is a georgian bean dish; shashlik; shashlik - this is a popular russian",
+   "slots_alvo": [
+    {
+     "posicao_menu": 3,
+     "slot": "assistant|dish+listed",
+     "pick": "escovitch fish; escovitch fish - a jamaican dish where fried snapper is topped with a spicy pickled vegetable sauce.; fish curry; fish curry - a trinidadian dish; conch & snapper stew; conch & snapper"
+    }
+   ],
+   "escolha_semente_7": "assistant|dish+recommended",
+   "escolha_semente_123": "assistant|dish+recommended",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "menu de 116; escolheu #10 'assistant|dish+recommended' -> pratos georgianos (khachapuri, lobio, shashlik) enquanto #3 'assistant|dish+listed' traz a enumeracao caribenha com 'grilled snapper with mango salsa' (gold)."
+  },
+  "fca762bc": {
+   "category": "single-session-assistant",
+   "kind": "value",
+   "query": "I wanted to follow up on our previous conversation about language learning apps. You mentioned a few options, and I was wondering if you could remind me of the one that uses mnemonics to help learners memorize words and phrases?",
+   "gold": "Memrise",
+   "submodo": "selecao_llm",
+   "n_slots_menu": 65,
+   "slot_escolhido": "assistant|app+language+learning+suggested",
+   "posicao_escolhido": 20,
+   "none_explicito": false,
+   "resposta_devolvida": "duolingo; you can take online classes or use language learning apps like duolingo.",
+   "slots_alvo": [
+    {
+     "posicao_menu": 4,
+     "slot": "assistant|app+recommended",
+     "pick": "duolingo; duolingo - it is one of the most popular language learning apps with gamified exercises to learn new words; rosetta stone; rosetta stone - rosetta stone offers immersive language lessons wit"
+    }
+   ],
+   "escolha_semente_7": "assistant|app+language+learning+suggested",
+   "escolha_semente_123": "assistant|app+language+learning+suggested",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "menu de 65; escolheu #20 'assistant|app+language+learning+suggested' -> 'duolingo' (uma unica mencao) enquanto #4 'assistant|app+recommended' carrega a enumeracao inteira da recomendacao, com 'memrise' (gold) dentro."
+  },
+  "1e043500": {
+   "category": "single-session-user",
+   "kind": "value",
+   "query": "What is the name of the playlist I created on Spotify?",
+   "gold": "Summer Vibes",
+   "submodo": "abstencao_indevida",
+   "n_slots_menu": 35,
+   "slot_escolhido": null,
+   "posicao_escolhido": null,
+   "none_explicito": true,
+   "resposta_devolvida": null,
+   "slots_alvo": [
+    {
+     "posicao_menu": 1,
+     "slot": "user|habit+listening",
+     "pick": "summer vibes playlist on spotify; by the way i've been listening to this one playlist on spotify; music in the ambient and lo-fi genres"
+    }
+   ],
+   "escolha_semente_7": null,
+   "escolha_semente_123": null,
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "seletor respondeu -1 (abstencao explicita, estavel nas 3 sementes) com #1 'user|habit+listening' -> 'summer vibes playlist on spotify' no menu de 35 (gold Summer Vibes)."
+  },
+  "71017277": {
+   "category": "temporal-reasoning",
+   "kind": "value",
+   "query": "I received a piece of jewelry last Saturday from whom?",
+   "gold": "my aunt",
+   "submodo": "abstencao_indevida",
+   "n_slots_menu": 59,
+   "slot_escolhido": null,
+   "posicao_escolhido": null,
+   "none_explicito": true,
+   "resposta_devolvida": null,
+   "slots_alvo": [
+    {
+     "posicao_menu": 27,
+     "slot": "user|chandelier+crystal+source",
+     "pick": "from my aunt today; by the way i also got a stunning crystal chandelier from my aunt today; used to belong to my great-grandmother; i also got a stunning crystal chandelier from my aunt today used to "
+    },
+    {
+     "posicao_menu": 28,
+     "slot": "user|chandelier+crystal+history",
+     "pick": "used to belong to my great-grandmother; i also got a stunning crystal chandelier from my aunt today used to belong to my great-grandmother - it's got intricate etchings; from my aunt today; by the way"
+    },
+    {
+     "posicao_menu": 29,
+     "slot": "user|chandelier+crystal+description",
+     "pick": "it's got intricate etchings and sparkling droplets that catch the light; from my aunt today; by the way i also got a stunning crystal chandelier from my aunt today; used to belong to my great-grandmot"
+    }
+   ],
+   "escolha_semente_7": null,
+   "escolha_semente_123": null,
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "seletor respondeu -1 (estavel nas 3 sementes) com #27 'user|chandelier+crystal+source' -> 'from my aunt today' no menu de 59 (gold my aunt). A pergunta diz 'a piece of jewelry'; nenhum rotulo tem 'jewelry' — zero sobreposicao lexical entre a pergunta e o rotulo do slot certo."
+  },
+  "099778bb": {
+   "category": "multi-session",
+   "kind": "value",
+   "query": "What percentage of leadership positions do women hold in the my company?",
+   "gold": "20%",
+   "submodo": "pick",
+   "n_slots_menu": 15,
+   "slot_escolhido": "company|held+leadership+positions+women",
+   "posicao_escolhido": 0,
+   "none_explicito": false,
+   "resposta_devolvida": "100; i realized we have a total of 100 leadership positions across the company.; women",
+   "slots_alvo": [],
+   "escolha_semente_7": "company|held+leadership+positions+women",
+   "escolha_semente_123": "company|held+leadership+positions+women",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "escolheu o slot CERTO ('company|held+leadership+positions+women', #0 de 15) e o pick devolveu '100' (o total de posicoes de lideranca, mais recente) em vez de '20' (gold 20%), que esta no mesmo pool. Falha de pick, nao de selecao."
+  },
+  "gpt4_f420262d": {
+   "category": "temporal-reasoning",
+   "kind": "value",
+   "query": "What was the airline that I flied with on Valentine's day?",
+   "gold": "American Airlines",
+   "submodo": "pick",
+   "n_slots_menu": 46,
+   "slot_escolhido": "user|experience+past+travel",
+   "posicao_escolhido": 13,
+   "none_explicito": false,
+   "resposta_devolvida": "flight from new york to los angeles on february 10th; like terrible in-flight entertainment system on my flight from new york to los angeles on february 10th?",
+   "slots_alvo": [
+    {
+     "posicao_menu": 1,
+     "slot": "user|experience+flight+recent",
+     "pick": "red-eye flight on jetblue from san francisco to boston; by the way i just got back from a red-eye flight on jetblue from san francisco to boston; round-trip flight from boston to atlanta today; i just"
+    },
+    {
+     "posicao_menu": 7,
+     "slot": "user|airlines+american+experience+traveler",
+     "pick": "bad experience with american airlines' in-flight entertainment system on my previous flight from new york to los angeles; also since i had a bad experience with american airlines' in-flight entertainm"
+    },
+    {
+     "posicao_menu": 10,
+     "slot": "user|airlines+american+experience+travel",
+     "pick": "american airlines flight from lax to jfk, which was delayed by 2 hours due to bad weather conditions; i'm still recovering from my american airlines flight from lax to jfk was delayed by 2 hours due t"
+    }
+   ],
+   "escolha_semente_7": "user|experience+past+travel",
+   "escolha_semente_123": "user|experience+past+travel",
+   "acerta_em_alguma_semente": false,
+   "mecanismo": "escolheu #13 'user|experience+past+travel', cujo POOL contem 'terrible experience with american airlines...' (gold American Airlines) mas o pick devolveu o valor mais recente ('flight from new york to los angeles on february 10th'); alem disso #7 e #10 entregariam o gold."
+  }
+ }
+}
