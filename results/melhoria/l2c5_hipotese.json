@@ -1,0 +1,18 @@
+{
+  "titulo": "Eco do complemento preposicional da relação no valor (struct-norm conversacional pós-extração)",
+  "mecanismo": "O extrator recall-leaning frequentemente coze o valor do fato DENTRO da relação como complemento preposicional e deixa no objeto apenas um adjunto/avaliação ('user' | 'certification in data science' | 'completed last month'; 'loyalty to united airlines' | 'yes'). O slot existe e é lexicalmente dominante para a consulta, mas nenhum VALOR é casável. Regra determinística pós-extração (aplicada em _retrieve_scene sobre as triplas já cacheadas, antes de Scene.from_multi): quando a relação casa 'HEAD prep COMP' (prep ∈ classe fechada in/of/from/about/for/with/as/at/to/on) e os tokens de conteúdo do COMP não estão no objeto, o valor vira 'COMP (obj)' — o valor passa a ser autocontido, como structural-norm já faz no lado mh para sujeitos nominalizados. Slot_key e menu ficam byte-idênticos (a chave vem da relação, intocada), então o comportamento do seletor congelado não é deslocado — é o oposto da classe selection-side proibida. Caminhos monotônicos do matcher (gold-substring-em-pred, gold_tokens⊆pred, números) só melhoram com valor mais longo; o único caminho em risco é pred⊆gold (pred estritamente menor que gold), raro. Simulação offline cache-only nas 322 falhas: 5 ids ganham valor casável com o gold, todos na posição current de slot portador vindo da sessão-evidência, todos estáveis em variancia_seletor.json; taxa de reescrita medida em cenas de acerto: 33.5% das triplas (blast radius declarado).",
+  "arquivos": [
+    "scene_memory/scene/struct_norm.py",
+    "scene_memory/eval/sq_shared.py",
+    "tests/test_struct_norm_conv.py"
+  ],
+  "falhas_previstas": [
+    "8ebdbe50",
+    "gpt4_b5700ca0",
+    "gpt4_5dcc0aab",
+    "gpt4_9a159967",
+    "gpt4_2d58bcd6"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "baixo"
+}

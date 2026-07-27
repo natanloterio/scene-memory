@@ -1,0 +1,15 @@
+{
+  "titulo": "Precedência de asserção no merged_pool: marcador nulo nunca supersede valor concreto",
+  "mecanismo": "O contrato do próprio extrator (regra 4 do prompt v4 em scene_memory/scene/session_facts.py) proíbe objetos como 'not stated'/'unknown'; quando vazam para o cache, são NÃO-ASSERÇÕES — a sessão não afirmou um novo valor do atributo. Supersessão modela revisão de estado, e uma não-asserção não revisa nada; hoje o marcador nulo mais recente vence o pool e vira a resposta. Mudança determinística no merged_pool (scene_memory/scene/query.py, exatamente o locus das coalescências aceitas nos ciclos 2 e 3): valores cujo objeto é um marcador do contrato (not stated, unknown, none, n/a, not specified, not mentioned — lista do contrato de extração, não das perguntas) perdem a posição de portador quando o pool contém ao menos um valor concreto; permanecem no pool, e um pool composto só de nulos fica intacto — o ponto de operação da abstenção não se move. Difere da hipótese rejeitada do lote 1 (supressão de objetos nulos na ingestão): nenhum slot deixa de existir, o menu do seletor é byte-idêntico e pick_from_pool não é tocado — muda apenas a precedência dentro do pool já construído. Varredura mecânica nas 322 cenas reconstruídas (bm25 k=5 + caches v4x2/a1x2, merged_pool real): 6 ocorrências de pool com topo nulo e valor gold-casante enterrado; em 29f2956b e c14c00dd a reprodução do ciclo anterior já confirmou que o seletor escolhe o slot certo e a resolução devolve 'not stated'. Implementação imutável (lista nova, sem mutação), função <50 linhas, com teste dedicado.",
+  "arquivos": [
+    "scene_memory/scene/query.py",
+    "tests/test_null_precedence.py"
+  ],
+  "falhas_previstas": [
+    "29f2956b",
+    "c14c00dd",
+    "d6062bb9"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "baixo"
+}
