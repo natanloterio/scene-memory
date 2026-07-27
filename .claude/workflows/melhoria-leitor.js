@@ -27,30 +27,40 @@ const MIN_BUDGET_TOKENS = 60_000  // não iniciar ciclo sem esta folga
 const SUBSET_MIN_RECOVERED = 4    // falhas recuperadas no subset p/ justificar run completo
 const SUBSET_MAX_BROKEN = 1       // controles ESTÁVEIS quebrados tolerados no subset
 
-// ------------------------------------------------------------ lote 2 (27/07)
-const TAG_LOTE = 'l2'
-const VARIANCIA_FILE = `${RESULTS_DIR}/variancia_seletor.json`
+// ------------------------------------------------------------ lote 3 (27/07)
+const TAG_LOTE = 'l3'
+const VARIANCIA_FILE = `${RESULTS_DIR}/variancia_seletor_l3.json`
+const BASELINE_LOTE_FILE = `${RESULTS_DIR}/l3_baseline_conv_rows.json`
 // Teto e meta FIXADOS pela auditoria adversarial do lote 1 (não re-auditar):
 const TETO_AUDITADO_LOTE1 = 0.943127962085308
 const META_FINAL_LOTE1 = 0.893127962085308
 
-const LOTE1_LICOES = `
-LIÇÕES DO LOTE 1 (3 ciclos, 3 rejeições — NÃO repetir a classe inteira):
-- Rejeitadas: preview do objeto no menu do seletor; supressão de objetos
-  nulos na ingestão; precedência do pick pós-seleção.
-- Assinatura comum: toda mudança em volta do seletor LLM deslocou o ponto de
-  operação da abstenção (0.315→0.483 / →0.211 / →0.323) em vez de melhorar a
-  seleção; "ganhos" vieram de perguntas _abs creditadas por abstenção extra.
-- Conferência mecanística: 0/18 e 0/13 dos ids previstos pelas hipóteses
-  viraram acerto — as histórias causais selection-side estavam erradas.
-POR ISSO, NESTE LOTE: hipóteses selection-side estão PROIBIDAS — nada que
-altere o prompt do seletor, o menu apresentado a ele, ou o pós-processamento
-do pick. Foco obrigatório em WRITE-SIDE: o conteúdo da cena que chega ao
-seletor (normalização determinística dos fatos cacheados à la struct_norm,
-slot_key/canon, merge de irmãos, deduplicação) — mudanças que fazem o slot
-certo EXISTIR bem-formado, não que ensinam o seletor a escolhê-lo. Mudanças
-pós-extração preservam o cache; mudar o prompt de extração continua a exigir
-justificativa forte (re-extração de horas).`
+const LICOES_ANTERIORES = `
+LIÇÕES DOS LOTES 1-2 (registro completo em results/melhoria/ciclos.jsonl):
+- LOTE 1 (3 rejeições): hipóteses selection-side (menu/preview/pick) apenas
+  deslocam o ponto de operação da abstenção do seletor. CLASSE PROIBIDA:
+  nada que altere o prompt do seletor, o menu, ou o pós-processamento do pick.
+- LOTE 2 (3 aceites write-side, 15.2%→23.7%): composição por falante v4+a1
+  (20f8722), coalescência co-temporal (179ff87), coalescência por disjunção
+  lexical (d038746). Write-side confirmado como o espaço produtivo.
+- FAMÍLIA MORTA: precedência/supressão de marcadores nulos — 3 falhas de
+  previsão consecutivas (c2, c3, l2c4). Não propor de novo.
+- l2c5 (eco do complemento preposicional, commit d670247 nos objetos git):
+  mecanismo REAL (3/5 previstas) mas +3 hits sozinho fica abaixo do mínimo
+  detectável. Só vale agregado a um candidato maior.
+- l2c6 (salvage regex de spans nomeados, commit 2ea1c32 nos objetos git):
+  a alavanca mais potente já medida — 38 recuperadas estáveis — mas
+  indiscriminada: 13 quebradas, porque o salvage competia com slots bons.
+CANDIDATO DIRIGIDO DO CICLO 1 DESTE LOTE (obrigatório como hipótese #1):
+salvage de spans nomeados GATEADO — aplicar o salvage APENAS quando a cena
+não tem slot compatível com o tipo do span (o mesmo padrão de portão que
+funcionou no gate_assistant), para manter as ~38 recuperações sem competir
+com os slots que já acertam. Recupere o código de 2ea1c32 via git show em
+vez de reescrever; redesenhe só o portão. Opcional: agregar o eco
+preposicional (d670247) no mesmo candidato se o portão ficar coerente.
+Ciclos seguintes: exploração write-side normal guiada pelo diagnóstico.
+Mudanças pós-extração preservam o cache; mudar o prompt de extração continua
+a exigir justificativa forte (re-extração de horas).`
 
 const GUARDRAILS = `
 GUARDRAILS ANTI-OVERFIT (violação = hipótese rejeitada, sem exceção):
@@ -129,6 +139,17 @@ const IMPL_SCHEMA = {
   },
 }
 
+const REANCORA_SCHEMA = {
+  type: 'object',
+  required: ['obj_acc_abs', 'n', 'divergencias_vs_l2c3', 'drift_sistematico'],
+  properties: {
+    obj_acc_abs: { type: 'number' },
+    n: { type: 'integer' },
+    divergencias_vs_l2c3: { type: 'integer', description: 'ids cujo resultado difere das rows do l2c3' },
+    drift_sistematico: { type: 'boolean', description: 'true se as divergências têm direção dominante (não parecem ruído)' },
+  },
+}
+
 const VARIANCIA_SCHEMA = {
   type: 'object',
   required: ['ids_instaveis', 'flip_rate', 'n_subset'],
@@ -171,8 +192,8 @@ log('Criando branch de trabalho e computando baseline pareada das rows salvas')
 
 const baseline = await agent(`
 Repo: ${REPO}. Prepare o lote ${TAG_LOTE} do loop de melhoria:
-1. git checkout ${BRANCH} (já existe do lote 1; working tree deve estar limpo
-   no commit base do lote 1 — confirme e reporte o hash).
+1. git checkout ${BRANCH} (já existe dos lotes anteriores; working tree deve
+   estar limpo — confirme e reporte o hash do HEAD atual em commit_base).
 2. Se ${RESULTS_DIR}/cycle0_baseline.json e subset_ids.json JÁ EXISTEM
    (lote 1), REUTILIZE-OS — apenas leia e retorne os números. Só recompute do
    zero (a partir de results/master_conv_rows.json e
@@ -185,21 +206,53 @@ if (!baseline) {
 }
 log(`Baseline: estrutural ${baseline.obj_acc_estrutural.toFixed(3)} vs leitor ${baseline.acc_leitor.toFixed(3)} (gap ${baseline.gap.toFixed(3)}, ${baseline.falhas_estruturais} falhas)`)
 
-log('Medindo a banda de variância do seletor (subset com código idêntico)')
+log('Re-ancorando a baseline do lote no HEAD atual (run completo das 422)')
+const reancora = await agent(`
+Repo: ${REPO}, branch ${BRANCH} — código INALTERADO no HEAD atual (verifique
+working tree limpo; NÃO mude nada). As rows do último aceite (l2c3) foram
+produzidas ANTES do merge assistant-facts (e565634) e do commit da API
+(4277ebe) entrarem na branch, então a baseline pareada deste lote é uma
+re-medição do HEAD nas 422 completas.
+1. Se ${BASELINE_LOTE_FILE} JÁ EXISTE com 422 rows, REUTILIZE-O: a
+   re-ancoragem já rodou (27/07, run paralelo). NÃO re-rode o eval — é uma
+   hora de máquina e a comparação pareada deste lote é contra essas rows.
+2. Só se estiver ausente ou incompleto: rode o eval estrutural
+   scene-query-conv nas 422 COMPLETAS (lme_heldout_s, protocolo congelado:
+   bm25 k=5, --resolver-model ollama:gemma4:12b --select-model
+   ollama:gemma4:12b --version v4 --extract-passes 2 --prev-aware
+   --strict-select) pelo caminho paralelo oficial: acrescente --workers 6
+   --rows-out ${BASELINE_LOTE_FILE} (o comando grava as rows por id direto —
+   NÃO escreva driver próprio; use run_in_background).
+Em qualquer dos casos, compare por id com
+results/melhoria/l2c3_conv_rows.json: conte divergências de crédito
+(obj_hit ou abstenção creditada) e diga se têm direção dominante (drift
+sistemático — os merges e o enabler paralelo deveriam ser neutros ao
+estrutural; se não forem, isso é um ACHADO a reportar, não a esconder).
+Esperado: obj_acc_abs ≈ 0.239, ~5 divergências sem direção dominante.`,
+  { label: 'reancora-baseline', phase: 'Preparação', schema: REANCORA_SCHEMA, effort: 'high' })
+
+if (!reancora) {
+  return { erro: 're-ancoragem falhou; lote não iniciado' }
+}
+log(`Baseline do lote re-ancorada: obj_acc_abs ${reancora.obj_acc_abs.toFixed(4)} (${reancora.divergencias_vs_l2c3} divergências vs l2c3${reancora.drift_sistematico ? ' — DRIFT SISTEMÁTICO, investigar' : ', sem drift'})`)
+
+log('Medindo a banda de variância do seletor no estado atual')
 const variancia = await agent(`
-Repo: ${REPO}, branch ${BRANCH}, commit base ${baseline.commit_base} — código
-INALTERADO (verifique working tree limpo; NÃO mude nada).
-Correção do lote 1: dois controles quebraram em ciclos diferentes com
-mudanças não relacionadas — suspeita de variância do próprio seletor LLM.
-Meça-a: re-rode o eval estrutural scene-query-conv nos ids de
-${RESULTS_DIR}/subset_ids.json com o protocolo congelado EXATO
-(lme_heldout_s, bm25 k=5, --resolver-model ollama:gemma4:12b --select-model
-ollama:gemma4:12b --version v4 --extract-passes 2 --prev-aware
---strict-select; use run_in_background para o comando longo). Compare
-pareado, por id, com as rows da baseline: liste TODOS os ids cujo
-acerto/erro/abstenção flipou sem nenhuma mudança de código.
-Salve em ${VARIANCIA_FILE}: {"ids_instaveis": [...], "flip_rate": x,
-"n_subset": n} e salve as rows em ${RESULTS_DIR}/${TAG_LOTE}_variancia_rows.json.`,
+Repo: ${REPO}, branch ${BRANCH} — código INALTERADO no HEAD atual (working
+tree limpo; NÃO mude nada). A variância do seletor do lote 2 foi medida num
+estado de código 3 mecanismos atrás, então este lote tem a sua própria.
+1. Se ${VARIANCIA_FILE} JÁ EXISTE, REUTILIZE-O: a medição já rodou (27/07,
+   sobre ${BASELINE_LOTE_FILE}). Leia e retorne os números — NÃO re-rode.
+2. Só se estiver ausente: re-rode o eval estrutural scene-query-conv no
+   subset — escreva a união falhas+controles de ${RESULTS_DIR}/subset_ids.json
+   como lista JSON plana em ${RESULTS_DIR}/subset_ids_flat.json e rode com
+   --ids-file ${RESULTS_DIR}/subset_ids_flat.json --workers 6 --rows-out
+   ${RESULTS_DIR}/${TAG_LOTE}_variancia_rows.json (mesmos flags de protocolo
+   da re-ancoragem; use run_in_background). Compare pareado, por id, com o
+   RECORTE desses ids nas rows de ${BASELINE_LOTE_FILE}: liste TODOS os ids
+   cujo acerto/erro/abstenção flipou sem nenhuma mudança de código e salve
+   em ${VARIANCIA_FILE}: {"ids_instaveis": [...], "flip_rate": x,
+   "n_subset": n}.`,
   { label: 'variancia-seletor', phase: 'Preparação', schema: VARIANCIA_SCHEMA })
 
 const idsInstaveis = variancia ? variancia.ids_instaveis : []
@@ -277,7 +330,7 @@ Repo: ${REPO}, branch ${BRANCH}. Diagnósticos do ciclo ${ciclo}:
 ${JSON.stringify(diagnosticos, null, 2)}
 Histórico de ciclos anteriores (hipóteses já tentadas — NÃO repita rejeitadas):
 ${JSON.stringify(historico, null, 2)}
-${LOTE1_LICOES}
+${LICOES_ANTERIORES}
 ${GUARDRAILS}
 Proponha até 3 hipóteses de correção GENERALIZÁVEIS, ranqueadas por
 (falhas explicadas ÷ risco). Para cada uma registre a previsão de quais ids
@@ -323,22 +376,26 @@ Avalie esta hipótese em DOIS estágios (JSON completo, com a previsão; o mesmo
 está persistido em ${RESULTS_DIR}/${tagCiclo}_hipotese.json):
 ${JSON.stringify(escolhida, null, 2)}
 
-ESTÁGIO 1 — subset (${RESULTS_DIR}/subset_ids.json): rode o eval estrutural
-scene-query-conv SÓ nesses ids (dataset lme_heldout_s, mesmos flags do
-protocolo congelado: --resolver-model ollama:gemma4:12b --select-model
-ollama:gemma4:12b --version v4 --extract-passes 2 --prev-aware
---strict-select; use run_in_background para comandos longos). Compare pareado
-com a baseline. GATE CALIBRADO POR VARIÂNCIA (correção do lote 1): leia
+ESTÁGIO 1 — subset: rode o eval estrutural scene-query-conv com
+--ids-file ${RESULTS_DIR}/subset_ids_flat.json --workers 6 --rows-out
+(dataset lme_heldout_s, flags do protocolo congelado: --resolver-model
+ollama:gemma4:12b --select-model ollama:gemma4:12b --version v4
+--extract-passes 2 --prev-aware --strict-select; o comando grava rows por
+id direto, NÃO escreva driver próprio; use run_in_background). Compare pareado
+com o último estado ACEITO deste lote — no ciclo 1 é ${BASELINE_LOTE_FILE}
+(a re-ancoragem), depois as rows do último ciclo aceito.
+GATE CALIBRADO POR VARIÂNCIA (correção do lote 1): leia
 ${VARIANCIA_FILE} e conte recuperadas e quebradas APENAS sobre ids ESTÁVEIS
 (fora de ids_instaveis); flips em ids instáveis são ruído do seletor e não
 contam nem a favor nem contra. Reporte os dois números brutos e os filtrados.
 Se recuperadas(estáveis) < ${SUBSET_MIN_RECOVERED} ou quebradas(estáveis) >
 ${SUBSET_MAX_BROKEN}: PARE, rodou_completo=false, aceite=false.
 
-ESTÁGIO 2 — completo: rode as 422, salve rows em
+ESTÁGIO 2 — completo: rode as 422 com --workers 6 --rows-out
 ${RESULTS_DIR}/${tagCiclo}_conv_rows.json. Bootstrap pareado 10k CI90
 (reutilize paired_bootstrap de eval/analise_prereg_heldout.py) do
-Δ(obj_acc novo − obj_acc do último aceito). aceite=true SÓ se ci90_low > 0.
+Δ(obj_acc novo − obj_acc do último aceito DESTE lote; ciclo 1 compara com
+${BASELINE_LOTE_FILE}). aceite=true SÓ se ci90_low > 0.
 Confira a previsão da hipótese: quantos dos ids previstos de fato viraram
 acerto (registre no resumo).
 goal_atingido=true se obj_acc_novo >= ${metaFinal.toFixed(4)} (meta = teto
