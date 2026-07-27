@@ -20,7 +20,8 @@ RAIZ = AQUI.parents[1]
 sys.path.insert(0, str(AQUI))     # os módulos do demo
 sys.path.insert(0, str(RAIZ))     # o scene_memory instalável
 
-from enunciado import e_so_pergunta, partes_interrogativas
+from arbitro import separa
+from enunciado import parece_misturar_afirmacao
 from fala import cliente_de_geracao, confirma_escrita, frase
 from inspecao import diferenca, instantaneo, resumo
 from memoria import MemoriaDeConversa
@@ -43,15 +44,17 @@ class Sessao:
 
     def processa(self, texto: str) -> dict:
         with self._lock:
-            turno = self.memoria.registra_turno(texto, falante="user")
-
             # Afirmação escreve; pergunta lê. Um turno misto faz as duas coisas,
-            # e a consulta usa SÓ a parte interrogativa — perguntar com o turno
-            # inteiro deixa a afirmação casar com o slot errado.
-            interrogacao = partes_interrogativas(texto)
-            if interrogacao:
-                resposta = self.memoria.responde(interrogacao)
-                texto_resposta = frase(self.gerador, interrogacao, resposta)
+            # e cada lado usa a sua fatia do texto: consultar com o turno inteiro
+            # deixa a afirmação casar com o slot errado. O corte é por pontuação,
+            # com o árbitro entrando só quando ela não basta ("me mudei para
+            # porto, onde eu moro?" — uma frase só, e as duas coisas dentro).
+            divisao = separa(self.gerador, texto, parece_misturar_afirmacao(texto))
+            turno = self.memoria.registra_turno(texto, falante="user",
+                                                afirmado=divisao.afirma)
+            if divisao.pergunta:
+                resposta = self.memoria.responde(divisao.pergunta)
+                texto_resposta = frase(self.gerador, divisao.pergunta, resposta)
             else:
                 resposta = None
                 texto_resposta = confirma_escrita(turno.fatos)
@@ -64,8 +67,9 @@ class Sessao:
                 "turno": turno.numero,
                 "pergunta": texto,
                 "resposta": texto_resposta,
-                "consultou": bool(interrogacao),
-                "so_pergunta": e_so_pergunta(texto),
+                "consultou": bool(divisao.pergunta),
+                "so_pergunta": not divisao.afirma,
+                "arbitrado": parece_misturar_afirmacao(texto),
                 "memoria": {"valor": resposta.valor, "slot": resposta.slot,
                             "turno_de_origem": resposta.turno_de_origem,
                             "abstencao": resposta.abstencao} if resposta else None,

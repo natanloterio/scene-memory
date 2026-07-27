@@ -13,7 +13,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "demo" / "chat"))
 
-from enunciado import e_so_pergunta, partes_assertivas
+from arbitro import separa
+from enunciado import e_so_pergunta, parece_misturar_afirmacao, partes_assertivas
 from inspecao import diferenca, instantaneo, resumo
 from memoria import MemoriaDeConversa
 from protocolo import PROTOCOLO_CONGELADO
@@ -111,6 +112,56 @@ def test_turno_misto_preserva_a_parte_afirmada():
     """Cortar o turno inteiro por conter '?' perderia o fato que ele afirma."""
     assert partes_assertivas("Fui ao médico ontem. O que você acha?") == "Fui ao médico ontem."
     assert e_so_pergunta("Fui ao médico ontem. O que você acha?") is False
+
+
+class _ClienteFalso:
+    """Cliente de LLM com resposta fixa — ou que explode, para testar o fallback."""
+    model = "falso"
+    seed = 42
+
+    def __init__(self, resposta=None, erro=None):
+        self._resposta, self._erro = resposta, erro
+
+    def complete(self, system, user):
+        if self._erro:
+            raise self._erro
+        return self._resposta
+
+
+def test_arbitro_separa_afirmacao_e_pergunta_na_mesma_frase():
+    """O caso que a pontuação perde: uma frase só, vírgula no meio, as duas
+    coisas dentro. Medido ao vivo com 'me mudei para porto, onde eu moro?'."""
+    texto = "me mudei para porto, onde eu moro?"
+    assert parece_misturar_afirmacao(texto) is True
+    assert partes_assertivas(texto) == ""      # a pontuação sozinha perderia o fato
+
+    cliente = _ClienteFalso("AFIRMA: me mudei para porto\nPERGUNTA: onde eu moro?")
+    divisao = separa(cliente, texto, arbitra=True)
+    assert divisao.afirma == "me mudei para porto"
+    assert divisao.pergunta == "onde eu moro?"
+
+
+def test_arbitro_recusa_afirmacao_que_nao_esta_no_original():
+    """Se o árbitro inventou texto em vez de copiar, não é de confiança — e
+    escrever fato inventado é justamente o defeito que tudo isto conserta."""
+    divisao = separa(_ClienteFalso("AFIRMA: mora em marte\nPERGUNTA: onde?"),
+                     "onde eu moro?", arbitra=True)
+    assert divisao.afirma == ""
+
+
+def test_arbitro_fora_do_ar_degrada_para_so_pergunta():
+    """Lado seguro do erro: perde-se uma afirmação, não se escreve invenção."""
+    divisao = separa(_ClienteFalso(erro=OSError("sem rede")),
+                     "me mudei para porto, onde eu moro?", arbitra=True)
+    assert divisao.afirma == ""
+    assert divisao.pergunta == "me mudei para porto, onde eu moro?"
+
+
+def test_sem_arbitragem_usa_a_pontuacao():
+    divisao = separa(_ClienteFalso("nunca chamado"),
+                     "Fui ao médico ontem. O que você acha?", arbitra=False)
+    assert divisao.afirma == "Fui ao médico ontem."
+    assert divisao.pergunta == "O que você acha?"
 
 
 def test_registra_turno_de_pergunta_nao_escreve_fato():

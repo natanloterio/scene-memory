@@ -92,12 +92,17 @@ class MemoriaDeConversa:
     def protocolo(self) -> Protocolo:
         return self._protocolo
 
-    def registra_turno(self, texto: str, falante: str = "user") -> Turno:
+    def registra_turno(self, texto: str, falante: str = "user",
+                       afirmado: str | None = None) -> Turno:
         """Ingere um turno: extrai os fatos AFIRMADOS nele e reconstrói a cena.
 
         Só a parte assertiva vira memória. Pergunta não afirma nada, e ingerir
         uma faz o extrator inventar fato — ver enunciado.py. Turno que é só
         pergunta não chega a chamar o modelo.
+
+        afirmado: a parte assertiva já separada pelo chamador (o servidor usa o
+        árbitro para os turnos que a pontuação não resolve). None = separar aqui
+        pela pontuação; string vazia = o chamador decidiu que nada é afirmado.
         """
         texto_limpo = (texto or "").strip()
         if not texto_limpo:
@@ -106,7 +111,8 @@ class MemoriaDeConversa:
             raise ValueError(f"falante deve ser 'user' ou 'assistant', não {falante!r}")
 
         numero = len(self._turnos) + 1
-        afirmado = partes_assertivas(texto_limpo)
+        if afirmado is None:
+            afirmado = partes_assertivas(texto_limpo)
         # a unidade guarda o texto ASSERTIVO: é dele que o reparo de valor puxa
         # os modificadores da oração de origem, e a pergunta não pode entrar aí
         unidade = MemoryUnit(id=f"t{numero}", text=afirmado or texto_limpo,

@@ -90,6 +90,21 @@ parte assertiva** do turno (`enunciado.py`, corte por pontuação, não por
 vocabulário), então `"Fui ao médico ontem. O que você acha?"` ainda escreve a
 ida ao médico e turno que é só pergunta não chega a chamar o modelo.
 
+E pontuação não basta. `"me mudei para porto, onde eu moro?"` é **uma frase
+só** — o corte a lê como pergunta pura e a mudança para o Porto se perde. Não
+há regra de pontuação que resolva, e lista de palavras interrogativas seria a
+tabela de keywords que a pesquisa já provou ser overfit. O demo passou a chamar
+o próprio modelo como árbitro (`arbitro.py`), só nos turnos que a pontuação
+marca como duvidosos, com duas guardas: se o árbitro devolver texto que não
+está no original, ou se falhar, o turno conta como pergunta pura — perde-se uma
+afirmação, nunca se escreve invenção.
+
+**O tamanho disto é a questão de API:** separar afirmação de pergunta exigiu um
+módulo, uma chamada extra de LLM e quatro testes, e é pré-requisito de
+QUALQUER consumidor conversacional. Ou a biblioteca oferece isso, ou todo mundo
+que a usar vai reimplementá-lo — pior, e provavelmente sem perceber que
+precisava.
+
 No eval o problema não existe porque corpus e query são separados por
 construção — mais um caso em que o benchmark protege o pipeline de uma entrada
 que qualquer consumidor real produz no primeiro minuto.

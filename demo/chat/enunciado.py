@@ -49,3 +49,19 @@ def pergunta_alguma_coisa(texto: str) -> bool:
     responder uma afirmação com uma busca na memória produz diálogo absurdo —
     'meu nome é natan' foi respondido com 'O fato não foi informado.'"""
     return bool(partes_interrogativas(texto))
+
+
+# Uma frase só, terminando em '?', mas comprida ou com vírgula: o corte por
+# pontuação a lê como pergunta pura e perde o que ela afirma. Medido ao vivo:
+# "me mudei para porto, onde eu moro?" — a mudança para o Porto sumiu. Casos
+# assim vão para o árbitro (arbitro.py); disparo à toa só custa uma chamada,
+# nunca uma classificação errada.
+_PALAVRAS_PARA_ARBITRAR = 6
+
+
+def parece_misturar_afirmacao(texto: str) -> bool:
+    """True quando o corte por pontuação pode estar perdendo uma afirmação."""
+    frases = _frases(texto)
+    if len(frases) != 1 or not frases[0].endswith("?"):
+        return False
+    return "," in frases[0] or len(frases[0].split()) >= _PALAVRAS_PARA_ARBITRAR
