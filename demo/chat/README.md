@@ -21,7 +21,7 @@ Não é produto: é **instrumento**. A biblioteca vai ser publicada um dia, e a
 de fora e ver o que ele precisa contornar. A regra do exercício: importar só do
 topo `scene_memory`; todo import mais fundo vira item em [ACHADOS.md](ACHADOS.md).
 
-Foram onze achados, e o mais grave é que **todo o ganho da pesquisa está fora do
+Foram doze achados, e o mais grave é que **todo o ganho da pesquisa está fora do
 caminho público** — quem seguir a API documentada monta a cena sem o
 `repair_triples` e recebe o pipeline de antes de tudo.
 

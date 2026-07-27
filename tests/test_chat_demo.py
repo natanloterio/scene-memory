@@ -13,6 +13,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "demo" / "chat"))
 
+from enunciado import e_so_pergunta, partes_assertivas
 from inspecao import diferenca, instantaneo, resumo
 from memoria import MemoriaDeConversa
 from protocolo import PROTOCOLO_CONGELADO
@@ -96,6 +97,26 @@ def test_registra_turno_recusa_falante_invalido():
         assert "falante" in str(erro)
     else:
         raise AssertionError("esperava ValueError para falante inválido")
+
+
+def test_pergunta_nao_afirma_nada():
+    """Regressão do defeito visto ao vivo: 'e como que se chama meu nome?' fez
+    o extrator escrever (user, name, 'não informado'), que no turno seguinte
+    virou o valor corrente e empurrou o nome verdadeiro para o histórico."""
+    assert partes_assertivas("e como que se chama meu nome?") == ""
+    assert e_so_pergunta("como que eu me chamo?") is True
+
+
+def test_turno_misto_preserva_a_parte_afirmada():
+    """Cortar o turno inteiro por conter '?' perderia o fato que ele afirma."""
+    assert partes_assertivas("Fui ao médico ontem. O que você acha?") == "Fui ao médico ontem."
+    assert e_so_pergunta("Fui ao médico ontem. O que você acha?") is False
+
+
+def test_registra_turno_de_pergunta_nao_escreve_fato():
+    """E não chega a chamar o modelo: sem parte assertiva, não há extração."""
+    turno = _memoria().registra_turno("como que eu me chamo?")
+    assert turno.fatos == ()
 
 
 def test_responde_abstem_com_cena_vazia():

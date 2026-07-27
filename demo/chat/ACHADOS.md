@@ -69,14 +69,30 @@ para gerar a frase de resposta corta no meio. Gerar texto exige construir outro
 cliente à mão sabendo desse detalhe.
 
 ### 7. A biblioteca não separa o que se escreve do que se pergunta
-Num chat, o mesmo texto é turno de conversa *e* possível pergunta. Ingerir a
-pergunta faz o extrator tirar "fatos" dela, e o seletor então escolhe o slot que
-a própria pergunta acabou de criar.
+Num chat, o mesmo texto é turno de conversa *e* possível pergunta. **Pergunta
+não afirma nada**, mas o extrator não sabe disso e inventa fato a partir dela.
 
-Medido: `"Qual é a minha cidade de residência?"` criou `user|city+residence` e
-foi respondida por ele — *"Sua cidade de residência não foi informada."* O demo
-passou a responder contra a cena anterior ao turno. No eval o problema não
-existe porque corpus e query são separados por construção.
+Observado ao vivo, e é destrutivo:
+
+| turno | texto | tripla escrita |
+|---|---|---|
+| 1 | "Olá, eu me chamo natan" | `(user, name, natan)` |
+| 2 | "eu me chamo loterio" | `(user, name, loterio)` |
+| 3 | "e como que se chama meu nome?" | `(user, name, **não informado**)` |
+
+No turno 4 o `não informado` era o valor **corrente** do slot, com `natan` e
+`loterio` empurrados para o histórico: a memória passou a responder *"Você não
+informou o seu nome"* com uma coisa que ela mesma inventou.
+
+Mitigar respondendo contra a cena anterior ao turno não resolve — só adia o
+estrago em um turno. A correção é na causa: o demo passou a ingerir **apenas a
+parte assertiva** do turno (`enunciado.py`, corte por pontuação, não por
+vocabulário), então `"Fui ao médico ontem. O que você acha?"` ainda escreve a
+ida ao médico e turno que é só pergunta não chega a chamar o modelo.
+
+No eval o problema não existe porque corpus e query são separados por
+construção — mais um caso em que o benchmark protege o pipeline de uma entrada
+que qualquer consumidor real produz no primeiro minuto.
 
 ### 8. O valor do slot é otimizado para o matcher, não para exibição
 `repair_triples` concatena ao valor os modificadores da oração de origem. Isso
@@ -125,6 +141,34 @@ Ela é condicional à pergunta (`wants_assistant_facts`) e vive dentro de
 `_retrieve_scene`. Um consumidor não tem como ativá-la sem reimplementar a
 lógica do harness. O demo não a usa — e portanto roda um write-side diferente do
 medido na pesquisa.
+
+### 12. Relação canonicalizada para vazio colide fatos sem relação nenhuma
+`canon.slot_key` trata algumas palavras como relações **vazias** — a lista
+inclui `name`, `who`, `which`, `where`, `current`. Existe para o benchmark, onde
+*"the name of the current head of X"* precisa reduzir para *"current head"*.
+
+Num chat, `name` é a relação de verdade — e o resultado é que a chave do slot
+fica com a relação em branco:
+
+```
+(user, name,      loterio)     -> chave 'user|'
+(user, who,       engenheiro)  -> chave 'user|'
+(user, current,   no porto)    -> chave 'user|'
+```
+
+As três caem no **mesmo slot**, e cada uma supersede a anterior. A cena guarda
+`no porto` como valor corrente e marca `loterio` e `engenheiro` como versões
+antigas *do mesmo fato*. Nome, profissão e cidade viram um único campo que se
+sobrescreve. Foi assim que o demo mostrou `user|` em vez de `user|name`.
+
+Medido nas 422 cenas do dev set com `eval/bancada_replay.py`: **0 de 19.522
+slots** têm relação vazia. O benchmark nunca produz o caso, e é por isso que a
+pesquisa nunca tropeçou nele — é bug de consumidor, invisível ao eval.
+
+Consequência prática: consertar isso (recusar chave com relação vazia, caindo
+para a relação original) é **provadamente neutro** sobre toda a medição da
+pesquisa, porque não há um único slot afetado nas 422. Não é mudança de
+protocolo disfarçada; é robustez.
 
 ## Forma proposta para a API pública
 

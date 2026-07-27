@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.error import URLError
 
+from enunciado import partes_assertivas
 from protocolo import PROTOCOLO_CONGELADO, Protocolo
 
 from scene_memory import Scene, extract_session_facts  # a superfície pública inteira
@@ -75,12 +76,8 @@ class MemoriaDeConversa:
         self._fatos: dict[str, list[tuple[str, str, str]]] = {}
         self._turnos: tuple[Turno, ...] = ()
         self._cena = Scene()
-        # A cena como estava ANTES do último turno. Uma pergunta também é
-        # ingerida (ela é texto da conversa) e o extrator tira "fatos" dela;
-        # responder contra a cena que já inclui o próprio turno faz o seletor
-        # escolher o slot que a pergunta acabou de criar e responder a si mesma.
-        # Medido no demo: "Qual é a minha cidade de residência?" criou
-        # user|city+residence e foi respondida por ele. Ver ACHADOS.md, achado 7.
+        # A cena como estava antes do último turno — só para inspeção e para
+        # quem quiser perguntar "o que você sabia antes de eu dizer isto?".
         self._cena_anterior = Scene()
 
     @property
@@ -96,7 +93,12 @@ class MemoriaDeConversa:
         return self._protocolo
 
     def registra_turno(self, texto: str, falante: str = "user") -> Turno:
-        """Ingere um turno: extrai os fatos DELE e reconstrói a cena."""
+        """Ingere um turno: extrai os fatos AFIRMADOS nele e reconstrói a cena.
+
+        Só a parte assertiva vira memória. Pergunta não afirma nada, e ingerir
+        uma faz o extrator inventar fato — ver enunciado.py. Turno que é só
+        pergunta não chega a chamar o modelo.
+        """
         texto_limpo = (texto or "").strip()
         if not texto_limpo:
             raise ValueError("turno vazio: não há o que extrair")
@@ -104,9 +106,12 @@ class MemoriaDeConversa:
             raise ValueError(f"falante deve ser 'user' ou 'assistant', não {falante!r}")
 
         numero = len(self._turnos) + 1
-        unidade = MemoryUnit(id=f"t{numero}", text=texto_limpo, session_id=self._chave,
-                             ts=numero, speaker=falante)
-        fatos_do_turno = self._extrai(unidade)
+        afirmado = partes_assertivas(texto_limpo)
+        # a unidade guarda o texto ASSERTIVO: é dele que o reparo de valor puxa
+        # os modificadores da oração de origem, e a pergunta não pode entrar aí
+        unidade = MemoryUnit(id=f"t{numero}", text=afirmado or texto_limpo,
+                             session_id=self._chave, ts=numero, speaker=falante)
+        fatos_do_turno = self._extrai(unidade) if afirmado else {unidade.id: []}
 
         # coleções novas a cada turno — sem mutação do estado anterior
         unidades = self._unidades + (unidade,)
@@ -154,17 +159,21 @@ class MemoriaDeConversa:
         triplas = [tripla for lista in cacheado.values() for tripla in lista]
         return {unidade.id: triplas}
 
-    def responde(self, pergunta: str, inclui_turno_atual: bool = False) -> Resposta:
+    def responde(self, pergunta: str, contra_cena_anterior: bool = False) -> Resposta:
         """O que a cena responde — o mesmo caminho de leitura do eval.
 
-        Por default responde contra a cena ANTERIOR ao último turno: a pergunta
-        também vira fato ao ser ingerida, e deixá-la no menu faz o seletor
-        escolher o slot que ela mesma criou.
+        Responde contra a cena ATUAL: como pergunta não escreve mais nada
+        (registra_turno só ingere a parte assertiva), um turno misto do tipo
+        "me mudei para o Porto. onde eu moro?" precisa enxergar o que ele mesmo
+        acabou de afirmar.
+
+        contra_cena_anterior=True responde com o que a memória sabia antes do
+        último turno — útil para inspecionar, não para conversar.
         """
         pergunta_limpa = (pergunta or "").strip()
         if not pergunta_limpa:
             raise ValueError("pergunta vazia")
-        cena = self._cena if inclui_turno_atual else self._cena_anterior
+        cena = self._cena_anterior if contra_cena_anterior else self._cena
         if not cena.slots:
             return Resposta(valor=None, slot=None, turno_de_origem=None, abstencao=True)
 
