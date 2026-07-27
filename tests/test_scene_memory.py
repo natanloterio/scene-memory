@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scene_memory import SceneMemory  # noqa: E402
+from scene_memory import SceneMemory
 
 
 class _ClienteDeTriplas:
