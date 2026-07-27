@@ -1,5 +1,9 @@
 """Cena -> estrutura serializável, com o que mudou de um turno para o outro.
 
+Mostra `SlotValue.display` — o núcleo que o extrator copiou —, não `obj`, que é
+o valor enriquecido para casar com o matcher lexical e arrasta a oração de
+origem inteira.
+
 O ponto do demo é justamente este: ver a cena se formar. O eval só reporta
 acerto agregado; aqui dá para acompanhar cada slot nascendo, recebendo valor
 novo e sendo supersedido, e de qual turno cada coisa veio.
@@ -15,9 +19,9 @@ def instantaneo(cena: Scene) -> dict:
         slots[chave] = {
             "sujeito": slot.subject,
             "relacao": slot.relation,
-            "valor_atual": atual.obj if atual else None,
+            "valor_atual": atual.display if atual else None,
             "turno_do_valor": atual.unit.ts if atual else None,
-            "historico": [{"valor": anterior.obj, "turno": anterior.unit.ts}
+            "historico": [{"valor": anterior.display, "turno": anterior.unit.ts}
                           for anterior in sorted(slot.superseded,
                                                  key=lambda valor: valor.unit.ts)],
         }

@@ -32,7 +32,7 @@ O `__init__` exporta `Scene` e `extract_session_facts` — como *escrever*. Nada
 sobre como *perguntar*. `resolve_query_llm_select` está em
 `scene_memory.scene.query`. A biblioteca publica metade do ciclo.
 
-### 3. Os mecanismos aceitos estão fora do caminho público — o mais grave
+### 3. Os mecanismos aceitos estavam fora do caminho público — RESOLVIDO
 Todo o ganho da pesquisa (composição por falante, coalescências, reparo de
 oração, recomposição da enumeração — de 13.7% a 29.6%) está em `repair_triples`
 (`scene_memory/scene/value_repair.py`), aplicado dentro de `_retrieve_scene`,
@@ -40,8 +40,14 @@ função **privada do harness de eval**. Quem seguir a API pública documentada
 monta a cena com `Scene.from_multi(units, facts)` e recebe o pipeline de antes
 da pesquisa toda, sem aviso.
 
-> Consequência de desenho: montar a cena precisa ser UMA chamada que já inclui o
-> reparo, ou o default público é a versão pior do sistema.
+**Resolvido:** `build_scene(units, triples)` (`scene_memory/scene/assembly.py`,
+exportado no topo) monta a cena já reparada, e `_retrieve_scene` passou a
+chamá-lo — um caminho só, medido, para dentro e para fora. `Scene.from_multi`
+continua sendo o construtor CRU, e deve: o multi-hop tem cena pré-registrada e
+não pode receber o reparo.
+
+Verificado sem LLM, que é o que remove a dúvida: as cenas montadas pelos dois
+caminhos são idênticas em **422 de 422**, slot a slot, valor a valor.
 
 ### 4. O protocolo do cliente é implícito
 Não há `Protocol`/ABC declarando o contrato do cliente, e `make_client` só
@@ -115,7 +121,7 @@ No eval o problema não existe porque corpus e query são separados por
 construção — mais um caso em que o benchmark protege o pipeline de uma entrada
 que qualquer consumidor real produz no primeiro minuto.
 
-### 8. O valor do slot é otimizado para o matcher, não para exibição
+### 8. O valor do slot era otimizado para o matcher, não para exibição — RESOLVIDO
 `repair_triples` concatena ao valor os modificadores da oração de origem. Isso
 sobe a acurácia contra o `obj_match` lexical do benchmark, mas o que sai é:
 
@@ -123,9 +129,20 @@ sobe a acurácia contra o `obj_match` lexical do benchmark, mas o que sai é:
 user|residence -> "lisboa; eu moro em lisboa e trabalho como engenheiro de software."
 ```
 
-Nenhum consumidor mostra isso a um usuário. A biblioteca precisa distinguir o
-**valor canônico** (para exibir) do **valor enriquecido** (para casar), ou os
-ganhos da pesquisa ficam impublicáveis fora do benchmark.
+Nenhum consumidor mostra isso a um usuário.
+
+**Resolvido:** `SlotValue` passou a carregar os dois. `obj` é o valor
+enriquecido, que o matcher vê e que nada mudou; `display` é o núcleo que o
+extrator copiou. O pareamento é POSICIONAL, feito no `build_scene` — não por
+recorte do separador, porque 0.56% dos objetos já saem da extração com '; '
+dentro e cortar ali truncaria valor legítimo. Medido em 6.080 valores: 90.6%
+têm enriquecimento, e em 100% deles o núcleo é prefixo exato do `obj`.
+
+    exibe  'home office'
+    casa   "home office; i've recently converted my guest room into a home office"
+
+Nada em `scene_memory/` lê `display` ou `core` — o eval só lê `obj`. A mudança é
+estruturalmente incapaz de mover qualquer número medido.
 
 ### 9. Slot partido: relação renomeada não supersede
 O caso mais interessante, reproduzido numa conversa de 5 turnos:
@@ -163,7 +180,7 @@ Ela é condicional à pergunta (`wants_assistant_facts`) e vive dentro de
 lógica do harness. O demo não a usa — e portanto roda um write-side diferente do
 medido na pesquisa.
 
-### 12. Relação canonicalizada para vazio colide fatos sem relação nenhuma
+### 12. Relação canonicalizada para vazio colidia fatos sem relação nenhuma — RESOLVIDO
 `canon.slot_key` trata algumas palavras como relações **vazias** — a lista
 inclui `name`, `who`, `which`, `where`, `current`. Existe para o benchmark, onde
 *"the name of the current head of X"* precisa reduzir para *"current head"*.
@@ -186,10 +203,20 @@ Medido nas 422 cenas do dev set com `eval/bancada_replay.py`: **0 de 19.522
 slots** têm relação vazia. O benchmark nunca produz o caso, e é por isso que a
 pesquisa nunca tropeçou nele — é bug de consumidor, invisível ao eval.
 
-Consequência prática: consertar isso (recusar chave com relação vazia, caindo
-para a relação original) é **provadamente neutro** sobre toda a medição da
-pesquisa, porque não há um único slot afetado nas 422. Não é mudança de
-protocolo disfarçada; é robustez.
+**Resolvido:** sem token sobrando, a chave cai para os tokens crus; a redução
+segue valendo onde deixa algo de pé (`"the name of the current head"` ->
+`user|head`).
+
+Correção de uma medição minha: eu havia contado `slot.relation` — a relação
+CRUA, que nunca é vazia — e reportado 0 ocorrências. Contando a chave canônica
+são **46 slots em 19.522**, 4 deles engolindo valores: em `29f2956b` o nome do
+amigo, "alex", foi supersedido por "not stated".
+
+Medido nas 422 contra o l3c6: delta −0.00237, CI90 [−0.00948, +0.00474] — não
+separa de zero. Três ids se moveram e os três são variância do seletor (dois na
+lista medida de instáveis; `gpt4_5438fa52` flipou também num run de código
+PROVADAMENTE idêntico). Zero mudanças estáveis atribuíveis. Não passa o critério
+de aceite do loop e não tenta: é conserto de corrupção a custo medido nulo.
 
 ### 13. A leitura é de UM slot só — resposta composta é impossível
 `resolve_query_llm_select` devolve um `SlotValue`, não um conjunto. Observado:

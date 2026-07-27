@@ -195,7 +195,7 @@ class MemoriaDeConversa:
 
         if valor is None:
             return Resposta(valor=None, slot=None, turno_de_origem=None, abstencao=True)
-        return Resposta(valor=valor.obj,
+        return Resposta(valor=valor.display,
                         slot=cena.slot_of(valor.unit) or None,
                         turno_de_origem=valor.unit.ts,
                         abstencao=False)

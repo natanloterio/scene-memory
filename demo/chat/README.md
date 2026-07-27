@@ -21,10 +21,11 @@ Não é produto: é **instrumento**. A biblioteca vai ser publicada um dia, e a
 de fora e ver o que ele precisa contornar. A regra do exercício: importar só do
 topo `scene_memory`; todo import mais fundo vira item em [ACHADOS.md](ACHADOS.md).
 
-Foram treze achados — o 7 já subiu para a biblioteca como `split_utterance` — e o
-mais grave dos que restam é que **todo o ganho da pesquisa está fora do
-caminho público** — quem seguir a API documentada monta a cena sem o
-`repair_triples` e recebe o pipeline de antes de tudo.
+Foram treze achados; quatro já subiram para a biblioteca — `split_utterance`
+(o 7), `build_scene` (o 3), `SlotValue.display` (o 8) e a chave de slot que não
+colide (o 12). Dos que restam, o de maior peso é o **13**: a leitura devolve um
+slot só, então nenhuma pergunta cuja resposta atravesse dois fatos tem como ser
+respondida.
 
 ## O que olhar quando rodar
 

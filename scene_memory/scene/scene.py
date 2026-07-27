@@ -27,9 +27,26 @@ from .resolver_llm import slot_of as raw_slot_of
 
 @dataclass
 class SlotValue:
-    """One observed value of a slot, tied to the unit that asserted it."""
+    """One observed value of a slot, tied to the unit that asserted it.
+
+    `obj` é o valor ENRIQUECIDO — o que o reparo de valor produziu para casar
+    com o matcher lexical do benchmark, e que costuma arrastar a oração inteira
+    de origem ("lisboa; eu moro em lisboa e trabalho como engenheiro"). Não é
+    texto para mostrar a ninguém.
+
+    `core` é o valor como o extrator o copiou, antes de qualquer reparo — é ele
+    que se exibe. Vazio quando não houve reparo (aí `obj` já é o núcleo), e a
+    propriedade `display` resolve os dois casos.
+    """
     obj: str
     unit: MemoryUnit
+    core: str = ""
+
+    @property
+    def display(self) -> str:
+        """O valor legível: o núcleo extraído, ou o próprio obj se não houve
+        reparo. Consumidor mostra ISTO; o matcher continua vendo `obj`."""
+        return self.core or self.obj
 
 
 @dataclass
@@ -90,7 +107,7 @@ class Scene:
 
     @classmethod
     def from_triples(cls, units: list[MemoryUnit],
-                     triples: dict[str, tuple[str, str, str]]) -> "Scene":
+                     triples: dict[str, tuple[str, str, str]]) -> Scene:
         scene = cls()
         for unit in units:
             triple = triples.get(unit.id)
@@ -110,7 +127,7 @@ class Scene:
 
     @classmethod
     def from_multi(cls, units: list[MemoryUnit],
-                   unit_triples: dict[str, list[tuple[str, str, str]]]) -> "Scene":
+                   unit_triples: dict[str, list[tuple[str, str, str]]]) -> Scene:
         """Build from MANY triples per unit — a conversational session asserts
         several facts, each populating its own slot. A unit can therefore appear
         in multiple slots; `_unit_slot` keeps the first (for slot_of)."""
