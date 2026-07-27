@@ -26,10 +26,12 @@ compartilham UMA chave de cache, e não uma por turno.
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 from .client import check_client
+from .scene.answer import wants_assistant_facts
 from .scene.assembly import build_scene
 from .scene.query import resolve_query_llm_select
 from .scene.scene import Scene
@@ -45,6 +47,7 @@ Triple = tuple[str, str, str]
 DEFAULT_VERSION = "v4"
 DEFAULT_PASSES = 2
 DEFAULT_MERGE_SIM = 0.5
+DEFAULT_ASSISTANT_VERSION = "a1"
 
 
 @dataclass(frozen=True)
@@ -87,10 +90,15 @@ class SceneMemory:
                  conversation_id: str = "conversation",
                  select_client=None, version: str = DEFAULT_VERSION,
                  passes: int = DEFAULT_PASSES, merge_sim: float = DEFAULT_MERGE_SIM,
-                 prev_aware: bool = True, strict: bool = True) -> None:
+                 prev_aware: bool = True, strict: bool = True,
+                 assistant_version: str | None = DEFAULT_ASSISTANT_VERSION,
+                 assistant_gate: Callable[[str], bool] | None = None) -> None:
         """client: extrai fatos do texto. select_client: escolhe o slot na
-        leitura (o mesmo cliente, se omitido). Ambos são duck-typed — basta
-        `.complete(system, user)`, `.model` e `.seed`."""
+        leitura (o mesmo cliente, se omitido). Ambos são duck-typed — ver
+        `scene_memory.client.LLMClient`.
+
+        assistant_version / assistant_gate: a composição por falante (§3c). Ver
+        `_scene_for`. `assistant_version=None` desliga."""
         if client is None:
             raise ValueError("SceneMemory precisa de um cliente de extração")
         check_client(client, "client")
@@ -103,6 +111,8 @@ class SceneMemory:
         self._conversation_id = conversation_id
         self._version, self._passes = version, passes
         self._merge_sim, self._prev_aware, self._strict = merge_sim, prev_aware, strict
+        self._assistant_version = assistant_version
+        self._assistant_gate = assistant_gate or wants_assistant_facts
 
         self._units: tuple[MemoryUnit, ...] = ()
         self._facts: dict[str, list[Triple]] = {}
@@ -181,11 +191,45 @@ class SceneMemory:
         if not self._scene.slots:
             return Recollection(value=None, matched=None, slot=None, turn=None)
 
+        scene = self._scene_for(clean)
         found = resolve_query_llm_select(
-            self._scene, clean, self._select_client, merge_sim=self._merge_sim,
+            scene, clean, self._select_client, merge_sim=self._merge_sim,
             prev_aware=self._prev_aware, strict=self._strict)
         if found is None:
             return Recollection(value=None, matched=None, slot=None, turn=None)
         return Recollection(value=found.display, matched=found.obj,
-                            slot=self._scene.slot_of(found.unit) or None,
+                            slot=scene.slot_of(found.unit) or None,
                             turn=found.unit.ts)
+
+    def _scene_for(self, question: str) -> Scene:
+        """A cena que responde ESTA pergunta — com composição por falante quando
+        a pergunta se dirige ao assistente.
+
+        Espelha o `_retrieve_scene` do harness: o extrator mira fatos do USUÁRIO,
+        e os do assistente entram por uma segunda extração (versão `a1`) unida à
+        primeira. A união é de LEITURA e condicional à pergunta porque render
+        assistente em toda cena triplicou o texto e diluiu as perguntas sobre o
+        usuário (0.641 -> 0.590 medido). Sem isto, o SceneMemory rodaria um
+        write-side diferente do que a pesquisa mede — a biblioteca prometeria o
+        pipeline medido e entregaria outro.
+
+        LIMITE DECLARADO: o portão default é um regex em INGLÊS
+        ("you/your/yours/assistant"), portado verbatim da pesquisa e medido lá
+        (0/336 ativações fora da classe alvo). Numa conversa em outra língua ele
+        nunca dispara — passe `assistant_gate` para o seu idioma. Mudar o default
+        mudaria a medição congelada, então ele fica.
+        """
+        if not self._assistant_version or not self._units:
+            return self._scene
+        if not self._assistant_gate(question):
+            return self._scene
+
+        units = list(self._units)
+        assistant_facts = extract_session_facts(
+            units, self._client, cache_key=self._conversation_id,
+            version=self._assistant_version, passes=self._passes, progress=False,
+            cache_dir=self._cache_dir)
+        merged = {unit.id: list(self._facts.get(unit.id, ()))
+                  + list(assistant_facts.get(unit.id, ()))
+                  for unit in units}
+        return build_scene(units, merged)

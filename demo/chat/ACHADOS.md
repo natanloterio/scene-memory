@@ -202,11 +202,27 @@ legível que um id do LongMemEval.
 congelado por default — quem não souber o que está fazendo não escolhe nada, e
 mudar continua sendo decisão explícita.
 
-### 11. A composição por falante (`a1`) é inalcançável
-Ela é condicional à pergunta (`wants_assistant_facts`) e vive dentro de
-`_retrieve_scene`. Um consumidor não tem como ativá-la sem reimplementar a
-lógica do harness. O demo não a usa — e portanto roda um write-side diferente do
-medido na pesquisa.
+### 11. A composição por falante (`a1`) era inalcançável — RESOLVIDO
+Ela é condicional à pergunta (`wants_assistant_facts`) e vivia dentro de
+`_retrieve_scene`. Um consumidor não tinha como ativá-la sem reimplementar a
+lógica do harness, e portanto rodava um write-side diferente do medido — a
+biblioteca prometia "o pipeline da pesquisa" e entregava quase isso.
+
+**Resolvido:** `SceneMemory._scene_for(pergunta)` espelha o `_retrieve_scene`.
+Quando a pergunta se dirige ao assistente, uma segunda extração (versão `a1`)
+é unida à primeira e a cena é remontada. A união é de LEITURA e condicional de
+propósito: render assistente em toda cena triplicou o texto e derrubou as
+perguntas sobre o usuário (0.641 -> 0.590 medido).
+
+**Limite declarado:** o portão default é regex em INGLÊS
+(`you|your|yours|assistant`), portado verbatim e medido lá (0/336 ativações fora
+da classe alvo). Numa conversa em português ele **nunca dispara** — daí o
+parâmetro `assistant_gate`, para quem precisa de outro idioma. Mudar o default
+mudaria a medição congelada, então ele fica como está.
+
+Achado de higiene no caminho: `wants_assistant_facts` e o seu regex estavam
+definidos DUAS VEZES em `answer.py`, byte a byte iguais, com a segunda
+sombreando a primeira. Removida a duplicata.
 
 ### 12. Relação canonicalizada para vazio colidia fatos sem relação nenhuma — RESOLVIDO
 `canon.slot_key` trata algumas palavras como relações **vazias** — a lista

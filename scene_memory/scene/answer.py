@@ -23,6 +23,10 @@ import re
 
 from .scene import Scene
 
+# v5 extracts BOTH speakers (write-side complete), but rendering assistant slots
+# into every scene tripled it (~592 -> ~1886 words) and diluted the user-fact
+# questions (KU 0.641 -> 0.590 measured) — hence the read-side gate below.
+#
 # Addressing gate for assistant-fact composition (§3c, ported verbatim from
 # the assistant-facts branch): assistant facts enter the pipeline only when
 # the question addresses the assistant ("you/your/assistant"). Generic by
@@ -42,17 +46,6 @@ SYSTEM = (
     "SAME thing conflict, use the MOST RECENT one, unless the question asks about "
     "a past/previous state. Answer with ONLY the value, no explanation."
 )
-
-
-# v5 extracts BOTH speakers (write-side complete), but rendering assistant
-# slots into every scene tripled it (~592 -> ~1886 words) and diluted the
-# user-fact questions (KU 0.641 -> 0.590 measured). Read-side gate: assistant
-# slots render only when the question addresses the assistant ("you/your").
-_ASKS_ASSISTANT = re.compile(r"\byou\b|\byour\b|\byours\b|\bassistant\b", re.IGNORECASE)
-
-
-def wants_assistant_facts(query: str) -> bool:
-    return bool(_ASKS_ASSISTANT.search(query))
 
 
 def render_scene(scene: Scene, include_assistant: bool = True) -> str:

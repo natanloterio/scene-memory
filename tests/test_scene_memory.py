@@ -149,6 +149,74 @@ def test_estado_e_substituido_nao_mutado():
     assert turnos_antigos == memoria.turns[:1]
 
 
+class _ClientePorFalante:
+    """Devolve triplas diferentes conforme o prompt de sistema (v4 vs a1)."""
+    model = "stub"
+    seed = 42
+    num_predict = 256
+
+    def __init__(self):
+        self.versoes_vistas = []
+
+    def complete(self, system, user):
+        de_assistente = "assistant" in system.lower()
+        self.versoes_vistas.append("a1" if de_assistente else "v4")
+        sujeito, relacao, objeto = (("assistant", "recommended", "um livro")
+                                    if de_assistente
+                                    else ("user", "residence", "lisboa"))
+        return json.dumps({"s": sujeito, "r": relacao, "o": objeto})
+
+
+def test_composicao_por_falante_entra_so_quando_a_pergunta_e_ao_assistente():
+    """Espelha o _retrieve_scene: a extração mira fatos do USUÁRIO, e os do
+    assistente entram por uma segunda extração unida à primeira, condicional à
+    pergunta. Sem isso o SceneMemory rodaria outro write-side."""
+    cliente = _ClientePorFalante()
+    memoria = _memoria(cliente)
+    memoria.remember("eu moro em lisboa")
+    assert set(memoria.scene.slots) == {"user|residence"}
+
+    memoria.ask("what did you recommend?")            # dirigida ao assistente
+    assert "a1" in cliente.versoes_vistas
+
+
+def test_pergunta_sobre_o_usuario_nao_paga_a_segunda_extracao():
+    """A união é cara e dilui: render assistente em toda cena derrubou a
+    acurácia das perguntas sobre o usuário (0.641 -> 0.590 medido)."""
+    cliente = _ClientePorFalante()
+    memoria = _memoria(cliente)
+    memoria.remember("eu moro em lisboa")
+    cliente.versoes_vistas.clear()
+
+    memoria.ask("onde eu moro?")
+    assert "a1" not in cliente.versoes_vistas
+
+
+def test_portao_do_assistente_e_trocavel_para_outro_idioma():
+    """O default é regex em INGLÊS, portado verbatim da pesquisa: numa conversa
+    em português ele nunca dispara."""
+    from scene_memory.scene.answer import wants_assistant_facts
+    assert wants_assistant_facts("o que voce recomendou?") is False
+    assert wants_assistant_facts("what did you recommend?") is True
+
+    cliente = _ClientePorFalante()
+    memoria = SceneMemory(Path(tempfile.mkdtemp()), cliente,
+                          assistant_gate=lambda pergunta: "voce" in pergunta.lower())
+    memoria.remember("eu moro em lisboa")
+    cliente.versoes_vistas.clear()
+    memoria.ask("o que voce recomendou?")
+    assert "a1" in cliente.versoes_vistas
+
+
+def test_composicao_desligavel():
+    cliente = _ClientePorFalante()
+    memoria = SceneMemory(Path(tempfile.mkdtemp()), cliente, assistant_version=None)
+    memoria.remember("eu moro em lisboa")
+    cliente.versoes_vistas.clear()
+    memoria.ask("what did you recommend?")
+    assert "a1" not in cliente.versoes_vistas
+
+
 if __name__ == "__main__":
     for nome, funcao in sorted(dict(globals()).items()):
         if nome.startswith("test_"):
