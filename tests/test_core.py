@@ -728,3 +728,96 @@ def test_gate_assistant_filtra_por_enderecamento():
     gated = render_scene(scene, include_assistant=False)
     assert "luigi's" in full and "luigi's" not in gated
     assert "bikes owned" in gated
+
+
+def test_api_publica_exporta_extracao_e_cena():
+    """A extração texto->memória é o ativo write-side da lib: importável do
+    topo do pacote, sem depender dos módulos internos scene.*."""
+    import scene_memory
+
+    assert callable(scene_memory.extract_session_facts)
+    assert callable(scene_memory.Scene.from_multi)
+    assert "extract_session_facts" in scene_memory.__all__
+    assert "Scene" in scene_memory.__all__
+
+
+def test_extract_session_facts_cache_dir_configuravel(tmp_path):
+    """cache_dir explícito grava no diretório dado, com o esquema de nomes
+    congelado ({key}.{version}.{model}.json), e a releitura bate no cache."""
+    from scene_memory import extract_session_facts
+    from scene_memory.types import MemoryUnit
+
+    class FakeExtractor:
+        model = "fake"
+
+        def __init__(self):
+            self.calls = 0
+
+        def complete(self, system, user):
+            self.calls += 1
+            return '{"s":"user","r":"bikes owned","o":"four"}'
+
+    units = [MemoryUnit(id="u1", text="bike chat", ts=1)]
+    fake = FakeExtractor()
+    facts = extract_session_facts(units, fake, cache_key="t_dir", version="v2",
+                                  progress=False, cache_dir=tmp_path)
+    assert facts == {"u1": [("user", "bikes owned", "four")]}
+    assert (tmp_path / "t_dir.v2.fake.json").exists()
+    extract_session_facts(units, fake, cache_key="t_dir", version="v2",
+                          progress=False, cache_dir=tmp_path)
+    assert fake.calls == 1                    # segunda chamada veio do cache
+
+
+def test_cli_ingest_extrai_e_grava(tmp_path, monkeypatch):
+    """Comando `ingest`: lê sessões de um JSON, extrai fatos com o modelo
+    configurado e grava triplas em --out, cacheando em --cache-dir."""
+    import argparse
+    import json
+
+    import scene_memory.reader.clients as clients
+    from scene_memory.commands import add_ingest_parser
+
+    class FakeExtractor:
+        model = "fake"
+
+        def complete(self, system, user):
+            return '{"s":"user","r":"bikes owned","o":"four"}'
+
+    monkeypatch.setattr(clients, "make_client", lambda spec: FakeExtractor())
+
+    input_path = tmp_path / "sessions.json"
+    input_path.write_text(json.dumps([{"id": "s1", "text": "bike chat", "ts": 1}]),
+                          encoding="utf-8")
+    out_path = tmp_path / "facts.json"
+    cache_dir = tmp_path / "cache"
+
+    parser = argparse.ArgumentParser()
+    add_ingest_parser(parser.add_subparsers())
+    args = parser.parse_args(["ingest", "--input", str(input_path),
+                              "--cache-dir", str(cache_dir),
+                              "--out", str(out_path)])
+    args.func(args)
+
+    payload = json.loads(out_path.read_text(encoding="utf-8"))
+    assert payload == {"s1": [["user", "bikes owned", "four"]]}
+    assert any(cache_dir.iterdir())           # cache criado no diretório dado
+
+
+def test_cli_ingest_valida_input_na_borda(tmp_path):
+    """Sessão sem id/text falha cedo com mensagem clara, não como lixo na
+    extração (validação na borda, regra do repo)."""
+    import argparse
+    import json
+
+    import pytest
+
+    from scene_memory.commands import add_ingest_parser
+
+    input_path = tmp_path / "ruim.json"
+    input_path.write_text(json.dumps([{"texto_errado": "sem id"}]), encoding="utf-8")
+
+    parser = argparse.ArgumentParser()
+    add_ingest_parser(parser.add_subparsers())
+    args = parser.parse_args(["ingest", "--input", str(input_path)])
+    with pytest.raises(SystemExit, match="id"):
+        args.func(args)

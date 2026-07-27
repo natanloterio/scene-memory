@@ -10,6 +10,7 @@ import argparse
 from . import datasets, retrieve
 from .commands import (
     add_e2e_parser,
+    add_ingest_parser,
     add_narrow_parser,
     add_route_parser,
     add_run_parser,
@@ -41,6 +42,7 @@ def main() -> None:
     add_slot_read_parser(subparsers)
     add_narrow_parser(subparsers)
     add_route_parser(subparsers)
+    add_ingest_parser(subparsers)   # novo no fim: a ordem acima é congelada
 
     list_parser = subparsers.add_parser("list", help="list datasets and retrievers")
     list_parser.set_defaults(func=cmd_list)
@@ -55,6 +57,7 @@ from .commands import (  # noqa: E402, F401
     _fmt,
     _print_table,
     cmd_e2e,
+    cmd_ingest,
     cmd_narrow,
     cmd_route,
     cmd_run,

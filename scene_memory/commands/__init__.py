@@ -16,6 +16,7 @@ from .conv import (
     cmd_slot_read,
 )
 from .e2e import add_e2e_parser, cmd_e2e
+from .ingest import add_ingest_parser, cmd_ingest
 from .run_search import (
     _fmt,
     _print_table,
@@ -29,6 +30,7 @@ from .scene_read import add_scene_read_parser, cmd_scene_read
 
 __all__ = [
     "add_e2e_parser",
+    "add_ingest_parser",
     "add_narrow_parser",
     "add_route_parser",
     "add_run_parser",
@@ -38,6 +40,7 @@ __all__ = [
     "add_search_parser",
     "add_slot_read_parser",
     "cmd_e2e",
+    "cmd_ingest",
     "cmd_narrow",
     "cmd_route",
     "cmd_run",

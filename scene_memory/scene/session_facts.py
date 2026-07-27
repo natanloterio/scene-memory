@@ -143,12 +143,16 @@ def _parse(resp: str) -> list[tuple[str, str, str]]:
     return triples
 
 
-def _cache_path(cache_key: str, version: str, passes: int, model: str) -> Path:
+def _cache_path(cache_key: str, version: str, passes: int, model: str,
+                cache_dir: Path | None = None) -> Path:
     """Frozen cache-name scheme: {key}.{version}[x{passes}].{model}.json.
 
-    Reads the module global _CACHE at call time — tests monkeypatch it."""
+    Without cache_dir, reads the module global _CACHE at call time — tests
+    monkeypatch it; the repo-relative default breaks under an installed wheel,
+    so library callers pass cache_dir explicitly."""
     tag = f"{version}x{passes}" if passes > 1 else version
-    return _CACHE / f"{cache_key}.{tag}.{model}.json"
+    base = cache_dir if cache_dir is not None else _CACHE
+    return base / f"{cache_key}.{tag}.{model}.json"
 
 
 def _extract_one(client, sys_prompt: str, prompt: str, passes: int,
@@ -191,18 +195,25 @@ def _update_menu(menu: list[tuple[str, str]], seen: set[tuple[str, str]],
 
 def extract_session_facts(units: list[MemoryUnit], client, cache_key: str,
                           version: str = "v2", passes: int = 1,
-                          progress: bool = True) -> dict[str, list[tuple[str, str, str]]]:
+                          progress: bool = True,
+                          cache_dir: Path | str | None = None,
+                          ) -> dict[str, list[tuple[str, str, str]]]:
     """unit.id -> list of (subject, relation, object). Cached per (cache_key,
     version, passes, model). version 'v2' is recall-leaning (default).
 
     passes > 1: extract each session N times (distinct seeds) and take the
     UNION of triples (exact dedup). Attacks the dominant noise source measured
     in Frente 1 — re-extraction variance (±3 hits) — and lifts the recall
-    ceiling; costs N× extraction, paid once (cached)."""
-    _CACHE.mkdir(parents=True, exist_ok=True)
+    ceiling; costs N× extraction, paid once (cached).
+
+    cache_dir: where cache files live. Default (None) keeps the repo-local
+    data/session_facts — required for the existing eval caches; installed as
+    a wheel that path is not writable, so pass an explicit directory."""
+    cache_base = Path(cache_dir) if cache_dir is not None else _CACHE
+    cache_base.mkdir(parents=True, exist_ok=True)
     sys_prompt, budget = _PROMPTS[version]
     model = getattr(client, "model", "x").replace(":", "_")
-    cache = _cache_path(cache_key, version, passes, model)
+    cache = _cache_path(cache_key, version, passes, model, cache_base)
     if cache.exists():
         # validate-at-boundary: a truncated/corrupt cache must fail HERE with
         # the file named, not as garbage triples deep in the eval. Exception
