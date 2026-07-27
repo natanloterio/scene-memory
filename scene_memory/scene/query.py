@@ -182,6 +182,74 @@ def _coalesce_cotemporal(pool: list[SlotValue]) -> list[SlotValue]:
     return [_coalesce_group(group) for group in groups]
 
 
+# lexical-disjunction enumeration (extends the co-temporal rule): supersession
+# is a REVISION of the same attribute, and revisions share lexicon — the
+# referent reappears (title, place, target count). Two LONG phrases (both with
+# >= _ENUM_MIN_CONTENT_TOKENS stemmed content tokens) whose token Jaccard is
+# below _ENUM_MAX_JACCARD describe DISTINCT facts the extractor co-labeled in
+# a generic bucket ("experience past") — recency between them is session
+# noise, not an update. Two guards keep genuine supersession intact:
+#   - length: short objects ("three" -> "four") are scalar updates;
+#   - bare proper noun: when a value is a bare entity name (every alphabetic
+#     content token capitalized, e.g. "George W. Bush"), the value IS the
+#     referent — swapping referents is the canonical revision, with zero
+#     expected lexical overlap, so the disjunction signal is void there.
+_ENUM_MIN_CONTENT_TOKENS = 3
+_ENUM_MAX_JACCARD = 0.25
+
+
+def _stemmed_content_tokens(text: str) -> set[str]:
+    return _stemmed(_content_tokens(text))
+
+
+def _token_jaccard(tokens_a: set[str], tokens_b: set[str]) -> float:
+    union = tokens_a | tokens_b
+    return len(tokens_a & tokens_b) / len(union) if union else 1.0
+
+
+def _is_bare_entity_name(obj: str) -> bool:
+    """True when every alphabetic content token is capitalized — a bare
+    proper-noun phrase ("Princess Alice, Duchess of Gloucester"), i.e. the
+    value is itself a referent, not a description that mentions one."""
+    alphabetic = [token for token in _TOK.findall(obj)
+                  if token[0].isalpha() and token.lower() not in canon._STOP]
+    return bool(alphabetic) and all(token[0].isupper() for token in alphabetic)
+
+
+def _is_disjoint_phrase_pair(obj_a: str, obj_b: str) -> bool:
+    tokens_a = _stemmed_content_tokens(obj_a)
+    tokens_b = _stemmed_content_tokens(obj_b)
+    if min(len(tokens_a), len(tokens_b)) < _ENUM_MIN_CONTENT_TOKENS:
+        return False
+    if _is_bare_entity_name(obj_a) or _is_bare_entity_name(obj_b):
+        return False
+    return _token_jaccard(tokens_a, tokens_b) < _ENUM_MAX_JACCARD
+
+
+def _coalesce_disjoint(pool: list[SlotValue]) -> list[SlotValue]:
+    """Fold OLDER values lexically disjoint from the current one into the
+    current composite ('; ', chronological order preserved). Older values
+    that share lexicon with the current (revisions) stay superseded, in
+    place, so prev-aware picks still see them. Returns a NEW list."""
+    if len(pool) < 2:
+        return pool
+    current = pool[-1]
+    enumerated: list[SlotValue] = []
+    superseded: list[SlotValue] = []
+    for older in pool[:-1]:
+        if _is_disjoint_phrase_pair(older.obj, current.obj):
+            enumerated.append(older)
+        else:
+            superseded.append(older)
+    if not enumerated:
+        return pool
+    distinct_objs = list(dict.fromkeys(
+        [value.obj for value in enumerated] + [current.obj]))
+    composite = SlotValue(obj=_COTEMPORAL_SEP.join(distinct_objs),
+                          unit=current.unit)
+    return superseded + [composite]
+
+
 def merged_pool(scene: Scene, best: Slot, merge_sim: float) -> list[SlotValue]:
     """The §2e merge, as a POOL: values of `best` + its sibling slots (same
     canonical subject, relation-token Jaccard >= merge_sim), chronological.
@@ -198,7 +266,8 @@ def merged_pool(scene: Scene, best: Slot, merge_sim: float) -> list[SlotValue]:
         if _relation_sim(canon.canon_relation(slot.relation), best_relation) >= merge_sim:
             pool.extend(slot.values)
     chronological = sorted(pool, key=lambda value: value.unit.ts)  # stable:
-    return _coalesce_cotemporal(chronological)  # same-ts keeps mention order
+    cotemporal = _coalesce_cotemporal(chronological)  # same-ts keeps order
+    return _coalesce_disjoint(cotemporal)  # disjoint long phrases enumerate
 
 def pick_from_pool(pool: list[SlotValue], query: str = "",
                    prev_aware: bool = False) -> SlotValue | None:
