@@ -1,0 +1,24 @@
+{
+  "titulo": "Reparo de oração: o valor recupera os modificadores da própria oração de origem, mais o eco do complemento preposicional que ficou no rótulo",
+  "mecanismo": "MEDIÇÃO PRÓPRIA, PONTA-A-PONTA (não é projeção de portador). Reusei o replay do SELETOR REAL gravado no l3c2 (sel42.json/sel43.json: escolha de slot do gemma4:12b nas 422 perguntas, seeds 42 e 43) e reconstruí as 422 cenas cache-only (v4x2+a1x2, bm25 k=5, merge_sim 0.5, prev_aware, strict). Baseline reproduzida: 104 acertos (seed42) / 102 (seed43). Com isso qualquer transformação write-side de VALOR é graduada exatamente, sem LLM e antes do run — porque toda mudança que não altera sujeito/relação deixa o menu byte-idêntico e a escolha do seletor fixa. Scripts: scratchpad/{c3h_base.py,c3h_v1.py..c3h_v6.py,c3h_referencia.py}; consolidado em results/melhoria/c3_hipoteses_medicao.json.\n\nTETOS QUE A MEDIÇÃO FIXA (estáveis nas duas seeds, sobre as ~319 falhas): tudo o que o slot ESCOLHIDO já contém está esgotado — algum valor do pool casa o gold em 4 falhas, o rótulo casa em 3, pool+rótulo em 7. Só existe massa fora dali: em 91 falhas o gold está no TEXTO da unidade que sustenta o pool do slot escolhido (a extração emitiu o fato e descartou o span que responde), e em 17 dessas o gold está dentro da FRASE de origem do próprio valor. Os 76 casos em que outro slot da cena carrega o gold são selection-side (classe proibida).\n\nMECANISMO: o extrator guarda o NÚCLEO do complemento (a data, o preço, o nome do serviço) e descarta os modificadores que estão na mesma oração (o objeto a que a data se refere, o lugar do evento, o nome do item recomendado). Determinístico, pós-extração, query-agnóstico: para cada tripla, localiza-se no texto da unidade a frase de origem do objeto (frase de maior cobertura dos tokens do objeto, >=50%); dentro dela, a oração que contém o objeto (corte em vírgula/ponto-e-vírgula/dois-pontos ou conjunção — classe fechada) mais a oração imediatamente anterior (a que introduz o referente que a seguinte modifica); a janela é anexada ao objeto com o mesmo separador '; ' das coalescências aceitas do lote 2, e SÓ quando acrescenta radical de conteúdo novo. Agregado no mesmo passe: quando a RELAÇÃO carrega um sintagma preposicional (classe fechada de preposições) cujo conteúdo não está no valor, o complemento é ecoado no valor — cobre os fatos em que a extração inverteu papéis e deixou a proposição no rótulo e um comentário no valor. Sujeito e relação passam intactos: slot_key, menu e prompt do seletor ficam byte-idênticos, e o cache de extração não é tocado. É a família 'corrigir o valor dentro do slot que o seletor já escolhe' (as três coalescências aceitas do lote 2), não a família 'adicionar slot novo' (l2c6/l3c1).\n\nRESULTADO MEDIDO: +11/-1 ESTÁVEIS (seed42 +11/-1, seed43 +12/-1; nenhum id previsto está na lista de 27 instáveis de variancia_seletor_l3.json). Contra o gate congelado do estágio 1 (recuperadas>=4 E quebradas<=1) isto PASSA — foi o critério de desenho, não sorte: das 12 variantes graduadas, escolhi a de maior ganho com pedágio 1. A implementação de referência (scratchpad/c3h_referencia.py) reproduz os 11 ids e a 1 quebra byte a byte.\n\nRELAÇÃO COM O l3c2 (não é repropor): o l3c2 anexava sintagmas preposicionais de <=3 tokens colhidos na frase inteira e mediu +8/-3. Aqui a janela é a ORAÇÃO do valor (fronteira do fato asserido, não da frase), e o pedágio cai de 3 para 1. A razão é medível e é o achado central deste ciclo: existem exatamente 4 acertos da baseline que dependem só da cláusula frágil pred⊆gold do obj_match (3d86fd0a, 4100d0a0, 9aaed6a3, a40e080f); qualquer enriquecimento de valor paga esse pedágio, e ele encolhe quando a janela anexada contém o gold contíguo em vez de metade dele — janelas maiores quebram MENOS que janelas de spans soltos. A única quebra restante (9aaed6a3) é um crédito espúrio da baseline ('$75' creditado para um gold de '$0.75'), o que não a isenta do gate.\n\nCUSTO DECLARADO: o valor deixa de ser mínimo — mediana de 4 para 12 palavras por valor, 77% dos valores tocados. Isso é enriquecimento de valor, não prosa da sessão (a oração, não a frase), mas é a direção em que o obj_match premia verbosidade; a hipótese 2 é a variante conservadora da mesma família para quem julgar essa inflação inaceitável.",
+  "arquivos": [
+    "scene_memory/scene/value_repair.py",
+    "scene_memory/eval/sq_shared.py",
+    "tests/test_value_repair.py"
+  ],
+  "falhas_previstas": [
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "b46e15ee",
+    "e9327a54",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_b5700ca0",
+    "gpt4_c27434e8"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "medio"
+}

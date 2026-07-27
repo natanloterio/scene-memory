@@ -15,6 +15,7 @@ from typing import Callable
 from ..scene.answer import wants_assistant_facts
 from ..scene.scene import Scene
 from ..scene.session_facts import extract_session_facts
+from ..scene.value_repair import repair_triples
 from ..types import Example, MemoryUnit
 
 _AGG = re.compile(r"\bhow many\b|\bhow much\b|\bnumber of\b|\btotal\b", re.I)
@@ -86,7 +87,15 @@ def _retrieve_scene(ret, ex: Example, k: int, extract_client, version: str,
     UNION of the user extractor's facts and the assistant extractor's facts —
     two cached extractions, one scene. Both caches stay independent files; the
     user-fact cache is untouched. Default None keeps every existing call site
-    byte-identical."""
+    byte-identical.
+
+    O reparo de oração (value_repair) roda entre a extração e a cena: devolve ao
+    VALOR os modificadores da sua oração de origem no texto da unidade e o
+    complemento preposicional que ficou no rótulo. Determinístico e
+    query-agnóstico; sujeito e relação passam intactos, então os slot_keys — e
+    com eles o menu e o prompt do seletor — ficam byte-idênticos. O gancho fica
+    AQUI (e não em Scene.from_multi) para não alcançar o caminho multi-hop, cuja
+    cena é pré-registrada."""
     ranked = ret.retrieve(ex.units, ex.query, k)
     by_id = {unit.id: unit for unit in ex.units}
     top = [by_id[result.unit_id] for result in ranked]
@@ -101,7 +110,7 @@ def _retrieve_scene(ret, ex: Example, k: int, extract_client, version: str,
         facts = {unit.id: list(facts.get(unit.id, []))
                  + list(assistant_facts.get(unit.id, []))
                  for unit in top}                     # new dict — no mutation
-    return top, Scene.from_multi(top, facts)
+    return top, Scene.from_multi(top, repair_triples(top, facts))
 
 
 def _progress(label: str, i: int, total: int) -> None:
