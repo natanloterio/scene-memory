@@ -1,0 +1,32 @@
+{
+  "titulo": "Salvage de spans nomeados gateado por endereçamento da menção (portão no rótulo, não no valor)",
+  "mecanismo": "Recupera salvage.py de 2ea1c32 verbatim (regex sobre turnos user: das sessões do top-5: sequências capitalizadas, spans entre aspas, datas mês+dia; fato = (user, contexto-da-frase-menos-o-span, span); composição read-time em _retrieve_scene, cache de extração byte-intacto) e redesenha SÓ o portão. Princípio: um span salvo não tem atributo — o rótulo dele é a frase que o carrega, e injetar toda menção do palheiro no índice multiplica a superfície endereçável (medido: +23.4 slots sobre 46.3 de base, +50%) e desloca o seletor congelado em TODOS os 101 acertos atuais, que é exatamente o custo observado no l2c6 (21 perdas contra 15 ganhos vs a baseline l3 — net negativo; a contagem de '38 recuperadas' do registro vem de uma partição de falhas defasada). O portão novo é o mesmo padrão do gate_assistant (endereçamento, não conteúdo), aplicado ao RÓTULO da menção: um span só vira fato endereçável quando o contexto da frase que o nomeia compartilha >=2 tokens de conteúdo stemizados com a pergunta, reusando _query_tokens/_stemmed do próprio resolvedor. Justificativa sem olhar pergunta alguma: o rótulo salvo é uma frase inteira (até 12 tokens), então 1 token em comum é coincidência quase gratuita — a barra de 2 iguala a especificidade de uma relação extraída de 2-3 tokens casando 1. Medição cache-only sobre as 422: slots adicionados caem de 23.35 para 1.50 por exemplo, os menus de 101 acertos tocados caem para 52 (25 dos 60 controles), e 17 falhas passam a ter um valor salvo que casa o gold com obj_match — a melhor razão portadores/inflação de toda a família medida (variantes descartadas por medição: cobertura-por-valor 9.7 slots e só 4 dos 11 ganhos reais preservados; só-multipalavra 11.8 slots e exposição integral; cena-cega-à-query 2.9 slots mas só 6 portadores). Fiação obrigatória que faltou no 2ea1c32: repassar a flag por sq_conv.conv_row_pair e commands/conv.py, não só por _retrieve_scene. Risco declarado: a constante 2 é calibrada por exposição (não por pergunta), e 25 controles seguem tocados — o gate de estágio 1 (<=1 quebra) é o ponto frágil.",
+  "arquivos": [
+    "scene_memory/scene/salvage.py",
+    "scene_memory/eval/sq_shared.py",
+    "scene_memory/eval/sq_conv.py",
+    "scene_memory/commands/conv.py",
+    "tests/test_salvage.py"
+  ],
+  "falhas_previstas": [
+    "1e043500",
+    "3b6f954b",
+    "8ebdbe50",
+    "b0479f84",
+    "b46e15ee",
+    "c8c3f81d",
+    "d52b4f67",
+    "dd2973ad",
+    "e3fc4d6e",
+    "fca70973",
+    "gpt4_2487a7cb",
+    "gpt4_2655b836",
+    "gpt4_2d58bcd6",
+    "gpt4_4929293a",
+    "gpt4_5dcc0aab",
+    "gpt4_93f6379c",
+    "gpt4_c27434e8"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "medio"
+}

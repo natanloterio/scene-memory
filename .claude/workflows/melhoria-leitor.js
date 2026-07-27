@@ -62,6 +62,36 @@ Ciclos seguintes: exploração write-side normal guiada pelo diagnóstico.
 Mudanças pós-extração preservam o cache; mudar o prompt de extração continua
 a exigir justificativa forte (re-extração de horas).`
 
+// Emergiu do resultado do l3c1 e por isso só entra a partir do ciclo 2: no
+// ciclo 1 ela ainda não existia, e injetá-la lá mudaria um prompt já rodado.
+const LICAO_POS_L3C1 = `
+LIÇÃO DO CICLO 1 DESTE LOTE (l3c1, commit 9adce84, REJEITADO no gate do
+estágio 1 — 5 recuperadas / 4 quebradas estáveis, conferência 4/17):
+- O candidato dirigido do ciclo 1 (salvage gateado) JÁ FOI EXECUTADO e
+  rejeitado. A instrução "obrigatório como hipótese #1" acima valia só para o
+  ciclo 1 — ignore-a: repropor salvage de spans, gateado ou não, é ciclo seco.
+- O portão de endereçamento entregou o que prometia na inflação (quebras
+  13->4, abstain 0.280->0.263, ~1.5 slot/exemplo contra ~25), mas as
+  recuperações caíram junto (38->5) e 4 controles estáveis ainda quebraram —
+  um deles, gpt4_59149c78, era ganho do l2c3: o salvage DESFAZ aceite anterior.
+- 13 das 17 previsões falharam com a mesma assinatura: o valor passou a
+  existir na cena sob um rótulo novo e o seletor não migrou para ele. A lente
+  de resolução deste mesmo ciclo mediu o outro lado da mesma moeda — nos casos
+  selection-side o slot alvo estava no menu em 100% das vezes e o seletor
+  nunca o escolheu.
+FRONTEIRA REVISADA (use para ranquear, não como veto): a divisão produtiva
+não parece ser write-side vs selection-side, e sim CORRIGIR O VALOR DENTRO DE
+UM SLOT QUE O SELETOR JÁ ESCOLHE (as três coalescências aceitas do lote 2)
+contra ADICIONAR SLOT NOVO esperando que o seletor migre (l2c6 e l3c1, as
+duas rejeições). Prefira mecanismos que mudem valor ou forma de slots
+existentes — merge, coalescência, normalização, dedup — a mecanismos que
+aumentem a contagem de slots endereçáveis. Se propuser um que cria slots,
+declare explicitamente por que o seletor migraria para eles e conte com o
+custo em controles.
+Isto é leitura de 2 rejeições mais 1 medição de menu, não lei medida: se o
+diagnóstico deste ciclo contradisser a fronteira, diga isso e siga a
+evidência.`
+
 const GUARDRAILS = `
 GUARDRAILS ANTI-OVERFIT (violação = hipótese rejeitada, sem exceção):
 - PROIBIDO: regra, regex, alias ou constante calibrada em pergunta específica do
@@ -330,7 +360,7 @@ Repo: ${REPO}, branch ${BRANCH}. Diagnósticos do ciclo ${ciclo}:
 ${JSON.stringify(diagnosticos, null, 2)}
 Histórico de ciclos anteriores (hipóteses já tentadas — NÃO repita rejeitadas):
 ${JSON.stringify(historico, null, 2)}
-${LICOES_ANTERIORES}
+${ciclo === 1 ? LICOES_ANTERIORES : `${LICOES_ANTERIORES}\n${LICAO_POS_L3C1}`}
 ${GUARDRAILS}
 Proponha até 3 hipóteses de correção GENERALIZÁVEIS, ranqueadas por
 (falhas explicadas ÷ risco). Para cada uma registre a previsão de quais ids
