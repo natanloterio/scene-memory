@@ -23,6 +23,10 @@ from dataclasses import dataclass, field
 from ..types import MemoryUnit
 from . import canon
 from .resolver_llm import slot_of as raw_slot_of
+from .rtree_index import RTree, RTreeSlotMixin
+from .hnsw_index import HNSWGraph, HNSWSlotMixin
+from .quadtree_octree_index import QuadtreeOctreeIndex, QuadtreeOctreeSlotMixin
+from .hybrid_index import HybridIndex, HybridIndexConfig
 
 
 @dataclass
@@ -50,12 +54,14 @@ class SlotValue:
 
 
 @dataclass
-class Slot:
+class Slot(RTreeSlotMixin, HNSWSlotMixin, QuadtreeOctreeSlotMixin):
     """All values seen over time for one canonical (subject, relation)."""
     subject: str
     relation: str
     key: str
-    values: list[SlotValue] = field(default_factory=list)
+    # Metadata for filtering during traversal
+    metadata: dict[str, any] = field(default_factory=dict, kw_only=True)
+    values: list[SlotValue] = field(default_factory=list, kw_only=True)
 
     @property
     def current(self) -> SlotValue | None:
@@ -77,10 +83,18 @@ class Slot:
 class Scene:
     """Active graph of resolved slots — see the module docstring for the model."""
 
-    def __init__(self) -> None:
+    def __init__(self, hybrid_config: HybridIndexConfig | None = None) -> None:
         self.slots: dict[str, Slot] = {}
         self._unit_slot: dict[str, str] = {}
         self._by_subject: dict[str, list[Slot]] | None = None
+        # R-tree index for spatial queries
+        self.rtree_index = RTree()
+        # HNSW index for semantic similarity queries
+        self.hnsw_index = HNSWGraph()
+        # Quadtree/Octree index for 2D/3D spatial queries
+        self.quadtree_octree_index = QuadtreeOctreeIndex()
+        # Hybrid index combining all indexing approaches
+        self.hybrid_index = HybridIndex(hybrid_config)
 
     @property
     def by_subject(self) -> dict[str, list[Slot]]:
@@ -95,19 +109,68 @@ class Scene:
         return self._by_subject
 
     def _ingest(self, key: str, subject: str, relation: str,
-                obj: str, unit: MemoryUnit) -> None:
+                obj: str, unit: MemoryUnit, metadata: dict[str, any] | None = None,
+                bounding_box: tuple[float, float, float, float] | None = None,
+                embedding: list[float] | None = None,
+                coordinates: tuple[float, ...] | None = None) -> None:
         """Get-or-create the slot for `key` and append the observed value.
         Slot creation order == first-mention order (dict insertion order feeds
-        the selector menu and tie-breaks — behavior, not cosmetics)."""
+        the selector menu and tie-breaks — behavior, not cosmetics).
+
+        Optional metadata can be added to slots for filtering during traversal.
+        Optional bounding_box can be added for spatial indexing.
+        Optional embedding can be added for semantic similarity indexing.
+        Optional coordinates can be added for quadtree/octree indexing.
+        """
         slot = self.slots.get(key)
         if slot is None:
             slot = Slot(subject=subject, relation=relation, key=key)
+            # Add metadata if provided
+            if metadata:
+                slot.metadata.update(metadata)
+            # Add bounding box if provided
+            if bounding_box:
+                slot.bounding_box = bounding_box
+                # Insert into R-tree index
+                self.rtree_index.insert(key, bounding_box)
+            # Add embedding if provided
+            if embedding:
+                slot.embedding = embedding
+                # Insert into HNSW index
+                self.hnsw_index.add_node(key, embedding)
+            # Add coordinates if provided
+            if coordinates:
+                slot.coordinates = coordinates
+                # Insert into quadtree/octree index
+                self.quadtree_octree_index.insert(key, coordinates)
+            # Add to hybrid index
+            self.hybrid_index.add_slot(key, bounding_box, embedding, coordinates, metadata)
             self.slots[key] = slot
         slot.values.append(SlotValue(obj=obj, unit=unit))
 
     @classmethod
     def from_triples(cls, units: list[MemoryUnit],
-                     triples: dict[str, tuple[str, str, str]]) -> Scene:
+                     triples: dict[str, tuple[str, str, str]],
+                     metadata: dict[str, dict[str, any]] | None = None,
+                     spatial_data: dict[str, tuple[float, float, float, float]] | None = None,
+                     embeddings: dict[str, list[float]] | None = None,
+                     coordinates: dict[str, tuple[float, ...]] | None = None) -> Scene:
+        """Build scene from triples with optional metadata for filtering during traversal,
+        optional spatial data for R-tree indexing, optional embeddings for HNSW indexing,
+        and optional coordinates for quadtree/octree indexing.
+
+        Metadata is a dict mapping unit IDs to slot metadata dicts.
+        This enables Qdrant-like filtering during graph traversal.
+
+        Spatial data is a dict mapping unit IDs to bounding boxes (min_x, min_y, max_x, max_y).
+        This enables R-tree spatial indexing.
+
+        Embeddings is a dict mapping unit IDs to vector embeddings.
+        This enables HNSW semantic similarity indexing.
+
+        Coordinates is a dict mapping unit IDs to coordinate tuples (2D or 3D).
+        This enables quadtree/octree spatial indexing.
+        """
         scene = cls()
         for unit in units:
             triple = triples.get(unit.id)
@@ -117,25 +180,58 @@ class Scene:
                 # relation signal at query time (§palheiros autopsy)
                 subject, relation = canon.denominalize(subject, relation)
                 key = canon.slot_key(subject, relation)
+                # Get metadata for this unit if available
+                unit_metadata = metadata.get(unit.id, {}) if metadata else {}
+                # Get spatial data for this unit if available
+                bounding_box = spatial_data.get(unit.id) if spatial_data else None
+                # Get embedding for this unit if available
+                embedding = embeddings.get(unit.id) if embeddings else None
+                # Get coordinates for this unit if available
+                coord = coordinates.get(unit.id) if coordinates else None
             else:
                 # fall back to raw text prefix if extraction missed this fact
                 key = raw_slot_of(unit, triples) or unit.text.lower()
                 subject, relation, obj = "", "", ""
-            scene._ingest(key, subject, relation, obj, unit)
+                unit_metadata = {}
+                bounding_box = None
+                embedding = None
+                coord = None
+            scene._ingest(key, subject, relation, obj, unit, unit_metadata, bounding_box, embedding, coord)
             scene._unit_slot[unit.id] = key
         return scene
 
     @classmethod
     def from_multi(cls, units: list[MemoryUnit],
-                   unit_triples: dict[str, list[tuple[str, str, str]]]) -> Scene:
+                   unit_triples: dict[str, list[tuple[str, str, str]]],
+                   metadata: dict[str, dict[str, any]] | None = None,
+                   spatial_data: dict[str, tuple[float, float, float, float]] | None = None,
+                   embeddings: dict[str, list[float]] | None = None,
+                   coordinates: dict[str, tuple[float, ...]] | None = None) -> Scene:
         """Build from MANY triples per unit — a conversational session asserts
         several facts, each populating its own slot. A unit can therefore appear
-        in multiple slots; `_unit_slot` keeps the first (for slot_of)."""
+        in multiple slots; `_unit_slot` keeps the first (for slot_of).
+
+        Metadata is a dict mapping unit IDs to slot metadata dicts.
+        This enables Qdrant-like filtering during graph traversal.
+
+        Spatial data is a dict mapping unit IDs to bounding boxes (min_x, min_y, max_x, max_y).
+        This enables R-tree spatial indexing.
+
+        Embeddings is a dict mapping unit IDs to vector embeddings.
+        This enables HNSW semantic similarity indexing.
+
+        Coordinates is a dict mapping unit IDs to coordinate tuples (2D or 3D).
+        This enables quadtree/octree spatial indexing.
+        """
         scene = cls()
         for unit in units:
+            unit_metadata = metadata.get(unit.id, {}) if metadata else {}
+            bounding_box = spatial_data.get(unit.id) if spatial_data else None
+            embedding = embeddings.get(unit.id) if embeddings else None
+            coord = coordinates.get(unit.id) if coordinates else None
             for subject, relation, obj in unit_triples.get(unit.id, []):
                 key = canon.slot_key(subject, relation)
-                scene._ingest(key, subject, relation, obj, unit)
+                scene._ingest(key, subject, relation, obj, unit, unit_metadata, bounding_box, embedding, coord)
                 scene._unit_slot.setdefault(unit.id, key)
         return scene
 

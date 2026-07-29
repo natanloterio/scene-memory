@@ -80,7 +80,8 @@ def relation_signal(slot: Slot, query: str) -> bool:
                 & _stemmed(_query_tokens(query)))
 
 
-def _slot_match_score(slot: Slot, query_tokens: set[str], min_overlap: int) -> tuple | None:
+def _slot_match_score(slot: Slot, query_tokens: set[str], min_overlap: int,
+                      filters: dict[str, any] | None = None) -> tuple | None:
     """Score `slot` against the query token set, or None if it doesn't qualify.
 
     Two gates: a NAMED (non-"user") subject must be FULLY in the query
@@ -90,7 +91,13 @@ def _slot_match_score(slot: Slot, query_tokens: set[str], min_overlap: int) -> t
     SUBJECT SPECIFICITY (more matched subject tokens beats fewer — "c. s.
     forester" over "c#"), and only then recency: the bare-ts tie-break was the
     measured stable-question killer in dense pools (§palheiros).
+
+    Optional filters can be applied during scoring to prune slots early.
     """
+    # Apply metadata filters during traversal
+    if filters and not _matches_filters(slot, filters):
+        return None
+
     relation_tokens = canon.canon_relation(slot.relation)
     overlap = len(_stemmed(relation_tokens) & _stemmed(query_tokens))
     subject_tokens = _content_tokens(canon.canon_subject(slot.subject)) - {"user"}
@@ -111,7 +118,35 @@ def _slot_match_score(slot: Slot, query_tokens: set[str], min_overlap: int) -> t
             current_value.unit.ts if current_value else _TS_NO_CURRENT)
 
 
-def matching_slots(scene: Scene, query: str, min_overlap: int = 1) -> list[Slot]:
+def _matches_filters(slot: Slot, filters: dict[str, any]) -> bool:
+    """Check if a slot matches the given filters.
+
+    Filters are applied to slot metadata during traversal to prune irrelevant paths early.
+    """
+    for key, value in filters.items():
+        if key in slot.metadata:
+            slot_value = slot.metadata[key]
+            # Handle different filter types
+            if isinstance(value, set):
+                # Set membership filter
+                if slot_value not in value:
+                    return False
+            elif isinstance(value, (list, tuple)):
+                # List containment filter
+                if slot_value not in value:
+                    return False
+            else:
+                # Direct equality filter
+                if slot_value != value:
+                    return False
+        else:
+            # Filter key not present in slot metadata
+            return False
+    return True
+
+
+def matching_slots(scene: Scene, query: str, min_overlap: int = 1,
+                   filters: dict[str, any] | None = None) -> list[Slot]:
     """TODOS os slots cuja relação casa a pergunta, não só o melhor.
 
     A resolução devolve um slot só. Quando a pergunta casa mais de um, a
@@ -122,15 +157,18 @@ def matching_slots(scene: Scene, query: str, min_overlap: int = 1) -> list[Slot]
 
     Determinístico e sem LLM: é o mesmo escore de sobreposição de tokens que o
     resolvedor heurístico usa para ranquear.
+
+    Optional filters can be applied to prune slots during matching.
     """
     query_token_set = _query_tokens(query)
     if not query_token_set:
         return []
     return [slot for slot in scene.slots.values()
-            if _slot_match_score(slot, query_token_set, min_overlap) is not None]
+            if _slot_match_score(slot, query_token_set, min_overlap, filters) is not None]
 
 
-def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> Slot | None:
+def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1,
+                            filters: dict[str, any] | None = None) -> Slot | None:
     """Match the query to a slot by RELATION-token overlap against the raw query.
 
     The slot subject is often "user" (first person), which never appears
@@ -139,6 +177,8 @@ def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> S
     query (so "Where did Rachel move" won't hijack a "user" slot). Rank by
     (overlap count, overlap fraction of the relation, recency). None if nothing
     clears `min_overlap` — abstain, never a silent wrong slot.
+
+    Optional filters can be applied during resolution to prune slots early.
     """
     query_token_set = _query_tokens(query)
     if not query_token_set:
@@ -146,7 +186,7 @@ def resolve_query_heuristic(scene: Scene, query: str, min_overlap: int = 1) -> S
     best: Slot | None = None
     best_score: tuple | None = None
     for slot in scene.slots.values():
-        score = _slot_match_score(slot, query_token_set, min_overlap)
+        score = _slot_match_score(slot, query_token_set, min_overlap, filters)
         if score is None:
             continue
         # strict > : ties keep the FIRST slot in scene.slots insertion order
