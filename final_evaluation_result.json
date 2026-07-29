@@ -1,0 +1,11 @@
+{
+  "rodou_completo": true,
+  "subset_recuperadas": 16,
+  "subset_quebradas": 24,
+  "aceite": false,
+  "goal_atingido": false,
+  "resumo": "Hipótese rejeitada: O mecanismo de salvage gateado recuperou 16 itens estáveis, atendendo o critério mínimo de 4, mas não atingiu o objetivo de accuracy >= 0.8931 (obteve 0.2057). A abordagem resultou em um net negativo de 8 acertos no subset estável, com 16 ganhos e 24 perdas. As previsões da hipótese mostraram-se imprecisas: apenas 2 dos 14 ganhos previstos ocorreram, e nenhuma das 2 perdas previstas se concretizou. Além disso, houve 26 perdas não previstas, indicando que o mecanismo causou regressões além do esperado.",
+  "delta_vs_anterior": -8,
+  "ci90_low": null,
+  "obj_acc_novo": 0.2057
+}

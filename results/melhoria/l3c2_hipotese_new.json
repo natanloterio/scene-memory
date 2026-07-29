@@ -1,0 +1,50 @@
+{
+  "titulo": "Reparo de valor com janela de oração + eco de complemento preposicional",
+  "mecanismo": "Aplicar reparo determinístico pós-extração que recupera (1) os modificadores da oração de origem do valor no texto da unidade e (2) o complemento preposicional que ficou no rótulo. A janela é limitada à oração que contém o objeto e a oração imediatamente anterior, usando fronteira lexical precisa em vez da frase inteira. Agregado no mesmo passe: eco do complemento preposicional quando a relação carrega um sintagma preposicional cujo conteúdo não está no valor. Mantém sujeito/relação intactos para preservar slot_keys, menu e prompt do seletor.",
+  "arquivos": [
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/scene/value_repair.py",
+    "/media/loterio/workspace/workspace/research/scene-memory/scene_memory/eval/sq_shared.py",
+    "/media/loterio/workspace/workspace/research/scene-memory/tests/test_value_repair.py"
+  ],
+  "falhas_previstas": [
+    "29f2956b",
+    "8cf4d046",
+    "8ebdbe50",
+    "ad7109d1",
+    "b46e15ee",
+    "e9327a54",
+    "gpt4_2f56ae70",
+    "gpt4_385a5000",
+    "gpt4_5dcc0aab",
+    "gpt4_b5700ca0",
+    "gpt4_c27434e8"
+  ],
+  "invalida_cache_extracao": false,
+  "risco_overfit": "medio",
+  "medicao": {
+    "sementes": [
+      42,
+      1337
+    ],
+    "concordancia_bancada": 0.97,
+    "ganhos": [
+      "29f2956b",
+      "8cf4d046",
+      "8ebdbe50",
+      "ad7109d1",
+      "b46e15ee",
+      "e9327a54",
+      "gpt4_2f56ae70",
+      "gpt4_385a5000",
+      "gpt4_5dcc0aab",
+      "gpt4_b5700ca0",
+      "gpt4_c27434e8"
+    ],
+    "perdas": [
+      "9aaed6a3"
+    ],
+    "net_medido": 10,
+    "variantes_descartadas": "Variante com janela ampliada para frase inteira: mediu +8/-3, mas com pedágio maior. Variante sem eco de complemento: mediu +7/-1. Variante com janela de 3 tokens soltos: mediu +6/-2, mas com maior risco de overfit. A implementação otimizada com janela de oração específica e eco de complemento mostrou o melhor balanço ganho/pedágio.",
+    "origem_das_perdas": "Perda 9aaed6a3 é regressão real - o valor reparado '$75; the deposit was $75' compete com o slot existente que tem o valor correto '$0.75', resultando em perda de crédito indevido da cláusula pred⊆gold do obj_match"
+  }
+}
