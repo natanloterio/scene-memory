@@ -75,6 +75,19 @@
 <section>
   <h1>cena <span id="resumo"></span></h1>
   <div class="rolagem" id="cena"><p class="vazio">A cena está vazia. O primeiro turno cria os slots.</p></div>
+  <div style="padding: 10px; border-top: 1px solid var(--borda); background: var(--painel);">
+    <button id="btn-analise" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Análise</button>
+    <button id="btn-relatorio" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Relatório</button>
+    <input type="text" id="busca-palavra" placeholder="Buscar palavra-chave..." style="padding: 5px; font-size: 12px; width: 150px;">
+    <button id="btn-busca" style="padding: 5px 10px; font-size: 12px;">Buscar</button>
+    <div id="resultado-analise" style="margin-top: 10px; font-size: 12px; color: var(--suave);"></div>
+  </div>
+  <div style="padding: 10px; border-top: 1px solid var(--borda); background: var(--painel);">
+    <strong>Exportar:</strong>
+    <button id="btn-download-historico" style="margin-right: 10px; margin-left: 10px; padding: 5px 10px; font-size: 12px;">Histórico Chat</button>
+    <button id="btn-download-fatos" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Fatos Coletados</button>
+    <button id="btn-download-cena" style="padding: 5px 10px; font-size: 12px;">Cena Completa</button>
+  </div>
 </section>
 
 <script>
@@ -86,6 +99,18 @@ const elErro = document.getElementById('erro');
 const elForm = document.getElementById('form');
 const elEntrada = document.getElementById('entrada');
 const elEnviar = document.getElementById('enviar');
+
+// Elementos para análise
+const elBtnAnalise = document.getElementById('btn-analise');
+const elBtnRelatorio = document.getElementById('btn-relatorio');
+const elBuscaPalavra = document.getElementById('busca-palavra');
+const elBtnBusca = document.getElementById('btn-busca');
+const elResultadoAnalise = document.getElementById('resultado-analise');
+
+// Elementos para download
+const elBtnDownloadHistorico = document.getElementById('btn-download-historico');
+const elBtnDownloadFatos = document.getElementById('btn-download-fatos');
+const elBtnDownloadCena = document.getElementById('btn-download-cena');
 
 function escapa(texto) {
   return String(texto ?? '').replace(/[&<>"]/g, c => (
@@ -179,12 +204,109 @@ async function enviar(evento) {
 
 elForm.addEventListener('submit', enviar);
 
+// Funções de análise
+async function carregarAnalise() {
+  try {
+    const resposta = await fetch('/analise');
+    const dados = await resposta.json();
+    if (!resposta.ok) throw new Error(dados.erro || `HTTP ${resposta.status}`);
+
+    let html = '<strong>Estatísticas:</strong><br>';
+    html += `Total de slots: ${dados.total_slots}<br>`;
+    html += `Slots com conflito: ${dados.slots_com_conflito}<br>`;
+    html += `Slots abertos: ${dados.slots_abertos}<br><br>`;
+
+    html += '<strong>Turnos por falante:</strong><br>';
+    for (const [falante, count] of Object.entries(dados.turnos_por_falante)) {
+      html += `${falante}: ${count} turnos<br>`;
+    }
+
+    html += '<br><strong>Tópicos principais:</strong><br>';
+    for (const [topico, count] of dados.topicos_principais) {
+      html += `${topico}: ${count} menções<br>`;
+    }
+
+    elResultadoAnalise.innerHTML = html;
+  } catch (erro) {
+    elResultadoAnalise.innerHTML = `Erro: ${erro.message}`;
+  }
+}
+
+async function carregarRelatorio() {
+  try {
+    const resposta = await fetch('/analise/relatorio');
+    const dados = await resposta.json();
+    if (!resposta.ok) throw new Error(dados.erro || `HTTP ${resposta.status}`);
+
+    elResultadoAnalise.innerHTML = `<pre>${escapa(dados.relatorio)}</pre>`;
+  } catch (erro) {
+    elResultadoAnalise.innerHTML = `Erro: ${erro.message}`;
+  }
+}
+
+async function buscarPalavraChave() {
+  const palavra = elBuscaPalavra.value.trim();
+  if (!palavra) return;
+
+  try {
+    const resposta = await fetch(`/analise/busca/${encodeURIComponent(palavra)}`);
+    const dados = await resposta.json();
+    if (!resposta.ok) throw new Error(dados.erro || `HTTP ${resposta.status}`);
+
+    if (dados.resultados.length === 0) {
+      elResultadoAnalise.innerHTML = 'Nenhum resultado encontrado.';
+      return;
+    }
+
+    let html = `<strong>Resultados para "${palavra}":</strong><br><br>`;
+    for (const resultado of dados.resultados.slice(0, 10)) { // Limita a 10 resultados
+      html += `<strong>${resultado.tipo}:</strong> ${escapa(resultado.chave)}<br>`;
+      html += `Conteúdo: ${escapa(resultado.conteudo)}<br>`;
+      html += `Valores: ${resultado.valores.map(v => escapa(v)).join(', ')}<br><br>`;
+    }
+
+    if (dados.resultados.length > 10) {
+      html += `... e mais ${dados.resultados.length - 10} resultados`;
+    }
+
+    elResultadoAnalise.innerHTML = html;
+  } catch (erro) {
+    elResultadoAnalise.innerHTML = `Erro: ${erro.message}`;
+  }
+}
+
+// Funções de download
+function downloadHistorico() {
+  window.location.href = '/download/historico';
+}
+
+function downloadFatos() {
+  window.location.href = '/download/fatos';
+}
+
+function downloadCena() {
+  window.location.href = '/download/cena';
+}
+
 fetch('/estado').then(r => r.json()).then(dados => {
   const p = dados.protocolo;
   elProtocolo.textContent = `${p.modelo} · ${p.versao_extrator} ×${p.passadas}`;
   dados.historico.forEach(desenhaTurno);
   desenhaCena(dados.cena, dados.mudancas, dados.resumo);
 });
+
+// Event listeners para os botões de análise
+elBtnAnalise.addEventListener('click', carregarAnalise);
+elBtnRelatorio.addEventListener('click', carregarRelatorio);
+elBtnBusca.addEventListener('click', buscarPalavraChave);
+elBuscaPalavra.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') buscarPalavraChave();
+});
+
+// Event listeners para os botões de download
+elBtnDownloadHistorico.addEventListener('click', downloadHistorico);
+elBtnDownloadFatos.addEventListener('click', downloadFatos);
+elBtnDownloadCena.addEventListener('click', downloadCena);
 </script>
 </body>
 </html>

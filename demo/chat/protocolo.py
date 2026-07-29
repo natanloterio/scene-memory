@@ -25,8 +25,8 @@ class Protocolo:
     host: str = "http://localhost:11434"
 
     # --- escrita (extração texto -> triplas) ---
-    versao_extrator: str = "v4"
-    passadas: int = 2                    # união de N extrações; corta a variância
+    versao_extrator: str = "v1"          # precision-leaning instead of recall-leaning
+    passadas: int = 1                    # single extraction pass for more accuracy
     versao_assistente: str = "a1"        # composição por falante
 
     # --- leitura (pergunta -> slot -> valor) ---

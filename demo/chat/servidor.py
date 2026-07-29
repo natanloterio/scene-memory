@@ -27,6 +27,13 @@ from protocolo import PROTOCOLO_CONGELADO
 
 from scene_memory import split_utterance
 
+# Import the analysis module
+try:
+    from analise_historico import AnalisadorDeHistorico, formatar_relatorio
+    ANALISE_DISPONIVEL = True
+except ImportError:
+    ANALISE_DISPONIVEL = False
+
 LIMITE_DO_CORPO = 64 * 1024      # turno de chat não passa disso; corta abuso trivial
 
 
@@ -48,9 +55,25 @@ class Sessao:
             # agora (split_utterance), e o registro do turno já a aplica.
             divisao = split_utterance(texto, self.gerador)
             turno = self.memoria.registra_turno(texto, falante="user")
+
+            # Check for special filtering commands
+            filtros = None
+            pergunta_processada = divisao.asked
+
             if divisao.asked:
-                resposta = self.memoria.responde(divisao.asked)
-                texto_resposta = frase(self.gerador, divisao.asked, resposta)
+                # Simple demo of filtering - look for special keywords
+                if "alta confiança" in divisao.asked.lower():
+                    # Remove the filter keyword from the actual question
+                    pergunta_processada = divisao.asked.replace("alta confiança", "").strip()
+                    from scene_memory.scene.filter import FilterBuilder
+                    filtros = FilterBuilder().with_metadata("confidence", lambda x: x >= 0.9).build()
+                elif "localização" in divisao.asked.lower():
+                    pergunta_processada = divisao.asked.replace("localização", "").strip()
+                    from scene_memory.scene.filter import FilterBuilder
+                    filtros = FilterBuilder().with_metadata("type", "location").build()
+
+                resposta = self.memoria.responde(pergunta_processada, filtros)
+                texto_resposta = frase(self.gerador, pergunta_processada, resposta)
             else:
                 resposta = None
                 texto_resposta = confirma_escrita(turno.fatos)
@@ -69,7 +92,9 @@ class Sessao:
                             "turno_de_origem": resposta.turno_de_origem,
                             "abstencao": resposta.abstencao,
                             "parcial": resposta.parcial,
-                            "outros_slots": list(resposta.outros_slots)} if resposta else None,
+                            "outros_slots": list(resposta.outros_slots),
+                            "filtros_aplicados": getattr(resposta, 'filtros_aplicados', None),
+                            "indice_utilizado": getattr(resposta, 'indice_utilizado', None)} if resposta else None,
                 "fatos_extraidos": [list(fato) for fato in turno.fatos],
             }
             self.historico.append(registro)
@@ -109,6 +134,109 @@ class Manipulador(BaseHTTPRequestHandler):
             self.wfile.write(pagina)
         elif self.path == "/estado":
             self._responde_json(200, self.sessao.estado())
+        elif self.path == "/download/historico":
+            # Download chat history as JSON
+            try:
+                with self.sessao._lock:
+                    historico = self.sessao.historico
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Content-Disposition", "attachment; filename=historico_chat.json")
+                    dados = json.dumps(historico, ensure_ascii=False, indent=2).encode("utf-8")
+                    self.send_header("Content-Length", str(len(dados)))
+                    self.end_headers()
+                    self.wfile.write(dados)
+            except Exception as e:
+                self._responde_json(500, {"erro": f"Erro ao exportar histórico: {str(e)}"})
+        elif self.path == "/download/fatos":
+            # Download collected facts as JSON
+            try:
+                with self.sessao._lock:
+                    # Get all facts from the scene
+                    fatos = []
+                    for slot in self.sessao.memoria.cena.slots.values():
+                        for valor in slot.values:
+                            fatos.append({
+                                "slot_key": slot.key,
+                                "subject": slot.subject,
+                                "relation": slot.relation,
+                                "value": valor.display,
+                                "core_value": valor.core,
+                                "timestamp": valor.unit.ts,
+                                "speaker": getattr(valor.unit, 'speaker', 'desconhecido'),
+                                "turn_number": getattr(valor.unit, 'number', None),
+                                "unit_id": valor.unit.id
+                            })
+
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Content-Disposition", "attachment; filename=fatos_coletados.json")
+                    dados = json.dumps(fatos, ensure_ascii=False, indent=2).encode("utf-8")
+                    self.send_header("Content-Length", str(len(dados)))
+                    self.end_headers()
+                    self.wfile.write(dados)
+            except Exception as e:
+                self._responde_json(500, {"erro": f"Erro ao exportar fatos: {str(e)}"})
+        elif self.path == "/download/cena":
+            # Download scene data as JSON
+            try:
+                with self.sessao._lock:
+                    estado = self.sessao.estado()
+                    cena_data = {
+                        "resumo": estado["resumo"],
+                        "protocolo": estado["protocolo"],
+                        "slots": estado["cena"],
+                        "historico": estado["historico"]
+                    }
+
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json; charset=utf-8")
+                    self.send_header("Content-Disposition", "attachment; filename=cena_completa.json")
+                    dados = json.dumps(cena_data, ensure_ascii=False, indent=2).encode("utf-8")
+                    self.send_header("Content-Length", str(len(dados)))
+                    self.end_headers()
+                    self.wfile.write(dados)
+            except Exception as e:
+                self._responde_json(500, {"erro": f"Erro ao exportar cena: {str(e)}"})
+        elif self.path == "/analise":
+            if ANALISE_DISPONIVEL:
+                try:
+                    with self.sessao._lock:
+                        analisador = AnalisadorDeHistorico(self.sessao.memoria.cena)
+                        analise = analisador.obter_resumo_estatisticas()
+                        self._responde_json(200, analise)
+                except Exception as e:
+                    self._responde_json(500, {"erro": f"Erro na análise: {str(e)}"})
+            else:
+                self._responde_json(500, {"erro": "Módulo de análise não disponível"})
+        elif self.path == "/analise/relatorio":
+            if ANALISE_DISPONIVEL:
+                try:
+                    with self.sessao._lock:
+                        analisador = AnalisadorDeHistorico(self.sessao.memoria.cena)
+                        analise = analisador.obter_resumo_estatisticas()
+                        relatorio = formatar_relatorio(analise)
+                        self._responde_json(200, {"relatorio": relatorio})
+                except Exception as e:
+                    self._responde_json(500, {"erro": f"Erro na análise: {str(e)}"})
+            else:
+                self._responde_json(500, {"erro": "Módulo de análise não disponível"})
+        elif self.path.startswith("/analise/busca/"):
+            if ANALISE_DISPONIVEL:
+                try:
+                    # Extrai a palavra-chave da URL
+                    palavra_chave = self.path.split("/analise/busca/", 1)[1]
+                    if palavra_chave:
+                        with self.sessao._lock:
+                            analisador = AnalisadorDeHistorico(self.sessao.memoria.cena)
+                            resultados = analisador.buscar_por_palavra_chave(palavra_chave)
+                            self._responde_json(200, {"resultados": resultados})
+                    else:
+                        self._responde_json(400, {"erro": "Palavra-chave não especificada"})
+                except Exception as e:
+                    self._responde_json(500, {"erro": f"Erro na busca: {str(e)}"})
+            else:
+                self._responde_json(500, {"erro": "Módulo de análise não disponível"})
         else:
             self._responde_json(404, {"erro": "rota desconhecida"})
 

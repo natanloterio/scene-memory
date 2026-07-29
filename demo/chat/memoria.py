@@ -35,6 +35,8 @@ class Resposta:
     turno_de_origem: int | None
     abstencao: bool
     outros_slots: tuple[str, ...] = ()
+    filtros_aplicados: dict | None = None
+    indice_utilizado: str | None = None
 
     @property
     def parcial(self) -> bool:
@@ -82,10 +84,25 @@ class MemoriaDeConversa:
         return Turno(numero=turno.number, falante=turno.speaker,
                      texto=turno.text, fatos=turno.facts)
 
-    def responde(self, pergunta: str) -> Resposta:
+    def responde(self, pergunta: str, filtros: dict | None = None) -> Resposta:
         """O que a cena responde — o mesmo caminho de leitura do eval."""
         try:
-            recordacao = self._memoria.ask(pergunta)
+            if filtros:
+                # Use filtering during traversal if filters are provided
+                from scene_memory.scene.chain import resolve_chain
+                resultado = resolve_chain(self._memoria.scene, pergunta, filters=filtros)
+                resposta = Resposta(
+                    valor=resultado.value,
+                    slot=resultado.hops[-1].relation if resultado.hops else None,
+                    turno_de_origem=None,  # This would need to be extracted from the hops
+                    abstencao=resultado.value is None,
+                    outros_slots=(),  # This would need to be implemented
+                    filtros_aplicados=filtros,
+                    indice_utilizado="filtered_traversal"
+                )
+                return resposta
+            else:
+                recordacao = self._memoria.ask(pergunta)
         except (URLError, OSError) as erro:
             raise _erro_de_ollama(erro, self._protocolo) from erro
         return Resposta(valor=recordacao.value, slot=recordacao.slot,
