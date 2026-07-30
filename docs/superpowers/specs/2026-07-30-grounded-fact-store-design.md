@@ -359,6 +359,23 @@ scene_memory/facts/
 4. **BM25 for ranking**, not embeddings. Measured 0.966 recall@5 on this data;
    the vector retriever lost by 0.469 recall@1.
 
+## 11a. Known properties of the immutability fix (2026-07-30)
+
+`RelationRegistry`'s backing store is a `MappingProxyType`, which closes a real
+hole — `frozen=True` never stopped `registry.specs[k] = v`. Three consequences a
+host embedding this library should know, all verified by execution:
+
+- **Registries cannot be pickled or deep-copied.** `MappingProxyType` is
+  unpicklable in CPython, so `pickle.dumps(registry)` and `copy.deepcopy(registry)`
+  raise `TypeError`. Nothing consumes registries yet. If a host ever needs to
+  persist or multiprocess one, add `__reduce__`; do not revert the proxy.
+- **Construction with an explicit dict is not protected.**
+  `RelationRegistry({"x": spec}).specs["y"] = spec` succeeds. Only the zero-arg
+  default and `with_spec` results are proxied. Pre-existing, not introduced by
+  the fix, and worth closing if the constructor becomes public API.
+- **Registries are unhashable**, before and after the fix — a frozen dataclass
+  derives `__hash__` from its fields and no mapping type is hashable.
+
 ## 12. What this does not solve
 
 - **Extraction quality.** The store makes bad facts *detectable* (rejection
