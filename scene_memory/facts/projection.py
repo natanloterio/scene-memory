@@ -26,7 +26,7 @@ def default_group_key(statement: Statement) -> str:
 
 def supersession_key(statement: Statement, registry: RelationRegistry,
                      group_key: Callable[[Statement], str] = default_group_key,
-                     ) -> tuple[str, tuple[tuple[str, str], ...]]:
+                     ) -> tuple[str, str, tuple[tuple[str, str], ...]]:
     """What two statements must share for the newer to replace the older.
 
     Takes the SAME `group_key` the projection was built with. Hardcoding
@@ -44,7 +44,12 @@ def supersession_key(statement: Statement, registry: RelationRegistry,
         (qualifier.kind.strip().lower(), qualifier.value.strip().lower())
         for qualifier in statement.qualifiers
         if qualifier.kind in spec.identifying_qualifiers))
-    return (group_key(statement), identifying)
+    # The relation is ALWAYS part of the key, independent of grouping. Cardinality
+    # is looked up per relation, so a bucket spanning two relations is incoherent:
+    # under a group_key coarser than (subject, relation) — one that drops the
+    # relation — a FUNCTIONAL `works_as` would otherwise evict a FUNCTIONAL
+    # `lives_in`, silently losing a live fact. Verified before this was added.
+    return (group_key(statement), statement.relation.strip().lower(), identifying)
 
 
 @dataclass(frozen=True)
@@ -85,7 +90,7 @@ def _split(ordered: tuple[Statement, ...], registry: RelationRegistry,
     On an exact `observed_at` tie the LAST statement in input order wins, since
     `sorted` is stable and a later assignment overwrites an earlier one. For a
     log-backed store that means last-written-wins, which is the intended rule."""
-    winners: dict[tuple[str, tuple[tuple[str, str], ...]], Statement] = {}
+    winners: dict[tuple[str, str, tuple[tuple[str, str], ...]], Statement] = {}
     cumulative: list[Statement] = []
     for statement in ordered:
         if registry.spec(statement.relation).cardinality is Cardinality.CUMULATIVE:

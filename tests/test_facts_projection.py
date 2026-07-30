@@ -139,6 +139,22 @@ def test_two_equal_but_distinct_statements_both_survive_grouping():
     assert len(group.superseded) == 1
 
 
+def test_a_coarse_group_key_cannot_make_one_relation_supersede_another():
+    """Merging two subjects for one relation is the point of a custom group_key.
+    Letting two DIFFERENT relations evict each other is not: cardinality is per
+    relation, so a bucket spanning relations is incoherent. Regression — an
+    earlier fix threaded group_key into the key and made this possible."""
+    registry = (RelationRegistry()
+                .with_spec("lives_in", RelationSpec(cardinality=Cardinality.FUNCTIONAL))
+                .with_spec("works_as", RelationSpec(cardinality=Cardinality.FUNCTIONAL)))
+    statements = [_statement("Lisbon", 0, relation="lives_in"),
+                  _statement("Engineer", 10, relation="works_as")]
+    group = next(iter(project(statements, registry,
+                              group_key=lambda s: s.subject.strip().lower()).values()))
+    assert sorted(s.object for s in group.current) == ["Engineer", "Lisbon"]
+    assert group.superseded == ()
+
+
 def test_an_exact_timestamp_tie_resolves_to_the_last_written():
     """Ties are possible at real granularity — two facts from one turn. The
     rule is last-written-wins; pin it so a future sort change cannot flip it."""
