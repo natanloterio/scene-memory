@@ -75,6 +75,20 @@ def test_an_ungrounded_candidate_is_rejected_with_a_reason():
     assert "recoverable" in result.rejected[0][1]
 
 
+def test_excess_rejections_are_capped_and_the_loss_is_reported():
+    """An audit record that discards evidence must say so."""
+    from scene_memory.facts.store import MAX_REJECTED
+    bad = tuple(
+        Candidate(subject="user", relation="lives_in", object="Porto",
+                  span=TextSpan(source_id="t1", start=10, end=16, text="Lisbon"))
+        for _ in range(MAX_REJECTED + 5))
+    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor({"t1": bad}))
+    result = store.write(_turn("I live in Lisbon"))
+    assert len(result.rejected) == MAX_REJECTED
+    assert result.rejected_dropped == 5
+    assert store.statements == ()
+
+
 def test_a_rejected_candidate_never_enters_the_log():
     bad = Candidate(subject="user", relation="lives_in", object="Porto",
                     span=TextSpan(source_id="t1", start=10, end=16, text="Lisbon"))

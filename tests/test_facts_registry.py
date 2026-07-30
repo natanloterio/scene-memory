@@ -66,3 +66,10 @@ def test_identifying_qualifiers_can_be_declared():
                         identifying_qualifiers=frozenset({"place"}))
     registry = RelationRegistry().with_spec("salary_at", spec)
     assert registry.spec("salary_at").identifying_qualifiers == frozenset({"place"})
+
+
+def test_identifying_qualifiers_are_normalised_at_construction():
+    """A spec built with a capitalised or padded kind must still match a
+    lowercase, trimmed kind on the statement side — normalise both ends."""
+    spec = RelationSpec(identifying_qualifiers=frozenset({" Place "}))
+    assert spec.identifying_qualifiers == frozenset({"place"})

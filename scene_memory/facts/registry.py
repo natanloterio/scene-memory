@@ -5,7 +5,7 @@ decides, because only the host knows its domain.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Mapping
 
@@ -21,6 +21,13 @@ class RelationSpec:
     employers coexist instead of overwriting each other."""
     cardinality: Cardinality = Cardinality.CUMULATIVE
     identifying_qualifiers: frozenset[str] = frozenset()
+
+    def __post_init__(self) -> None:
+        """Normalise at construction, not just at lookup: a spec registered
+        with {"Place"} must still match a statement emitting kind="place",
+        and vice versa — see projection.py's matching side of this fix."""
+        object.__setattr__(self, "identifying_qualifiers", frozenset(
+            kind.strip().lower() for kind in self.identifying_qualifiers))
 
 
 DEFAULT_SPEC = RelationSpec()

@@ -127,6 +127,38 @@ def test_identifying_qualifiers_key_on_kind_not_just_value():
     assert group.superseded == ()
 
 
+def test_qualifier_kinds_are_matched_case_insensitively():
+    """A capitalisation mismatch between the registered spec and the emitted
+    kind silently evicted a live fact: the qualifier stopped counting as
+    identifying, so two different employers collapsed into one bucket."""
+    registry = RelationRegistry().with_spec(
+        "salary_at", RelationSpec(cardinality=Cardinality.FUNCTIONAL,
+                                  identifying_qualifiers=frozenset({"place"})))
+    for emitted in ("place", "Place", " place "):
+        statements = [
+            _statement("100k", relation="salary_at",
+                       quals=(Qualifier(emitted, "Acme"),)),
+            _statement("200k", 10, relation="salary_at",
+                       quals=(Qualifier(emitted, "Globex"),)),
+        ]
+        group = next(iter(project(statements, registry).values()))
+        assert sorted(s.object for s in group.current) == ["100k", "200k"], \
+            f"kind {emitted!r} lost a live fact"
+
+
+def test_a_spec_registered_with_a_capitalised_kind_also_matches():
+    """The mirror case: normalising only the statement side would still break."""
+    registry = RelationRegistry().with_spec(
+        "salary_at", RelationSpec(cardinality=Cardinality.FUNCTIONAL,
+                                  identifying_qualifiers=frozenset({"Place"})))
+    statements = [
+        _statement("100k", relation="salary_at", quals=(Qualifier("place", "Acme"),)),
+        _statement("200k", 10, relation="salary_at", quals=(Qualifier("place", "Globex"),)),
+    ]
+    group = next(iter(project(statements, registry).values()))
+    assert sorted(s.object for s in group.current) == ["100k", "200k"]
+
+
 def test_two_equal_but_distinct_statements_both_survive_grouping():
     """Statement is a frozen dataclass, so two separate assertions of one fact
     compare EQUAL. Partitioning by equality instead of identity would collapse

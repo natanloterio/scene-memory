@@ -17,6 +17,9 @@ from .registry import RelationRegistry
 from .render import estimate_tokens, render_budgeted
 from .types import Source, Statement, StructuredFacts, TextTurn
 
+# Cap is PER WRITE, not a lifetime total: each write's rejected list is capped
+# independently, so a misbehaving extractor cannot flood one write's audit
+# record without bound.
 MAX_REJECTED = 1000
 
 
@@ -28,6 +31,7 @@ class WriteResult:
     added: tuple[Statement, ...] = ()
     superseded: tuple[tuple[Statement, Statement], ...] = ()
     rejected: tuple[tuple[Candidate, str], ...] = ()
+    rejected_dropped: int = 0
 
 
 @dataclass(frozen=True)
@@ -82,9 +86,11 @@ class FactStore:
         extended = self._statements + fresh
         superseded = self._supersessions(before_live, extended, fresh)
 
+        rejected = tuple(rejected)
         result = WriteResult(source_id=source.id, at=source.at, added=fresh,
                              superseded=superseded,
-                             rejected=tuple(rejected)[:MAX_REJECTED])
+                             rejected=rejected[-MAX_REJECTED:],
+                             rejected_dropped=max(0, len(rejected) - MAX_REJECTED))
         self._statements = extended                          # replaced, not mutated
         # The write log is NOT capped: one entry per write is already bounded by
         # the conversation, and truncating it would silently shorten changes().
@@ -93,7 +99,7 @@ class FactStore:
         self._writes = self._writes + (result,)
         return result
 
-    def recall(self, query: str, budget_tokens: int,
+    def recall(self, query: str, budget_tokens: int, *,
                count_tokens: Callable[[str], int] | None = None) -> Recollection:
         """Live facts ranked against the query, rendered up to the budget.
 

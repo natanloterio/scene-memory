@@ -43,7 +43,7 @@ def supersession_key(statement: Statement, registry: RelationRegistry,
     identifying = tuple(sorted(
         (qualifier.kind.strip().lower(), qualifier.value.strip().lower())
         for qualifier in statement.qualifiers
-        if qualifier.kind in spec.identifying_qualifiers))
+        if qualifier.kind.strip().lower() in spec.identifying_qualifiers))
     # The relation is ALWAYS part of the key, independent of grouping. Cardinality
     # is looked up per relation, so a bucket spanning two relations is incoherent:
     # under a group_key coarser than (subject, relation) — one that drops the

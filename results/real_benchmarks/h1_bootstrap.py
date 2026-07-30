@@ -113,7 +113,8 @@ def main() -> None:
     if len(keep) != len(ids):
         out["scoreable_only"] = report(
             scene, base, keep,
-            f"EXCLUDING {len(ids) - len(keep)} rubric-gold question(s) vs {args.condition}")
+            f"EXCLUDING {len(ids) - len(keep)} unscoreable (rubric or unsatisfiable) "
+            f"question(s) vs {args.condition}")
     else:
         print("\n(no unscoreable rubric gold in this set)")
 
