@@ -909,6 +909,22 @@ def test_two_equal_but_distinct_statements_both_survive_grouping():
     assert len(group.superseded) == 1
 
 
+def test_a_coarse_group_key_cannot_make_one_relation_supersede_another():
+    """Merging two subjects for one relation is the point of a custom group_key.
+    Letting two DIFFERENT relations evict each other is not: cardinality is per
+    relation, so a bucket spanning relations is incoherent. Regression — an
+    earlier fix threaded group_key into the key and made this possible."""
+    registry = (RelationRegistry()
+                .with_spec("lives_in", RelationSpec(cardinality=Cardinality.FUNCTIONAL))
+                .with_spec("works_as", RelationSpec(cardinality=Cardinality.FUNCTIONAL)))
+    statements = [_statement("Lisbon", 0, relation="lives_in"),
+                  _statement("Engineer", 10, relation="works_as")]
+    group = next(iter(project(statements, registry,
+                              group_key=lambda s: s.subject.strip().lower()).values()))
+    assert sorted(s.object for s in group.current) == ["Engineer", "Lisbon"]
+    assert group.superseded == ()
+
+
 def test_an_exact_timestamp_tie_resolves_to_the_last_written():
     """Ties are possible at real granularity — two facts from one turn. The
     rule is last-written-wins; pin it so a future sort change cannot flip it."""
@@ -959,7 +975,7 @@ def default_group_key(statement: Statement) -> str:
 
 def supersession_key(statement: Statement, registry: RelationRegistry,
                      group_key: Callable[[Statement], str] = default_group_key,
-                     ) -> tuple[str, tuple[tuple[str, str], ...]]:
+                     ) -> tuple[str, str, tuple[tuple[str, str], ...]]:
     """What two statements must share for the newer to replace the older.
 
     Takes the SAME `group_key` the projection was built with. Hardcoding
@@ -977,7 +993,12 @@ def supersession_key(statement: Statement, registry: RelationRegistry,
         (qualifier.kind.strip().lower(), qualifier.value.strip().lower())
         for qualifier in statement.qualifiers
         if qualifier.kind in spec.identifying_qualifiers))
-    return (group_key(statement), identifying)
+    # The relation is ALWAYS part of the key, independent of grouping. Cardinality
+    # is looked up per relation, so a bucket spanning two relations is incoherent:
+    # under a group_key coarser than (subject, relation) — one that drops the
+    # relation — a FUNCTIONAL `works_as` would otherwise evict a FUNCTIONAL
+    # `lives_in`, silently losing a live fact. Verified before this was added.
+    return (group_key(statement), statement.relation.strip().lower(), identifying)
 
 
 @dataclass(frozen=True)
@@ -1018,7 +1039,7 @@ def _split(ordered: tuple[Statement, ...], registry: RelationRegistry,
     On an exact `observed_at` tie the LAST statement in input order wins, since
     `sorted` is stable and a later assignment overwrites an earlier one. For a
     log-backed store that means last-written-wins, which is the intended rule."""
-    winners: dict[tuple[str, tuple[tuple[str, str], ...]], Statement] = {}
+    winners: dict[tuple[str, str, tuple[tuple[str, str], ...]], Statement] = {}
     cumulative: list[Statement] = []
     for statement in ordered:
         if registry.spec(statement.relation).cardinality is Cardinality.CUMULATIVE:
@@ -1036,7 +1057,7 @@ def _split(ordered: tuple[Statement, ...], registry: RelationRegistry,
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_projection.py -q`
-Expected: PASS, 13 passed
+Expected: PASS, 14 passed
 
 - [ ] **Step 5: Commit**
 
