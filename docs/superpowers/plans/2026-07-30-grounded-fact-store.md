@@ -1204,6 +1204,42 @@ def test_a_custom_token_counter_is_honoured():
     assert kept == ()
 
 
+def test_the_returned_text_never_busts_the_budget_under_a_real_counter():
+    """Regression. Costs were summed per line while the text is joined with
+    newlines, so the returned string exceeded the budget by one separator per
+    extra line — invisible under the default whitespace counter, real under any
+    tokenizer that charges for '\\n'."""
+    statements = [_statement("user", "owns", obj) for obj in ("aaa", "bbb", "ccc", "ddd")]
+    for budget in range(1, 40):
+        text, kept, dropped, tokens = render_budgeted(
+            statements, "owns", budget_tokens=budget, count_tokens=len)
+        assert len(text) <= budget, f"budget {budget}: returned {len(text)} chars"
+        assert tokens == len(text), f"budget {budget}: reported {tokens}, actual {len(text)}"
+        assert len(kept) + dropped == len(statements)
+
+
+def test_a_negative_budget_is_rejected():
+    """No return value can satisfy `tokens <= budget` for a negative budget, so
+    fail loudly instead of returning something that violates the contract."""
+    import pytest
+    with pytest.raises(ValueError):
+        render_budgeted([], "anything", budget_tokens=-1)
+
+
+def test_a_field_ref_statement_ranks_without_a_span():
+    """FieldRef provenance genuinely has no `.text`. The previous test claimed
+    to cover this but used the TextSpan helper, so the path never ran."""
+    from scene_memory.facts import FieldRef
+    tool_fact = Statement(
+        subject="config.yaml", relation="sha256", object="abc123", speaker="tool",
+        observed_at=AT, provenance=FieldRef(source_id="tool:read#3", path="result.path"))
+    prose_fact = _statement("user", "lives_in", "Lisbon", source="I live in Lisbon")
+    ordered = rank([tool_fact, prose_fact], "sha256 of the config")
+    assert ordered[0].object == "abc123"
+    text, kept, _, _ = render_budgeted([tool_fact], "sha256", budget_tokens=50)
+    assert "abc123" in text
+
+
 def test_estimate_tokens_counts_whitespace_words():
     assert estimate_tokens("user lives_in: Lisbon") == 3
 ```
@@ -1310,26 +1346,38 @@ def render_budgeted(statements: Sequence[Statement], query: str, budget_tokens: 
                     count_tokens: Callable[[str], int] = estimate_tokens,
                     ) -> tuple[str, tuple[Statement, ...], int, int]:
     """(text, kept, dropped, tokens). Never exceeds the budget; reports what
-    did not fit rather than truncating silently."""
+    did not fit rather than truncating silently.
+
+    The cost is measured on the JOINED candidate, not as a sum of per-line
+    costs. Those differ: the returned text separates lines with newlines, and a
+    real tokenizer spends a token on each one. Summing per-line costs
+    under-reports by the separator overhead and returns a string that busts the
+    budget — silently, since the caller trusts `tokens <= budget_tokens` as
+    proof the prompt fits. The default `estimate_tokens` hides this (newlines
+    are free under a whitespace split), which is exactly why the bug survived
+    its first test pass. Tokenizers are not additive in general:
+    `count_tokens(a) + count_tokens(b) != count_tokens(a + "\n" + b)`."""
+    if budget_tokens < 0:
+        raise ValueError(f"budget_tokens must be >= 0, got {budget_tokens}")
     ordered = rank(statements, query)
     kept: list[Statement] = []
     lines: list[str] = []
     used = 0
     for statement in ordered:
-        line = render_statement(statement)
-        cost = count_tokens(line)
-        if used + cost > budget_tokens:
+        candidate = "\n".join(lines + [render_statement(statement)])
+        cost = count_tokens(candidate)
+        if cost > budget_tokens:
             continue          # a shorter later statement may still fit
-        lines.append(line)
+        lines.append(render_statement(statement))
         kept.append(statement)
-        used += cost
+        used = cost
     return "\n".join(lines), tuple(kept), len(ordered) - len(kept), used
 ```
 
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_render.py -q`
-Expected: PASS, 12 passed
+Expected: PASS, 15 passed
 
 - [ ] **Step 5: Commit**
 
