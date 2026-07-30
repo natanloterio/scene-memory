@@ -893,7 +893,9 @@ def _split(ordered: tuple[Statement, ...], registry: RelationRegistry,
             cumulative.append(statement)
             continue
         winners[supersession_key(statement, registry)] = statement  # later overwrites
-    live = set(id(s) for s in winners.values()) | set(id(s) for s in cumulative)
+    # Identity, not equality: two statements can compare equal as frozen
+    # dataclasses while being distinct assertions from different sources.
+    live = {id(s) for s in winners.values()} | {id(s) for s in cumulative}
     current = tuple(s for s in ordered if id(s) in live)
     superseded = tuple(s for s in ordered if id(s) not in live)
     return current, superseded
@@ -1204,14 +1206,15 @@ FUNCTIONAL = RelationRegistry().with_spec(
 
 
 class StubExtractor:
-    """Returns candidates it was handed. Keeps the store's tests model-free."""
+    """Returns candidates per turn id. Keeps the store's tests model-free and
+    lets a test script several turns without reaching into store internals."""
     name = "stub"
 
-    def __init__(self, *candidates: Candidate):
-        self._candidates = candidates
+    def __init__(self, by_turn: dict[str, tuple[Candidate, ...]]):
+        self._by_turn = by_turn
 
     def extract(self, turn: TextTurn) -> tuple[Candidate, ...]:
-        return self._candidates
+        return self._by_turn.get(turn.id, ())
 
 
 def _turn(text: str, ident: str = "t1", minutes: int = 0) -> TextTurn:
@@ -1224,7 +1227,7 @@ def _lisbon_candidate(ident: str = "t1") -> Candidate:
 
 
 def test_a_grounded_candidate_is_stored():
-    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor(_lisbon_candidate()))
+    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor({"t1": (_lisbon_candidate(),)}))
     result = store.write(_turn("I live in Lisbon"))
     assert [s.object for s in result.added] == ["Lisbon"]
     assert len(store.statements) == 1
@@ -1233,7 +1236,7 @@ def test_a_grounded_candidate_is_stored():
 def test_an_ungrounded_candidate_is_rejected_with_a_reason():
     bad = Candidate(subject="user", relation="lives_in", object="Porto",
                     span=TextSpan(source_id="t1", start=10, end=16, text="Lisbon"))
-    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor(bad))
+    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor({"t1": (bad,)}))
     result = store.write(_turn("I live in Lisbon"))
     assert result.added == ()
     assert len(result.rejected) == 1
@@ -1243,20 +1246,20 @@ def test_an_ungrounded_candidate_is_rejected_with_a_reason():
 def test_a_rejected_candidate_never_enters_the_log():
     bad = Candidate(subject="user", relation="lives_in", object="Porto",
                     span=TextSpan(source_id="t1", start=10, end=16, text="Lisbon"))
-    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor(bad))
+    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor({"t1": (bad,)}))
     store.write(_turn("I live in Lisbon"))
     assert store.statements == ()
 
 
 def test_the_statement_inherits_the_turns_speaker_and_time():
-    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor(_lisbon_candidate()))
+    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor({"t1": (_lisbon_candidate(),)}))
     statement = store.write(_turn("I live in Lisbon")).added[0]
     assert (statement.speaker, statement.observed_at) == ("user", AT)
     assert statement.extractor == "stub"
 
 
 def test_writing_the_same_turn_twice_adds_nothing():
-    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor(_lisbon_candidate()))
+    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor({"t1": (_lisbon_candidate(),)}))
     store.write(_turn("I live in Lisbon"))
     second = store.write(_turn("I live in Lisbon"))
     assert second.added == ()
@@ -1264,11 +1267,13 @@ def test_writing_the_same_turn_twice_adds_nothing():
 
 
 def test_a_functional_move_is_reported_as_a_supersession():
-    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor(_lisbon_candidate()))
+    extractor = StubExtractor({
+        "t1": (_lisbon_candidate(),),
+        "t2": (Candidate(subject="user", relation="lives_in", object="Porto",
+                         span=TextSpan(source_id="t2", start=10, end=15, text="Porto")),),
+    })
+    store = FactStore(registry=FUNCTIONAL, extractor=extractor)
     store.write(_turn("I live in Lisbon"))
-    store._extractor = StubExtractor(
-        Candidate(subject="user", relation="lives_in", object="Porto",
-                  span=TextSpan(source_id="t2", start=10, end=15, text="Porto")))
     result = store.write(_turn("I live in Porto", ident="t2", minutes=10))
     assert len(result.superseded) == 1
     old, new = result.superseded[0]
@@ -1297,7 +1302,7 @@ def test_writing_text_without_an_extractor_is_an_error():
 
 
 def test_every_write_is_recorded_for_inspection():
-    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor(_lisbon_candidate()))
+    store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor({"t1": (_lisbon_candidate(),)}))
     store.write(_turn("I live in Lisbon"))
     assert len(store.writes) == 1
     assert store.writes[0].source_id == "t1"
@@ -1382,7 +1387,11 @@ class FactStore:
                              superseded=superseded,
                              rejected=tuple(rejected)[:MAX_REJECTED])
         self._statements = self._statements + fresh          # replaced, not mutated
-        self._writes = (self._writes + (result,))[-MAX_REJECTED:]
+        # The write log is NOT capped: one entry per write is already bounded by
+        # the conversation, and truncating it would silently shorten changes().
+        # MAX_REJECTED bounds only the rejected list, which a misbehaving
+        # extractor could otherwise flood within a single write.
+        self._writes = self._writes + (result,)
         return result
 
     def _extract(self, turn: TextTurn) -> tuple[list[Statement], list]:
@@ -1594,19 +1603,20 @@ Add these methods to `FactStore`:
         return Recollection(text=text, statements=kept, dropped=dropped, tokens=tokens)
 
     def history(self, subject: str, relation: str) -> tuple[Statement, ...]:
-        """Every value this slot has held, oldest first — superseded included."""
-        probe = Statement(subject=subject, relation=relation, object="",
-                          speaker="", observed_at=datetime.min,
-                          provenance=FieldRef(source_id="", path=""))
-        group = self.groups().get(self._group_key(probe))
-        return group.statements if group else ()
+        """Every value this slot has held, oldest first — superseded included.
+
+        Matches on the group's own subject/relation rather than rebuilding a
+        group key, so it stays correct under ANY custom `group_key`."""
+        wanted = (subject.strip().lower(), relation.strip().lower())
+        for group in self.groups().values():
+            if (group.subject.strip().lower(), group.relation.strip().lower()) == wanted:
+                return group.statements
+        return ()
 
     def changes(self, since: datetime) -> tuple[WriteResult, ...]:
         """Every write strictly after `since`."""
         return tuple(write for write in self._writes if write.at > since)
 ```
-
-Add `FieldRef` to the `.types` import line in `store.py`.
 
 Modify `scene_memory/facts/__init__.py` — add `Recollection` to the `.store` import and to `__all__`.
 
@@ -1651,4 +1661,4 @@ Claude-Session: https://claude.ai/code/session_01YKFiRNfSckaEFCs2uWdUzj"
 
 **Type consistency:** `Candidate.span` (not `provenance`) throughout; `Statement.provenance` set from `candidate.span` in `_extract`. `render_budgeted` returns a 4-tuple in Task 5 and is unpacked as 4 values in Task 7. `RelationRegistry.specs` is the public field name, used consistently. `default_group_key` takes a `Statement`, and `history()` builds a probe `Statement` to reuse it rather than duplicating the key format.
 
-**One known wart, called out rather than hidden:** `history()` constructs a throwaway `Statement` purely to compute a group key. It works with any `group_key` that reads only subject and relation, but would misbehave with one that reads `observed_at` or qualifiers. If a custom `group_key` ever needs those, `history` must take a key directly instead. Left as-is because the alternative — a parallel key function — is worse, and the constraint is documented here.
+**Pre-flight corrections (applied before dispatch):** three places where the plan mandated something a reviewer would rightly flag were fixed — `MAX_REJECTED` no longer double-caps the write log (which would have silently shortened `changes()`), the supersession test no longer pokes `store._extractor` (the stub is keyed by turn id instead), and `history()` matches on the group's own subject/relation rather than building a throwaway probe `Statement`, so it stays correct under any custom `group_key`.
