@@ -761,7 +761,7 @@ Claude-Session: https://claude.ai/code/session_01YKFiRNfSckaEFCs2uWdUzj"
 
 **Interfaces:**
 - Consumes: `Statement`, `Cardinality` (Task 1); `RelationRegistry` (Task 3).
-- Produces: `default_group_key(statement: Statement) -> str`; `supersession_key(statement: Statement, registry: RelationRegistry) -> tuple[str, tuple[str, ...]]`; `FactGroup(key, subject, relation, statements, current, superseded)` all tuple-valued; `project(statements: Sequence[Statement], registry: RelationRegistry, group_key=default_group_key) -> dict[str, FactGroup]`.
+- Produces: `default_group_key(statement: Statement) -> str`; `supersession_key(statement: Statement, registry: RelationRegistry, group_key=default_group_key) -> tuple[str, str, tuple[tuple[str, str], ...]]` — THREE arguments; always pass `group_key`, omitting it computes liveness on the raw subject; `FactGroup(key, subject, relation, statements, current, superseded)` all tuple-valued; `project(statements: Sequence[Statement], registry: RelationRegistry, group_key=default_group_key) -> dict[str, FactGroup]`.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -1648,15 +1648,25 @@ class FactStore:
 
     def _superseded_by(self, fresh: tuple[Statement, ...],
                        ) -> tuple[tuple[Statement, Statement], ...]:
-        """Which existing statements each new FUNCTIONAL statement replaces."""
+        """Which existing statements each new FUNCTIONAL statement replaces.
+
+        Threads `self._group_key` through every `supersession_key` call. The
+        default parameter on `supersession_key` is `default_group_key` — relying
+        on it here (by omitting the argument) would compute liveness on the raw
+        subject even when this store was built with a coarser group_key, so a
+        moved-from fact would silently fail to show up in `superseded` while
+        `.groups()` (which does pass `self._group_key` through `project`)
+        reports it as replaced. Same defect class as projection.py's
+        `supersession_key`, which documents an earlier fix for the read path;
+        this is the write-path half of the same invariant."""
         pairs: list[tuple[Statement, Statement]] = []
         for new in fresh:
             if self._registry.spec(new.relation).cardinality is Cardinality.CUMULATIVE:
                 continue
-            key = supersession_key(new, self._registry)
+            key = supersession_key(new, self._registry, self._group_key)
             for old in self._statements:
                 if old.observed_at <= new.observed_at and \
-                        supersession_key(old, self._registry) == key:
+                        supersession_key(old, self._registry, self._group_key) == key:
                     pairs.append((old, new))
         return tuple(pairs)
 ```
