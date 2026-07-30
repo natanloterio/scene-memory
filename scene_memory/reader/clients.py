@@ -28,10 +28,22 @@ class OllamaClient:
         # restores Ollama's default (0 = random). Not a full determinism
         # guarantee (GPU numerics/batching still vary) — measured, not assumed.
         self.seed = seed
-        # reasoning models (gemma4, gpt-oss) spend num_predict "thinking" and
-        # return an EMPTY response unless thinking is disabled. Default off for
-        # gemma; None leaves the field unset (non-thinking models ignore it).
-        self.think = False if think is None and model.startswith("gemma") else think
+        # Reasoning models (gemma4, gpt-oss, qwen3.5) spend num_predict
+        # "thinking" and return an EMPTY response unless thinking is disabled.
+        #
+        # This used to key off `model.startswith("gemma")`, which covered only
+        # one family: qwen3.5:27b returned an empty string in 39s during the
+        # extractor experiment of 2026-07-30, and gpt-oss — named two lines up
+        # as an example — was not covered either. A capability guessed from a
+        # name prefix silently breaks every model the prefix does not match.
+        #
+        # Now off by default for ALL models. Measured against Ollama before
+        # changing it: sending think:false to qwen2.5:0.5b and qwen2.5-coder:14b
+        # — neither a reasoning model — returns a response IDENTICAL to omitting
+        # the field, with no error. So the default fixes the models that think
+        # and does not disturb the ones that do not. An explicit think=True is
+        # still honoured.
+        self.think = False if think is None else think
         self.name = f"ollama:{model}"
 
     def _build_payload(self, system: str, user: str) -> dict:
