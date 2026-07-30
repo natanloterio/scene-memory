@@ -99,21 +99,32 @@ class FactStore:
 
         Only CURRENT values are offered: a superseded address must never be
         presented as though it still held."""
-        live = [statement
-                for group in self.groups().values()
-                for statement in group.current]
         text, kept, dropped, tokens = render_budgeted(
-            live, query, budget_tokens, count_tokens or estimate_tokens)
+            self._live(), query, budget_tokens, count_tokens or estimate_tokens)
         return Recollection(text=text, statements=kept, dropped=dropped, tokens=tokens)
 
     def history(self, subject: str, relation: str) -> tuple[Statement, ...]:
         """Every value this slot has held, oldest first — superseded included.
 
-        Matches on the group's own subject/relation rather than rebuilding a
-        group key, so it stays correct under ANY custom `group_key`."""
+        Locates the group by finding a MEMBER matching the request, not by
+        comparing against `group.subject`/`group.relation`. Those are just
+        `ordered[0]`'s fields — an arbitrary representative, whichever statement
+        happened to be written first — so matching on them made the result
+        depend on write order under a canonicalising `group_key`:
+
+            group_key merges "user" and "the user"
+            wrote "the user" first -> history("user") == ()      # false negative
+            wrote "user" first     -> history("user") == both
+
+        The whole group is returned by design: `group_key` is what defines
+        identity here, so a host that canonicalises two spellings of one person
+        gets both spellings' history, which is the point. The `subject`
+        argument locates the group; it does not filter within it."""
         wanted = (subject.strip().lower(), relation.strip().lower())
         for group in self.groups().values():
-            if (group.subject.strip().lower(), group.relation.strip().lower()) == wanted:
+            if any((statement.subject.strip().lower(),
+                    statement.relation.strip().lower()) == wanted
+                   for statement in group.statements):
                 return group.statements
         return ()
 
