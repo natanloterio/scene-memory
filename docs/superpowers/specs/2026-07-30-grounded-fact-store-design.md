@@ -338,8 +338,16 @@ project has had.**
 - The existing `SceneMemory.remember()` / `.ask()` surface can be reimplemented
   on the store; its semantics (one object per conversation, state replaced not
   mutated) already match.
-- No existing published number changes, because nothing in `scene_memory/eval/`
-  is touched by this work.
+- No existing published number changes **from the fact store**, because nothing
+  in `scene_memory/eval/` is touched by it.
+
+  **Corrected 2026-07-30 after the whole-branch review.** As written this line
+  was true of the fact store and false of the branch that carries it. The same
+  branch also lands the evaluation instrumentation, which *does* change
+  `scene_memory/eval/` — including a default that moves a published number.
+  See `results/real_benchmarks/AUDIT_2026-07-30.md` §6. The two bodies of work
+  share a branch; only one of them is additive-only, and the claim must be
+  scoped to it.
 
 ## 9. Testing
 
