@@ -28,7 +28,9 @@ from scene_memory.retrieve.base import make as make_retriever  # noqa: E402
 from scene_memory.scene.answer import wants_assistant_facts  # noqa: E402
 
 MODEL = "ollama:qwen3.5:27b"   # override: --model=ollama:gemma4:12b
-UNIT_CHARS = 24000         # NO truncation: max unit in the target set is 22773 chars.
+NUM_PREDICT = 16384        # 2048 cut long units into unparseable JSON; 8192 still
+                           # truncated 4 units across the runs of 2026-07-30.
+UNIT_CHARS = 24000         # NO truncation: max unit in the target set is 20673 chars.
                            # An earlier 4000 silently cut 89% of units (median 11584) and
                            # would have measured the truncation, not the extractor —
                            # verified: the answer to 2bf43736 sits at char 7544.
@@ -36,7 +38,11 @@ CACHE = HERE / "cache"         # per-model subdir, set in main()
 
 
 def cached_extract(qid: str, unit, client) -> tuple[list[Extracted], list, bool]:
-    path = CACHE / f"{qid}.{unit.id}.json"
+    # The budget and the input cap BOTH change the output, so both belong in the
+    # key. Leaving num_predict out meant raising it silently reused answers that
+    # had been cut off at the old budget — the one parameter that caused the
+    # truncation was the one absent from the invalidation key.
+    path = CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}.uc{UNIT_CHARS}.json"
     if path.exists():
         raw = json.loads(path.read_text(encoding="utf-8"))
         facts = [Extracted(**{**f, "qualifiers": tuple(tuple(q) for q in f["qualifiers"])})
@@ -75,7 +81,7 @@ def main() -> None:
 
     retriever = make_retriever("bm25")
     client = make_client(model)
-    client.num_predict = 8192   # 2048 cut long units into unparseable JSON
+    client.num_predict = NUM_PREDICT
     client.think = False          # clients.py only defaults this for gemma*
 
     rows, started = [], time.time()
@@ -90,7 +96,12 @@ def main() -> None:
             facts.extend(got)
             rejected.extend(bad)
             hits += cached
-            cut += bool(json.loads((CACHE / f"{qid}.{unit.id}.json").read_text(encoding="utf-8")).get("truncated"))
+            blob = json.loads((CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}.uc{UNIT_CHARS}.json")
+                              .read_text(encoding="utf-8"))
+            if "truncated" not in blob:      # written before the flag existed:
+                raise SystemExit(              # unknown is NOT clean
+                    f"cache sem flag truncated: {qid}/{unit.id} — apague e re-extraia")
+            cut += bool(blob["truncated"])
         gold = str(example.gold_answer)
         rows.append({
             "id": qid,

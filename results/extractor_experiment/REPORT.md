@@ -41,7 +41,7 @@ todo e cada erro viraria uma rejeição espúria que parece alucinação na mét
 | palavras/cena | 1877 | 718 | 1744 |
 | compressão vs contexto cru (9858) | 5,3× | 13,7× | 5,7× |
 | qualifiers extraídos | 0 | 133 | 365 |
-| unidades truncadas /45 | — | 2 | 0 |
+| unidades truncadas /45 | — | **2** | 0 |
 
 ## Três leituras
 
@@ -110,6 +110,15 @@ só a constante `SYSTEM`:
 | **prompt v3 (a oração)** | **5** | **583** | 32,3% | **161** | **8,57** |
 | qwen3.5:27b, prompt v1 | 7 | 1744 | 9,2% | 365 | 4,01 |
 
+> **Truncagem nesta tabela, omitida na primeira versão.** Unidades cortadas por
+> orçamento: v1 **2**, v2 **1**, v3 **1**, qwen **0**. A coluna existia na tabela
+> anterior e eu não a repeti aqui, o que escondeu que três das quatro linhas
+> tinham medição parcial. `num_predict` passou de 8192 para 16384 e entrou na
+> chave do cache — antes ele era o único parâmetro capaz de mudar a saída que
+> ficava de fora da invalidação, então subir o orçamento releria em silêncio
+> exatamente os arquivos cortados. **Os números acima serão re-medidos; até lá,
+> tratar as três linhas do gemma4 como provisórias.**
+
 **v2 refutou a métrica de rejeição como alvo** (seção 3): rejeição 2,5× melhor,
 resultado pior. O mecanismo está nos qualifiers — 133 → 68. Exigir o menor
 trecho que contenha o `object` exclui do span justamente os modificadores, e um
@@ -129,11 +138,14 @@ Dois detalhes que valem mais que o agregado:
 
 - **A v3 resolve `2bf43736`, que o qwen3.5:27b não resolve.** Um 12B com o span
   certo achou o que um 27B com o span errado perdeu.
-- **A v3 perde `8752c811`**, já diagnosticada como caso de matcher e não de
-  extração: a informação estava nos fatos (`prompt parameter 27 is named: Sound
-  effects`) e o gold exige `"The 27th parameter was 'Sound effects "` contíguo.
-  Trocar uma recuperação real por uma perda de formatação é um empate que
-  favorece a v3.
+- **A v3 perde `8752c811`.** Eu escrevi aqui que era "caso de matcher e não de
+  extração". **Retratado em 2026-07-30**, na fase de guardas do workflow
+  `eficiencia-extrator`: o diagnóstico de matcher foi feito na run do **qwen**,
+  que não truncou, e importado para a v3 sem verificar a extração dela. A v3
+  produziu **2 fatos** de uma unidade de 15.867 chars nessa pergunta — saída
+  cortada por orçamento. A atribuição pode até estar certa, mas não está
+  estabelecida enquanto a medição estava contaminada. **A leitura "empate que
+  favorece a v3" não se sustenta e sai daqui até a re-medição.**
 
 **O dado que mais interessa à tese:** o `gold/1k palavras` do qwen é o **pior**
 da tabela. Ele acerta mais comprando tokens. Numa métrica de eficiência — que é
