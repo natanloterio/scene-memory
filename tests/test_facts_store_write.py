@@ -42,6 +42,17 @@ def _turn(text: str, ident: str = "t1", minutes: int = 0) -> TextTurn:
     return TextTurn(id=ident, text=text, speaker="user", at=AT + timedelta(minutes=minutes))
 
 
+def _stmt(obj: str, minutes: int = 0, relation: str = "lives_in",
+          source: str | None = None) -> Statement:
+    """A ready-made Statement for StructuredFacts writes (no extraction)."""
+    text = source or obj
+    return Statement(
+        subject="user", relation=relation, object=obj, speaker="user",
+        observed_at=AT + timedelta(minutes=minutes),
+        provenance=TextSpan(source_id=f"s{minutes}{text}", start=0,
+                            end=len(text), text=text))
+
+
 def _lisbon_candidate(ident: str = "t1") -> Candidate:
     return Candidate(subject="user", relation="lives_in", object="Lisbon",
                      span=TextSpan(source_id=ident, start=10, end=16, text="Lisbon"))
@@ -122,6 +133,77 @@ def test_writing_text_without_an_extractor_is_an_error():
         raise AssertionError("expected ValueError")
 
 
+def test_a_statement_that_died_in_an_earlier_write_is_not_reported_again():
+    """Regression. Comparing each new statement against the whole append-only
+    log re-reported Lisbon two writes later, as though Faro had replaced it
+    directly. Faro replaced Porto; Lisbon was already gone."""
+    store = FactStore(registry=FUNCTIONAL)
+    for index, (obj, minutes) in enumerate((("Lisbon", 0), ("Porto", 10), ("Faro", 20))):
+        result = store.write(StructuredFacts(
+            id=f"w{index}", statements=(_stmt(obj, minutes),), at=AT + timedelta(minutes=minutes)))
+    assert [(old.object, new.object) for old, new in result.superseded] == [("Porto", "Faro")]
+
+
+def test_a_replacement_inside_one_write_is_reported_against_what_was_live():
+    """Two new values for one slot in a single write. What was live before is
+    Lisbon, what is live after is Faro, so that is the pair. Porto was never
+    live and so was never superseded — it appears in `added` only."""
+    store = FactStore(registry=FUNCTIONAL)
+    store.write(StructuredFacts(id="w0", statements=(_stmt("Lisbon", 0),), at=AT))
+    result = store.write(StructuredFacts(
+        id="w1", statements=(_stmt("Porto", 10), _stmt("Faro", 20)),
+        at=AT + timedelta(minutes=20)))
+    assert sorted(s.object for s in result.added) == ["Faro", "Porto"]
+    assert [(old.object, new.object) for old, new in result.superseded] == [("Lisbon", "Faro")]
+    assert [s.object for s in next(iter(store.groups().values())).current] == ["Faro"]
+
+
+def test_the_write_diff_agrees_with_the_projection():
+    """The invariant behind deriving pairs from the projection: anything the
+    write says was superseded must actually be absent from current."""
+    store = FactStore(registry=FUNCTIONAL)
+    store.write(StructuredFacts(id="w0", statements=(_stmt("Lisbon", 0),), at=AT))
+    result = store.write(StructuredFacts(
+        id="w1", statements=(_stmt("Porto", 10),), at=AT + timedelta(minutes=10)))
+    current = {id(s) for g in store.groups().values() for s in g.current}
+    for old, _ in result.superseded:
+        assert id(old) not in current
+
+
+def test_duplicate_candidates_within_one_write_are_deduplicated():
+    """Idempotency is by .identity, and the store is the trust boundary for it —
+    a redundant extractor must not be able to double-write one fact."""
+    store = FactStore(registry=FUNCTIONAL)
+    duplicate = _stmt("Lisbon", 0)
+    result = store.write(StructuredFacts(id="w0", statements=(duplicate, duplicate), at=AT))
+    assert len(result.added) == 1
+    assert len(store.statements) == 1
+
+
+def test_corroboration_from_a_different_span_survives_the_store():
+    """Same fact, different source: two statements, not one. Tested end to end
+    through write(), not just at the Statement.identity level."""
+    store = FactStore(registry=FUNCTIONAL)
+    first = _stmt("Lisbon", 0, source="I live in Lisbon")
+    second = _stmt("Lisbon", 0, source="Still living in Lisbon")
+    result = store.write(StructuredFacts(id="w0", statements=(first, second), at=AT))
+    assert len(result.added) == 2
+    assert len(store.statements) == 2
+
+
+def test_a_cumulative_relation_never_reports_a_supersession():
+    """No test in this file exercised the CUMULATIVE branch through the store."""
+    store = FactStore(registry=FUNCTIONAL)   # `visited` is unregistered -> cumulative
+    store.write(StructuredFacts(
+        id="w0", statements=(_stmt("MoMA", 0, relation="visited"),), at=AT))
+    result = store.write(StructuredFacts(
+        id="w1", statements=(_stmt("the Met", 10, relation="visited"),),
+        at=AT + timedelta(minutes=10)))
+    assert result.superseded == ()
+    assert sorted(s.object for s in next(iter(store.groups().values())).current) == \
+        ["MoMA", "the Met"]
+
+
 def test_every_write_is_recorded_for_inspection():
     store = FactStore(registry=FUNCTIONAL, extractor=StubExtractor({"t1": (_lisbon_candidate(),)}))
     store.write(_turn("I live in Lisbon"))
@@ -130,23 +212,14 @@ def test_every_write_is_recorded_for_inspection():
 
 
 def test_supersession_at_write_time_uses_the_stores_own_group_key():
-    """Regression, not in the brief's Step 1 listing.
+    """Regression from the previous fix round, kept here rather than dropped.
 
-    The brief's own prose for supersession_key is explicit: "Always pass
-    group_key through; omitting it silently reopens a Critical defect that
-    cost two fix rounds" (see projection.py's `test_regrouping_also_changes_
-    who_supersedes_whom` for the read-side version of this same defect). But
-    the brief's own sample `_superseded_by` calls
-    `supersession_key(new, self._registry)` and
-    `supersession_key(old, self._registry)` with no third argument, so it
-    falls back to `default_group_key` regardless of what `group_key` the store
-    was constructed with. That means a store built with a custom group_key
-    would compute supersession pairs inconsistently with what `.groups()`
-    reports as superseded via `project()`, which DOES thread the store's
-    group_key through correctly. This test fails against that sample code
-    and passes once `_superseded_by` threads `self._group_key` through, as
-    the brief's own text requires.
-    """
+    The write-time supersession algorithm is now derived entirely from
+    `project(...)` and `supersession_key(...)` calls that thread
+    `self._group_key` through, so a store built with a non-default group_key
+    computes the same liveness `.groups()` would report. This is the write-path
+    half of the invariant `projection.py` documents on the read side
+    (`test_regrouping_also_changes_who_supersedes_whom`)."""
     extractor = StubExtractor({
         "t1": (Candidate(subject="Alice", relation="lives_in", object="Lisbon",
                          span=TextSpan(source_id="t1", start=10, end=16, text="Lisbon")),),

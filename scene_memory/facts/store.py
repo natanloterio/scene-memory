@@ -60,13 +60,22 @@ class FactStore:
             accepted, rejected = self._extract(source)
 
         known = {statement.identity for statement in self._statements}
-        fresh = tuple(s for s in accepted if s.identity not in known)
-        superseded = self._superseded_by(fresh)
+        collected: list[Statement] = []
+        for statement in accepted:
+            if statement.identity in known:
+                continue
+            known.add(statement.identity)   # also dedupes WITHIN this write
+            collected.append(statement)
+        fresh = tuple(collected)
+
+        before_live = self._live()
+        extended = self._statements + fresh
+        superseded = self._supersessions(before_live, extended, fresh)
 
         result = WriteResult(source_id=source.id, at=source.at, added=fresh,
                              superseded=superseded,
                              rejected=tuple(rejected)[:MAX_REJECTED])
-        self._statements = self._statements + fresh          # replaced, not mutated
+        self._statements = extended                          # replaced, not mutated
         # The write log is NOT capped: one entry per write is already bounded by
         # the conversation, and truncating it would silently shorten changes().
         # MAX_REJECTED bounds only the rejected list, which a misbehaving
@@ -92,26 +101,47 @@ class FactStore:
                 extractor=getattr(self._extractor, "name", "")))
         return accepted, rejected
 
-    def _superseded_by(self, fresh: tuple[Statement, ...],
-                       ) -> tuple[tuple[Statement, Statement], ...]:
-        """Which existing statements each new FUNCTIONAL statement replaces.
+    def _live(self) -> tuple[Statement, ...]:
+        """Statements that are current right now, in projection order."""
+        return tuple(statement
+                     for group in self.groups().values()
+                     for statement in group.current)
 
-        Threads `self._group_key` through every `supersession_key` call. The
-        default parameter on `supersession_key` is `default_group_key` — relying
-        on it here (by omitting the argument) would compute liveness on the raw
-        subject even when this store was built with a coarser group_key, so a
-        moved-from fact would silently fail to show up in `superseded` while
-        `.groups()` (which does pass `self._group_key` through `project`)
-        reports it as replaced. Same defect class as projection.py's
-        `supersession_key`, which documents an earlier fix for the read path;
-        this is the write-path half of the same invariant."""
+    def _supersessions(self, before_live: tuple[Statement, ...],
+                       extended: tuple[Statement, ...], fresh: tuple[Statement, ...],
+                       ) -> tuple[tuple[Statement, Statement], ...]:
+        """Pairs derived from the projection, not from ad-hoc comparison.
+
+        `superseded` here means: the statement WAS live before this write and is
+        not live after it, paired with the statement that now holds its
+        supersession key. Deriving it from the projection is what keeps the
+        write diff and `.groups()` from disagreeing — the earlier version
+        compared each new statement against the whole append-only log and got
+        both directions wrong. It re-reported statements that died in an
+        EARLIER write (Lisbon appearing again two writes later, as though the
+        newest value had replaced it directly), and it missed a replacement
+        happening within a single write, because the two new statements were
+        never compared against each other.
+
+        Note the deliberate difference from `FactGroup.superseded`, which means
+        simply "not current". A statement added and immediately outranked
+        within the same write was never live, so it appears in `added` and in
+        the group's `superseded`, but not in this write's pairs — nothing of
+        it was ever replaced."""
+        after = project(extended, self._registry, self._group_key)
+        live_after = {id(statement)
+                      for group in after.values() for statement in group.current}
+        winner_by_key = {
+            supersession_key(statement, self._registry, self._group_key): statement
+            for group in after.values() for statement in group.current}
+        fresh_ids = {id(statement) for statement in fresh}
+
         pairs: list[tuple[Statement, Statement]] = []
-        for new in fresh:
-            if self._registry.spec(new.relation).cardinality is Cardinality.CUMULATIVE:
-                continue
-            key = supersession_key(new, self._registry, self._group_key)
-            for old in self._statements:
-                if old.observed_at <= new.observed_at and \
-                        supersession_key(old, self._registry, self._group_key) == key:
-                    pairs.append((old, new))
+        for old in before_live:
+            if id(old) in live_after:
+                continue                    # still current, nothing replaced it
+            winner = winner_by_key.get(
+                supersession_key(old, self._registry, self._group_key))
+            if winner is not None and id(winner) in fresh_ids:
+                pairs.append((old, winner))
         return tuple(pairs)
