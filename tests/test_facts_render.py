@@ -109,5 +109,41 @@ def test_a_custom_token_counter_is_honoured():
     assert kept == ()
 
 
+def test_the_returned_text_never_busts_the_budget_under_a_real_counter():
+    """Regression. Costs were summed per line while the text is joined with
+    newlines, so the returned string exceeded the budget by one separator per
+    extra line — invisible under the default whitespace counter, real under any
+    tokenizer that charges for '\\n'."""
+    statements = [_statement("user", "owns", obj) for obj in ("aaa", "bbb", "ccc", "ddd")]
+    for budget in range(1, 40):
+        text, kept, dropped, tokens = render_budgeted(
+            statements, "owns", budget_tokens=budget, count_tokens=len)
+        assert len(text) <= budget, f"budget {budget}: returned {len(text)} chars"
+        assert tokens == len(text), f"budget {budget}: reported {tokens}, actual {len(text)}"
+        assert len(kept) + dropped == len(statements)
+
+
+def test_a_negative_budget_is_rejected():
+    """No return value can satisfy `tokens <= budget` for a negative budget, so
+    fail loudly instead of returning something that violates the contract."""
+    import pytest
+    with pytest.raises(ValueError):
+        render_budgeted([], "anything", budget_tokens=-1)
+
+
+def test_a_field_ref_statement_ranks_without_a_span():
+    """FieldRef provenance genuinely has no `.text`. The previous test claimed
+    to cover this but used the TextSpan helper, so the path never ran."""
+    from scene_memory.facts import FieldRef
+    tool_fact = Statement(
+        subject="config.yaml", relation="sha256", object="abc123", speaker="tool",
+        observed_at=AT, provenance=FieldRef(source_id="tool:read#3", path="result.path"))
+    prose_fact = _statement("user", "lives_in", "Lisbon", source="I live in Lisbon")
+    ordered = rank([tool_fact, prose_fact], "sha256 of the config")
+    assert ordered[0].object == "abc123"
+    text, kept, _, _ = render_budgeted([tool_fact], "sha256", budget_tokens=50)
+    assert "abc123" in text
+
+
 def test_estimate_tokens_counts_whitespace_words():
     assert estimate_tokens("user lives_in: Lisbon") == 3

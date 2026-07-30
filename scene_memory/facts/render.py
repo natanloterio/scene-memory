@@ -90,17 +90,29 @@ def render_budgeted(statements: Sequence[Statement], query: str, budget_tokens: 
                     count_tokens: Callable[[str], int] = estimate_tokens,
                     ) -> tuple[str, tuple[Statement, ...], int, int]:
     """(text, kept, dropped, tokens). Never exceeds the budget; reports what
-    did not fit rather than truncating silently."""
+    did not fit rather than truncating silently.
+
+    The cost is measured on the JOINED candidate, not as a sum of per-line
+    costs. Those differ: the returned text separates lines with newlines, and a
+    real tokenizer spends a token on each one. Summing per-line costs
+    under-reports by the separator overhead and returns a string that busts the
+    budget — silently, since the caller trusts `tokens <= budget_tokens` as
+    proof the prompt fits. The default `estimate_tokens` hides this (newlines
+    are free under a whitespace split), which is exactly why the bug survived
+    its first test pass. Tokenizers are not additive in general:
+    `count_tokens(a) + count_tokens(b) != count_tokens(a + "\n" + b)`."""
+    if budget_tokens < 0:
+        raise ValueError(f"budget_tokens must be >= 0, got {budget_tokens}")
     ordered = rank(statements, query)
     kept: list[Statement] = []
     lines: list[str] = []
     used = 0
     for statement in ordered:
-        line = render_statement(statement)
-        cost = count_tokens(line)
-        if used + cost > budget_tokens:
+        candidate = "\n".join(lines + [render_statement(statement)])
+        cost = count_tokens(candidate)
+        if cost > budget_tokens:
             continue          # a shorter later statement may still fit
-        lines.append(line)
+        lines.append(render_statement(statement))
         kept.append(statement)
-        used += cost
+        used = cost
     return "\n".join(lines), tuple(kept), len(ordered) - len(kept), used
