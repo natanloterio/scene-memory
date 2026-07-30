@@ -5,7 +5,7 @@ metrics — moved verbatim from scene_query.py (which reexports every name).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -65,3 +65,7 @@ class ReaderResult:
     acc: float
     by_kind: dict           # count/value -> {"acc":.., "n":..}
     avg_words: float        # scene size handed to the reader
+    retriever: str = ""     # which retriever built the scene (H1 confound)
+    per_example: list = field(default_factory=list)   # id/category/hit per question
+    n_unscoreable: int = 0  # gold a substring matcher cannot score
+    acc_scoreable: float = 0.0   # accuracy over the scoreable subset only

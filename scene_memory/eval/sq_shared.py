@@ -118,15 +118,19 @@ def _progress(label: str, i: int, total: int) -> None:
         print(f"    {label} {i+1}/{total}")
 
 
-def _by_kind(rows: list[tuple], cols: dict[str, Callable]) -> dict:
+def _by_kind(rows: list, cols: dict[str, Callable]) -> dict:
     """Per-kind aggregation shared by the reader/narrow/route evals: for each
-    kind (rows[i][0]) the mean of every named column plus the count. Every
-    original call site guarded the division with max(1, n) — preserved (the
-    conv aggregator divides by n WITHOUT the guard and stays out of here)."""
-    kinds = sorted({row[0] for row in rows})
+    `row.kind` the mean of every named column plus the count. Every original
+    call site guarded the division with max(1, n) — preserved (the conv
+    aggregator divides by n WITHOUT the guard and stays out of here).
+
+    Reads `.kind` rather than `row[0]`: every row type here names that field
+    first, and attribute access lets a row be a dataclass (which `asdict`
+    serializes with field names) instead of only a NamedTuple."""
+    kinds = sorted({row.kind for row in rows})
     by_kind = {}
     for kind in kinds:
-        sub = [row for row in rows if row[0] == kind]
+        sub = [row for row in rows if row.kind == kind]
         n = len(sub)
         entry = {name: sum(extract(row) for row in sub) / max(1, n)
                  for name, extract in cols.items()}

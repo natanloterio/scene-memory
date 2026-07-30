@@ -6,13 +6,14 @@ original — moving them to module top is a behavior change we don't need.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import NamedTuple
 
 from ..retrieve.base import make as make_retriever
 from ..scene.answer import answer_from_scene
 from ..scene.query import resolve_query_heuristic
 from ..types import Example
-from .e2e import substring_match_relaxed
+from .e2e import is_unscoreable_gold, substring_match_relaxed
 from .sq_results import ReaderResult, SlotReaderResult
 from .sq_shared import _by_kind, _kind, _progress, _retrieve_scene, gold_wants_abstain
 
@@ -25,10 +26,21 @@ class _SlotReadRow(NamedTuple):
     abstain_credit: bool     # hit OR a correct abstain — acc_abs
 
 
-class _ReadRow(NamedTuple):
-    """One question of the scene-reader eval."""
+@dataclass
+class _ReadRow:
+    """One question of the scene-reader eval.
+
+    `id`/`category` ride along so a paired comparison against the raw reader
+    is possible — the prereg's H1 criterion is a CI90 on a PAIRED difference,
+    which aggregates alone cannot produce. A dataclass, not a NamedTuple, so
+    `asdict` gives the `--out` JSON named fields instead of a positional array."""
     kind: str
     hit: bool
+    id: str = ""
+    category: str = ""
+    unscoreable: bool = False
+    pred: str = ""          # what was actually answered; without it a failed
+                            # row cannot be diagnosed without a full re-run
 
 
 def eval_slot_reader(examples: list[Example], extract_client, select_client,
@@ -122,11 +134,18 @@ def eval_scene_reader(examples: list[Example], extract_client, read_client,
         words += len(render_scene(scene, include_assistant=include).split())
         ans = answer_from_scene(scene, example.query, read_client,
                                 gate_assistant=gate_assistant)
-        rows.append(_ReadRow(kind=_kind(example.query),
-                             hit=matcher(ans, example.gold_answer or "")))
+        gold = example.gold_answer or ""
+        rows.append(_ReadRow(kind=_kind(example.query), hit=matcher(ans, gold),
+                             id=example.id, category=example.category,
+                             unscoreable=is_unscoreable_gold(gold),
+                             pred=str(ans)))
         if progress:
             _progress("scene-reader", index, len(examples))
     by_kind = _by_kind(rows, {"acc": lambda row: row.hit})
     n = len(rows)
+    scoreable = [row for row in rows if not row.unscoreable]
     return ReaderResult("scene-reader", n, sum(row.hit for row in rows) / n,
-                        by_kind, words / max(1, n))
+                        by_kind, words / max(1, n), retriever=retriever_name,
+                        per_example=rows, n_unscoreable=n - len(scoreable),
+                        acc_scoreable=(sum(row.hit for row in scoreable) / len(scoreable)
+                                       if scoreable else 0.0))
