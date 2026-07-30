@@ -43,7 +43,7 @@ todo e cada erro viraria uma rejeição espúria que parece alucinação na mét
 | taxa de rejeição | — | 53.4% | 17.6% | 37.0% | 8.1% |
 | qualifiers | 0 | 131 | 82 | 144 | 372 |
 | unidades truncadas /45 | — | 0 | 0 | 0 | 0 |
-| **gold / 1k palavras** | 0,00 | **7.58** | 3.85 | **7.62** | 4.68 |
+| **eficiência: (gold/9) ÷ mil palavras** | 0,00 | **0.84** | 0.43 | **0.85** | 0.52 |
 
 **O ganho real do experimento é 0 → 5, e é todo do prompt v1.** As variantes
 seguintes não melhoraram: a v2 piorou (3/9) e a v3 empatou. A hipótese da
@@ -70,9 +70,14 @@ re-medição derrubou:
 1. **"A v3 é 19% mais eficiente que a v1"** (583 vs 718 palavras). Limpo:
    656 vs 660. **Indistinguíveis.** A vantagem inteira era artefato de
    truncagem.
-2. **"A v3 resolve `2bf43736`, que nem o qwen3.5:27b resolve."** Limpo: a v1
-   também resolve, e o conjunto que só a v3 resolve é **vazio**. A manchete
-   comparava contra uma v1 que tinha truncagem naquela pergunta.
+2. **"A v3 resolve `2bf43736`, que nem o qwen3.5:27b resolve."** Limpo: v1, v3 e
+   qwen resolvem todos. A manchete comparava contra uma v1 que tinha truncagem
+   naquela pergunta.
+   **Esta retratação também saiu errada na primeira escrita** e foi corrigida
+   depois: eu disse que "o conjunto que só a v3 resolve é vazio". É
+   `{5809eb10}`, e o que só a v1 resolve é `{8752c811}`. Errei duas vezes a
+   mesma comparação — a primeira por truncagem, a segunda por conferir o
+   agregado e não os ids.
 3. **"A perda da v3 em `8752c811` pode ser caso de matcher."** Limpo: v1=Y,
    v3=n. É **perda real da v3**. Eu já havia retratado isto como "não
    estabelecido"; agora está estabelecido no sentido contrário.
@@ -82,57 +87,53 @@ truncagem em uma só.
 
 ## Três leituras
 
-### 1. O prompt explica 5 dos 7 ganhos
+> **Reescrito em 2026-07-30.** A prosa desta seção ficou com os números
+> pré-retratação depois que eu corrigi só a tabela acima — a segunda execução da
+> fase de guardas do workflow listou nove afirmações que contradiziam a tabela
+> logo acima delas. Todos os números abaixo vêm dos quatro arquivos limpos.
+
+### 1. O ganho é do prompt, e é 0 → 5
 
 O `gemma4:12b` — o mesmo modelo do pipeline congelado — recupera **5 das 9 que
 ele próprio destruía**, sem troca de modelo. Bastou pedir um `object` portador de
 valor em vez do tópico, e qualifiers para os modificadores.
 
-Com o prompt original, o qwen3.5:27b citava o span certo e jogava a resposta
+Com o prompt antigo, o `qwen3.5:27b` citava o trecho certo e jogava a resposta
 fora: de `"Place cucumber slices on your eyes for 10-15 minutes"` extraía
-`object="dark circles"`. Um modelo 2,2× maior reproduziu exatamente o defeito
-que o `value_repair` existia para consertar. **Não era capacidade, era o alvo de
+`object="dark circles"`. Um modelo 2,2× maior reproduziu o defeito que o
+`value_repair` existia para consertar. **Não era capacidade, era o alvo de
 extração.**
 
-**Consequência prática: portar o prompt para o extrator v4 é o próximo passo, e
-não exige treinar nada.**
+**As variantes seguintes não entregaram nada.** A v2 (span mínimo) piorou para
+3/9; a v3 (a oração) empatou em 5/9 com praticamente as mesmas palavras
+(656 vs 660). A hipótese da "fronteira da oração" **não se sustenta**.
 
-### 2. Capacidade não é ruído, mas é o segundo fator
+Nuance que a agregação esconde: o empate v1↔v3 tem uma **troca 1-por-1** por
+baixo — só a v3 resolve `5809eb10`, só a v1 resolve `8752c811`, e as outras 4
+coincidem. Não são a mesma extração, apenas o mesmo total.
 
-Ganho líquido de 2, e não há sobreposição perfeita: o qwen resolve 3 que o gemma
-não resolve (`51b23612`, `8aef76bc`, `eaca4986`); o gemma resolve 1 que o qwen
-não (`8752c811`).
+### 2. Capacidade ajuda, mas custa tokens
+
+O `qwen3.5:27b` chega a 8/9 contra 5/9 — ganho de 3. Os ids que só ele
+resolve: `51b23612`, `5809eb10`, `8aef76bc`, `eaca4986`. O gemma resolve `8752c811`, que ele não resolve.
+
+Mas gasta **2.6× as palavras** (1708 vs 660). Na métrica de eficiência
+o 12B domina: 0.84 contra 0.52 (gold por mil palavras de cena).
+**Ele acerta comprando tokens.**
 
 ### 3. A taxa de rejeição discrimina — mas NÃO serve como alvo
 
-> **Corrigido em 2026-07-30, depois de um experimento que refutou a recomendação
-> original desta seção.** A versão anterior dizia "adotar taxa de rejeição como
-> métrica padrão de extrator". Isso está errado como estava escrito, e o teste
-> que a refutou está em `## Prompt v2` abaixo: uma mudança de prompt reduziu a
-> rejeição de 51,6% para **20,4%** e a sobrevivência do gold caiu de 5/9 para
-> **4/9**. Rejeição mede **alucinação**, não **utilidade**. Ela ordenou os dois
-> modelos corretamente aqui porque o modelo melhor era melhor nos dois eixos ao
-> mesmo tempo — coincidência, não propriedade da métrica.
->
-> Uso correto: **guarda, não alvo.** Rejeição alta condena um extrator; rejeição
-> baixa não o promove. Otimizar contra ela diretamente produz o que a v2
-> produziu.
+A v2 tem a **melhor** rejeição da tabela (17.6%) e o **pior** resultado
+(3/9). A relação inversa ficou mais forte na medição limpa, não mais fraca.
+Rejeição mede **alucinação**, não **utilidade**.
 
-O poder discriminativo continua real e continua valendo:
+**Uso correto: guarda, não alvo.** Rejeição alta condena um extrator; rejeição
+baixa não o promove. Ela ordenou gemma e qwen corretamente (53.4% vs
+8.1%) porque ali o modelo melhor era melhor nos dois eixos ao mesmo
+tempo — coincidência, não propriedade da métrica.
 
-**51,6% contra 9,2%.** O `gemma4:12b` inventa um `object` que não está na própria
-citação em **metade** dos fatos que emite.
-
-A métrica separou os dois extratores por um fator de 5,6× **sem usar um único
-rótulo**, e os ordenou igual ao resultado final. É o sinal que a spec previu que
-o grounding daria (§7: *"rejection rate becomes the first honest,
-model-independent quality metric this project has had"*), agora demonstrado —
-e é utilizável exatamente onde o benchmark não é, já que
-`AUDIT_2026-07-30.md` §5 mostra que ele sub-reporta ~34% dos erros.
-
-Nota sobre a compressão: o gemma comprime mais (718 vs 1744 palavras) porque
-extrai menos e erra mais, não por eficiência. Comparar tamanho de cena entre
-extratores de qualidade diferente não diz nada sozinho.
+O poder discriminativo continua real, e é utilizável exatamente onde o benchmark
+não é: `AUDIT_2026-07-30.md` §5 mostra que ele sub-reporta ~34% dos erros.
 
 ## O que este experimento NÃO estabelece
 
@@ -178,19 +179,25 @@ fatos" de "orçamento curto demais".
 1. **Portar o prompt novo para o extrator v4.** Recupera 5/9 com o modelo que já
    roda. Custo quase zero, nenhum treino.
 2. **Adiar a destilação** até (1) estar medido em escala. Destilar do qwen daria
-   um teacher de 9,2% de rejeição contra os 51,6% do aluno atual — a distância é
-   real, mas vem depois.
+   um teacher de 8,1% de rejeição contra os 53,4% do aluno atual — a distância é
+   real, mas vem depois, e o qwen perde na métrica de eficiência (0,52 contra
+   0,84).
 3. **Usar taxa de rejeição como guarda, não como alvo.** Barata, sem rótulos,
    poder discriminativo demonstrado — e refutada como alvo pelo prompt v2, que
-   a melhorou 2,5× enquanto piorava o resultado. Ver a correção na seção 3.
+   a melhorou 3,0× (53,4% → 17,6%) enquanto piorava o resultado de 5/9 para 3/9.
+   Ver a correção na seção 3.
 
 ## Reproduzir
 
 ```bash
 P=/home/loterio/anaconda3/bin/python3
-$P results/extractor_experiment/run.py --limit=9 --model=ollama:qwen3.5:27b
-$P results/extractor_experiment/run.py --limit=9 --model=ollama:gemma4:12b
+$P results/extractor_experiment/run.py --limit=9 --model=ollama:gemma4:12b --prompt=extract_qwen
+$P results/extractor_experiment/run.py --limit=9 --model=ollama:gemma4:12b --prompt=extract_v3
 ```
 
-Cache por modelo em `cache-<modelo>/`, resultados em `results-<modelo>.json`.
-Re-rodar é barato; o cache sobrevive a interrupção.
+Só a forma `--chave=valor` é aceita; qualquer outra coisa aborta. Antes, a forma
+com espaço caía nos defaults em silêncio e **sobrescrevia o baseline**.
+
+Cache em `cache-<prompt>.<hash do SYSTEM>-<modelo>/`, resultados em
+`results-<prompt>-<modelo>.json`. O hash é do TEXTO do prompt: editar um
+`extract_*.py` no lugar invalida o cache em vez de reusá-lo em silêncio.

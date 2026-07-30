@@ -17,6 +17,16 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE))
 
+# Só a forma --x=y é aceita. "--prompt extract_v4" (com espaço) caía nos
+# defaults sem erro: rodava extract_qwen no modelo de referência, lia o cache do
+# baseline e SOBRESCREVIA results-extract_qwen-ollama_qwen3.5_27b.json com uma
+# run que parecia ser da variante. Destruía o baseline em silêncio.
+_VALIDOS = ('--prompt=', '--model=', '--limit=')
+for _a in sys.argv[1:]:
+    if not _a.startswith(_VALIDOS):
+        raise SystemExit(
+            f"argumento nao reconhecido: {_a!r}\n"
+            f"use a forma --chave=valor, ex.: --prompt=extract_v3 --model=ollama:gemma4:12b")
 _PROMPT = next((a.split('=',1)[1] for a in sys.argv[1:] if a.startswith('--prompt=')), 'extract_qwen')
 _mod = __import__(_PROMPT)
 Extracted, extract_unit, render = _mod.Extracted, _mod.extract_unit, _mod.render  # noqa: E402
@@ -65,7 +75,12 @@ def main() -> None:
             model = arg.split("=", 1)[1]
     # One cache per model, or the control run would silently read the
     # treatment's extractions and "reproduce" them exactly.
-    CACHE = HERE / f"cache-{_PROMPT}-{model.replace(':', '_').replace('/', '_')}"
+    # Hash do TEXTO do SYSTEM, não o nome do módulo: editar extract_v3.py no lugar
+    # em vez de criar um arquivo novo reusaria as extrações antigas em silêncio —
+    # a lição do cache compartilhado com outra roupa.
+    import hashlib
+    _h = hashlib.sha1(_mod.SYSTEM.encode("utf-8")).hexdigest()[:8]
+    CACHE = HERE / f"cache-{_PROMPT}.{_h}-{model.replace(':', '_').replace('/', '_')}"
     CACHE.mkdir(exist_ok=True)
     examples = {e.id: e for e in datasets.load("lme_heldout_s")}
     prediction = json.loads((HERE / "prediction.json").read_text(encoding="utf-8"))
