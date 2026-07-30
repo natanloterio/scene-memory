@@ -66,7 +66,22 @@ Ganho líquido de 2, e não há sobreposição perfeita: o qwen resolve 3 que o 
 não resolve (`51b23612`, `8aef76bc`, `eaca4986`); o gemma resolve 1 que o qwen
 não (`8752c811`).
 
-### 3. A taxa de rejeição é o achado que vale mais que o experimento
+### 3. A taxa de rejeição discrimina — mas NÃO serve como alvo
+
+> **Corrigido em 2026-07-30, depois de um experimento que refutou a recomendação
+> original desta seção.** A versão anterior dizia "adotar taxa de rejeição como
+> métrica padrão de extrator". Isso está errado como estava escrito, e o teste
+> que a refutou está em `## Prompt v2` abaixo: uma mudança de prompt reduziu a
+> rejeição de 51,6% para **20,4%** e a sobrevivência do gold caiu de 5/9 para
+> **4/9**. Rejeição mede **alucinação**, não **utilidade**. Ela ordenou os dois
+> modelos corretamente aqui porque o modelo melhor era melhor nos dois eixos ao
+> mesmo tempo — coincidência, não propriedade da métrica.
+>
+> Uso correto: **guarda, não alvo.** Rejeição alta condena um extrator; rejeição
+> baixa não o promove. Otimizar contra ela diretamente produz o que a v2
+> produziu.
+
+O poder discriminativo continua real e continua valendo:
 
 **51,6% contra 9,2%.** O `gemma4:12b` inventa um `object` que não está na própria
 citação em **metade** dos fatos que emite.
@@ -81,6 +96,48 @@ e é utilizável exatamente onde o benchmark não é, já que
 Nota sobre a compressão: o gemma comprime mais (718 vs 1744 palavras) porque
 extrai menos e erra mais, não por eficiência. Comparar tamanho de cena entre
 extratores de qualidade diferente não diz nada sozinho.
+
+## Prompt v2 e v3 — a fronteira do span, medida
+
+Depois do controle, três variantes de prompt no **mesmo** `gemma4:12b`, mudando
+só a constante `SYSTEM`:
+
+| | gold/9 | palavras | rejeição | quals | **gold/1k palavras** |
+|---|---|---|---|---|---|
+| v4+a1 congelado | 0 | 1877 | — | 0 | 0,00 |
+| prompt v1 (span longo) | 5 | 718 | 51,6% | 133 | 6,96 |
+| prompt v2 (span mínimo) | 4 | 673 | 20,4% | 68 | 5,94 |
+| **prompt v3 (a oração)** | **5** | **583** | 32,3% | **161** | **8,57** |
+| qwen3.5:27b, prompt v1 | 7 | 1744 | 9,2% | 365 | 4,01 |
+
+**v2 refutou a métrica de rejeição como alvo** (seção 3): rejeição 2,5× melhor,
+resultado pior. O mecanismo está nos qualifiers — 133 → 68. Exigir o menor
+trecho que contenha o `object` exclui do span justamente os modificadores, e um
+qualifier só é aceito se aparecer no span. A regra que limpou a rejeição matou a
+informação onde a resposta costuma morar.
+
+**v3 confirmou que a fronteira do span é a oração.** Mesma acurácia com 19%
+menos palavras e MAIS qualifiers que a v1. É a mesma fronteira que
+`scene/value_repair.py` já tinha encontrado empiricamente — *"a oração que
+contém o objeto"* — com a diferença de onde se aplica: o v4 extraía mal e
+reconstruía a oração depois, inflando o `object` e destruindo a compressão; a v3
+pede a oração na extração e mantém valor e modificadores separados. **Se isso
+escalar, o `value_repair` deixa de precisar de conserto e passa a não precisar
+existir.**
+
+Dois detalhes que valem mais que o agregado:
+
+- **A v3 resolve `2bf43736`, que o qwen3.5:27b não resolve.** Um 12B com o span
+  certo achou o que um 27B com o span errado perdeu.
+- **A v3 perde `8752c811`**, já diagnosticada como caso de matcher e não de
+  extração: a informação estava nos fatos (`prompt parameter 27 is named: Sound
+  effects`) e o gold exige `"The 27th parameter was 'Sound effects "` contíguo.
+  Trocar uma recuperação real por uma perda de formatação é um empate que
+  favorece a v3.
+
+**O dado que mais interessa à tese:** o `gold/1k palavras` do qwen é o **pior**
+da tabela. Ele acerta mais comprando tokens. Numa métrica de eficiência — que é
+o objetivo declarado do projeto — o 12B com bom prompt domina o 27B.
 
 ## O que este experimento NÃO estabelece
 
@@ -128,8 +185,9 @@ fatos" de "orçamento curto demais".
 2. **Adiar a destilação** até (1) estar medido em escala. Destilar do qwen daria
    um teacher de 9,2% de rejeição contra os 51,6% do aluno atual — a distância é
    real, mas vem depois.
-3. **Adotar taxa de rejeição como métrica padrão de extrator.** Barata, sem
-   rótulos, poder discriminativo demonstrado.
+3. **Usar taxa de rejeição como guarda, não como alvo.** Barata, sem rótulos,
+   poder discriminativo demonstrado — e refutada como alvo pelo prompt v2, que
+   a melhorou 2,5× enquanto piorava o resultado. Ver a correção na seção 3.
 
 ## Reproduzir
 

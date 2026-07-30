@@ -17,7 +17,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE))
 
-from extract_qwen import Extracted, extract_unit, render  # noqa: E402
+_PROMPT = next((a.split('=',1)[1] for a in sys.argv[1:] if a.startswith('--prompt=')), 'extract_qwen')
+_mod = __import__(_PROMPT)
+Extracted, extract_unit, render = _mod.Extracted, _mod.extract_unit, _mod.render  # noqa: E402
 
 from scene_memory import datasets  # noqa: E402
 from scene_memory.eval.e2e import substring_match_relaxed as match  # noqa: E402
@@ -57,7 +59,7 @@ def main() -> None:
             model = arg.split("=", 1)[1]
     # One cache per model, or the control run would silently read the
     # treatment's extractions and "reproduce" them exactly.
-    CACHE = HERE / f"cache-{model.replace(':', '_').replace('/', '_')}"
+    CACHE = HERE / f"cache-{_PROMPT}-{model.replace(':', '_').replace('/', '_')}"
     CACHE.mkdir(exist_ok=True)
     examples = {e.id: e for e in datasets.load("lme_heldout_s")}
     prediction = json.loads((HERE / "prediction.json").read_text(encoding="utf-8"))
@@ -106,7 +108,7 @@ def main() -> None:
               f"gold={'Y' if rows[-1]['gold_survives_with_qualifiers'] else 'n'} "
               f"cut={cut}/5 cached={hits}/5 {elapsed/60:.1f}min", flush=True)
 
-    out = HERE / f"results-{model.replace(':', '_').replace('/', '_')}.json"
+    out = HERE / f"results-{_PROMPT}-{model.replace(':', '_').replace('/', '_')}.json"
     out.write_text(json.dumps(rows, indent=2), encoding="utf-8")
     nine = [r for r in rows if r["in_target_9"]]
     print(f"\nas 9 perdidas no baseline -> recuperadas: "
