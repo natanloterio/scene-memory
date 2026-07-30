@@ -22,6 +22,13 @@ def cmd_e2e(args: argparse.Namespace) -> None:
     # examples would change published numbers.
     examples = datasets.load(args.dataset)
     client = make_client(args.model)
+    # Opt-in only. Left unset the client keeps its own default (32), which is
+    # what every published e2e number was run at — _common.py warns against
+    # swapping the floors between commands. Set it to match scene-read's 64
+    # when the two arms are being compared to each other.
+    if args.num_predict:
+        from ._common import bump_num_predict
+        bump_num_predict(client, args.num_predict)
     print(f"e2e: dataset={args.dataset} model={client.name} k={args.k} "
           f"n={len(examples) if not args.limit else args.limit}\n")
 
@@ -66,7 +73,15 @@ def add_e2e_parser(sub) -> None:
     e2e_parser.add_argument("--model", default="ollama:qwen2.5:0.5b")
     e2e_parser.add_argument("--conditions", nargs="+", default=["full", "topk", "topk_rec"])
     e2e_parser.add_argument("--k", type=int, default=8)
-    e2e_parser.add_argument("--retriever", default="grep")
+    # bm25, matching scene-read: a grep default silently gave the two H1 arms
+    # different retrieval quality (recall@5 0.882 vs 0.960) and confounded it.
+    e2e_parser.add_argument("--retriever", default="bm25")
+    # Unset by default: every published e2e number ran at the client default of
+    # 32, while scene-read bumps to READER_MIN_PREDICT=64. Pass 64 to compare
+    # the two H1 arms at one output budget; leave unset to reproduce the record.
+    e2e_parser.add_argument("--num-predict", type=int, default=None,
+                            help="floor for the reader's output budget (64 matches scene-read; "
+                                 "unset keeps the client default of 32, as published)")
     e2e_parser.add_argument("--resolver-model", default="ollama:qwen2.5-coder:14b",
                             help="model used to extract triples for topk_resolved_llm")
     e2e_parser.add_argument("--batch", type=int, default=40, help="facts per extraction call")
