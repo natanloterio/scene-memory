@@ -865,6 +865,58 @@ def test_a_custom_group_key_regroups_without_re_extraction():
     assert len(merged) == 1
 
 
+def test_regrouping_also_changes_who_supersedes_whom():
+    """The teeth behind the previous test. Grouping two statements together for
+    DISPLAY while still computing liveness on the raw subject would report a
+    moved-from address as still current — silent corruption, and it would
+    falsify the reason this is a recomputed projection rather than maintained
+    state."""
+    statements = [_statement("Lisbon", subject="user"),
+                  _statement("Porto", 10, subject="the user")]
+    merged = project(statements, FUNCTIONAL,
+                     group_key=lambda s: s.relation.strip().lower())
+    group = next(iter(merged.values()))
+    assert [s.object for s in group.current] == ["Porto"]
+    assert [s.object for s in group.superseded] == ["Lisbon"]
+
+
+def test_identifying_qualifiers_key_on_kind_not_just_value():
+    """Keying on bare values lets place=Acme,role=Manager collide with
+    place=Manager,role=Acme — two different facts superseding each other."""
+    registry = RelationRegistry().with_spec(
+        "salary_at", RelationSpec(cardinality=Cardinality.FUNCTIONAL,
+                                  identifying_qualifiers=frozenset({"place", "role"})))
+    statements = [
+        _statement("50k", relation="salary_at",
+                   quals=(Qualifier("place", "Acme"), Qualifier("role", "Manager"))),
+        _statement("60k", 10, relation="salary_at",
+                   quals=(Qualifier("place", "Manager"), Qualifier("role", "Acme"))),
+    ]
+    group = next(iter(project(statements, registry).values()))
+    assert sorted(s.object for s in group.current) == ["50k", "60k"]
+    assert group.superseded == ()
+
+
+def test_two_equal_but_distinct_statements_both_survive_grouping():
+    """Statement is a frozen dataclass, so two separate assertions of one fact
+    compare EQUAL. Partitioning by equality instead of identity would collapse
+    them; this pins the invariant the _split comment describes."""
+    first, second = _statement("Lisbon"), _statement("Lisbon")
+    assert first == second and first is not second
+    group = next(iter(project([first, second], FUNCTIONAL).values()))
+    assert len(group.statements) == 2
+    assert len(group.current) == 1
+    assert len(group.superseded) == 1
+
+
+def test_an_exact_timestamp_tie_resolves_to_the_last_written():
+    """Ties are possible at real granularity — two facts from one turn. The
+    rule is last-written-wins; pin it so a future sort change cannot flip it."""
+    first, second = _statement("Porto", 5), _statement("Faro", 5)
+    group = next(iter(project([first, second], FUNCTIONAL).values()))
+    assert [s.object for s in group.current] == ["Faro"]
+
+
 def test_an_empty_log_projects_to_nothing():
     assert project([], FUNCTIONAL) == {}
 ```
@@ -905,15 +957,27 @@ def default_group_key(statement: Statement) -> str:
     return f"{statement.subject.strip().lower()}|{statement.relation.strip().lower()}"
 
 
-def supersession_key(statement: Statement,
-                     registry: RelationRegistry) -> tuple[str, tuple[str, ...]]:
-    """What two statements must share for the newer to replace the older."""
+def supersession_key(statement: Statement, registry: RelationRegistry,
+                     group_key: Callable[[Statement], str] = default_group_key,
+                     ) -> tuple[str, tuple[tuple[str, str], ...]]:
+    """What two statements must share for the newer to replace the older.
+
+    Takes the SAME `group_key` the projection was built with. Hardcoding
+    `default_group_key` here would mean a host that plugs in a canonicaliser
+    gets its statements merged for display while liveness is still computed on
+    the raw subject string — every superseded value would report as current.
+    That is silent corruption, and it would falsify the whole reason this is a
+    recomputed projection.
+
+    Qualifiers key on (kind, value) pairs, not bare values: keying on values
+    alone lets `place=Acme, role=Manager` collide with `place=Manager,
+    role=Acme`, so two genuinely different facts supersede each other."""
     spec = registry.spec(statement.relation)
     identifying = tuple(sorted(
-        qualifier.value.strip().lower()
+        (qualifier.kind.strip().lower(), qualifier.value.strip().lower())
         for qualifier in statement.qualifiers
         if qualifier.kind in spec.identifying_qualifiers))
-    return (default_group_key(statement), identifying)
+    return (group_key(statement), identifying)
 
 
 @dataclass(frozen=True)
@@ -938,7 +1002,7 @@ def project(statements: Sequence[Statement], registry: RelationRegistry,
     groups: dict[str, FactGroup] = {}
     for key, bucket in buckets.items():
         ordered = tuple(sorted(bucket, key=lambda s: s.observed_at))
-        current, superseded = _split(ordered, registry)
+        current, superseded = _split(ordered, registry, group_key)
         first = ordered[0]
         groups[key] = FactGroup(key=key, subject=first.subject,
                                 relation=first.relation, statements=ordered,
@@ -947,9 +1011,14 @@ def project(statements: Sequence[Statement], registry: RelationRegistry,
 
 
 def _split(ordered: tuple[Statement, ...], registry: RelationRegistry,
+           group_key: Callable[[Statement], str] = default_group_key,
            ) -> tuple[tuple[Statement, ...], tuple[Statement, ...]]:
-    """Newest wins per supersession key, but only for FUNCTIONAL relations."""
-    winners: dict[tuple[str, tuple[str, ...]], Statement] = {}
+    """Newest wins per supersession key, but only for FUNCTIONAL relations.
+
+    On an exact `observed_at` tie the LAST statement in input order wins, since
+    `sorted` is stable and a later assignment overwrites an earlier one. For a
+    log-backed store that means last-written-wins, which is the intended rule."""
+    winners: dict[tuple[str, tuple[tuple[str, str], ...]], Statement] = {}
     cumulative: list[Statement] = []
     for statement in ordered:
         if registry.spec(statement.relation).cardinality is Cardinality.CUMULATIVE:
@@ -967,7 +1036,7 @@ def _split(ordered: tuple[Statement, ...], registry: RelationRegistry,
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_projection.py -q`
-Expected: PASS, 9 passed
+Expected: PASS, 13 passed
 
 - [ ] **Step 5: Commit**
 
