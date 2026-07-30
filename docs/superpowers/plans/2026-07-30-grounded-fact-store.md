@@ -336,7 +336,7 @@ __all__ = [
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_types.py -q`
-Expected: PASS, 16 passed
+Expected: PASS, 9 passed
 
 - [ ] **Step 5: Run the full suite for regressions**
 
@@ -548,7 +548,7 @@ and add `"normalize"` and `"validate"` to `__all__`, keeping it alphabetically s
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_grounding.py -q`
-Expected: PASS, 16 passed
+Expected: PASS, 11 passed
 
 - [ ] **Step 5: Run the full suite**
 
@@ -1979,7 +1979,7 @@ Modify `scene_memory/facts/__init__.py` — add `Recollection` to the `.store` i
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_store_read.py -q`
-Expected: PASS, 16 passed
+Expected: PASS, 9 passed
 
 - [ ] **Step 5: Verify coverage meets the project's 80% floor**
 
