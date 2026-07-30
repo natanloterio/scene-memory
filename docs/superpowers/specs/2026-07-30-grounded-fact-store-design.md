@@ -104,7 +104,22 @@ sister" is `(user, visited, MoMA)` plus `time: Jan 8`, `participant: my sister`
 Validated at write time. For a `TextSpan`, given the source text:
 
 1. `source_text[span.start:span.end] == span.text`
-2. `normalize(statement.object)` is a substring of `normalize(span.text)`
+2. the word sequence of `normalize(statement.object)` appears as a **contiguous
+   sublist** of the word sequence of `normalize(span.text)`
+
+**Amended 2026-07-30, after a review found a false accept.** Condition 2 was
+originally "is a substring of", which matches across word boundaries: with the
+span `"engineer"`, a hallucinated object of `"gin"`, `"nee"` or even `"e"`
+validated as grounded (verified by execution). That defeats the module's stated
+purpose and would deflate the rejection-rate metric precisely where short or
+truncated values are the failure mode. Token-sequence containment closes it
+while preserving the legitimate cases (`"lisbon"` against `"Lisbon"`, `"an
+engineer"` against `"an engineer"`).
+
+A consequence, accepted deliberately: a sub-word stem — object `"engineer"`
+from span `"engineering"` — is now rejected. That is consistent with this
+section's strictness stance, where leniency can be added later but cannot be
+withdrawn.
 
 where `normalize` lowercases, strips punctuation and collapses whitespace. The
 store owns this normaliser; it does **not** import the eval matcher, because

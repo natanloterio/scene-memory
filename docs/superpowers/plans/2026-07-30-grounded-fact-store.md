@@ -444,6 +444,27 @@ def test_the_object_may_be_a_normalised_form_of_the_span():
 
 def test_normalize_lowercases_and_strips_punctuation():
     assert normalize("  Lisbon, Portugal!  ") == "lisbon portugal"
+
+
+def test_a_value_that_only_matches_across_word_boundaries_is_rejected():
+    """Regression: raw substring matching grounded 'gin' in 'engineer'.
+
+    This is the hallucination class the module exists to catch, and the one
+    most likely to appear in practice — a truncated or partial value that still
+    lands inside the span's letters."""
+    turn = TextTurn(id="t1", text="I work as an engineer", speaker="user", at=AT)
+    span = TextSpan(source_id="t1", start=13, end=21, text="engineer")
+    for hallucinated in ("gin", "nee", "e", "ginee"):
+        candidate = _candidate(object=hallucinated, span=span)
+        assert validate(candidate, turn) == "object is not recoverable from its span", \
+            f"{hallucinated!r} must not ground against 'engineer'"
+
+
+def test_a_multi_word_object_still_grounds():
+    """The fix must not break legitimate multi-word values."""
+    turn = TextTurn(id="t1", text="I work as an engineer", speaker="user", at=AT)
+    span = TextSpan(source_id="t1", start=10, end=21, text="an engineer")
+    assert validate(_candidate(object="an engineer", span=span), turn) is None
 ```
 
 - [ ] **Step 2: Run test to verify it fails**
@@ -492,12 +513,28 @@ def validate(candidate: Candidate, turn: TextTurn) -> str | None:
         return f"span offsets {span.start}:{span.end} outside the source text"
     if turn.text[span.start:span.end] != span.text:
         return "span text does not match the source at those offsets"
-    object_norm = normalize(candidate.object)
-    if not object_norm:
+    object_words = normalize(candidate.object).split()
+    if not object_words:
         return "empty object"
-    if object_norm not in normalize(span.text):
+    if not _contains_sequence(normalize(span.text).split(), object_words):
         return "object is not recoverable from its span"
     return None
+
+
+def _contains_sequence(haystack: list[str], needle: list[str]) -> bool:
+    """Whole-word containment: `needle` must appear as a contiguous run of
+    words in `haystack`.
+
+    NOT a character substring test. Raw `in` on the joined strings matches
+    across word boundaries, so the span "engineer" would ground a hallucinated
+    object of "gin", "nee" or "e" — verified by execution during review. That
+    defeats the point of the module and deflates the rejection-rate metric
+    exactly where short or truncated values are the failure mode."""
+    if not needle:
+        return False
+    span = len(needle)
+    return any(haystack[i:i + span] == needle
+               for i in range(len(haystack) - span + 1))
 ```
 
 Modify `scene_memory/facts/__init__.py` — add after the `.extract` import line:
