@@ -6,6 +6,7 @@ from .extract import Candidate, Extractor
 from .grounding import normalize, validate
 from .projection import default_group_key, FactGroup, project, supersession_key
 from .registry import DEFAULT_SPEC, RelationRegistry, RelationSpec
+from .render import estimate_tokens, rank, render_budgeted, render_statement
 from .types import (
     Cardinality,
     FieldRef,
@@ -23,6 +24,7 @@ __all__ = [
     "Cardinality",
     "default_group_key",
     "DEFAULT_SPEC",
+    "estimate_tokens",
     "Extractor",
     "FactGroup",
     "FieldRef",
@@ -30,8 +32,11 @@ __all__ = [
     "project",
     "Provenance",
     "Qualifier",
+    "rank",
     "RelationRegistry",
     "RelationSpec",
+    "render_budgeted",
+    "render_statement",
     "Source",
     "Statement",
     "StructuredFacts",
