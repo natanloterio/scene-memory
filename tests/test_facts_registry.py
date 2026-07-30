@@ -38,6 +38,24 @@ def test_with_spec_returns_a_new_registry():
     assert extended is not base
 
 
+def test_a_default_registry_cannot_be_mutated_in_place():
+    """frozen=True blocks rebinding the field, not mutating what it points to.
+    Every registry lineage starts from RelationRegistry(), so a mutable default
+    would leave the root of every chain writable."""
+    import pytest
+    with pytest.raises(TypeError):
+        RelationRegistry().specs["lives_in"] = RelationSpec()
+
+
+def test_registration_normalises_the_key_too():
+    """Write-side normalisation, not just read-side. Without this a regression
+    dropping _key() from with_spec would pass every other test here while
+    silently making non-canonical registrations unfindable."""
+    registry = RelationRegistry().with_spec(
+        "  LIVES_IN ", RelationSpec(cardinality=Cardinality.FUNCTIONAL))
+    assert registry.spec("lives_in").cardinality == Cardinality.FUNCTIONAL
+
+
 def test_identifying_qualifiers_default_to_none():
     assert RelationSpec().identifying_qualifiers == frozenset()
 

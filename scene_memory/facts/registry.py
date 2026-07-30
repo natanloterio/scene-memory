@@ -30,10 +30,18 @@ def _key(relation: str) -> str:
     return relation.strip().lower()
 
 
+_EMPTY: Mapping[str, RelationSpec] = MappingProxyType({})
+
+
 @dataclass(frozen=True)
 class RelationRegistry:
-    """Immutable relation -> spec lookup. Unknown relations are CUMULATIVE."""
-    specs: Mapping[str, RelationSpec] = field(default_factory=dict)
+    """Immutable relation -> spec lookup. Unknown relations are CUMULATIVE.
+
+    The default backing store is a MappingProxyType, not a dict: `frozen=True`
+    stops `registry.specs = {}` but does NOT stop `registry.specs[k] = v`, so a
+    plain dict default would leave every default-constructed registry mutable
+    in place — and every lineage starts from one."""
+    specs: Mapping[str, RelationSpec] = _EMPTY
 
     def spec(self, relation: str) -> RelationSpec:
         return self.specs.get(_key(relation), DEFAULT_SPEC)
