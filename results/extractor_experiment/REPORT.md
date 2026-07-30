@@ -1,4 +1,4 @@
-# Experimento do extrator — o prompt explica a maior parte, e a taxa de rejeição funciona
+# Experimento do extrator — o prompt explica a maior parte, e a oração é a fronteira do span
 
 Data: 2026-07-30. **EXPLORATÓRIO**: n=9, escolhidas por terem falhado antes.
 Diagnóstico, não estimativa.

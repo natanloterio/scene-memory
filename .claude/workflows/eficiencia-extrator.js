@@ -27,6 +27,7 @@ const BASELINE = {
   'v4+a1 congelado':      { gold: 0, palavras: 1877, rejeicao: null },
   'gemma4 prompt v1':     { gold: 5, palavras: 718,  rejeicao: 0.516 },
   'gemma4 prompt v2':     { gold: 4, palavras: 673,  rejeicao: 0.204 },
+  'gemma4 prompt v3':     { gold: 5, palavras: 583,  rejeicao: 0.323 },   // <- ponto a bater
   'qwen3.5 prompt v1':    { gold: 7, palavras: 1744, rejeicao: 0.092 },
 }
 const N_ALVO = 9                 // as 9 que o v4+a1 destrói. Escolhidas por terem
@@ -159,7 +160,7 @@ if (!guarda.ok) {
 }
 log(`guardas ok — cut=${guarda.cut_total}, baseline confere`)
 
-let melhor = { gold: 5, palavras: 718, tag: 'v1' }   // melhor ponto do gemma4 hoje
+let melhor = { gold: 5, palavras: 583, tag: 'v3' }   // melhor ponto do gemma4: v3, 8.57 gold/1k palavras
 let secos = 0
 const aceitos = []
 
@@ -182,7 +183,9 @@ Contexto medido (results/extractor_experiment/REPORT.md e results-*.json em ${RE
 ${JSON.stringify(BASELINE, null, 2)}
 
 O prompt base é a constante SYSTEM em ${DIR}/extract_qwen.py. As variantes já
-testadas são extract_v2.py (span mínimo — PIOROU) e extract_v3.py (oração).
+testadas são extract_v2.py (span mínimo — PIOROU, matou os qualifiers) e
+extract_v3.py (a oração — MELHOR ponto atual: mesma acurácia, 19% menos
+palavras, mais qualifiers).
 Leia as três antes de propor, e leia os rejeitados em cache-*/ para ver que
 erro o modelo comete de verdade em vez de supor.
 
