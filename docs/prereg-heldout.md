@@ -4,6 +4,11 @@
 (este documento é commitado ANTES de qualquer run em dado held-out; runs usam o
 código deste commit + habilitadores neutros de carga de dados listados abaixo).
 
+> **Nota de navegação (pós-run, 2026-07-30):** o commit de congelamento acima é
+> `f534352`, mas o protocolo desta página **não executa** lá. O ponto de run real
+> é `fdd08fe`. Veja a *Emenda 2026-07-30* no fim do documento ANTES de tentar
+> reproduzir qualquer comando.
+
 ## Por que este teste
 
 Todo o desenvolvimento (§2c–§2l) foi afinado nas MESMAS 78 perguntas de
@@ -96,3 +101,78 @@ relato do resultado.
 **Emenda 2026-07-26 (antes de qualquer run):** o loader revelou que das 30
 `_abs` do dataset, 24 estão no held-out (6 pertencem ao conjunto KU já usado
 no desenvolvimento). H3 aplica-se às 24 held-out; nenhuma outra mudança.
+
+---
+
+## Emenda 2026-07-30 (DEPOIS do run — correção do registro)
+
+Esta emenda é **post-hoc**: escrita após o run de 2026-07-29, portanto não pode
+sanear nada. Ela existe para que o registro diga a verdade e para que a próxima
+pessoa não repita a contradição. Nada acima foi reescrito.
+
+### 1. O commit de congelamento não executa o protocolo
+
+O cabeçalho congela `f534352`, mas o bloco "Comandos exatos" chama
+`scene-read --extract-passes 2`, e **essa flag não existe em `scene-read` nesse
+commit** — em `f534352` `--extract-passes` só aparece em `conv.py`
+(`git grep -c extract-passes f534352 -- scene_memory/` → apenas
+`commands/conv.py`). O protocolo, como escrito, era inexecutável no commit que
+ele mesmo nomeia.
+
+A flag chegou ao `scene-read` no habilitador sancionado `b7cedb4`
+("habilitadores do benchmark held-out — lme_heldout_s (422 nao-KU),
+mab_fact_sh_262k, --extract-passes no scene-read").
+
+**Ponto de run real: `fdd08fe`** = `f534352` + `b7cedb4` + o commit desta
+página com a emenda pré-run. Todo número do run de 2026-07-29 deve ser citado
+contra `fdd08fe`, não contra `f534352`.
+
+### 2. Os braços de H1 rodaram com recuperadores DIFERENTES
+
+A seção "Protocolo congelado" especifica **"BM25 top-5"** para o pipeline
+inteiro. Os "Comandos exatos", porém, omitem `--retriever`, e em `fdd08fe` os
+defaults divergiam:
+
+| comando | default de `--retriever` em `fdd08fe` | recall@5 |
+|---|---|---|
+| `scene-read` (braço da cena) | `bm25` | 0.960 |
+| `e2e` (braço `topk`/`topk_rec`) | `grep` | 0.882 |
+
+Ou seja: o braço cru de H1 rodou com recuperação **pior** que o braço da cena, e
+com um recuperador que o protocolo não autoriza. Pelo critério desta própria
+página — *"qualquer desvio invalida o teste e precisa ser reportado como tal"* —
+**a comparação H1 de 2026-07-29 está confundida e não vale como confirmatória.**
+
+Os comandos, corrigidos para dizer explicitamente o que o protocolo já exigia:
+
+```bash
+python3 -m scene_memory.cli scene-read --dataset lme_heldout_s \
+    --resolver-model ollama:gemma4:12b --reader-model ollama:gemma4:12b \
+    --version v4 --extract-passes 2 --retriever bm25
+python3 -m scene_memory.cli e2e --dataset lme_heldout_s \
+    --model ollama:gemma4:12b --conditions topk topk_rec --k 5 \
+    --retriever bm25
+```
+
+### 3. H1 não foi avaliável no run congelado
+
+O critério de H1 é o limite inferior do CI90 de uma diferença **pareada**, e a
+CLI de `fdd08fe` emitia apenas agregados — sem linhas por pergunta não há
+bootstrap pareado. A estimativa pontual foi −0.0237, mas o critério registrado
+nunca foi computado. **H1 permaneceu em aberto no run pré-registrado.**
+
+### 4. Qualquer re-run agora é EXPLORATÓRIO
+
+Duas razões independentes, ambas irreversíveis:
+
+1. **O held-out acabou.** As 500 perguntas do LongMemEval-S foram usadas (78 KU
+   + 422 não-KU). `lme_heldout_s` foi consumido em 2026-07-29; um segundo olhar
+   não pode ser confirmatório.
+2. **Re-runs acontecem em HEAD, não em `fdd08fe`.** HEAD está 68 commits à
+   frente (43 arquivos, +4307/−136 em `scene_memory/`), boa parte dentro do
+   caminho de avaliação. Medir HEAD é uma pergunta legítima — só não é *esta*
+   pergunta.
+
+Uma nova alegação confirmatória exige um novo congelamento e um held-out novo
+(LoCoMo é o candidato; a spec existe, o dado nunca foi baixado). Ver
+`results/real_benchmarks/NEXT_PHASE.md`.

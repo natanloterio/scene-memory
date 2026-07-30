@@ -1,0 +1,36 @@
+### e2e topk + topk_rec (n=78, dev set) ###
+e2e: dataset=lme_ku_s model=ollama:gemma4:12b k=5 n=78
+
+    topk: 20/78
+    topk: 40/78
+    topk: 60/78
+  topk       overall=0.487   knowledge-update=0.487
+    topk_rec: 20/78
+    topk_rec: 40/78
+    topk_rec: 60/78
+  topk_rec   overall=0.462   knowledge-update=0.462
+
+wrote results/real_benchmarks/pilot/e2e_lme_ku_s.json
+
+real	7m32.804s
+user	0m2.270s
+sys	0m0.283s
+
+### scene-read (n=78, dev set) ###
+scene-read: dataset=lme_ku_s n=78 k=5 extractor=ollama:gemma4:12b reader=ollama:gemma4:12b
+
+    scene-reader 10/78
+    scene-reader 20/78
+    scene-reader 30/78
+    scene-reader 40/78
+    scene-reader 50/78
+    scene-reader 60/78
+    scene-reader 70/78
+
+  scene-reader acc=0.641  | count(n=38)=0.711 value(n=40)=0.575  | ~1317 palavras/cena
+
+wrote results/real_benchmarks/pilot/scene_read_lme_ku_s.json
+
+real	1m21.552s
+user	0m4.792s
+sys	0m0.300s

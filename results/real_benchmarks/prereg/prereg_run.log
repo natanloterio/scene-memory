@@ -1,0 +1,202 @@
+### 1/5 scene-query-conv (slot selection) ###
+scene-query-conv: dataset=lme_heldout_s n=422 k=5 extractor=ollama:gemma4:12b select=ollama:gemma4:12b
+  extracting per-session facts (cached, first run is slow)...
+
+    scene-query-conv 10/422
+    scene-query-conv 20/422
+    scene-query-conv 30/422
+    scene-query-conv 40/422
+    scene-query-conv 50/422
+    scene-query-conv 60/422
+    scene-query-conv 70/422
+    scene-query-conv 80/422
+    scene-query-conv 90/422
+    scene-query-conv 100/422
+    scene-query-conv 110/422
+    scene-query-conv 120/422
+    scene-query-conv 130/422
+    scene-query-conv 140/422
+    scene-query-conv 150/422
+    scene-query-conv 160/422
+    scene-query-conv 170/422
+    scene-query-conv 180/422
+    scene-query-conv 190/422
+    scene-query-conv 200/422
+    scene-query-conv 210/422
+    scene-query-conv 220/422
+    scene-query-conv 230/422
+    scene-query-conv 240/422
+    scene-query-conv 250/422
+    scene-query-conv 260/422
+    scene-query-conv 270/422
+    scene-query-conv 280/422
+    scene-query-conv 290/422
+    scene-query-conv 300/422
+    scene-query-conv 310/422
+    scene-query-conv 320/422
+    scene-query-conv 330/422
+    scene-query-conv 340/422
+    scene-query-conv 350/422
+    scene-query-conv 360/422
+    scene-query-conv 370/422
+    scene-query-conv 380/422
+    scene-query-conv 390/422
+    scene-query-conv 400/422
+    scene-query-conv 410/422
+    scene-query-conv 420/422
+
+  top1:bm25    session=0.434 obj=0.000 obj_abs=0.000 abstain=0.000 | count(n=186) sess=0.403 obj=0.000 | value(n=236) sess=0.458 obj=0.000 obj_abs=0.000
+  scene-query  session=0.289 obj=0.147 obj_abs=0.156 abstain=0.322 | count(n=186) sess=0.263 obj=0.086 | value(n=236) sess=0.309 obj=0.195 obj_abs=0.199
+
+wrote /home/loterio/workspace/research/scene-memory/results/real_benchmarks/prereg/scene_query_conv_heldout.json
+
+real	3m48.725s
+user	0m7.351s
+sys	0m0.403s
+
+### 2/5 scene-read (H1: compression) ###
+scene-read: dataset=lme_heldout_s n=422 k=5 extractor=ollama:gemma4:12b reader=ollama:gemma4:12b
+
+    scene-reader 10/422
+    scene-reader 20/422
+    scene-reader 30/422
+    scene-reader 40/422
+    scene-reader 50/422
+    scene-reader 60/422
+    scene-reader 70/422
+    scene-reader 80/422
+    scene-reader 90/422
+    scene-reader 100/422
+    scene-reader 110/422
+    scene-reader 120/422
+    scene-reader 130/422
+    scene-reader 140/422
+    scene-reader 150/422
+    scene-reader 160/422
+    scene-reader 170/422
+    scene-reader 180/422
+    scene-reader 190/422
+    scene-reader 200/422
+    scene-reader 210/422
+    scene-reader 220/422
+    scene-reader 230/422
+    scene-reader 240/422
+    scene-reader 250/422
+    scene-reader 260/422
+    scene-reader 270/422
+    scene-reader 280/422
+    scene-reader 290/422
+    scene-reader 300/422
+    scene-reader 310/422
+    scene-reader 320/422
+    scene-reader 330/422
+    scene-reader 340/422
+    scene-reader 350/422
+    scene-reader 360/422
+    scene-reader 370/422
+    scene-reader 380/422
+    scene-reader 390/422
+    scene-reader 400/422
+    scene-reader 410/422
+    scene-reader 420/422
+
+  scene-reader acc=0.284  | count(n=186)=0.231 value(n=236)=0.326  | ~597 palavras/cena
+
+wrote /home/loterio/workspace/research/scene-memory/results/real_benchmarks/prereg/scene_read_heldout.json
+
+real	5m14.924s
+user	0m7.127s
+sys	0m0.411s
+
+### 3/5 e2e (raw-reader baselines) ###
+e2e: dataset=lme_heldout_s model=ollama:gemma4:12b k=5 n=422
+
+    topk: 20/422
+    topk: 40/422
+    topk: 60/422
+    topk: 80/422
+    topk: 100/422
+    topk: 120/422
+    topk: 140/422
+    topk: 160/422
+    topk: 180/422
+    topk: 200/422
+    topk: 220/422
+    topk: 240/422
+    topk: 260/422
+    topk: 280/422
+    topk: 300/422
+    topk: 320/422
+    topk: 340/422
+    topk: 360/422
+    topk: 380/422
+    topk: 400/422
+    topk: 420/422
+  topk       overall=0.308   multi-session=0.248 single-session-assistant=0.625 single-session-preference=0.033 single-session-user=0.629 temporal-reasoning=0.128
+    topk_rec: 20/422
+    topk_rec: 40/422
+    topk_rec: 60/422
+    topk_rec: 80/422
+    topk_rec: 100/422
+    topk_rec: 120/422
+    topk_rec: 140/422
+    topk_rec: 160/422
+    topk_rec: 180/422
+    topk_rec: 200/422
+    topk_rec: 220/422
+    topk_rec: 240/422
+    topk_rec: 260/422
+    topk_rec: 280/422
+    topk_rec: 300/422
+    topk_rec: 320/422
+    topk_rec: 340/422
+    topk_rec: 360/422
+    topk_rec: 380/422
+    topk_rec: 400/422
+    topk_rec: 420/422
+  topk_rec   overall=0.315   multi-session=0.263 single-session-assistant=0.625 single-session-preference=0.067 single-session-user=0.643 temporal-reasoning=0.120
+
+wrote /home/loterio/workspace/research/scene-memory/results/real_benchmarks/prereg/e2e_heldout.json
+
+real	40m52.405s
+user	0m10.162s
+sys	0m0.447s
+
+### 4/5 scene-query on MAB 262k (H2: scale) ###
+scene-query: dataset=mab_fact_sh_262k n=100
+  indexing triples with ollama:qwen2.5-coder:14b (cached)...
+
+  top1:bm25        overall=0.770  abstain=0.000  conflict=0.718(n=78)  stable=0.955(n=22)
+  scene-query      overall=0.790  abstain=0.010  conflict=0.782(n=78)  stable=0.818(n=22)
+  scene+fallback   overall=0.800  abstain=0.000  conflict=0.782(n=78)  stable=0.864(n=22)
+
+wrote /home/loterio/workspace/research/scene-memory/results/real_benchmarks/prereg/scene_query_mab262k.json
+
+real	0m10.130s
+user	0m10.080s
+sys	0m0.050s
+
+### 5/5 mab_bootstrap across scales ###
+scene-query vs top1:bm25 — bootstrap pareado (judge-free)
+
+  sh_6k          conflict n= 74  top1=0.811 scene=0.811  Δ=+0.000 CI90[-0.122,+0.122]  CI toca 0
+  sh_6k          all      n=100  top1=0.860 scene=0.830  Δ=-0.030 CI90[-0.120,+0.060]  CI toca 0
+  sh_32k         conflict n= 66  top1=0.773 scene=0.818  Δ=+0.045 CI90[-0.061,+0.152]  CI toca 0
+  sh_32k         all      n=100  top1=0.830 scene=0.880  Δ=+0.050 CI90[-0.020,+0.120]  CI toca 0
+  sh_64k         conflict n= 67  top1=0.657 scene=0.776  Δ=+0.119 CI90[+0.000,+0.239]  CI toca 0
+  sh_64k         all      n=100  top1=0.770 scene=0.850  Δ=+0.080 CI90[+0.000,+0.160]  CI toca 0
+  sh_262k        conflict n= 78  top1=0.718 scene=0.782  Δ=+0.064 CI90[-0.051,+0.179]  CI toca 0
+  sh_262k        all      n=100  top1=0.770 scene=0.790  Δ=+0.020 CI90[-0.070,+0.110]  CI toca 0
+
+  POOLED         conflict n=285  top1=0.740 scene=0.796  Δ=+0.056 CI90[+0.000,+0.112]  CI toca 0
+  POOLED         all      n=400  top1=0.807 scene=0.838  Δ=+0.030 CI90[-0.013,+0.072]  CI toca 0
+
+Nota: perguntas correlacionadas dentro de cada escala (pool de fatos
+compartilhado); o pooled assume independência entre escalas — leia o
+CI como aproximação, não como prova definitiva.
+
+real	0m12.326s
+user	0m12.255s
+sys	0m0.070s
+
+### PROTOCOL COMPLETE ###

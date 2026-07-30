@@ -137,6 +137,13 @@ previstos recuperados). Três correções entram no lote 2:
 O teto auditado (0.943) e a meta final (0.893) ficam FIXADOS do lote 1 —
 re-auditar o teto a cada lote convidaria a afrouxá-lo.
 
+> **RETRATADO em 2026-07-30.** As 34 perguntas da classe B foram retratadas: o
+> teto cai para **0.863** e a meta final para **0.813** (ou 0.834/0.784 se as 12
+> rubricas não-classificadas entrarem). O loop perseguiu 0.893 contra um teto
+> real de 0.863 — **meta inatingível por construção** durante 16 ciclos. A regra
+> de não re-auditar não se aplica aqui: esta retratação APERTA o teto. Ver
+> `results/melhoria/teto_retratacao_2026-07-30.md`.
+
 ## Questões em aberto (decidir no lançamento)
 
 1. Orçamento de tokens do turno (`+Nk`) — RECOMENDADO agora que não há teto

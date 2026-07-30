@@ -1,0 +1,30 @@
+{
+  "run": "e2e at --num-predict 64, matching scene-read, 2026-07-30",
+  "why": "every H1 comparison so far ran topk at 32 output tokens vs scene at 64",
+  "baseline": "results/real_benchmarks/h1_rerun2/e2e.json (num_predict=32)",
+  "scene_arm_to_compare": "results/real_benchmarks/a1_gated/scene_read.json (0.3904 scoreable)",
+  "per_condition": {
+    "topk": {
+      "truncated": 11,
+      "truncated_misses": [
+        "09ba9854",
+        "09ba9854_abs",
+        "6e984302",
+        "gpt4_18c2b244",
+        "gpt4_4929293b",
+        "gpt4_cd90e484"
+      ],
+      "baseline_acc": 0.4045
+    },
+    "topk_rec": {
+      "truncated": 4,
+      "truncated_misses": [
+        "gpt4_18c2b244",
+        "gpt4_d6585ce8"
+      ],
+      "baseline_acc": 0.4242
+    }
+  },
+  "prediction": "topk recovers at most its 6 truncated misses, topk_rec at most 2. H1 delta should WIDEN from -0.0140 toward roughly -0.031, i.e. the a1 result is partly an artifact of the raw arm being cut off mid-answer.",
+  "falsification": "If topk does not improve, the truncation was not costing accuracy and the a1 gain stands undiminished. If it improves by much more than 6, the truncation signature undercounted and the confound was larger than measured."
+}

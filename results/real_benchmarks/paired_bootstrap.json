@@ -1,0 +1,230 @@
+{
+  "lme_ku_s": {
+    "scene_stub-bm25@1": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-grep@1": {
+      "delta": 0.0641025641025641,
+      "ci90_lo": 0.01282051282051282,
+      "ci90_hi": 0.11538461538461539,
+      "significant": true
+    },
+    "bm25-vector@1": {
+      "delta": 0.5384615384615384,
+      "ci90_lo": 0.4358974358974359,
+      "ci90_hi": 0.6282051282051282,
+      "significant": true
+    },
+    "scene_stub-bm25@5": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-grep@5": {
+      "delta": 0.038461538461538464,
+      "ci90_lo": 0.01282051282051282,
+      "ci90_hi": 0.07692307692307693,
+      "significant": true
+    },
+    "bm25-vector@5": {
+      "delta": 0.2564102564102564,
+      "ci90_lo": 0.1794871794871795,
+      "ci90_hi": 0.34615384615384615,
+      "significant": true
+    }
+  },
+  "lme_heldout_s": {
+    "scene_stub-bm25@1": {
+      "delta": -0.002369668246445498,
+      "ci90_lo": -0.011848341232227487,
+      "ci90_hi": 0.0071090047393364926,
+      "significant": false
+    },
+    "bm25-grep@1": {
+      "delta": 0.14928909952606634,
+      "ci90_lo": 0.11374407582938388,
+      "ci90_hi": 0.1848341232227488,
+      "significant": true
+    },
+    "bm25-vector@1": {
+      "delta": 0.46919431279620855,
+      "ci90_lo": 0.4265402843601896,
+      "ci90_hi": 0.509478672985782,
+      "significant": true
+    },
+    "scene_stub-bm25@5": {
+      "delta": 0.002369668246445498,
+      "ci90_lo": -0.004739336492890996,
+      "ci90_hi": 0.009478672985781991,
+      "significant": false
+    },
+    "bm25-grep@5": {
+      "delta": 0.07819905213270142,
+      "ci90_lo": 0.054502369668246446,
+      "ci90_hi": 0.10426540284360189,
+      "significant": true
+    },
+    "bm25-vector@5": {
+      "delta": 0.3104265402843602,
+      "ci90_lo": 0.2725118483412322,
+      "ci90_hi": 0.34834123222748814,
+      "significant": true
+    }
+  },
+  "mab_fact_sh_6k": {
+    "scene_stub-bm25@1": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-grep@1": {
+      "delta": -0.1,
+      "ci90_lo": -0.16,
+      "ci90_hi": -0.04,
+      "significant": true
+    },
+    "bm25-vector@1": {
+      "delta": 0.04,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.08,
+      "significant": false
+    },
+    "scene_stub-bm25@5": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-grep@5": {
+      "delta": 0.01,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.03,
+      "significant": false
+    },
+    "bm25-vector@5": {
+      "delta": 0.02,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.05,
+      "significant": false
+    }
+  },
+  "mab_fact_sh_32k": {
+    "scene_stub-bm25@1": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-grep@1": {
+      "delta": -0.11,
+      "ci90_lo": -0.18,
+      "ci90_hi": -0.04,
+      "significant": true
+    },
+    "bm25-vector@1": {
+      "delta": 0.06,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.12,
+      "significant": false
+    },
+    "scene_stub-bm25@5": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-grep@5": {
+      "delta": -0.01,
+      "ci90_lo": -0.03,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-vector@5": {
+      "delta": 0.03,
+      "ci90_lo": 0.01,
+      "ci90_hi": 0.06,
+      "significant": true
+    }
+  },
+  "mab_fact_sh_64k": {
+    "scene_stub-bm25@1": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-grep@1": {
+      "delta": -0.17,
+      "ci90_lo": -0.24,
+      "ci90_hi": -0.1,
+      "significant": true
+    },
+    "bm25-vector@1": {
+      "delta": 0.05,
+      "ci90_lo": 0.01,
+      "ci90_hi": 0.09,
+      "significant": true
+    },
+    "scene_stub-bm25@5": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-grep@5": {
+      "delta": -0.01,
+      "ci90_lo": -0.03,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-vector@5": {
+      "delta": -0.01,
+      "ci90_lo": -0.03,
+      "ci90_hi": 0.0,
+      "significant": false
+    }
+  },
+  "mab_fact_sh_262k": {
+    "scene_stub-bm25@1": {
+      "delta": 0.01,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.03,
+      "significant": false
+    },
+    "bm25-grep@1": {
+      "delta": -0.08,
+      "ci90_lo": -0.16,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-vector@1": {
+      "delta": 0.18,
+      "ci90_lo": 0.11,
+      "ci90_hi": 0.25,
+      "significant": true
+    },
+    "scene_stub-bm25@5": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-grep@5": {
+      "delta": 0.0,
+      "ci90_lo": 0.0,
+      "ci90_hi": 0.0,
+      "significant": false
+    },
+    "bm25-vector@5": {
+      "delta": 0.1,
+      "ci90_lo": 0.05,
+      "ci90_hi": 0.15,
+      "significant": true
+    }
+  }
+}

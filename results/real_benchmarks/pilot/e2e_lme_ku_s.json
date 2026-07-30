@@ -1,0 +1,22 @@
+[
+  {
+    "condition": "topk",
+    "model": "ollama:gemma4:12b",
+    "k": 5,
+    "n": 78,
+    "by_category": {
+      "knowledge-update": 0.48717948717948717
+    },
+    "overall": 0.48717948717948717
+  },
+  {
+    "condition": "topk_rec",
+    "model": "ollama:gemma4:12b",
+    "k": 5,
+    "n": 78,
+    "by_category": {
+      "knowledge-update": 0.46153846153846156
+    },
+    "overall": 0.46153846153846156
+  }
+]

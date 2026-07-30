@@ -1,0 +1,30 @@
+[
+  {
+    "condition": "topk",
+    "model": "ollama:gemma4:12b",
+    "k": 5,
+    "n": 422,
+    "by_category": {
+      "multi-session": 0.24812030075187969,
+      "single-session-assistant": 0.625,
+      "single-session-preference": 0.03333333333333333,
+      "single-session-user": 0.6285714285714286,
+      "temporal-reasoning": 0.12781954887218044
+    },
+    "overall": 0.3080568720379147
+  },
+  {
+    "condition": "topk_rec",
+    "model": "ollama:gemma4:12b",
+    "k": 5,
+    "n": 422,
+    "by_category": {
+      "multi-session": 0.2631578947368421,
+      "single-session-assistant": 0.625,
+      "single-session-preference": 0.06666666666666667,
+      "single-session-user": 0.6428571428571429,
+      "temporal-reasoning": 0.12030075187969924
+    },
+    "overall": 0.31516587677725116
+  }
+]

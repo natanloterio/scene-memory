@@ -1,0 +1,50 @@
+
+=== lme_ku  n=78  units/ex=2 ===
+  bm25         mrr=1.000 r@1=1.000 r@3=1.000 r@5=1.000  (0.1s, 0.7ms/q)
+  grep         mrr=1.000 r@1=1.000 r@3=1.000 r@5=1.000  (0.0s, 0.5ms/q)
+  vector       mrr=1.000 r@1=1.000 r@3=1.000 r@5=1.000  (0.2s, 1.9ms/q)
+  scene_stub   mrr=1.000 r@1=1.000 r@3=1.000 r@5=1.000  (0.1s, 1.1ms/q)
+
+=== lme_ku_s  n=78  units/ex=41 ===
+  bm25         mrr=0.971 r@1=0.949 r@3=0.987 r@5=1.000  (1.0s, 12.4ms/q)
+  grep         mrr=0.916 r@1=0.885 r@3=0.949 r@5=0.962  (0.7s, 9.1ms/q)
+  vector       mrr=0.527 r@1=0.410 r@3=0.615 r@5=0.744  (2.7s, 34.4ms/q)
+  scene_stub   mrr=0.971 r@1=0.949 r@3=0.987 r@5=1.000  (1.5s, 18.9ms/q)
+
+=== lme_heldout_s  n=422  units/ex=54 ===
+  bm25         mrr=0.884 r@1=0.834 r@3=0.931 r@5=0.960  (5.3s, 12.6ms/q)
+  grep         mrr=0.760 r@1=0.685 r@3=0.827 r@5=0.882  (3.9s, 9.2ms/q)
+  vector       mrr=0.470 r@1=0.365 r@3=0.559 r@5=0.649  (14.5s, 34.3ms/q)
+  scene_stub   mrr=0.883 r@1=0.832 r@3=0.931 r@5=0.962  (7.9s, 18.7ms/q)
+
+=== mab_fact_sh_6k  n=100  units/ex=455 ===
+  bm25         mrr=0.930 r@1=0.860 r@3=1.000 r@5=1.000  (0.1s, 1.0ms/q)
+  grep         mrr=0.973 r@1=0.960 r@3=0.990 r@5=0.990  (0.1s, 0.8ms/q)
+  vector       mrr=0.897 r@1=0.820 r@3=0.980 r@5=0.980  (1.4s, 14.3ms/q)
+  scene_stub   mrr=0.930 r@1=0.860 r@3=1.000 r@5=1.000  (0.2s, 1.7ms/q)
+
+=== mab_fact_sh_32k  n=100  units/ex=2310 ===
+  bm25         mrr=0.905 r@1=0.820 r@3=0.990 r@5=0.990  (0.5s, 5.3ms/q)
+  grep         mrr=0.965 r@1=0.930 r@3=1.000 r@5=1.000  (0.4s, 4.1ms/q)
+  vector       mrr=0.855 r@1=0.760 r@3=0.960 r@5=0.960  (7.4s, 73.6ms/q)
+  scene_stub   mrr=0.905 r@1=0.820 r@3=0.990 r@5=0.990  (0.9s, 9.3ms/q)
+
+=== mab_fact_sh_64k  n=100  units/ex=4580 ===
+  bm25         mrr=0.875 r@1=0.770 r@3=0.990 r@5=0.990  (1.1s, 11.0ms/q)
+  grep         mrr=0.970 r@1=0.940 r@3=1.000 r@5=1.000  (0.8s, 8.2ms/q)
+  vector       mrr=0.843 r@1=0.720 r@3=0.960 r@5=1.000  (14.8s, 147.7ms/q)
+  scene_stub   mrr=0.875 r@1=0.770 r@3=0.990 r@5=0.990  (1.9s, 19.0ms/q)
+
+=== mab_fact_sh_262k  n=100  units/ex=18332 ===
+  bm25         mrr=0.866 r@1=0.760 r@3=0.960 r@5=1.000  (4.8s, 48.3ms/q)
+  grep         mrr=0.902 r@1=0.840 r@3=0.960 r@5=1.000  (3.3s, 33.0ms/q)
+  vector       mrr=0.710 r@1=0.580 r@3=0.820 r@5=0.900  (59.0s, 590.1ms/q)
+  scene_stub   mrr=0.872 r@1=0.770 r@3=0.970 r@5=1.000  (8.2s, 81.7ms/q)
+
+=== mab_fact_mh_6k  n=96  units/ex=455 ===
+  bm25         mrr=0.899 r@1=0.812 r@3=0.990 r@5=0.990  (0.1s, 1.1ms/q)
+  grep         mrr=0.792 r@1=0.760 r@3=0.802 r@5=0.865  (0.1s, 0.8ms/q)
+  vector       mrr=0.623 r@1=0.479 r@3=0.740 r@5=0.833  (1.4s, 14.4ms/q)
+  scene_stub   mrr=0.899 r@1=0.812 r@3=0.990 r@5=0.990  (0.2s, 1.9ms/q)
+
+Wrote /media/loterio/workspace/workspace/research/scene-memory/results/real_benchmarks/sweep_results.json

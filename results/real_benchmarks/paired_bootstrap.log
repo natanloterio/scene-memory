@@ -1,0 +1,50 @@
+
+=== lme_ku_s (n=78) ===
+  scene_stub - bm25  recall@1        delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - grep  recall@1              delta=+0.0641  CI90[+0.0128,+0.1154]  SIGNIFICANT
+  bm25 - vector  recall@1            delta=+0.5385  CI90[+0.4359,+0.6282]  SIGNIFICANT
+  scene_stub - bm25  recall@5        delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - grep  recall@5              delta=+0.0385  CI90[+0.0128,+0.0769]  SIGNIFICANT
+  bm25 - vector  recall@5            delta=+0.2564  CI90[+0.1795,+0.3462]  SIGNIFICANT
+
+=== lme_heldout_s (n=422) ===
+  scene_stub - bm25  recall@1        delta=-0.0024  CI90[-0.0118,+0.0071]  not significant (CI spans 0)
+  bm25 - grep  recall@1              delta=+0.1493  CI90[+0.1137,+0.1848]  SIGNIFICANT
+  bm25 - vector  recall@1            delta=+0.4692  CI90[+0.4265,+0.5095]  SIGNIFICANT
+  scene_stub - bm25  recall@5        delta=+0.0024  CI90[-0.0047,+0.0095]  not significant (CI spans 0)
+  bm25 - grep  recall@5              delta=+0.0782  CI90[+0.0545,+0.1043]  SIGNIFICANT
+  bm25 - vector  recall@5            delta=+0.3104  CI90[+0.2725,+0.3483]  SIGNIFICANT
+
+=== mab_fact_sh_6k (n=100) ===
+  scene_stub - bm25  recall@1        delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - grep  recall@1              delta=-0.1000  CI90[-0.1600,-0.0400]  SIGNIFICANT
+  bm25 - vector  recall@1            delta=+0.0400  CI90[+0.0000,+0.0800]  not significant (CI spans 0)
+  scene_stub - bm25  recall@5        delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - grep  recall@5              delta=+0.0100  CI90[+0.0000,+0.0300]  not significant (CI spans 0)
+  bm25 - vector  recall@5            delta=+0.0200  CI90[+0.0000,+0.0500]  not significant (CI spans 0)
+
+=== mab_fact_sh_32k (n=100) ===
+  scene_stub - bm25  recall@1        delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - grep  recall@1              delta=-0.1100  CI90[-0.1800,-0.0400]  SIGNIFICANT
+  bm25 - vector  recall@1            delta=+0.0600  CI90[+0.0000,+0.1200]  not significant (CI spans 0)
+  scene_stub - bm25  recall@5        delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - grep  recall@5              delta=-0.0100  CI90[-0.0300,+0.0000]  not significant (CI spans 0)
+  bm25 - vector  recall@5            delta=+0.0300  CI90[+0.0100,+0.0600]  SIGNIFICANT
+
+=== mab_fact_sh_64k (n=100) ===
+  scene_stub - bm25  recall@1        delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - grep  recall@1              delta=-0.1700  CI90[-0.2400,-0.1000]  SIGNIFICANT
+  bm25 - vector  recall@1            delta=+0.0500  CI90[+0.0100,+0.0900]  SIGNIFICANT
+  scene_stub - bm25  recall@5        delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - grep  recall@5              delta=-0.0100  CI90[-0.0300,+0.0000]  not significant (CI spans 0)
+  bm25 - vector  recall@5            delta=-0.0100  CI90[-0.0300,+0.0000]  not significant (CI spans 0)
+
+=== mab_fact_sh_262k (n=100) ===
+  scene_stub - bm25  recall@1        delta=+0.0100  CI90[+0.0000,+0.0300]  not significant (CI spans 0)
+  bm25 - grep  recall@1              delta=-0.0800  CI90[-0.1600,+0.0000]  not significant (CI spans 0)
+  bm25 - vector  recall@1            delta=+0.1800  CI90[+0.1100,+0.2500]  SIGNIFICANT
+  scene_stub - bm25  recall@5        delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - grep  recall@5              delta=+0.0000  CI90[+0.0000,+0.0000]  not significant (CI spans 0)
+  bm25 - vector  recall@5            delta=+0.1000  CI90[+0.0500,+0.1500]  SIGNIFICANT
+
+Wrote /media/loterio/workspace/workspace/research/scene-memory/results/real_benchmarks/paired_bootstrap.json
