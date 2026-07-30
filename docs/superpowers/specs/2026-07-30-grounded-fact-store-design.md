@@ -245,8 +245,32 @@ store.changes(since: datetime) -> tuple[WriteResult, ...]
 slot in the scene, unranked, ~1300 words, whether the caller has room or not.
 
 Algorithm: rank statements against the query with BM25 over
-`subject relation object` plus qualifier values, then emit in rank order until
-the budget is spent. Ties break on `observed_at` descending, then `confidence`.
+`subject relation object`, qualifier values, **and the provenance span text**,
+then emit in rank order until the budget is spent. Ties break on `observed_at`
+descending, then `confidence`.
+
+**Corrected 2026-07-30.** This section originally ranked on the triple alone,
+justified by "BM25 measured recall@5 0.966 on this data". That justification did
+not transfer: the 0.966 was measured over session **prose**, and a terse
+snake_case triple shares almost no vocabulary with a natural-language question —
+`"where does the user live"` and `"user lives_in Lisbon"` overlap on `user`
+alone, exactly as much as an unrelated statement about a bicycle. Ranking on the
+triple alone is therefore far weaker than the figure implies.
+
+Including the span text — the clause the fact was extracted from — restores the
+prose BM25 was measured on, at **zero token cost to the output**, because
+rendering still emits only the terse line.
+
+Two consequences to keep in view:
+
+- `FieldRef` provenance (tool results) carries no span text, so those statements
+  rank on the triple alone and will sit lower for conversational queries.
+  Defensible — a tool result rarely answers a conversational question — but it
+  is a systematic bias, not a neutral default.
+- Ranking quality for this store is still **unvalidated**. Nothing here has been
+  measured end to end; the 0.966 belongs to a different task. Budgeted recall is
+  the token-efficiency lever, so if ranking is weak the budget is spent on the
+  wrong facts. Measuring it deserves its own experiment.
 
 `dropped` is reported rather than hidden. Silent truncation is untrustworthy in
 the same way a hallucination is, and the caller needs to know its budget was

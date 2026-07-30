@@ -1117,11 +1117,15 @@ AT = datetime(2026, 7, 30, 12, 0, 0)
 
 
 def _statement(subject: str, relation: str, obj: str, minutes: int = 0,
-               quals: tuple = ()) -> Statement:
+               quals: tuple = (), source: str | None = None) -> Statement:
+    """`source` is the clause the fact was extracted from. Real statements carry
+    one; defaulting it to the bare object would make ranking tests unrealistic,
+    since ranking scores the source clause too."""
+    span_text = obj if source is None else source
     return Statement(
         subject=subject, relation=relation, object=obj, speaker="user",
         observed_at=AT + timedelta(minutes=minutes),
-        provenance=TextSpan(source_id="t1", start=0, end=len(obj), text=obj),
+        provenance=TextSpan(source_id="t1", start=0, end=len(span_text), text=span_text),
         qualifiers=quals,
     )
 
@@ -1139,9 +1143,21 @@ def test_qualifiers_are_rendered():
 
 
 def test_ranking_puts_query_relevant_statements_first():
+    """The query shares no vocabulary with the terse triple 'user lives_in
+    Lisbon' — only with the clause it came from. That is the realistic case and
+    the reason _document scores the source text."""
+    statements = [
+        _statement("user", "owns", "a bicycle", source="I own a bicycle"),
+        _statement("user", "lives_in", "Lisbon", source="I live in Lisbon"),
+    ]
+    assert rank(statements, "where does the user live")[0].object == "Lisbon"
+
+
+def test_ranking_falls_back_to_the_triple_without_a_source_clause():
+    """FieldRef-provenance facts have no span text; they must still rank."""
     statements = [_statement("user", "owns", "a bicycle"),
                   _statement("user", "lives_in", "Lisbon")]
-    assert rank(statements, "where does the user live")[0].object == "Lisbon"
+    assert rank(statements, "lisbon")[0].object == "Lisbon"
 
 
 def test_ranking_is_deterministic():
@@ -1234,8 +1250,22 @@ def estimate_tokens(text: str) -> int:
 
 
 def _document(statement: Statement) -> str:
+    """What BM25 scores against — deliberately NOT what gets rendered.
+
+    Includes the provenance span text, i.e. the source clause the fact came
+    from. A terse `subject relation object` triple shares almost no vocabulary
+    with a natural-language question ("where does the user live" vs
+    "user lives_in Lisbon" overlap on `user` alone), so ranking on the triple
+    alone is far weaker than the recall@5 0.966 that justified BM25 — that
+    figure was measured over session PROSE. The source clause gives that prose
+    back at zero token cost, because rendering still emits only the triple.
+
+    FieldRef provenance (tool results) carries no span text, so those rank on
+    the triple alone and will sit lower for conversational queries."""
     qualifiers = " ".join(q.value for q in statement.qualifiers)
-    return f"{statement.subject} {statement.relation} {statement.object} {qualifiers}"
+    source = getattr(statement.provenance, "text", "")
+    return (f"{statement.subject} {statement.relation} {statement.object} "
+            f"{qualifiers} {source}")
 
 
 def rank(statements: Sequence[Statement], query: str) -> list[Statement]:
@@ -1299,7 +1329,7 @@ def render_budgeted(statements: Sequence[Statement], query: str, budget_tokens: 
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_render.py -q`
-Expected: PASS, 11 passed
+Expected: PASS, 12 passed
 
 - [ ] **Step 5: Commit**
 
