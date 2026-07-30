@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Roda o extrator qwen3.5:27b no conjunto-alvo e mede sobrevivência do gold.
+
+Uso: /home/loterio/anaconda3/bin/python3 results/extractor_experiment/run.py
+
+Cacheia por (qid, unit_id) em cache/, então re-rodar é barato e uma interrupção
+não perde trabalho.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE))
+
+from extract_qwen import Extracted, extract_unit, render  # noqa: E402
+
+from scene_memory import datasets  # noqa: E402
+from scene_memory.eval.e2e import substring_match_relaxed as match  # noqa: E402
+from scene_memory.reader.clients import make_client  # noqa: E402
+from scene_memory.retrieve.base import make as make_retriever  # noqa: E402
+from scene_memory.scene.answer import wants_assistant_facts  # noqa: E402
+
+MODEL = "ollama:qwen3.5:27b"   # override: --model=ollama:gemma4:12b
+UNIT_CHARS = 24000         # NO truncation: max unit in the target set is 22773 chars.
+                           # An earlier 4000 silently cut 89% of units (median 11584) and
+                           # would have measured the truncation, not the extractor —
+                           # verified: the answer to 2bf43736 sits at char 7544.
+CACHE = HERE / "cache"         # per-model subdir, set in main()
+
+
+def cached_extract(qid: str, unit, client) -> tuple[list[Extracted], list, bool]:
+    path = CACHE / f"{qid}.{unit.id}.json"
+    if path.exists():
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        facts = [Extracted(**{**f, "qualifiers": tuple(tuple(q) for q in f["qualifiers"])})
+                 for f in raw["facts"]]
+        return facts, raw["rejected"], True
+    facts, rejected, truncated = extract_unit(unit.text[:UNIT_CHARS], client)
+    path.write_text(json.dumps({
+        "facts": [{**f.__dict__, "qualifiers": [list(q) for q in f.qualifiers]} for f in facts],
+        "rejected": [[item, reason] for item, reason in rejected],
+        "truncated": truncated,
+    }, ensure_ascii=False), encoding="utf-8")
+    return facts, rejected, False
+
+
+def main() -> None:
+    global CACHE
+    model = MODEL
+    for arg in sys.argv[1:]:
+        if arg.startswith("--model="):
+            model = arg.split("=", 1)[1]
+    # One cache per model, or the control run would silently read the
+    # treatment's extractions and "reproduce" them exactly.
+    CACHE = HERE / f"cache-{model.replace(':', '_').replace('/', '_')}"
+    CACHE.mkdir(exist_ok=True)
+    examples = {e.id: e for e in datasets.load("lme_heldout_s")}
+    prediction = json.loads((HERE / "prediction.json").read_text(encoding="utf-8"))
+    lost = prediction["baseline_12_alvo"]["ids_que_perdem"]      # the 9 to beat
+    target = [i for i in prediction["baseline_12_alvo"]["ids_que_perdem"]]
+    ssa = sorted(i for i, e in examples.items()
+                 if e.category == "single-session-assistant"
+                 and wants_assistant_facts(e.query))
+    todo = list(dict.fromkeys(target + ssa))
+    for arg in sys.argv[1:]:
+        if arg.startswith("--limit="):
+            todo = todo[:int(arg.split("=", 1)[1])]
+
+    retriever = make_retriever("bm25")
+    client = make_client(model)
+    client.num_predict = 8192   # 2048 cut long units into unparseable JSON
+    client.think = False          # clients.py only defaults this for gemma*
+
+    rows, started = [], time.time()
+    for index, qid in enumerate(todo, 1):
+        example = examples[qid]
+        by_id = {u.id: u for u in example.units}
+        top = [by_id[r.unit_id]
+               for r in retriever.retrieve(example.units, example.query, 5)]
+        facts, rejected, hits, cut = [], [], 0, 0
+        for unit in top:
+            got, bad, cached = cached_extract(qid, unit, client)
+            facts.extend(got)
+            rejected.extend(bad)
+            hits += cached
+            cut += bool(json.loads((CACHE / f"{qid}.{unit.id}.json").read_text(encoding="utf-8")).get("truncated"))
+        gold = str(example.gold_answer)
+        rows.append({
+            "id": qid,
+            "in_target_9": qid in lost,
+            "facts": len(facts),
+            "rejected": len(rejected),
+            "qualifiers": sum(len(f.qualifiers) for f in facts),
+            "gold_survives_with_qualifiers": match(render(facts), gold),
+            "gold_survives_bare_triple": match(render(facts, with_qualifiers=False), gold),
+            "words": len(render(facts).split()),
+            "units_truncated": cut,
+        })
+        elapsed = time.time() - started
+        print(f"  [{index}/{len(todo)}] {qid} facts={len(facts)} rej={len(rejected)} "
+              f"gold={'Y' if rows[-1]['gold_survives_with_qualifiers'] else 'n'} "
+              f"cut={cut}/5 cached={hits}/5 {elapsed/60:.1f}min", flush=True)
+
+    out = HERE / f"results-{model.replace(':', '_').replace('/', '_')}.json"
+    out.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    nine = [r for r in rows if r["in_target_9"]]
+    print(f"\nas 9 perdidas no baseline -> recuperadas: "
+          f"{sum(r['gold_survives_with_qualifiers'] for r in nine)}/{len(nine)}")
+    seen_ssa = [r for r in rows if r["id"] in set(ssa)]
+    if seen_ssa:
+        print(f"SSA processadas -> gold sobrevive: "
+              f"{sum(r['gold_survives_with_qualifiers'] for r in seen_ssa)}/{len(seen_ssa)}"
+              f"   (baseline 36/53 sobre as 53 completas)")
+    total_f = sum(r["facts"] for r in rows) or 1
+    print(f"taxa de rejeicao: {sum(r['rejected'] for r in rows)}/"
+          f"{total_f + sum(r['rejected'] for r in rows)}")
+    print(f"wrote {out}")
+
+
+if __name__ == "__main__":
+    main()

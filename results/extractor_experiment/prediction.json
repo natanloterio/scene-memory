@@ -1,0 +1,54 @@
+{
+  "run": "extrator qwen3.5:27b vs gemma4:12b(v4+a1), 2026-07-30",
+  "modelo": "ollama:qwen3.5:27b (local, nenhum dado sai da maquina)",
+  "metrica_primaria": "o gold sobrevive aos fatos extraidos (substring_match_relaxed sobre a cena renderizada) — write-side puro, sem leitor, sem confound de representacao",
+  "baseline_12_alvo": {
+    "n": 12,
+    "gold_sobrevive": 3,
+    "ids_que_perdem": [
+      "1d4da289",
+      "2bf43736",
+      "3e321797",
+      "51b23612",
+      "5809eb10",
+      "8752c811",
+      "8aef76bc",
+      "d596882b",
+      "eaca4986"
+    ]
+  },
+  "baseline_53_ssa": {
+    "n": 53,
+    "gold_sobrevive": 36,
+    "ids_que_perdem": [
+      "16c90bf4",
+      "1d4da289",
+      "2bf43736",
+      "352ab8bd",
+      "3e321797",
+      "488d3006",
+      "51b23612",
+      "5809eb10",
+      "6222b6eb",
+      "65240037",
+      "8752c811",
+      "89527b6b",
+      "8aef76bc",
+      "a40e080f",
+      "d596882b",
+      "e9327a54",
+      "eaca4986"
+    ]
+  },
+  "excluida": {
+    "b759caee": "gold nao esta no contexto top-5 — invencivel por qualquer extrator"
+  },
+  "teto": "no maximo 9 das 12 recuperaveis por extracao; as outras 3 ja tem o gold nos fatos e falham no leitor",
+  "previsao": "qwen3.5:27b recupera >=4 das 9 perdidas nas 12 alvo. Abaixo disso a hipotese \"extrator maior conserta write-side\" esta errada e destilar nao ajuda.",
+  "falsificacao": "se recuperar 0-1, o gargalo nao e capacidade do extrator e sim o alvo de extracao (a tripla) ou o prompt; se recuperar >=7, vale destilar.",
+  "metricas_secundarias": [
+    "taxa de rejeicao do grounding (sem rotulos)",
+    "fatos por unidade",
+    "cobertura de qualifiers"
+  ]
+}
