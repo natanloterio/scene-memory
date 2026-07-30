@@ -34,9 +34,25 @@ def validate(candidate: Candidate, turn: TextTurn) -> str | None:
         return f"span offsets {span.start}:{span.end} outside the source text"
     if turn.text[span.start:span.end] != span.text:
         return "span text does not match the source at those offsets"
-    object_norm = normalize(candidate.object)
-    if not object_norm:
+    object_words = normalize(candidate.object).split()
+    if not object_words:
         return "empty object"
-    if object_norm not in normalize(span.text):
+    if not _contains_sequence(normalize(span.text).split(), object_words):
         return "object is not recoverable from its span"
     return None
+
+
+def _contains_sequence(haystack: list[str], needle: list[str]) -> bool:
+    """Whole-word containment: `needle` must appear as a contiguous run of
+    words in `haystack`.
+
+    NOT a character substring test. Raw `in` on the joined strings matches
+    across word boundaries, so the span "engineer" would ground a hallucinated
+    object of "gin", "nee" or "e" — verified by execution during review. That
+    defeats the point of the module and deflates the rejection-rate metric
+    exactly where short or truncated values are the failure mode."""
+    if not needle:
+        return False
+    span = len(needle)
+    return any(haystack[i:i + span] == needle
+               for i in range(len(haystack) - span + 1))

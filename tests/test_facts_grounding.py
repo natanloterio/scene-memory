@@ -66,3 +66,24 @@ def test_the_object_may_be_a_normalised_form_of_the_span():
 
 def test_normalize_lowercases_and_strips_punctuation():
     assert normalize("  Lisbon, Portugal!  ") == "lisbon portugal"
+
+
+def test_a_value_that_only_matches_across_word_boundaries_is_rejected():
+    """Regression: raw substring matching grounded 'gin' in 'engineer'.
+
+    This is the hallucination class the module exists to catch, and the one
+    most likely to appear in practice — a truncated or partial value that still
+    lands inside the span's letters."""
+    turn = TextTurn(id="t1", text="I work as an engineer", speaker="user", at=AT)
+    span = TextSpan(source_id="t1", start=13, end=21, text="engineer")
+    for hallucinated in ("gin", "nee", "e", "ginee"):
+        candidate = _candidate(object=hallucinated, span=span)
+        assert validate(candidate, turn) == "object is not recoverable from its span", \
+            f"{hallucinated!r} must not ground against 'engineer'"
+
+
+def test_a_multi_word_object_still_grounds():
+    """The fix must not break legitimate multi-word values."""
+    turn = TextTurn(id="t1", text="I work as an engineer", speaker="user", at=AT)
+    span = TextSpan(source_id="t1", start=10, end=21, text="an engineer")
+    assert validate(_candidate(object="an engineer", span=span), turn) is None
