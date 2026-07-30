@@ -1,4 +1,4 @@
-# Experimento do extrator — o prompt explica a maior parte, e a oração é a fronteira do span
+# Experimento do extrator — o prompt vale 0→5, e a métrica por token favorece o 12B
 
 Data: 2026-07-30. **EXPLORATÓRIO**: n=9, escolhidas por terem falhado antes.
 Diagnóstico, não estimativa.
@@ -29,19 +29,56 @@ O modelo **não** devolve offsets de caractere — devolve o trecho verbatim e n
 localizamos com `str.find`. Modelos erram offsets por poucos caracteres o tempo
 todo e cada erro viraria uma rejeição espúria que parece alucinação na métrica.
 
-## Resultado
+## Resultado — RE-MEDIDO em 2026-07-30 com `num_predict=16384`
 
-| | v4+a1 (congelado) | gemma4:12b | qwen3.5:27b |
-|---|---|---|---|
-| | *prompt antigo* | *prompt novo* | *prompt novo* |
-| **gold sobrevive /9** | **0** | **5** | **7** |
-| só a tripla, sem qualifiers | — | 4 | 6 |
-| **taxa de rejeição** | — | **51,6%** | **9,2%** |
-| fatos/pergunta | ~67 | 60 | 157 |
-| palavras/cena | 1877 | 718 | 1744 |
-| compressão vs contexto cru (9858) | 5,3× | 13,7× | 5,7× |
-| qualifiers extraídos | 0 | 133 | 365 |
-| unidades truncadas /45 | — | **2** | 0 |
+> Os números da primeira versão desta seção tinham truncagem (`cut_total=4`) e
+> **três conclusões que tirei deles estavam erradas** — ver `## Retratações`.
+> A tabela abaixo tem `cut=0` nas quatro linhas.
+
+| | v4+a1 congelado | gemma4 v1 | gemma4 v2 | gemma4 v3 | qwen3.5:27b |
+|---|---|---|---|---|---|
+| | *prompt antigo* | *span longo* | *span mínimo* | *a oração* | *span longo* |
+| **gold sobrevive /9** | **0** | **5** | 3 | **5** | **8** |
+| palavras/cena | 1877 | 660 | 780 | 656 | 1708 |
+| taxa de rejeição | — | 53.4% | 17.6% | 37.0% | 8.1% |
+| qualifiers | 0 | 131 | 82 | 144 | 372 |
+| unidades truncadas /45 | — | 0 | 0 | 0 | 0 |
+| **gold / 1k palavras** | 0,00 | **7.58** | 3.85 | **7.62** | 4.68 |
+
+**O ganho real do experimento é 0 → 5, e é todo do prompt v1.** As variantes
+seguintes não melhoraram: a v2 piorou (3/9) e a v3 empatou. A hipótese da
+"fronteira da oração" **não se sustenta** como estava formulada — v1 e v3 são
+indistinguíveis (660 vs 656 palavras,
+7.58 vs 7.62 gold/1k).
+
+Duas coisas sobrevivem, e são as que importam:
+
+**A taxa de rejeição é guarda, não alvo — agora com margem maior.** A v2 tem a
+melhor rejeição da tabela (17.6%) e o pior resultado (3/9). A relação inversa
+ficou mais forte na medição limpa, não mais fraca.
+
+**Numa métrica por token o 12B domina o 27B.** O qwen recupera 8/9 contra 5/9,
+mas gasta 2.6× as palavras: 4.68 contra 7.58 gold/1k. Ele acerta
+comprando tokens. Para o objetivo declarado — eficiência — o modelo do pipeline
+congelado com um prompt melhor é a escolha certa.
+
+## Retratações
+
+Três afirmações que publiquei a partir da medição contaminada e que a
+re-medição derrubou:
+
+1. **"A v3 é 19% mais eficiente que a v1"** (583 vs 718 palavras). Limpo:
+   656 vs 660. **Indistinguíveis.** A vantagem inteira era artefato de
+   truncagem.
+2. **"A v3 resolve `2bf43736`, que nem o qwen3.5:27b resolve."** Limpo: a v1
+   também resolve, e o conjunto que só a v3 resolve é **vazio**. A manchete
+   comparava contra uma v1 que tinha truncagem naquela pergunta.
+3. **"A perda da v3 em `8752c811` pode ser caso de matcher."** Limpo: v1=Y,
+   v3=n. É **perda real da v3**. Eu já havia retratado isto como "não
+   estabelecido"; agora está estabelecido no sentido contrário.
+
+O que as três têm em comum: cada uma comparava duas runs e eu verifiquei a
+truncagem em uma só.
 
 ## Três leituras
 
@@ -96,60 +133,6 @@ e é utilizável exatamente onde o benchmark não é, já que
 Nota sobre a compressão: o gemma comprime mais (718 vs 1744 palavras) porque
 extrai menos e erra mais, não por eficiência. Comparar tamanho de cena entre
 extratores de qualidade diferente não diz nada sozinho.
-
-## Prompt v2 e v3 — a fronteira do span, medida
-
-Depois do controle, três variantes de prompt no **mesmo** `gemma4:12b`, mudando
-só a constante `SYSTEM`:
-
-| | gold/9 | palavras | rejeição | quals | **gold/1k palavras** |
-|---|---|---|---|---|---|
-| v4+a1 congelado | 0 | 1877 | — | 0 | 0,00 |
-| prompt v1 (span longo) | 5 | 718 | 51,6% | 133 | 6,96 |
-| prompt v2 (span mínimo) | 4 | 673 | 20,4% | 68 | 5,94 |
-| **prompt v3 (a oração)** | **5** | **583** | 32,3% | **161** | **8,57** |
-| qwen3.5:27b, prompt v1 | 7 | 1744 | 9,2% | 365 | 4,01 |
-
-> **Truncagem nesta tabela, omitida na primeira versão.** Unidades cortadas por
-> orçamento: v1 **2**, v2 **1**, v3 **1**, qwen **0**. A coluna existia na tabela
-> anterior e eu não a repeti aqui, o que escondeu que três das quatro linhas
-> tinham medição parcial. `num_predict` passou de 8192 para 16384 e entrou na
-> chave do cache — antes ele era o único parâmetro capaz de mudar a saída que
-> ficava de fora da invalidação, então subir o orçamento releria em silêncio
-> exatamente os arquivos cortados. **Os números acima serão re-medidos; até lá,
-> tratar as três linhas do gemma4 como provisórias.**
-
-**v2 refutou a métrica de rejeição como alvo** (seção 3): rejeição 2,5× melhor,
-resultado pior. O mecanismo está nos qualifiers — 133 → 68. Exigir o menor
-trecho que contenha o `object` exclui do span justamente os modificadores, e um
-qualifier só é aceito se aparecer no span. A regra que limpou a rejeição matou a
-informação onde a resposta costuma morar.
-
-**v3 confirmou que a fronteira do span é a oração.** Mesma acurácia com 19%
-menos palavras e MAIS qualifiers que a v1. É a mesma fronteira que
-`scene/value_repair.py` já tinha encontrado empiricamente — *"a oração que
-contém o objeto"* — com a diferença de onde se aplica: o v4 extraía mal e
-reconstruía a oração depois, inflando o `object` e destruindo a compressão; a v3
-pede a oração na extração e mantém valor e modificadores separados. **Se isso
-escalar, o `value_repair` deixa de precisar de conserto e passa a não precisar
-existir.**
-
-Dois detalhes que valem mais que o agregado:
-
-- **A v3 resolve `2bf43736`, que o qwen3.5:27b não resolve.** Um 12B com o span
-  certo achou o que um 27B com o span errado perdeu.
-- **A v3 perde `8752c811`.** Eu escrevi aqui que era "caso de matcher e não de
-  extração". **Retratado em 2026-07-30**, na fase de guardas do workflow
-  `eficiencia-extrator`: o diagnóstico de matcher foi feito na run do **qwen**,
-  que não truncou, e importado para a v3 sem verificar a extração dela. A v3
-  produziu **2 fatos** de uma unidade de 15.867 chars nessa pergunta — saída
-  cortada por orçamento. A atribuição pode até estar certa, mas não está
-  estabelecida enquanto a medição estava contaminada. **A leitura "empate que
-  favorece a v3" não se sustenta e sai daqui até a re-medição.**
-
-**O dado que mais interessa à tese:** o `gold/1k palavras` do qwen é o **pior**
-da tabela. Ele acerta mais comprando tokens. Numa métrica de eficiência — que é
-o objetivo declarado do projeto — o 12B com bom prompt domina o 27B.
 
 ## O que este experimento NÃO estabelece
 

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "1d4da289",
+    "in_target_9": true,
+    "facts": 154,
+    "rejected": 11,
+    "qualifiers": 65,
+    "gold_survives_with_qualifiers": true,
+    "gold_survives_bare_triple": false,
+    "words": 1991,
+    "units_truncated": 0
+  },
+  {
+    "id": "2bf43736",
+    "in_target_9": true,
+    "facts": 169,
+    "rejected": 10,
+    "qualifiers": 57,
+    "gold_survives_with_qualifiers": true,
+    "gold_survives_bare_triple": true,
+    "words": 2106,
+    "units_truncated": 0
+  },
+  {
+    "id": "3e321797",
+    "in_target_9": true,
+    "facts": 140,
+    "rejected": 10,
+    "qualifiers": 37,
+    "gold_survives_with_qualifiers": true,
+    "gold_survives_bare_triple": true,
+    "words": 1525,
+    "units_truncated": 0
+  },
+  {
+    "id": "51b23612",
+    "in_target_9": true,
+    "facts": 176,
+    "rejected": 12,
+    "qualifiers": 28,
+    "gold_survives_with_qualifiers": true,
+    "gold_survives_bare_triple": true,
+    "words": 1593,
+    "units_truncated": 0
+  },
+  {
+    "id": "5809eb10",
+    "in_target_9": true,
+    "facts": 139,
+    "rejected": 8,
+    "qualifiers": 40,
+    "gold_survives_with_qualifiers": true,
+    "gold_survives_bare_triple": true,
+    "words": 1534,
+    "units_truncated": 0
+  },
+  {
+    "id": "8752c811",
+    "in_target_9": true,
+    "facts": 191,
+    "rejected": 12,
+    "qualifiers": 10,
+    "gold_survives_with_qualifiers": false,
+    "gold_survives_bare_triple": false,
+    "words": 1524,
+    "units_truncated": 0
+  },
+  {
+    "id": "8aef76bc",
+    "in_target_9": true,
+    "facts": 167,
+    "rejected": 27,
+    "qualifiers": 70,
+    "gold_survives_with_qualifiers": true,
+    "gold_survives_bare_triple": true,
+    "words": 1696,
+    "units_truncated": 0
+  },
+  {
+    "id": "d596882b",
+    "in_target_9": true,
+    "facts": 188,
+    "rejected": 16,
+    "qualifiers": 30,
+    "gold_survives_with_qualifiers": true,
+    "gold_survives_bare_triple": true,
+    "words": 2227,
+    "units_truncated": 0
+  },
+  {
+    "id": "eaca4986",
+    "in_target_9": true,
+    "facts": 97,
+    "rejected": 19,
+    "qualifiers": 35,
+    "gold_survives_with_qualifiers": true,
+    "gold_survives_bare_triple": true,
+    "words": 1174,
+    "units_truncated": 0
+  }
+]

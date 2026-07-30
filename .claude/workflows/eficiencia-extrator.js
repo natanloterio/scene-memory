@@ -23,12 +23,14 @@ const MODELO_TETO = 'ollama:qwen3.5:27b'
 
 // Fronteira medida em 2026-07-30 (REPORT.md). Um candidato precisa bater o
 // melhor ponto da SUA coluna, não o melhor número absoluto de qualquer coluna.
+// Re-medido 2026-07-30 com num_predict=16384, cut=0 nas quatro. Os números
+// anteriores tinham truncagem e três conclusões tiradas deles foram retratadas.
 const BASELINE = {
-  'v4+a1 congelado':      { gold: 0, palavras: 1877, rejeicao: null },
-  'gemma4 prompt v1':     { gold: 5, palavras: 718,  rejeicao: 0.516 },
-  'gemma4 prompt v2':     { gold: 4, palavras: 673,  rejeicao: 0.204 },
-  'gemma4 prompt v3':     { gold: 5, palavras: 583,  rejeicao: 0.323 },   // <- ponto a bater
-  'qwen3.5 prompt v1':    { gold: 7, palavras: 1744, rejeicao: 0.092 },
+  'v4+a1 congelado':   { gold: 0, palavras: 1877, rejeicao: null },
+  'gemma4 v1':         { gold: 5, palavras: 660,  rejeicao: 0.534 },   // <- ponto a bater
+  'gemma4 v2':         { gold: 3, palavras: 780,  rejeicao: 0.176 },   // span mínimo: PIOROU
+  'gemma4 v3':         { gold: 5, palavras: 656,  rejeicao: 0.370 },   // empata com v1
+  'qwen3.5 (refer.)':  { gold: 8, palavras: 1708, rejeicao: 0.081 },   // NÃO é alvo: 4.68 gold/1k
 }
 const N_ALVO = 9                 // as 9 que o v4+a1 destrói. Escolhidas por terem
                                  // falhado: DIAGNÓSTICO, nunca estimativa.
@@ -52,14 +54,19 @@ LIÇÕES JÁ PAGAS NESTE EXPERIMENTO — não as repita:
    tratamento. Antes de acreditar em qualquer número, confirme cut=0 e que o
    cache é isolado por (prompt, modelo).
 
-3. O SPAN TEM UMA FRONTEIRA ÓTIMA E ELA NÃO É UM EXTREMO. Pedir o trecho longo
-   deu 447 falhas de cópia verbatim; pedir o mais curto cortou os qualifiers
-   pela metade (133 -> 68) e perdeu perguntas. A oração — o fato asserido — é a
-   fronteira que o value_repair.py já tinha encontrado empiricamente.
+3. A FRONTEIRA DO SPAN JÁ FOI EXPLORADA E EMPATOU. Trecho longo (v1) e a oração
+   (v3) dão o MESMO resultado: 5/9 com ~658 palavras, 7,6 gold/1k. O trecho
+   mínimo (v2) piorou para 3/9. Uma variante nova que só mexa em onde o span
+   começa e termina provavelmente empata de novo — proponha isso apenas com um
+   mecanismo que explique por que seria diferente das três já medidas.
 
-4. NÃO CONFUNDA PROMPT COM MODELO. O ganho de 0/9 para 7/9 misturava os dois;
-   o controle mostrou que 5 dos 7 eram prompt. Toda variante roda no modelo
-   alvo, e o modelo teto entra só como referência.
+4. O ALVO É O gemma4:12b. O qwen3.5:27b chega a 8/9 mas gasta 2,6x os tokens
+   (4,68 contra 7,6 gold/1k) — pior na métrica de eficiência, que é o objetivo.
+   Ele é referência de teto, nunca alvo. Nenhuma variante roda nele.
+
+6. TRÊS AFIRMAÇÕES MINHAS FORAM RETRATADAS por medir duas runs e conferir a
+   truncagem em uma só. Ao comparar candidato contra baseline, confirme cut=0
+   NOS DOIS antes de escrever qualquer conclusão.
 
 5. GOLD LONGO PODE SER EXIGÊNCIA DO MATCHER, NÃO PERDA DE EXTRAÇÃO. Em
    8752c811 a informação estava nos fatos e o gold exigia uma frase contígua.
@@ -160,7 +167,7 @@ if (!guarda.ok) {
 }
 log(`guardas ok — cut=${guarda.cut_total}, baseline confere`)
 
-let melhor = { gold: 5, palavras: 583, tag: 'v3' }   // melhor ponto do gemma4: v3, 8.57 gold/1k palavras
+let melhor = { gold: 5, palavras: 656, tag: 'v3' }   // gemma4: v1 e v3 empatados em ~7.6 gold/1k
 let secos = 0
 const aceitos = []
 
