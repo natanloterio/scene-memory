@@ -3,6 +3,7 @@
 Design: docs/superpowers/specs/2026-07-30-grounded-fact-store-design.md
 """
 from .extract import Candidate, Extractor
+from .grounding import normalize, validate
 from .types import (
     Cardinality,
     FieldRef,
@@ -20,6 +21,7 @@ __all__ = [
     "Cardinality",
     "Extractor",
     "FieldRef",
+    "normalize",
     "Provenance",
     "Qualifier",
     "Source",
@@ -27,4 +29,5 @@ __all__ = [
     "StructuredFacts",
     "TextSpan",
     "TextTurn",
+    "validate",
 ]
