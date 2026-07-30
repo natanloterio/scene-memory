@@ -1659,6 +1659,6 @@ Claude-Session: https://claude.ai/code/session_01YKFiRNfSckaEFCs2uWdUzj"
 
 **Placeholder scan:** no TBD/TODO, every code step carries real code, no "similar to Task N".
 
-**Type consistency:** `Candidate.span` (not `provenance`) throughout; `Statement.provenance` set from `candidate.span` in `_extract`. `render_budgeted` returns a 4-tuple in Task 5 and is unpacked as 4 values in Task 7. `RelationRegistry.specs` is the public field name, used consistently. `default_group_key` takes a `Statement`, and `history()` builds a probe `Statement` to reuse it rather than duplicating the key format.
+**Type consistency:** `Candidate.span` (not `provenance`) throughout; `Statement.provenance` set from `candidate.span` in `_extract`. `render_budgeted` returns a 4-tuple in Task 5 and is unpacked as 4 values in Task 7. `RelationRegistry.specs` is the public field name, used consistently. `default_group_key` takes a `Statement`; `history()` deliberately does not use it, matching on the group's own subject and relation instead.
 
 **Pre-flight corrections (applied before dispatch):** three places where the plan mandated something a reviewer would rightly flag were fixed — `MAX_REJECTED` no longer double-caps the write log (which would have silently shortened `changes()`), the supersession test no longer pokes `store._extractor` (the stub is keyed by turn id instead), and `history()` matches on the group's own subject/relation rather than building a throwaway probe `Statement`, so it stays correct under any custom `group_key`.
