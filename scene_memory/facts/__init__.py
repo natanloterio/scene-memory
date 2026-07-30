@@ -7,7 +7,7 @@ from .grounding import normalize, validate
 from .projection import default_group_key, FactGroup, project, supersession_key
 from .registry import DEFAULT_SPEC, RelationRegistry, RelationSpec
 from .render import estimate_tokens, rank, render_budgeted, render_statement
-from .store import FactStore, MAX_REJECTED, WriteResult
+from .store import FactStore, MAX_REJECTED, Recollection, WriteResult
 from .types import (
     Cardinality,
     FieldRef,
@@ -36,6 +36,7 @@ __all__ = [
     "Provenance",
     "Qualifier",
     "rank",
+    "Recollection",
     "RelationRegistry",
     "RelationSpec",
     "render_budgeted",

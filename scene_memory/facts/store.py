@@ -14,7 +14,8 @@ from .extract import Candidate, Extractor
 from .grounding import validate
 from .projection import FactGroup, default_group_key, project, supersession_key
 from .registry import RelationRegistry
-from .types import Cardinality, Source, Statement, StructuredFacts, TextTurn
+from .render import estimate_tokens, render_budgeted
+from .types import Source, Statement, StructuredFacts, TextTurn
 
 MAX_REJECTED = 1000
 
@@ -27,6 +28,15 @@ class WriteResult:
     added: tuple[Statement, ...] = ()
     superseded: tuple[tuple[Statement, Statement], ...] = ()
     rejected: tuple[tuple[Candidate, str], ...] = ()
+
+
+@dataclass(frozen=True)
+class Recollection:
+    """What recall put in front of the model, and what it could not fit."""
+    text: str
+    statements: tuple[Statement, ...]
+    dropped: int
+    tokens: int
 
 
 class FactStore:
@@ -82,6 +92,34 @@ class FactStore:
         # extractor could otherwise flood within a single write.
         self._writes = self._writes + (result,)
         return result
+
+    def recall(self, query: str, budget_tokens: int,
+               count_tokens: Callable[[str], int] | None = None) -> Recollection:
+        """Live facts ranked against the query, rendered up to the budget.
+
+        Only CURRENT values are offered: a superseded address must never be
+        presented as though it still held."""
+        live = [statement
+                for group in self.groups().values()
+                for statement in group.current]
+        text, kept, dropped, tokens = render_budgeted(
+            live, query, budget_tokens, count_tokens or estimate_tokens)
+        return Recollection(text=text, statements=kept, dropped=dropped, tokens=tokens)
+
+    def history(self, subject: str, relation: str) -> tuple[Statement, ...]:
+        """Every value this slot has held, oldest first — superseded included.
+
+        Matches on the group's own subject/relation rather than rebuilding a
+        group key, so it stays correct under ANY custom `group_key`."""
+        wanted = (subject.strip().lower(), relation.strip().lower())
+        for group in self.groups().values():
+            if (group.subject.strip().lower(), group.relation.strip().lower()) == wanted:
+                return group.statements
+        return ()
+
+    def changes(self, since: datetime) -> tuple[WriteResult, ...]:
+        """Every write strictly after `since`."""
+        return tuple(write for write in self._writes if write.at > since)
 
     def _extract(self, turn: TextTurn) -> tuple[list[Statement], list]:
         if self._extractor is None:
