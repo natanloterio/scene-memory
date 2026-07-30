@@ -24,15 +24,27 @@ def default_group_key(statement: Statement) -> str:
     return f"{statement.subject.strip().lower()}|{statement.relation.strip().lower()}"
 
 
-def supersession_key(statement: Statement,
-                     registry: RelationRegistry) -> tuple[str, tuple[str, ...]]:
-    """What two statements must share for the newer to replace the older."""
+def supersession_key(statement: Statement, registry: RelationRegistry,
+                     group_key: Callable[[Statement], str] = default_group_key,
+                     ) -> tuple[str, tuple[tuple[str, str], ...]]:
+    """What two statements must share for the newer to replace the older.
+
+    Takes the SAME `group_key` the projection was built with. Hardcoding
+    `default_group_key` here would mean a host that plugs in a canonicaliser
+    gets its statements merged for display while liveness is still computed on
+    the raw subject string — every superseded value would report as current.
+    That is silent corruption, and it would falsify the whole reason this is a
+    recomputed projection.
+
+    Qualifiers key on (kind, value) pairs, not bare values: keying on values
+    alone lets `place=Acme, role=Manager` collide with `place=Manager,
+    role=Acme`, so two genuinely different facts supersede each other."""
     spec = registry.spec(statement.relation)
     identifying = tuple(sorted(
-        qualifier.value.strip().lower()
+        (qualifier.kind.strip().lower(), qualifier.value.strip().lower())
         for qualifier in statement.qualifiers
         if qualifier.kind in spec.identifying_qualifiers))
-    return (default_group_key(statement), identifying)
+    return (group_key(statement), identifying)
 
 
 @dataclass(frozen=True)
@@ -57,7 +69,7 @@ def project(statements: Sequence[Statement], registry: RelationRegistry,
     groups: dict[str, FactGroup] = {}
     for key, bucket in buckets.items():
         ordered = tuple(sorted(bucket, key=lambda s: s.observed_at))
-        current, superseded = _split(ordered, registry)
+        current, superseded = _split(ordered, registry, group_key)
         first = ordered[0]
         groups[key] = FactGroup(key=key, subject=first.subject,
                                 relation=first.relation, statements=ordered,
@@ -66,15 +78,20 @@ def project(statements: Sequence[Statement], registry: RelationRegistry,
 
 
 def _split(ordered: tuple[Statement, ...], registry: RelationRegistry,
+           group_key: Callable[[Statement], str] = default_group_key,
            ) -> tuple[tuple[Statement, ...], tuple[Statement, ...]]:
-    """Newest wins per supersession key, but only for FUNCTIONAL relations."""
-    winners: dict[tuple[str, tuple[str, ...]], Statement] = {}
+    """Newest wins per supersession key, but only for FUNCTIONAL relations.
+
+    On an exact `observed_at` tie the LAST statement in input order wins, since
+    `sorted` is stable and a later assignment overwrites an earlier one. For a
+    log-backed store that means last-written-wins, which is the intended rule."""
+    winners: dict[tuple[str, tuple[tuple[str, str], ...]], Statement] = {}
     cumulative: list[Statement] = []
     for statement in ordered:
         if registry.spec(statement.relation).cardinality is Cardinality.CUMULATIVE:
             cumulative.append(statement)
             continue
-        winners[supersession_key(statement, registry)] = statement  # later overwrites
+        winners[supersession_key(statement, registry, group_key)] = statement  # later overwrites
     # Identity, not equality: two statements can compare equal as frozen
     # dataclasses while being distinct assertions from different sources.
     live = {id(s) for s in winners.values()} | {id(s) for s in cumulative}

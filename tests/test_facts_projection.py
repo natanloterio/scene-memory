@@ -95,5 +95,57 @@ def test_a_custom_group_key_regroups_without_re_extraction():
     assert len(merged) == 1
 
 
+def test_regrouping_also_changes_who_supersedes_whom():
+    """The teeth behind the previous test. Grouping two statements together for
+    DISPLAY while still computing liveness on the raw subject would report a
+    moved-from address as still current — silent corruption, and it would
+    falsify the reason this is a recomputed projection rather than maintained
+    state."""
+    statements = [_statement("Lisbon", subject="user"),
+                  _statement("Porto", 10, subject="the user")]
+    merged = project(statements, FUNCTIONAL,
+                     group_key=lambda s: s.relation.strip().lower())
+    group = next(iter(merged.values()))
+    assert [s.object for s in group.current] == ["Porto"]
+    assert [s.object for s in group.superseded] == ["Lisbon"]
+
+
+def test_identifying_qualifiers_key_on_kind_not_just_value():
+    """Keying on bare values lets place=Acme,role=Manager collide with
+    place=Manager,role=Acme — two different facts superseding each other."""
+    registry = RelationRegistry().with_spec(
+        "salary_at", RelationSpec(cardinality=Cardinality.FUNCTIONAL,
+                                  identifying_qualifiers=frozenset({"place", "role"})))
+    statements = [
+        _statement("50k", relation="salary_at",
+                   quals=(Qualifier("place", "Acme"), Qualifier("role", "Manager"))),
+        _statement("60k", 10, relation="salary_at",
+                   quals=(Qualifier("place", "Manager"), Qualifier("role", "Acme"))),
+    ]
+    group = next(iter(project(statements, registry).values()))
+    assert sorted(s.object for s in group.current) == ["50k", "60k"]
+    assert group.superseded == ()
+
+
+def test_two_equal_but_distinct_statements_both_survive_grouping():
+    """Statement is a frozen dataclass, so two separate assertions of one fact
+    compare EQUAL. Partitioning by equality instead of identity would collapse
+    them; this pins the invariant the _split comment describes."""
+    first, second = _statement("Lisbon"), _statement("Lisbon")
+    assert first == second and first is not second
+    group = next(iter(project([first, second], FUNCTIONAL).values()))
+    assert len(group.statements) == 2
+    assert len(group.current) == 1
+    assert len(group.superseded) == 1
+
+
+def test_an_exact_timestamp_tie_resolves_to_the_last_written():
+    """Ties are possible at real granularity — two facts from one turn. The
+    rule is last-written-wins; pin it so a future sort change cannot flip it."""
+    first, second = _statement("Porto", 5), _statement("Faro", 5)
+    group = next(iter(project([first, second], FUNCTIONAL).values()))
+    assert [s.object for s in group.current] == ["Faro"]
+
+
 def test_an_empty_log_projects_to_nothing():
     assert project([], FUNCTIONAL) == {}
