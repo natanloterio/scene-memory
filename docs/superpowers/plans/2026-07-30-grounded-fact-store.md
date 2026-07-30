@@ -1045,7 +1045,10 @@ def _split(ordered: tuple[Statement, ...], registry: RelationRegistry,
         if registry.spec(statement.relation).cardinality is Cardinality.CUMULATIVE:
             cumulative.append(statement)
             continue
-        winners[supersession_key(statement, registry)] = statement  # later overwrites
+        # group_key MUST be passed through here. Omitting it silently reopens the
+        # defect where a regrouped view computes liveness on the raw subject and
+        # reports a superseded value as current.
+        winners[supersession_key(statement, registry, group_key)] = statement  # later overwrites
     # Identity, not equality: two statements can compare equal as frozen
     # dataclasses while being distinct assertions from different sources.
     live = {id(s) for s in winners.values()} | {id(s) for s in cumulative}
