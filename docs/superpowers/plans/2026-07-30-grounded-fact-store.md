@@ -630,6 +630,24 @@ def test_with_spec_returns_a_new_registry():
     assert extended is not base
 
 
+def test_a_default_registry_cannot_be_mutated_in_place():
+    """frozen=True blocks rebinding the field, not mutating what it points to.
+    Every registry lineage starts from RelationRegistry(), so a mutable default
+    would leave the root of every chain writable."""
+    import pytest
+    with pytest.raises(TypeError):
+        RelationRegistry().specs["lives_in"] = RelationSpec()
+
+
+def test_registration_normalises_the_key_too():
+    """Write-side normalisation, not just read-side. Without this a regression
+    dropping _key() from with_spec would pass every other test here while
+    silently making non-canonical registrations unfindable."""
+    registry = RelationRegistry().with_spec(
+        "  LIVES_IN ", RelationSpec(cardinality=Cardinality.FUNCTIONAL))
+    assert registry.spec("lives_in").cardinality == Cardinality.FUNCTIONAL
+
+
 def test_identifying_qualifiers_default_to_none():
     assert RelationSpec().identifying_qualifiers == frozenset()
 
@@ -684,10 +702,18 @@ def _key(relation: str) -> str:
     return relation.strip().lower()
 
 
+_EMPTY: Mapping[str, RelationSpec] = MappingProxyType({})
+
+
 @dataclass(frozen=True)
 class RelationRegistry:
-    """Immutable relation -> spec lookup. Unknown relations are CUMULATIVE."""
-    specs: Mapping[str, RelationSpec] = field(default_factory=dict)
+    """Immutable relation -> spec lookup. Unknown relations are CUMULATIVE.
+
+    The default backing store is a MappingProxyType, not a dict: `frozen=True`
+    stops `registry.specs = {}` but does NOT stop `registry.specs[k] = v`, so a
+    plain dict default would leave every default-constructed registry mutable
+    in place — and every lineage starts from one."""
+    specs: Mapping[str, RelationSpec] = _EMPTY
 
     def spec(self, relation: str) -> RelationSpec:
         return self.specs.get(_key(relation), DEFAULT_SPEC)
@@ -708,7 +734,7 @@ and add `"DEFAULT_SPEC"`, `"RelationRegistry"`, `"RelationSpec"` to `__all__`.
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_registry.py -q`
-Expected: PASS, 6 passed
+Expected: PASS, 8 passed
 
 - [ ] **Step 5: Commit**
 
