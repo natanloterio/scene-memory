@@ -336,7 +336,7 @@ __all__ = [
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_types.py -q`
-Expected: PASS, 9 passed
+Expected: PASS, 16 passed
 
 - [ ] **Step 5: Run the full suite for regressions**
 
@@ -548,7 +548,7 @@ and add `"normalize"` and `"validate"` to `__all__`, keeping it alphabetically s
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_grounding.py -q`
-Expected: PASS, 9 passed
+Expected: PASS, 16 passed
 
 - [ ] **Step 5: Run the full suite**
 
@@ -1455,6 +1455,17 @@ def _turn(text: str, ident: str = "t1", minutes: int = 0) -> TextTurn:
     return TextTurn(id=ident, text=text, speaker="user", at=AT + timedelta(minutes=minutes))
 
 
+def _stmt(obj: str, minutes: int = 0, relation: str = "lives_in",
+          source: str | None = None) -> Statement:
+    """A ready-made Statement for StructuredFacts writes (no extraction)."""
+    text = source or obj
+    return Statement(
+        subject="user", relation=relation, object=obj, speaker="user",
+        observed_at=AT + timedelta(minutes=minutes),
+        provenance=TextSpan(source_id=f"s{minutes}{text}", start=0,
+                            end=len(text), text=text))
+
+
 def _lisbon_candidate(ident: str = "t1") -> Candidate:
     return Candidate(subject="user", relation="lives_in", object="Lisbon",
                      span=TextSpan(source_id=ident, start=10, end=16, text="Lisbon"))
@@ -1533,6 +1544,77 @@ def test_writing_text_without_an_extractor_is_an_error():
         assert "extractor" in str(error)
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_a_statement_that_died_in_an_earlier_write_is_not_reported_again():
+    """Regression. Comparing each new statement against the whole append-only
+    log re-reported Lisbon two writes later, as though Faro had replaced it
+    directly. Faro replaced Porto; Lisbon was already gone."""
+    store = FactStore(registry=FUNCTIONAL)
+    for index, (obj, minutes) in enumerate((("Lisbon", 0), ("Porto", 10), ("Faro", 20))):
+        result = store.write(StructuredFacts(
+            id=f"w{index}", statements=(_stmt(obj, minutes),), at=AT + timedelta(minutes=minutes)))
+    assert [(old.object, new.object) for old, new in result.superseded] == [("Porto", "Faro")]
+
+
+def test_a_replacement_inside_one_write_is_reported_against_what_was_live():
+    """Two new values for one slot in a single write. What was live before is
+    Lisbon, what is live after is Faro, so that is the pair. Porto was never
+    live and so was never superseded — it appears in `added` only."""
+    store = FactStore(registry=FUNCTIONAL)
+    store.write(StructuredFacts(id="w0", statements=(_stmt("Lisbon", 0),), at=AT))
+    result = store.write(StructuredFacts(
+        id="w1", statements=(_stmt("Porto", 10), _stmt("Faro", 20)),
+        at=AT + timedelta(minutes=20)))
+    assert sorted(s.object for s in result.added) == ["Faro", "Porto"]
+    assert [(old.object, new.object) for old, new in result.superseded] == [("Lisbon", "Faro")]
+    assert [s.object for s in next(iter(store.groups().values())).current] == ["Faro"]
+
+
+def test_the_write_diff_agrees_with_the_projection():
+    """The invariant behind deriving pairs from the projection: anything the
+    write says was superseded must actually be absent from current."""
+    store = FactStore(registry=FUNCTIONAL)
+    store.write(StructuredFacts(id="w0", statements=(_stmt("Lisbon", 0),), at=AT))
+    result = store.write(StructuredFacts(
+        id="w1", statements=(_stmt("Porto", 10),), at=AT + timedelta(minutes=10)))
+    current = {id(s) for g in store.groups().values() for s in g.current}
+    for old, _ in result.superseded:
+        assert id(old) not in current
+
+
+def test_duplicate_candidates_within_one_write_are_deduplicated():
+    """Idempotency is by .identity, and the store is the trust boundary for it —
+    a redundant extractor must not be able to double-write one fact."""
+    store = FactStore(registry=FUNCTIONAL)
+    duplicate = _stmt("Lisbon", 0)
+    result = store.write(StructuredFacts(id="w0", statements=(duplicate, duplicate), at=AT))
+    assert len(result.added) == 1
+    assert len(store.statements) == 1
+
+
+def test_corroboration_from_a_different_span_survives_the_store():
+    """Same fact, different source: two statements, not one. Tested end to end
+    through write(), not just at the Statement.identity level."""
+    store = FactStore(registry=FUNCTIONAL)
+    first = _stmt("Lisbon", 0, source="I live in Lisbon")
+    second = _stmt("Lisbon", 0, source="Still living in Lisbon")
+    result = store.write(StructuredFacts(id="w0", statements=(first, second), at=AT))
+    assert len(result.added) == 2
+    assert len(store.statements) == 2
+
+
+def test_a_cumulative_relation_never_reports_a_supersession():
+    """No test in this file exercised the CUMULATIVE branch through the store."""
+    store = FactStore(registry=FUNCTIONAL)   # `visited` is unregistered -> cumulative
+    store.write(StructuredFacts(
+        id="w0", statements=(_stmt("MoMA", 0, relation="visited"),), at=AT))
+    result = store.write(StructuredFacts(
+        id="w1", statements=(_stmt("the Met", 10, relation="visited"),),
+        at=AT + timedelta(minutes=10)))
+    assert result.superseded == ()
+    assert sorted(s.object for s in next(iter(store.groups().values())).current) == \
+        ["MoMA", "the Met"]
 
 
 def test_every_write_is_recorded_for_inspection():
@@ -1614,13 +1696,22 @@ class FactStore:
             accepted, rejected = self._extract(source)
 
         known = {statement.identity for statement in self._statements}
-        fresh = tuple(s for s in accepted if s.identity not in known)
-        superseded = self._superseded_by(fresh)
+        collected: list[Statement] = []
+        for statement in accepted:
+            if statement.identity in known:
+                continue
+            known.add(statement.identity)   # also dedupes WITHIN this write
+            collected.append(statement)
+        fresh = tuple(collected)
+
+        before_live = self._live()
+        extended = self._statements + fresh
+        superseded = self._supersessions(before_live, extended, fresh)
 
         result = WriteResult(source_id=source.id, at=source.at, added=fresh,
                              superseded=superseded,
                              rejected=tuple(rejected)[:MAX_REJECTED])
-        self._statements = self._statements + fresh          # replaced, not mutated
+        self._statements = extended                          # replaced, not mutated
         # The write log is NOT capped: one entry per write is already bounded by
         # the conversation, and truncating it would silently shorten changes().
         # MAX_REJECTED bounds only the rejected list, which a misbehaving
@@ -1646,28 +1737,49 @@ class FactStore:
                 extractor=getattr(self._extractor, "name", "")))
         return accepted, rejected
 
-    def _superseded_by(self, fresh: tuple[Statement, ...],
-                       ) -> tuple[tuple[Statement, Statement], ...]:
-        """Which existing statements each new FUNCTIONAL statement replaces.
+    def _live(self) -> tuple[Statement, ...]:
+        """Statements that are current right now, in projection order."""
+        return tuple(statement
+                     for group in self.groups().values()
+                     for statement in group.current)
 
-        Threads `self._group_key` through every `supersession_key` call. The
-        default parameter on `supersession_key` is `default_group_key` — relying
-        on it here (by omitting the argument) would compute liveness on the raw
-        subject even when this store was built with a coarser group_key, so a
-        moved-from fact would silently fail to show up in `superseded` while
-        `.groups()` (which does pass `self._group_key` through `project`)
-        reports it as replaced. Same defect class as projection.py's
-        `supersession_key`, which documents an earlier fix for the read path;
-        this is the write-path half of the same invariant."""
+    def _supersessions(self, before_live: tuple[Statement, ...],
+                       extended: tuple[Statement, ...], fresh: tuple[Statement, ...],
+                       ) -> tuple[tuple[Statement, Statement], ...]:
+        """Pairs derived from the projection, not from ad-hoc comparison.
+
+        `superseded` here means: the statement WAS live before this write and is
+        not live after it, paired with the statement that now holds its
+        supersession key. Deriving it from the projection is what keeps the
+        write diff and `.groups()` from disagreeing — the earlier version
+        compared each new statement against the whole append-only log and got
+        both directions wrong. It re-reported statements that died in an
+        EARLIER write (Lisbon appearing again two writes later, as though the
+        newest value had replaced it directly), and it missed a replacement
+        happening within a single write, because the two new statements were
+        never compared against each other.
+
+        Note the deliberate difference from `FactGroup.superseded`, which means
+        simply "not current". A statement added and immediately outranked
+        within the same write was never live, so it appears in `added` and in
+        the group's `superseded`, but not in this write's pairs — nothing of
+        it was ever replaced."""
+        after = project(extended, self._registry, self._group_key)
+        live_after = {id(statement)
+                      for group in after.values() for statement in group.current}
+        winner_by_key = {
+            supersession_key(statement, self._registry, self._group_key): statement
+            for group in after.values() for statement in group.current}
+        fresh_ids = {id(statement) for statement in fresh}
+
         pairs: list[tuple[Statement, Statement]] = []
-        for new in fresh:
-            if self._registry.spec(new.relation).cardinality is Cardinality.CUMULATIVE:
-                continue
-            key = supersession_key(new, self._registry, self._group_key)
-            for old in self._statements:
-                if old.observed_at <= new.observed_at and \
-                        supersession_key(old, self._registry, self._group_key) == key:
-                    pairs.append((old, new))
+        for old in before_live:
+            if id(old) in live_after:
+                continue                    # still current, nothing replaced it
+            winner = winner_by_key.get(
+                supersession_key(old, self._registry, self._group_key))
+            if winner is not None and id(winner) in fresh_ids:
+                pairs.append((old, winner))
         return tuple(pairs)
 ```
 
@@ -1682,7 +1794,7 @@ and add `"FactStore"`, `"MAX_REJECTED"`, `"WriteResult"` to `__all__`.
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_store_write.py -q`
-Expected: PASS, 9 passed
+Expected: PASS, 16 passed
 
 - [ ] **Step 5: Run the full suite**
 
@@ -1867,7 +1979,7 @@ Modify `scene_memory/facts/__init__.py` — add `Recollection` to the `.store` i
 - [ ] **Step 4: Run test to verify it passes**
 
 Run: `/home/loterio/anaconda3/bin/python3 -m pytest tests/test_facts_store_read.py -q`
-Expected: PASS, 9 passed
+Expected: PASS, 16 passed
 
 - [ ] **Step 5: Verify coverage meets the project's 80% floor**
 
