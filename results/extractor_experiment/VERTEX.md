@@ -141,6 +141,42 @@ não a mede — só um critério de entidade a expõe.
 O `substring_match_relaxed` **não foi alterado** — os guardrails proíbem, e todo
 número publicado continua reproduzível. O juiz acrescenta uma coluna.
 
+## O HÍBRIDO COM COTA — a melhor configuração medida
+
+Fatos e texto bruto no mesmo orçamento, **com metade reservada para cada pool**.
+Corpus completo, 44 não enviesadas, pelo juiz LLM:
+
+| config | 300 palavras | 600 palavras |
+|---|---|---|
+| fatos puros | 26 | 28 |
+| bruto (linha) | 26 | 31 |
+| híbrido, pool único | 28 (matcher) | 28 (matcher) |
+| **híbrido, cota 50/50** | **35** | **33** |
+
+**A 300 palavras: 35/44 contra 26 de qualquer um isolado — nove perguntas**, bem
+acima do erro de 6 do instrumento.
+
+Dois achados que se encaixam:
+
+**Fatos e linhas são COMPLEMENTARES, não substitutos.** O experimento inteiro os
+tratou como candidatos rivais — qual extrator, qual desenho, extrair ou não.
+Juntos valem mais que qualquer um sozinho.
+
+**Pool único não funciona: o BM25 mata os fatos de fome.** Podendo escolher, ele
+gasta **1 a 10%** do orçamento em fatos — linha de conversa é longa e casa muitos
+termos da consulta, fato é terso (`sujeito relação: objeto`) e casa poucos. A
+cota não é ajuste fino, é o que torna a combinação possível: sem reserva, a
+representação densa nunca é escolhida. Medido como preferência revelada, não
+inferido.
+
+**E o matcher dava 28 para a mesma configuração** — subestimava o híbrido em
+sete perguntas. Parar no `substring_match_relaxed` teria descartado a melhor
+configuração da sessão como empate.
+
+Ressalvas: n=44, o juiz é piso, um modelo extrator só. O efeito (+9) é grande
+o bastante para sobreviver ao ruído do instrumento (6), mas a cota 50/50 não foi
+otimizada — é o primeiro valor que testei.
+
 ## Corpus completo: 2.715 unidades, e a vantagem da extração ENCOLHE
 
 Extração de TODAS as ~51 unidades por pergunta (não só o top-5): 2.715 unidades,

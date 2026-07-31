@@ -49,7 +49,7 @@ def _toks(texto: str) -> list[str]:
     return _PALAVRA.findall(texto.lower())
 
 
-def selecionar(linhas: list[str], consulta: str, orcamento: int) -> str:
+def selecionar_idx(linhas: list[str], consulta: str, orcamento: int) -> list[int]:
     """As linhas mais relevantes a consulta, ate `orcamento` palavras (BM25).
 
     BM25 local sobre as linhas da cena — o mesmo criterio do retriever, aplicado
@@ -58,7 +58,7 @@ def selecionar(linhas: list[str], consulta: str, orcamento: int) -> str:
     a ordenacao em vez do conteudo.
     """
     if not linhas:
-        return ""
+        return []
     docs = [_toks(linha) for linha in linhas]
     n = len(docs)
     media = sum(len(d) for d in docs) / max(n, 1)
@@ -93,8 +93,15 @@ def selecionar(linhas: list[str], consulta: str, orcamento: int) -> str:
         # bruto por ARTEFATO da selecao, nao por limitacao dele: um sistema real
         # trunca o melhor item para caber. Sem isto eu estaria inflando a
         # vantagem da extracao no regime exato em que ela e' o argumento.
-        return " ".join(linhas[ordem[0]].split()[:orcamento])
-    return "\n".join(linhas[i] for i in sorted(escolhidas))
+        return [ordem[0]]          # o melhor item, truncado por quem chamar
+    return sorted(escolhidas)
+
+
+def selecionar(linhas: list[str], consulta: str, orcamento: int) -> str:
+    idx = selecionar_idx(linhas, consulta, orcamento)
+    if len(idx) == 1 and len(linhas[idx[0]].split()) > orcamento:
+        return " ".join(linhas[idx[0]].split()[:orcamento])
+    return "\n".join(linhas[i] for i in idx)
 
 
 # --k=0: usa TODAS as unidades da conversa em vez do top-5 do retriever. E' a
@@ -194,6 +201,16 @@ def main() -> None:
             v4[qid] = render_scene(build_scene(top, f)).split("\n")
         configs["v4+a1 congelado"] = v4
 
+    base_fatos = configs.get("prompt novo/3-flash")
+    if base_fatos is not None:
+        # Os dois pools num indice so'. Nao e' mais uma configuracao competindo:
+        # e' a PREFERENCIA REVELADA do BM25 quando ele pode escolher entre a
+        # linha crua e o fato extraido dela. Se o orcamento apertado for gasto
+        # em fatos, eles carregam densidade que a linha nao tem — evidencia que
+        # nenhuma comparacao lado a lado consegue dar.
+        configs["HIBRIDO pool unico"] = {
+            q: list(fontes[q]) + list(base_fatos[q]) for q in ids}
+
     escopo = "TODAS as unidades" if K <= 0 else f"top-{K} do retriever"
     print(f"\ngold sobrevivente em {len(ids)} perguntas nao enviesadas, "
           f"por orcamento de palavras   [contexto: {escopo}]")
@@ -211,6 +228,43 @@ def main() -> None:
         palavras = sum(len(" ".join(mapa[q]).split()) for q in ids) / len(ids)
         print(f"  {nome:<{largura}}" + "".join(celulas)
               + f"{inteiro:>8} ({palavras:.0f}p)")
+    if base_fatos is not None:
+        # COTA: metade do orcamento para cada pool, selecionado separadamente.
+        # O pool unico deixa o BM25 escolher e ele gasta 4-8% em fatos — linha de
+        # conversa e' longa e casa muitos termos, fato e' terso e casa poucos.
+        # A cota testa se o problema e' o ranqueador ou o conteudo: se reservar
+        # espaco recupera o desempenho dos fatos puros, o gargalo era a regua.
+        print(f"\n  === HIBRIDO com COTA (metade do orcamento para cada pool) ===")
+        print(f"  {'':<{largura}}" + "".join(f"{o:>7}" for o in ORCAMENTOS))
+        celulas = []
+        for orcamento in ORCAMENTOS:
+            acertos = 0
+            for q in ids:
+                metade = orcamento // 2
+                juntos = (selecionar(fontes[q], str(exemplos[q].query), metade)
+                          + "\n"
+                          + selecionar(base_fatos[q], str(exemplos[q].query), metade))
+                acertos += match(juntos, str(exemplos[q].gold_answer))
+            celulas.append(f"{acertos:>7}")
+        print(f"  {'cota 50/50':<{largura}}" + "".join(celulas))
+
+        print(f"\n  === o que o POOL UNICO escolheu: fracao do orcamento em FATOS ===")
+        print(f"  {'':<{largura}}" + "".join(f"{o:>7}" for o in ORCAMENTOS))
+        celulas = []
+        for orcamento in ORCAMENTOS:
+            palavras_fato = palavras_total = 0
+            for q in ids:
+                pool = list(fontes[q]) + list(base_fatos[q])
+                corte = len(fontes[q])          # indices >= corte sao fatos
+                for i in selecionar_idx(pool, str(exemplos[q].query), orcamento):
+                    n = len(pool[i].split())
+                    palavras_total += n
+                    if i >= corte:
+                        palavras_fato += n
+            celulas.append(f"{palavras_fato/max(palavras_total,1):>6.0%} ")
+        print(f"  {'fatos / total':<{largura}}" + "".join(celulas))
+        print(f"  (o pool tem os dois; 50% seria indiferenca, >50% e' preferencia)")
+
     print(f"\n  colunas = orcamento em palavras; celula = gold sobrevive /{len(ids)}")
 
     if "--juiz" not in sys.argv[1:]:
