@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import NamedTuple
 
 from ..retrieve.base import make as make_retriever
-from ..scene.answer import answer_from_scene
+from ..memory import SceneMemory
 from ..scene.query import resolve_query_heuristic
 from ..types import Example
 from .e2e import obj_match, substring_match_relaxed
@@ -102,7 +102,7 @@ def eval_routed(examples: list[Example], extract_client, select_client,
                                   example.query, prev_aware) if slot else None)
             hit = bool(cur) and obj_match(cur.obj, gold)
         else:                                            # rung 2: scene-reader
-            ans = answer_from_scene(scene, example.query, read_client)
+            ans = SceneMemory.for_scene(scene, read_client).answer(example.query)
             hit = matcher(ans, gold)
         rows.append(_RouteRow(kind=kind, hit=hit))
         if progress:

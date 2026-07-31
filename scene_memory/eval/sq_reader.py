@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import NamedTuple
 
 from ..retrieve.base import make as make_retriever
-from ..scene.answer import answer_from_scene
+from ..memory import SceneMemory
 from ..scene.query import resolve_query_heuristic
 from ..types import Example
 from .e2e import is_unscoreable_gold, substring_match_relaxed
@@ -132,8 +132,8 @@ def eval_scene_reader(examples: list[Example], extract_client, read_client,
             scene = _compose_assistant(retriever, example, k, extract_client,
                                        version, assistant_version, extract_passes)
         words += len(render_scene(scene, include_assistant=include).split())
-        ans = answer_from_scene(scene, example.query, read_client,
-                                gate_assistant=gate_assistant)
+        ans = SceneMemory.for_scene(scene, read_client).answer(
+            example.query, gate_assistant=gate_assistant)
         gold = example.gold_answer or ""
         rows.append(_ReadRow(kind=_kind(example.query), hit=matcher(ans, gold),
                              id=example.id, category=example.category,

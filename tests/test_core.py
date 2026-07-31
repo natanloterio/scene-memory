@@ -227,7 +227,8 @@ def test_llm_slot_selector_picks_and_falls_back():
 
 
 def test_scene_reader_renders_chronologically():
-    from scene_memory.scene.answer import answer_from_scene, render_scene
+    from scene_memory.memory import SceneMemory
+    from scene_memory.scene.answer import render_scene
     from scene_memory.scene.scene import Scene
     from scene_memory.types import MemoryUnit
     units = [MemoryUnit(id="a", text="", ts=5), MemoryUnit(id="b", text="", ts=20)]
@@ -242,7 +243,8 @@ def test_scene_reader_renders_chronologically():
         def complete(self, system, user):
             assert "four" in user and "Question:" in user
             return "four"
-    assert answer_from_scene(sc, "How many Korean restaurants?", StubReader()) == "four"
+    assert SceneMemory.for_scene(sc, StubReader()).answer(
+        "How many Korean restaurants?") == "four"
 
 
 def test_schema_guided_extraction_threads_menu():

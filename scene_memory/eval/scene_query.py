@@ -27,7 +27,6 @@ import re  # noqa: F401  (was a module attribute of the original)
 from dataclasses import dataclass  # noqa: F401
 
 from ..retrieve.base import make as make_retriever  # noqa: F401
-from ..scene.answer import answer_from_scene  # noqa: F401
 from ..scene.query import (  # noqa: F401
     resolve_query_heuristic,
     resolve_query_llm,

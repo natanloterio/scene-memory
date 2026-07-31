@@ -34,7 +34,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .client import check_client
-from .scene.answer import answer_from_scene, wants_assistant_facts
+from .scene.answer import SYSTEM as SYSTEM_LEITOR
+from .scene.answer import render_scene, wants_assistant_facts
 from .scene.assembly import build_scene
 from .scene.query import matching_slots, resolve_query_llm_select
 from .scene.scene import Scene
@@ -157,6 +158,10 @@ class SceneMemory:
         arbitrate=False usa apenas a separação por pontuação, sem a chamada
         extra de LLM que desempata "me mudei para porto, onde eu moro?".
         """
+        if self._cache_dir is None:
+            raise RuntimeError(
+                "esta memória é de leitura (`for_scene`): não há cache nem "
+                "extração, então o turno não teria onde entrar")
         clean = (text or "").strip()
         if not clean:
             raise ValueError("turno vazio: não há o que extrair")
@@ -195,7 +200,7 @@ class SceneMemory:
             version=self._version, passes=self._passes, progress=False,
             cache_dir=self._cache_dir)
 
-    def answer(self, question: str) -> str:
+    def answer(self, question: str, *, gate_assistant: bool = False) -> str:
         """A leitura da biblioteca: lê a cena inteira e responde em texto.
 
         Método da MEMÓRIA, não da cena. A `Scene` é estrutura pura — nenhum
@@ -206,18 +211,51 @@ class SceneMemory:
         recommend?" a partir de uma cena que nunca teve a recomendação dentro.
         Quem tem a cena, o portão e o cliente é este objeto.
 
-        Cena vazia devolve "" SEM chamar o modelo. Perguntar sobre uma memória
-        que não tem nada dentro é o primeiro turno de toda conversa; mandar isso
-        ao modelo com a lista de fatos vazia paga uma chamada para receber
-        invenção.
+        gate_assistant=True aplica o portão do lado da RENDERIZAÇÃO: os slots do
+        assistente só aparecem quando a pergunta se dirige a ele. É o que o eval
+        usa, porque lá a composição já foi feita à mão antes.
+
+        CENA VAZIA CHAMA O MODELO ASSIM MESMO. Eu tinha posto um atalho aqui —
+        sem slots, devolve "" sem gastar chamada — e ele quebrou três testes do
+        eval no momento em que o eval passou a entrar por este método. O atalho
+        não é neutro: com a cena vazia o leitor recebe a lista de fatos em branco
+        e o que ele faz nessa situação É PARTE DA MEDIÇÃO (é a abstenção). Curto-
+        circuitar isso mudaria calado todo número já publicado. Se um dia valer a
+        pena poupar a chamada, é decisão de produto e vem com remedição junto.
         """
         clean = (question or "").strip()
         if not clean:
             raise ValueError("pergunta vazia")
-        if not self._scene.slots:
-            return ""
-        return answer_from_scene(self._scene_for(clean), clean,
-                                 self._select_client)
+        incluir = wants_assistant_facts(clean) if gate_assistant else True
+        fatos = render_scene(self._scene_for(clean), include_assistant=incluir)
+        return self._select_client.complete(
+            SYSTEM_LEITOR, f"Facts:\n{fatos}\n\nQuestion: {clean}\nAnswer:")
+
+    @classmethod
+    def for_scene(cls, scene: Scene, client) -> "SceneMemory":
+        """Memória de LEITURA sobre uma cena que alguém já montou.
+
+        O eval monta cenas por outras rotas — recuperação sobre um dataset,
+        cache de extração, composição por falante feita à mão — e precisa ler
+        UMA delas. Sem este construtor, ou o eval reimplementa o prompt do
+        leitor, ou a biblioteca volta a ter dois jeitos de responder. A primeira
+        é pior: o prompt é o artefato medido, e duas cópias divergem em silêncio.
+
+        Não escreve. `remember` levanta erro, porque aqui não há cache nem
+        extração — devolver o turno como se tivesse entrado seria mentir.
+        """
+        memoria = cls.__new__(cls)
+        memoria._cache_dir = None
+        memoria._client = memoria._select_client = client
+        memoria._conversation_id = "cena-pronta"
+        memoria._version, memoria._passes = DEFAULT_VERSION, DEFAULT_PASSES
+        memoria._merge_sim = DEFAULT_MERGE_SIM
+        memoria._prev_aware = memoria._strict = True
+        memoria._assistant_version = None      # a composição já veio pronta
+        memoria._assistant_gate = wants_assistant_facts
+        memoria._units, memoria._facts, memoria._turns = (), {}, ()
+        memoria._scene = scene
+        return memoria
 
     def _ask(self, question: str) -> Recollection:
         """Resolução por slot — PRIVADA, e é por causa do limite abaixo.
@@ -236,8 +274,8 @@ class SceneMemory:
         do benchmark: "quantas aulas eu faço por semana", cuja resposta são
         quatro slots somados, não devolve 3 em vez de 5 por erro de leitura —
         devolve um slot, porque é o que o método faz. E ele estava exposto ao
-        lado de `answer_from_scene`, que lê a cena inteira e é o caminho de que
-        saem TODOS os números medidos (`eval/` não chama nenhum outro). Quem
+        lado do leitor de cena inteira (hoje `answer`), que é o caminho de que
+        saem TODOS os números medidos — `eval/` não chama nenhum outro. Quem
         usasse a biblioteca escolhia entre os dois sem nada na assinatura que
         dissesse qual foi medido.
         """

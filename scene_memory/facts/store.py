@@ -108,8 +108,8 @@ class FactStore:
 
         PRIVATE. This is a retrieval, not an answer: no model runs here, and the
         caller gets ranked text it still has to read. Offering it beside
-        `answer_from_scene` made the library present two things named like
-        answers, one of which never answers anything. `answer_from_scene` is the
+        `SceneMemory.answer` made the library present two things named like
+        answers, one of which never answers anything. `SceneMemory.answer` is the
         single public read path."""
         text, kept, dropped, tokens = render_budgeted(
             self._live(), query, budget_tokens, count_tokens or estimate_tokens)

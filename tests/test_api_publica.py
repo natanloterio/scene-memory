@@ -1,10 +1,11 @@
-"""Tests: a superfície pública de leitura é UMA só — `answer_from_scene`.
+"""Tests: a superfície pública de leitura é UMA só — `SceneMemory.answer`.
 
 Havia três caminhos de leitura, todos públicos, e eles não faziam a mesma coisa:
 
   SceneMemory.ask()      resolvia UM slot e devolvia o valor dele;
   FactStore.recall()     rankeava e cortava num orçamento, sem modelo nenhum;
-  answer_from_scene()    renderizava a cena inteira e perguntava ao modelo.
+  answer_from_scene()    renderizava a cena inteira e perguntava ao modelo
+                         (virou o corpo de `SceneMemory.answer`).
 
 Quem chamasse a biblioteca escolhia um dos três sem ter como saber que o
 primeiro não responde nada que atravesse dois fatos (está no docstring dele, não
@@ -27,18 +28,26 @@ from scene_memory.facts import FactStore
 from scene_memory.memory import SceneMemory
 
 
-def test_a_leitura_publica_e_um_metodo_da_memoria():
-    """`SceneMemory.answer` — não a função solta.
+def test_existe_UM_jeito_de_ler_e_e_um_metodo_da_memoria():
+    """`SceneMemory.answer`, e mais nada.
 
-    A função `answer_from_scene` recebe uma `Scene`, e uma `Scene` não é
-    suficiente para responder direito: os fatos do assistente vêm de uma
-    segunda extração que só a `SceneMemory` sabe rodar, e só para pergunta
-    dirigida a ele. Publicar a função obrigaria ou a perder isso em silêncio,
-    ou a fazê-la aceitar `Scene | SceneMemory` — um parâmetro que muda de tipo
-    para carregar uma diferença de comportamento. Quem tem tudo é a memória.
+    Havia um método e uma função fazendo a mesma coisa — `answer` delegava a
+    `answer_from_scene` — o que é duas portas para o mesmo quarto. A função foi
+    absorvida. Quem tem cena, portão e cliente é a memória; quem tem só uma cena
+    pronta (o eval) entra por `for_scene`.
     """
+    import scene_memory.scene.answer as modulo
     assert callable(SceneMemory.answer)
-    assert "answer_from_scene" not in scene_memory.__all__
+    assert not hasattr(modulo, "answer_from_scene"), (
+        "answer_from_scene voltou — o prompt do leitor tem de existir num "
+        "lugar só, porque é dele que sai todo número medido")
+
+
+def test_cena_pronta_le_pela_mesma_porta():
+    """O eval monta cenas por outras rotas e precisa ler UMA delas. Sem este
+    construtor ele reimplementaria o prompt do leitor, e duas cópias do prompt
+    divergem em silêncio."""
+    assert callable(SceneMemory.for_scene)
 
 
 def test_a_scene_continua_sem_entrada_e_saida():

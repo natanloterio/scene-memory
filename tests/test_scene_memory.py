@@ -97,10 +97,23 @@ def test_extracao_so_roda_para_o_turno_novo():
     assert set(memoria.scene.slots) == {"user|residence", "user|pet"}
 
 
-def test_answer_com_cena_vazia_nao_chama_o_modelo():
-    """Primeiro turno de qualquer conversa passa por aqui. Mandar a pergunta ao
-    modelo com a lista de fatos vazia paga uma chamada para receber invenção."""
-    assert _memoria(_ClienteQueAcusa()).answer("onde eu moro?") == ""
+def test_answer_com_cena_vazia_ainda_consulta_o_modelo():
+    """O que o leitor faz com a lista de fatos EM BRANCO é a abstenção, e ela é
+    medida. Um atalho aqui ("sem slots, devolve '' sem gastar chamada") mudaria
+    calado todo número publicado — foi tentado e quebrou três testes do eval."""
+    class _Eco:
+        model, seed, num_predict = "stub", 42, 256
+
+        def __init__(self):
+            self.vistos = []
+
+        def complete(self, system, user):
+            self.vistos.append(user)
+            return "não sei"
+
+    cliente = _Eco()
+    assert _memoria(cliente).answer("onde eu moro?") == "não sei"
+    assert cliente.vistos and "Facts:" in cliente.vistos[0]
 
 
 def test_answer_valida_pergunta_vazia():

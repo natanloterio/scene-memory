@@ -65,22 +65,12 @@ def render_scene(scene: Scene, include_assistant: bool = True) -> str:
     return "\n".join(f"{index + 1}. {text}" for index, (_, text) in enumerate(rows))
 
 
-def answer_from_scene(scene: Scene, query: str, client,
-                      gate_assistant: bool = False) -> str:
-    """Generate an answer to `query` by reading the compressed scene.
-
-    gate_assistant=True applies the read-side gate: assistant slots are shown
-    only when the question addresses the assistant.
-
-    INTERNAL. Takes a `Scene`, which is not enough to answer well: the assistant's
-    facts come from a second extraction that only `SceneMemory` knows how to run,
-    and only for questions addressed to the assistant. Callers outside the
-    library want `SceneMemory.answer`, which composes the scene first and then
-    calls this. Kept as a plain function because the eval harness builds scenes
-    by other routes and needs to read one directly."""
-    include = True if not gate_assistant else wants_assistant_facts(query)
-    facts = render_scene(scene, include_assistant=include)
-    return client.complete(SYSTEM, f"Facts:\n{facts}\n\nQuestion: {query}\nAnswer:")
+# O leitor vive em `SceneMemory.answer`. Estava aqui como `answer_from_scene` e
+# o método apenas delegava — duas portas para o mesmo quarto, e a de fora
+# recebia uma `Scene`, que não basta: os fatos do assistente vêm de uma segunda
+# extração que só a memória sabe rodar. `SYSTEM` e `render_scene` ficam neste
+# módulo porque são as PEÇAS do leitor, usadas também pelo eval e pelo
+# leitor-de-slot abaixo.
 
 
 # --- slot-reader: a micro-reader over ONE resolved slot's history -----------
