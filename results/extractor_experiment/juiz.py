@@ -27,7 +27,7 @@ Uso:
 """
 from __future__ import annotations
 
-import hashlib
+
 import json
 import sys
 import threading
@@ -41,12 +41,12 @@ sys.path.insert(0, str(HERE))
 from extract_qwen import Extracted, render  # noqa: E402
 from scene_memory import datasets  # noqa: E402
 from scene_memory.eval.e2e import substring_match_relaxed as match  # noqa: E402
-from scene_memory.reader.clients import make_client, set_token_budget  # noqa: E402
+from scene_memory.reader.clients import (  # noqa: E402
+    make_client, request_fingerprint, set_token_budget)
 import scene_memory.reader.vertex  # noqa: E402,F401  registra o esquema
 
 MODELO_JUIZ = "vertex:gemini-3-flash-preview"
-CACHE = HERE / "cache-juiz"
-_SYS_HASH = ""   # preenchido abaixo, depois de SYSTEM existir
+CACHE = HERE / "cache-juiz2"   # esquema novo de chave; o antigo fica orfao
 WORKERS = 24
 
 SYSTEM = (
@@ -76,9 +76,6 @@ SYSTEM = (
 )
 
 
-_SYS_HASH = hashlib.sha1(SYSTEM.encode("utf-8")).hexdigest()[:8]
-
-
 def _cliente_local(local: threading.local):
     if not hasattr(local, "c"):
         # 2048, nao 512: o veredito cabe em ~40 tokens, mas o modelo as vezes
@@ -97,19 +94,19 @@ def julgar(pergunta: str, gold: str, cena: str, cliente) -> dict:
     # empresas RESPONDEM depende do que foi perguntado. A primeira versao
     # omitia a pergunta e reprovou esse caso por falta de contexto, nao por
     # falta de informacao na cena.
-    # O TEXTO DA INSTRUCAO entra na chave. Sem ele, reescrever o prompt do juiz
-    # no meio da sessao — que foi o que aconteceu em 2026-07-31 — faz vereditos
-    # da versao antiga conviverem com os da nova sob a mesma chave, e todo
-    # numero publicado vira uma mistura das duas. E' o mesmo defeito ja
-    # corrigido DUAS VEZES no cache de extracao (num_predict, hash do SYSTEM) e
-    # que eu nao apliquei ao juiz que acabara de escrever.
-    chave = hashlib.sha1(
-        f"{MODELO_JUIZ}|{_SYS_HASH}|{pergunta}|{gold}|{cena}".encode()).hexdigest()[:20]
+    # A chave vem da impressao digital do PEDIDO REAL. A versao anterior listava
+    # os componentes a mao e o texto da instrucao ficou de fora — quando eu
+    # reescrevi o prompt no meio da sessao, vereditos das duas versoes passaram a
+    # conviver sob a mesma chave e TODO numero publicado virou mistura. Foi o
+    # quinto caso da mesma familia no mesmo dia, e o primeiro dentro da propria
+    # ferramenta construida para conferir os outros.
+    entrada_para_chave = (f"QUESTION:\n{pergunta}\n\nSCENE:\n{cena}\n\n"
+                          f"GOLD ANSWER:\n{gold}\n\nJSON:")
+    chave = request_fingerprint(cliente, SYSTEM, entrada_para_chave)
     caminho = CACHE / f"{chave}.json"
     if caminho.exists():
         return json.loads(caminho.read_text(encoding="utf-8"))
-    entrada = (f"QUESTION:\n{pergunta}\n\nSCENE:\n{cena}\n\n"
-               f"GOLD ANSWER:\n{gold}\n\nJSON:")
+    entrada = entrada_para_chave
     # Em algumas cenas o modelo gasta o orcamento PENSANDO apesar de
     # thinkingBudget=0 e devolve texto vazio com finishReason=STOP. Medido:
     # com teto 512 pensou 490; com 2048 pensou 1965. Ele consome o que houver,
@@ -149,23 +146,51 @@ def julgar(pergunta: str, gold: str, cena: str, cliente) -> dict:
     return veredito
 
 
-def cenas_do_arm(arm: str) -> dict[str, str]:
-    """Reconstroi a cena por pergunta a partir do cache de extracao."""
+def cenas_do_arm(arm: str, num_predict: int = 32768,
+                think: bool = False) -> dict[str, str]:
+    """Reconstroi a cena por pergunta a partir do cache de extracao.
+
+    A configuracao e' DECLARADA, nao lida do nome do arquivo. A versao anterior
+    escolhia o maior `np` presente no diretorio — heuristica que quebrou assim
+    que o nome passou a ser a impressao digital do pedido, e que ja era fragil:
+    "o maior orcamento no diretorio" nao e' a mesma coisa que "o orcamento desta
+    medicao".
+    """
+    from cache_paths import caminho, cliente_de
+    # NOME EXPLICITO: `SYSTEM` neste modulo e' a instrucao do JUIZ. Usa-la
+    # aqui calcula a impressao digital com o prompt errado e nenhum arquivo
+    # bate. Falhou ruidoso (zero cenas) em vez de ler dados de outra
+    # configuracao em silencio — que era o modo de falha do esquema antigo.
+    from extract_qwen import SYSTEM as SYSTEM_EXTRATOR, build_user
+    from scene_memory import datasets
+    from scene_memory.retrieve.base import make as make_retriever
+
     diretorio = next(HERE.glob(f"cache-*{arm}"), None)
     if diretorio is None:
         raise SystemExit(f"nenhum cache-*{arm} encontrado")
-    orcamento = max({p.name.split(".")[2] for p in diretorio.glob("*.json")
-                     if len(p.name.split(".")) > 2}, key=lambda s: int(s[2:]))
+    modelo = ("vertex:" + arm.split("vertex_")[-1] if arm.startswith("vertex_")
+              else "ollama:" + arm.split("ollama_")[-1].replace("_", ":", 1))
+    cli = cliente_de(modelo, num_predict, think)
+    exemplos = {e.id: e for e in datasets.load("lme_heldout_s")}
+    retriever = make_retriever("bm25")
+
     por_pergunta: dict[str, list[Extracted]] = {}
-    for caminho in diretorio.glob("*.json"):
-        partes = caminho.name.split(".")
-        if partes[2:3] != [orcamento]:
-            continue
-        bruto = json.loads(caminho.read_text(encoding="utf-8"))
-        por_pergunta.setdefault(partes[0], []).extend(
-            Extracted(**{**f, "qualifiers": tuple(tuple(q) for q in f["qualifiers"])})
-            for f in bruto["facts"])
-    return {qid: render(fatos) for qid, fatos in por_pergunta.items()}
+    for qid, exemplo in exemplos.items():
+        por_id = {u.id: u for u in exemplo.units}
+        top = [por_id[r.unit_id]
+               for r in retriever.retrieve(exemplo.units, exemplo.query, 5)]
+        fatos: list[Extracted] = []
+        for unidade in top:
+            arquivo = caminho(diretorio, qid, unidade, cli, SYSTEM_EXTRATOR, build_user)
+            if not arquivo.exists():
+                fatos = None
+                break
+            fatos.extend(
+                Extracted(**{**f, "qualifiers": tuple(tuple(q) for q in f["qualifiers"])})
+                for f in json.loads(arquivo.read_text(encoding="utf-8"))["facts"])
+        if fatos is not None:
+            por_pergunta[qid] = render(fatos)
+    return por_pergunta
 
 
 def _em_paralelo(itens, funcao):

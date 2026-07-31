@@ -33,6 +33,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE))
 
+from extract_qwen import SYSTEM as _SYSTEM_EXTRATOR  # noqa: E402
 from extract_qwen import Extracted, render  # noqa: E402
 from scene_memory import datasets  # noqa: E402
 from scene_memory.eval.e2e import substring_match_relaxed as match  # noqa: E402
@@ -112,24 +113,31 @@ def selecionar(linhas: list[str], consulta: str, orcamento: int) -> str:
 K = int(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--k=")), "5"))
 
 
-def cenas_prompt_novo(arm: str, ids: list[str], tops: dict) -> dict[str, list[str]]:
+def cenas_prompt_novo(arm: str, ids: list[str], tops: dict,
+                      num_predict: int = 32768, think: bool = False
+                      ) -> dict[str, list[str]]:
+    """A cena por pergunta, montada do cache. Configuracao DECLARADA."""
+    from cache_paths import caminho, cliente_de
+    from extract_qwen import build_user as _bu
+
     diretorio = next(HERE.glob(f"cache-*{arm}"), None)
     if diretorio is None:
         return {}
-    orcamento = max({p.name.split(".")[2] for p in diretorio.glob("*.json")
-                     if len(p.name.split(".")) > 2}, key=lambda s: int(s[2:]))
+    modelo = ("vertex:" + arm.split("vertex_")[-1] if arm.startswith("vertex_")
+              else "ollama:" + arm.split("ollama_")[-1].replace("_", ":", 1))
+    cli = cliente_de(modelo, num_predict, think)
     saida = {}
     for qid in ids:
         fatos: list[Extracted] = []
         completo = True
         for unidade in tops[qid]:
-            caminho = diretorio / f"{qid}.{unidade.id}.{orcamento}.uc24000.json"
-            if not caminho.exists():
+            arquivo = caminho(diretorio, qid, unidade, cli, _SYSTEM_EXTRATOR, _bu)
+            if not arquivo.exists():
                 completo = False
                 break
             fatos.extend(
                 Extracted(**{**f, "qualifiers": tuple(tuple(q) for q in f["qualifiers"])})
-                for f in json.loads(caminho.read_text(encoding="utf-8"))["facts"])
+                for f in json.loads(arquivo.read_text(encoding="utf-8"))["facts"])
         if completo:
             saida[qid] = render(fatos).split("\n")
     return saida

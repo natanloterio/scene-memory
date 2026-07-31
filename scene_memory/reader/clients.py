@@ -3,6 +3,7 @@ free and offline. OpenAI is opt-in (spends the user's credits).
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import urllib.error
@@ -94,13 +95,20 @@ class OpenAIClient:
         self.temperature = temperature
         self.name = f"openai:{model}"
 
-    def complete(self, system: str, user: str) -> str:
-        payload = {
+    def _build_payload(self, system: str, user: str) -> dict:
+        # Extraído de `complete` para o cliente cumprir o mesmo contrato dos
+        # outros: `request_fingerprint` deriva a chave de cache do pedido real, e
+        # um cliente que monta o pedido escondido dentro de `complete` não pode
+        # ser cacheado com segurança — ficaria de fora da proteção.
+        return {
             "model": self.model,
             "messages": [{"role": "system", "content": system},
                          {"role": "user", "content": user}],
             "max_tokens": self.max_tokens, "temperature": self.temperature,
         }
+
+    def complete(self, system: str, user: str) -> str:
+        payload = self._build_payload(system, user)
         req = urllib.request.Request(
             "https://api.openai.com/v1/chat/completions",
             data=json.dumps(payload).encode("utf-8"),
@@ -129,6 +137,46 @@ def register_client(scheme: str, factory) -> None:
     if not callable(factory):
         raise TypeError(f"factory de {scheme!r} precisa ser chamável")
     _PROVIDERS[scheme] = factory
+
+
+def request_fingerprint(client, system: str, user: str) -> str:
+    """Impressão digital do pedido que ESTE cliente faria com ESTA entrada.
+
+    Serve de chave de cache. A razão de existir é um defeito que se repetiu
+    CINCO vezes em 2026-07-31: a chave era uma lista de parâmetros mantida à
+    mão, e a cada parâmetro novo alguém esquecia de incluí-lo. Esqueceram o teto
+    de saída (`num_predict`), o nome do arquivo de prompt, o modo de raciocínio
+    (`think`), o número de sessões, e por fim o texto de instrução do próprio
+    juiz — cada esquecimento fez uma execução reler silenciosamente respostas
+    produzidas com outra configuração, e publicar a mistura como resultado.
+
+    A correção não é lembrar melhor: é derivar a chave do PEDIDO REAL. Se um
+    parâmetro muda a saída, ele está no corpo da requisição; se está no corpo,
+    está na impressão digital. Um parâmetro novo passa a entrar sozinho.
+
+    Cobre de graça o que as chaves manuais precisavam declarar uma a uma:
+    o modelo, o teto de saída, temperatura, semente, raciocínio ligado ou não,
+    o texto de instrução, e o texto de entrada — inclusive truncagens, porque
+    truncar muda os bytes que vão no pedido.
+
+    Cliente sem `_build_payload` LEVANTA em vez de cair num esquema pior: um
+    cache com chave incompleta é justamente o defeito que isto elimina, e
+    aceitá-lo em silêncio para "funcionar" reintroduziria a família inteira.
+    """
+    construir = getattr(client, "_build_payload", None)
+    if not callable(construir):
+        raise TypeError(
+            f"{type(client).__name__} não expõe `_build_payload`, então não há "
+            f"como derivar uma chave de cache do pedido real. Exponha-o — cachear "
+            f"com chave montada à mão é o defeito que esta função existe para "
+            f"impedir.")
+    corpo = {
+        # O nome do modelo nem sempre está no corpo (no Vertex ele vai na URL).
+        "modelo": getattr(client, "name", None) or getattr(client, "model", ""),
+        "pedido": construir(system, user),
+    }
+    canonico = json.dumps(corpo, sort_keys=True, ensure_ascii=False, default=str)
+    return hashlib.sha1(canonico.encode("utf-8")).hexdigest()[:20]
 
 
 # Cada provedor chama o teto de saída pelo seu nome. A biblioteca honra o que

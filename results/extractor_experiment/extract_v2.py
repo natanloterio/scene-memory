@@ -121,9 +121,21 @@ def _parse(reply: str) -> tuple[list[dict], bool]:
     return items, True
 
 
+def build_user(text: str) -> str:
+    """A entrada exata enviada ao modelo.
+
+    Exposta porque a chave de cache e' derivada do PEDIDO REAL
+    (`request_fingerprint`), e quem monta a chave precisa do mesmo texto que
+    `extract_unit` envia. Duplicar a string nos dois lugares deixaria a chave
+    divergir silenciosamente do pedido — o defeito que a impressao digital
+    existe para eliminar.
+    """
+    return f"Conversation:\n{text}\n\nJSON:"
+
+
 def extract_unit(text: str, client) -> tuple[list[Extracted], list[tuple[dict, str]], bool]:
     """(grounded facts, rejected with reason, output_was_truncated)."""
-    reply = client.complete(SYSTEM, f"Conversation:\n{text}\n\nJSON:")
+    reply = client.complete(SYSTEM, build_user(text))
     items, truncated = _parse(reply)
     kept: list[Extracted] = []
     rejected: list[tuple[dict, str]] = []

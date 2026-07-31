@@ -32,10 +32,12 @@ for _a in sys.argv[1:]:
 _PROMPT = next((a.split('=',1)[1] for a in sys.argv[1:] if a.startswith('--prompt=')), 'extract_qwen')
 _mod = __import__(_PROMPT)
 Extracted, extract_unit, render = _mod.Extracted, _mod.extract_unit, _mod.render  # noqa: E402
+build_user = _mod.build_user  # noqa: E402
 
 from scene_memory import datasets  # noqa: E402
 from scene_memory.eval.e2e import substring_match_relaxed as match  # noqa: E402
-from scene_memory.reader.clients import make_client, set_token_budget  # noqa: E402
+from scene_memory.reader.clients import (  # noqa: E402
+    make_client, request_fingerprint, set_token_budget)
 from scene_memory.retrieve.base import make as make_retriever  # noqa: E402
 from scene_memory.scene.answer import wants_assistant_facts  # noqa: E402
 
@@ -57,18 +59,26 @@ UNIT_CHARS = 24000         # NO truncation: max unit in the target set is 20673 
 CACHE = HERE / "cache"         # per-model subdir, set in main()
 
 
+def _caminho_cache(qid: str, unit, client) -> Path:
+    """Um lugar so' calcula o caminho. Tres lugares remontavam o nome a mao e
+    bastava um deles ficar para tras numa mudanca de parametro."""
+    fp = request_fingerprint(client, _mod.SYSTEM, build_user(unit.text[:UNIT_CHARS]))
+    return CACHE / f"{qid}.{unit.id}.{fp}.json"
+
+
 def cached_extract(qid: str, unit, client) -> tuple[list[Extracted], list, bool]:
     # The budget and the input cap BOTH change the output, so both belong in the
     # key. Leaving num_predict out meant raising it silently reused answers that
     # had been cut off at the old budget — the one parameter that caused the
     # truncation was the one absent from the invalidation key.
-    # THINK entra na chave. Ele muda a saida do modelo e ficava de fora: rodar
-    # --think releria as extracoes SEM raciocinio e mediria zero diferenca. E' a
-    # mesma falha de num_predict (2026-07-30) e do nome do modulo de prompt
-    # (2026-07-31) pela terceira vez: o parametro que muda a saida ausente da
-    # chave de invalidacao.
-    sufixo = ".think" if getattr(client, "think", False) else ""
-    path = CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}.uc{UNIT_CHARS}{sufixo}.json"
+    # A chave e' a impressao digital do PEDIDO REAL, nao uma lista de parametros
+    # mantida a mao. Cinco vezes nesta base um parametro novo ficou de fora de
+    # uma lista dessas (num_predict, nome do modulo de prompt, think, --k, o
+    # prompt do juiz) e a execucao releu em silencio respostas de outra
+    # configuracao. Derivada do pedido, essa familia de defeito nao volta:
+    # num_predict, UNIT_CHARS, think, modelo, semente e o texto da instrucao
+    # entram todos sozinhos, porque todos aparecem no corpo da requisicao.
+    path = _caminho_cache(qid, unit, client)
     if path.exists():
         raw = json.loads(path.read_text(encoding="utf-8"))
         facts = [Extracted(**{**f, "qualifiers": tuple(tuple(q) for q in f["qualifiers"])})
@@ -197,9 +207,7 @@ def main() -> None:
             return local.cliente
 
         pendentes = [(qid, unit) for qid in todo for unit in tops[qid]
-                     if not (CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}"
-                                     f".uc{UNIT_CHARS}"
-                                     f"{'.think' if client.think else ''}.json").exists()]
+                     if not _caminho_cache(qid, unit, _cliente()).exists()]
         if pendentes:
             print(f"fase 1: {len(pendentes)} unidades em {trabalhadores} threads",
                   flush=True)
@@ -241,10 +249,7 @@ def main() -> None:
             facts.extend(got)
             rejected.extend(bad)
             hits += cached
-            sufixo = ".think" if client.think else ""
-            blob = json.loads(
-                (CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}.uc{UNIT_CHARS}{sufixo}.json")
-                .read_text(encoding="utf-8"))
+            blob = json.loads(_caminho_cache(qid, unit, client).read_text(encoding="utf-8"))
             if "truncated" not in blob:      # written before the flag existed:
                 raise SystemExit(              # unknown is NOT clean
                     f"cache sem flag truncated: {qid}/{unit.id} — apague e re-extraia")
