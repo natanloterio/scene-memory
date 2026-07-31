@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scene_memory import SceneMemory
+from scene_memory import SceneMemory, answer_from_scene
 
 
 class _ClienteDeTriplas:
@@ -99,7 +99,7 @@ def test_extracao_so_roda_para_o_turno_novo():
 
 def test_ask_abstem_com_cena_vazia():
     """Primeiro turno de qualquer conversa passa por aqui: nem erro, nem chamada."""
-    recordacao = _memoria(_ClienteQueAcusa()).ask("onde eu moro?")
+    recordacao = _memoria(_ClienteQueAcusa())._ask("onde eu moro?")
     assert recordacao.abstained is True
     assert recordacao.value is None
 
@@ -120,7 +120,7 @@ def test_valida_entradas_na_fronteira():
     else:
         raise AssertionError("esperava ValueError para speaker inválido")
     try:
-        memoria.ask("  ")
+        memoria._ask("  ")
     except ValueError as erro:
         assert "vazia" in str(erro)
     else:
@@ -176,7 +176,7 @@ def test_composicao_por_falante_entra_so_quando_a_pergunta_e_ao_assistente():
     memoria.remember("eu moro em lisboa")
     assert set(memoria.scene.slots) == {"user|residence"}
 
-    memoria.ask("what did you recommend?")            # dirigida ao assistente
+    answer_from_scene(memoria, "what did you recommend?", cliente)            # dirigida ao assistente
     assert "a1" in cliente.versoes_vistas
 
 
@@ -188,7 +188,7 @@ def test_pergunta_sobre_o_usuario_nao_paga_a_segunda_extracao():
     memoria.remember("eu moro em lisboa")
     cliente.versoes_vistas.clear()
 
-    memoria.ask("onde eu moro?")
+    answer_from_scene(memoria, "onde eu moro?", cliente)
     assert "a1" not in cliente.versoes_vistas
 
 
@@ -204,7 +204,7 @@ def test_portao_do_assistente_e_trocavel_para_outro_idioma():
                           assistant_gate=lambda pergunta: "voce" in pergunta.lower())
     memoria.remember("eu moro em lisboa")
     cliente.versoes_vistas.clear()
-    memoria.ask("o que voce recomendou?")
+    answer_from_scene(memoria, "o que voce recomendou?", cliente)
     assert "a1" in cliente.versoes_vistas
 
 
@@ -213,7 +213,7 @@ def test_composicao_desligavel():
     memoria = SceneMemory(Path(tempfile.mkdtemp()), cliente, assistant_version=None)
     memoria.remember("eu moro em lisboa")
     cliente.versoes_vistas.clear()
-    memoria.ask("what did you recommend?")
+    answer_from_scene(memoria, "what did you recommend?", cliente)
     assert "a1" not in cliente.versoes_vistas
 
 
@@ -246,7 +246,7 @@ def test_resposta_parcial_e_sinalizada():
     memoria = _memoria_com_nome_partido()
     assert set(memoria.scene.slots) == {"user|nome", "user|sobrenome"}
 
-    recordacao = memoria.ask("qual e meu nome e meu sobrenome?")
+    recordacao = memoria._ask("qual e meu nome e meu sobrenome?")
     assert recordacao.may_be_partial is True
     assert recordacao.other_matching_slots
     assert recordacao.slot not in recordacao.other_matching_slots
@@ -255,14 +255,14 @@ def test_resposta_parcial_e_sinalizada():
 def test_resposta_de_slot_unico_nao_e_marcada_como_parcial():
     """O sinal tem de ser específico: marcar tudo o tornaria ruído."""
     memoria = _memoria_com_nome_partido()
-    recordacao = memoria.ask("qual e meu sobrenome?")
+    recordacao = memoria._ask("qual e meu sobrenome?")
 
     assert recordacao.may_be_partial is False
     assert recordacao.other_matching_slots == ()
 
 
 def test_abstencao_nao_e_parcial():
-    recordacao = _memoria(_ClienteQueAcusa()).ask("onde eu moro?")
+    recordacao = _memoria(_ClienteQueAcusa())._ask("onde eu moro?")
     assert recordacao.abstained is True
     assert recordacao.may_be_partial is False
 

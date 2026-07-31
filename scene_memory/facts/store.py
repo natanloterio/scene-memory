@@ -99,12 +99,18 @@ class FactStore:
         self._writes = self._writes + (result,)
         return result
 
-    def recall(self, query: str, budget_tokens: int, *,
-               count_tokens: Callable[[str], int] | None = None) -> Recollection:
+    def _recall(self, query: str, budget_tokens: int, *,
+                count_tokens: Callable[[str], int] | None = None) -> Recollection:
         """Live facts ranked against the query, rendered up to the budget.
 
         Only CURRENT values are offered: a superseded address must never be
-        presented as though it still held."""
+        presented as though it still held.
+
+        PRIVATE. This is a retrieval, not an answer: no model runs here, and the
+        caller gets ranked text it still has to read. Offering it beside
+        `answer_from_scene` made the library present two things named like
+        answers, one of which never answers anything. `answer_from_scene` is the
+        single public read path."""
         text, kept, dropped, tokens = render_budgeted(
             self._live(), query, budget_tokens, count_tokens or estimate_tokens)
         return Recollection(text=text, statements=kept, dropped=dropped, tokens=tokens)

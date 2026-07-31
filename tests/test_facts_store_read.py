@@ -40,7 +40,7 @@ def _store(*statements: Statement) -> FactStore:
 
 def test_recall_fits_the_budget_and_reports_what_it_dropped():
     store = _store(*[_statement(f"item {n}", n, relation="owns") for n in range(20)])
-    recollection = store.recall("item", budget_tokens=12)
+    recollection = store._recall("item", budget_tokens=12)
     assert recollection.tokens <= 12
     assert recollection.dropped == 20 - len(recollection.statements)
 
@@ -48,18 +48,18 @@ def test_recall_fits_the_budget_and_reports_what_it_dropped():
 def test_recall_prefers_statements_relevant_to_the_query():
     store = _store(_statement("a bicycle", 0, relation="owns"),
                    _statement("Lisbon", 1))
-    assert "Lisbon" in store.recall("where does the user live", budget_tokens=50).text
+    assert "Lisbon" in store._recall("where does the user live", budget_tokens=50).text
 
 
 def test_recall_on_an_empty_store_is_empty_not_an_error():
-    recollection = FactStore(registry=FUNCTIONAL).recall("anything", budget_tokens=100)
+    recollection = FactStore(registry=FUNCTIONAL)._recall("anything", budget_tokens=100)
     assert (recollection.text, recollection.statements, recollection.dropped) == ("", (), 0)
 
 
 def test_recall_shows_only_live_values_of_a_functional_relation():
     """A superseded address must not be presented as current."""
     store = _store(_statement("Lisbon", 0), _statement("Porto", 10))
-    text = store.recall("where does the user live", budget_tokens=100).text
+    text = store._recall("where does the user live", budget_tokens=100).text
     assert "Porto" in text
     assert "Lisbon" not in text
 
@@ -111,5 +111,5 @@ def test_changes_on_a_store_with_no_writes_is_empty():
 
 def test_a_custom_token_counter_is_honoured_by_recall():
     store = _store(_statement("Lisbon"))
-    recollection = store.recall("live", budget_tokens=3, count_tokens=len)
+    recollection = store._recall("live", budget_tokens=3, count_tokens=len)
     assert recollection.statements == ()

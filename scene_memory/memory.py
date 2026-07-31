@@ -11,8 +11,12 @@ O ciclo inteiro, agora:
 
     memoria = SceneMemory(cache_dir=..., client=cliente_ollama)
     memoria.remember("me mudei para o Porto")     # extrai e atualiza a cena
-    memoria.ask("onde eu moro?")                  # -> Recollection
+    answer_from_scene(memoria, "onde eu moro?", cliente)   # -> str
     memoria.scene                                 # inspeção: slots, histórico
+
+LEITURA É UMA SÓ, e é `answer_from_scene`. A resolução por slot (`_ask`) virou
+privada: ela devolve UM slot, e a assinatura não dizia isso. Ver o docstring
+dela.
 
 `Scene` continua sendo estrutura pura, sem cache nem rede — é ela que o eval
 usa e que o caminho multi-hop pré-registra. Quem carrega o mundo externo é este
@@ -192,8 +196,8 @@ class SceneMemory:
             version=self._version, passes=self._passes, progress=False,
             cache_dir=self._cache_dir)
 
-    def ask(self, question: str) -> Recollection:
-        """O que a memória responde — o mesmo caminho de leitura que o eval mede.
+    def _ask(self, question: str) -> Recollection:
+        """Resolução por slot — PRIVADA, e é por causa do limite abaixo.
 
         `value` é o texto legível; `matched` é o valor enriquecido que o matcher
         veria. São diferentes porque o reparo de valor arrasta a oração de
@@ -204,6 +208,15 @@ class SceneMemory:
         inteiro. Quando outros slots também casam a pergunta,
         `may_be_partial` fica verdadeiro e `other_matching_slots` os nomeia —
         para o chamador poder dizer isso a quem perguntou.
+
+        POR QUE SAIU DA API. Esse limite é a categoria inteira de multi-sessão
+        do benchmark: "quantas aulas eu faço por semana", cuja resposta são
+        quatro slots somados, não devolve 3 em vez de 5 por erro de leitura —
+        devolve um slot, porque é o que o método faz. E ele estava exposto ao
+        lado de `answer_from_scene`, que lê a cena inteira e é o caminho de que
+        saem TODOS os números medidos (`eval/` não chama nenhum outro). Quem
+        usasse a biblioteca escolhia entre os dois sem nada na assinatura que
+        dissesse qual foi medido.
         """
         clean = (question or "").strip()
         if not clean:

@@ -39,6 +39,16 @@ sobre como *perguntar*. `resolve_query_llm_select` está em
 **Resolvido:** `SceneMemory.ask(pergunta)` devolve uma `Recollection` com o
 valor legível, o valor que o matcher veria, o slot e o turno de origem.
 
+**Revisto depois:** era o método errado para publicar. `ask()` resolve UM slot,
+e nada na assinatura dizia isso — pergunta cuja resposta atravessa dois fatos
+recebia meia resposta com cara de resposta inteira. Pior: ele ficava ao lado de
+`FactStore.recall()` (que nem chama modelo) e de `answer_from_scene()` (que lê a
+cena inteira e é de onde saem TODOS os números medidos — `eval/` não chama
+nenhum outro). Três caminhos públicos, três comportamentos, nenhuma pista de
+qual escolher. Os dois primeiros viraram `_ask` e `_recall`; a leitura pública é
+`answer_from_scene(memoria, pergunta, cliente)`, que recebe a MEMÓRIA para não
+perder a composição por falante.
+
 ### 3. Os mecanismos aceitos estavam fora do caminho público — RESOLVIDO
 Todo o ganho da pesquisa (composição por falante, coalescências, reparo de
 oração, recomposição da enumeração — de 13.7% a 29.6%) está em `repair_triples`
