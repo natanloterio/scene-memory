@@ -29,6 +29,7 @@ from __future__ import annotations
 
 
 import json
+import re
 import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -135,8 +136,38 @@ def julgar(pergunta: str, gold: str, cena: str, cliente) -> dict:
     inicio, fim = resposta.find("{"), resposta.rfind("}")
     try:
         veredito = json.loads(resposta[inicio:fim + 1])
-        veredito = {"suficiente": bool(veredito.get("suficiente")),
-                    "trecho": str(veredito.get("trecho", ""))[:200]}
+        suficiente = bool(veredito.get("suficiente"))
+        trecho = str(veredito.get("trecho", ""))[:200]
+        # O JUIZ TAMBEM PRECISA DE ATERRAMENTO. Medido em 2026-07-31: em
+        # b759caee ele respondeu "sim" citando o trecho
+        # "Jessica Poole (@jessica_poole_jewellery): ..." que NAO EXISTE na
+        # conversa — inventou a evidencia. E' a mesma exigencia que o extrator
+        # ja faz de si mesmo (a citacao tem de estar literal na fonte), aplicada
+        # a ferramenta que confere o extrator. Sem isto o teto medido inclui
+        # vereditos fabricados.
+        #
+        # A comparacao ignora espacos em branco: o juiz reformata quebra de
+        # linha o tempo todo e isso nao e' invencao.
+        if suficiente and trecho:
+            # POR PEDACO, nao pela string inteira. O juiz junta duas linhas da
+            # cena numa citacao so' separando com ';' — comportamento legitimo
+            # que a comparacao literal rejeitava. Uma citacao INVENTADA tem
+            # pedacos que nao aparecem em lugar nenhum, entao exigir cada pedaco
+            # mantem a deteccao e para de punir a juncao.
+            achatar = lambda s: " ".join(s.split()).lower()  # noqa: E731
+            cena_lisa = achatar(cena)
+            pedacos = [x for x in re.split(r"[;\n]", trecho)
+                       if len(x.split()) >= 4]        # fragmento curto nao prova nada
+            if not pedacos:
+                pedacos = [trecho]
+            if not all(achatar(p) in cena_lisa for p in pedacos):
+                veredito = {"suficiente": None, "trecho": trecho,
+                            "erro": "abstencao: o trecho citado nao existe na cena"}
+                CACHE.mkdir(exist_ok=True)
+                caminho.write_text(json.dumps(veredito, ensure_ascii=False),
+                                   encoding="utf-8")
+                return veredito
+        veredito = {"suficiente": suficiente, "trecho": trecho}
     except (ValueError, json.JSONDecodeError):
         # Nao inventa um veredito: um juiz ilegivel vira abstencao explicita, que
         # o chamador conta separado em vez de somar como "nao".
