@@ -141,6 +141,49 @@ não a mede — só um critério de entidade a expõe.
 O `substring_match_relaxed` **não foi alterado** — os guardrails proíbem, e todo
 número publicado continua reproduzível. O juiz acrescenta uma coluna.
 
+## Corpus completo: 2.715 unidades, e a vantagem da extração ENCOLHE
+
+Extração de TODAS as ~51 unidades por pergunta (não só o top-5): 2.715 unidades,
+35.287 fatos, 1 bloqueio de conteúdo. O texto bruto passa a ter ~79 mil palavras
+por pergunta — tamanho em que não comprimir deixa de ser opção.
+
+| orçamento | 150 | 300 | 600 | 1200 | 2500 | 5000 | completo |
+|---|---|---|---|---|---|---|---|
+| bruto (linha) | 22 | 23 | 24 | 25 | 29 | 30 | 36 (78907p) |
+| bruto (unidade) — RAG real | 3 | 6 | 14 | 28 | **36** | 36 | 36 |
+| extração / 3-flash | 23 | 24 | **28** | **29** | 30 | 32 | 32 (4758p) |
+
+Pelo juiz LLM nos pontos de cruzamento:
+
+| | 300 | 600 | 1200 |
+|---|---|---|---|
+| bruto (linha) | 26 | **31** | **33** |
+| bruto (unidade) | 4 | 16 | 33 |
+| extração / 3-flash | 26 | 28 | 31 |
+
+**Retratação #10.** Previ que a vantagem da extração CRESCERIA no corpus
+completo, quando o retriever deixasse de entregar o contexto certo de bandeja.
+**Encolheu.** No top-5 a extração ganhava do bruto-linha por 8 perguntas a 150
+palavras (29 contra 21); no completo ganha por uma (23 contra 22), e pelo juiz
+perde de 600 para cima. O motivo é simétrico e eu não tinha considerado: o pool
+de FATOS também fica ruidoso (4758 palavras em vez de 500). A extração não ganha
+imunidade à escala.
+
+**O que sobrevive, e é a conclusão da sessão:**
+
+- Contra um RAG realista (granularidade de unidade), a extração ganha de longe
+  no aperto: **26 contra 4** a 300 palavras pelo juiz.
+- Contra um recuperador linha a linha idealizado, **empata**. E esse baseline não
+  é adversário qualquer: BM25 sobre cada linha da conversa já é extração com
+  outro nome.
+- Logo: **o que a memória precisa é granularidade abaixo do documento.** Obter
+  isso extraindo fatos ou indexando linhas importa menos que ter.
+
+A extração não compra precisão sobre indexação fina — ela empata. O que ela
+adiciona por cima do empate é estrutura, proveniência e a mudança de um fato ao
+longo dos turnos sendo inspecionável, e o dado diz que isso custa **zero** em
+precisão. Não diz que compra.
+
 ## A CURVA DE ORÇAMENTO — a medição que faltava, e que inverte a conclusão
 
 Todas as comparações anteriores mediram cada configuração **no tamanho que ela

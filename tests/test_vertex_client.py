@@ -62,10 +62,35 @@ def test_content_presente_mas_sem_parts_tambem_levanta():
         cliente.complete("s", "u")
 
 
-def test_lista_de_candidatos_vazia_levanta():
-    cliente = _cliente([(200, {"candidates": [], "promptFeedback": {"blockReason": "X"}})])
+def test_lista_de_candidatos_vazia_SEM_motivo_levanta_generico():
+    cliente = _cliente([(200, {"candidates": []})])
     with pytest.raises(RuntimeError, match="candidato algum"):
         cliente.complete("s", "u")
+
+
+def test_prompt_bloqueado_levanta_TIPO_PROPRIO_com_o_motivo():
+    """Bloqueio de conteudo e' uma falha diferente de "veio vazio sem razao".
+
+    Tipo proprio porque a POLITICA e' do chamador: um pipeline de uma pergunta
+    aborta; uma extracao de 2.450 unidades de conversa real registra e segue,
+    senao uma unidade derruba as outras 2.449. O que o cliente nao pode fazer,
+    em nenhum dos dois casos, e' devolver vazio — isso viraria "unidade sem
+    fatos" e o bloqueio sumiria da medicao.
+    """
+    from scene_memory.reader.vertex import ConteudoBloqueado
+    cliente = _cliente([(200, {"candidates": [], "promptFeedback": {
+        "blockReason": "PROHIBITED_CONTENT",
+        "blockReasonMessage": "sensitive words"}})])
+    with pytest.raises(ConteudoBloqueado) as erro:
+        cliente.complete("s", "u")
+    assert erro.value.motivo == "PROHIBITED_CONTENT"
+    assert "sensitive words" in str(erro.value)
+
+
+def test_conteudo_bloqueado_ainda_e_RuntimeError():
+    """Quem so' captura RuntimeError nao pode passar a deixar o bloqueio escapar."""
+    from scene_memory.reader.vertex import ConteudoBloqueado
+    assert issubclass(ConteudoBloqueado, RuntimeError)
 
 
 # -- o segundo defeito: recusa do thinkingBudget=0 nao pode ser silenciosa -----

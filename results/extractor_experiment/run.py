@@ -23,7 +23,7 @@ sys.path.insert(0, str(HERE))
 # defaults sem erro: rodava extract_qwen no modelo de referência, lia o cache do
 # baseline e SOBRESCREVIA results-extract_qwen-ollama_qwen3.5_27b.json com uma
 # run que parecia ser da variante. Destruía o baseline em silêncio.
-_VALIDOS = ('--prompt=', '--model=', '--limit=', '--num-predict=', '--think', '--workers=')
+_VALIDOS = ('--prompt=', '--model=', '--limit=', '--num-predict=', '--think', '--workers=', '--k=')
 for _a in sys.argv[1:]:
     if not _a.startswith(_VALIDOS):
         raise SystemExit(
@@ -74,7 +74,19 @@ def cached_extract(qid: str, unit, client) -> tuple[list[Extracted], list, bool]
         facts = [Extracted(**{**f, "qualifiers": tuple(tuple(q) for q in f["qualifiers"])})
                  for f in raw["facts"]]
         return facts, raw["rejected"], True
-    facts, rejected, truncated = extract_unit(unit.text[:UNIT_CHARS], client)
+    try:
+        facts, rejected, truncated = extract_unit(unit.text[:UNIT_CHARS], client)
+        bloqueio = None
+    except Exception as err:
+        # So' o bloqueio de conteudo e' absorvido, e mesmo assim GRAVADO: numa
+        # extracao de 2.450 unidades de conversa real algumas batem no filtro de
+        # seguranca, e derrubar tudo por uma delas custa as outras 2.449.
+        # Zero fatos aqui e' um FATO CONHECIDO, nao uma inferencia — a diferenca
+        # que separa isto de "a unidade nao tinha nada" fica no arquivo.
+        if type(err).__name__ != "ConteudoBloqueado":
+            raise
+        facts, rejected, truncated, bloqueio = [], [], False, getattr(err, "motivo", "?")
+        print(f"    BLOQUEADO {qid}/{unit.id}: {bloqueio}", flush=True)
     # O Ollama nao diz se cortou, entao `truncated` acima e' heuristica do _parse
     # (json.loads falhou -> salvamos objeto a objeto). O Vertex DIZ, em
     # finishReason. Construir esse sinal e nao grava-lo seria deixar a resposta
@@ -84,6 +96,7 @@ def cached_extract(qid: str, unit, client) -> tuple[list[Extracted], list, bool]
         "facts": [{**f.__dict__, "qualifiers": [list(q) for q in f.qualifiers]} for f in facts],
         "rejected": [[item, reason] for item, reason in rejected],
         "truncated": truncated,
+        "bloqueado": bloqueio,
         "finish_reason": finish,
         "truncated_autoritativo": None if finish is None else finish == "MAX_TOKENS",
         # Custo real por unidade. Rodei um provedor pago sem registrar isto e
@@ -143,12 +156,23 @@ def main() -> None:
     # de saida e o custo os inclui. Diga isso ao citar o numero dele.
     client.think = True if "--think" in sys.argv[1:] else False
 
+    # --k=0 extrai TODAS as unidades da conversa, nao so' o top-5 do retriever.
+    # E' a diferenca entre "o retriever ja achou o contexto certo, extrair ajuda?"
+    # (nao ajuda — ele ja fez o trabalho dificil) e a arquitetura de verdade:
+    # extrair tudo uma vez, offline, e recuperar SOBRE os fatos. Sao ~51 unidades
+    # e ~99 mil palavras de texto bruto por pergunta, tamanho em que nao comprimir
+    # deixa de ser opcao.
+    k = int(next((a.split("=", 1)[1] for a in sys.argv[1:]
+                  if a.startswith("--k=")), "5"))
     tops = {}
     for qid in todo:
         exemplo = examples[qid]
+        if k <= 0:
+            tops[qid] = list(exemplo.units)
+            continue
         por_id = {u.id: u for u in exemplo.units}
         tops[qid] = [por_id[r.unit_id]
-                     for r in retriever.retrieve(exemplo.units, exemplo.query, 5)]
+                     for r in retriever.retrieve(exemplo.units, exemplo.query, k)]
 
     # Fase 1: preenche o cache em PARALELO. O laco original era serial porque foi
     # escrito para o Ollama local, onde uma GPU serializa de qualquer forma. Numa
@@ -251,12 +275,15 @@ def main() -> None:
         elapsed = time.time() - started
         print(f"  [{index}/{len(todo)}] {qid} facts={len(facts)} rej={len(rejected)} "
               f"gold={'Y' if rows[-1]['gold_survives_with_qualifiers'] else 'n'} "
-              f"cut={cut}/5 cached={hits}/5 {elapsed/60:.1f}min", flush=True)
+              f"cut={cut}/{len(top)} cached={hits}/{len(top)} {elapsed/60:.1f}min", flush=True)
 
     # O sufixo .think no NOME do results, nao so' no cache: sem ele a run com
     # raciocinio sobrescreveria a run sem, e as duas ficariam indistinguiveis
     # depois de escritas. Mesmo defeito que a forma "--x y" causava no baseline.
-    _tag = ".think" if client.think else ""
+    # k TAMBEM entra no nome. Quarta vez que um parametro que muda a saida ficou
+    # fora da identidade dela (depois de num_predict, do nome do modulo de prompt
+    # e de think): a run --k=0 sobrescreveu o results do top-5 em silencio.
+    _tag = (".think" if client.think else "") + ("" if k == 5 else f".k{k}")
     out = HERE / (f"results-{_PROMPT}-"
                   f"{model.replace(':', '_').replace('/', '_')}{_tag}.json")
     out.write_text(json.dumps(rows, indent=2), encoding="utf-8")

@@ -46,6 +46,21 @@ _STATUS_TRANSPORTE = 599
 _RETRY_STATUS = frozenset({429, 500, 502, 503, 504, _STATUS_TRANSPORTE})
 _THINKING_ZERO_RECUSADO = "thinking_budget"
 
+
+class ConteudoBloqueado(RuntimeError):
+    """O filtro de seguranca recusou o PROMPT — nao ha resposta a interpretar.
+
+    Tipo proprio porque a POLITICA e' do chamador, nao do cliente. Um pipeline
+    de uma pergunta deve abortar; uma extracao de 2.450 unidades de conversa
+    real precisa registrar o bloqueio e seguir, senao uma unidade derruba as
+    outras 2.449. O que o cliente NAO pode fazer e' devolver vazio: isso viraria
+    "unidade sem fatos" e o bloqueio sumiria da medicao.
+    """
+
+    def __init__(self, mensagem: str, motivo: str | None = None):
+        super().__init__(mensagem)
+        self.motivo = motivo
+
 # Contador global de retentativas. Existe porque "subir a concorrência" é
 # indistinguível de "gerar backoff" sem medir: passado o limite de requisições
 # por minuto, mais threads não aceleram nada — só trocam espera por espera.
@@ -223,6 +238,13 @@ class VertexClient:
         self.last_usage = corpo.get("usageMetadata", {}) or {}
         candidatos = corpo.get("candidates") or []
         if not candidatos:
+            feedback = corpo.get("promptFeedback") or {}
+            if feedback.get("blockReason"):
+                raise ConteudoBloqueado(
+                    f"{self.model} recusou o prompt: "
+                    f"{feedback['blockReason']} — "
+                    f"{str(feedback.get('blockReasonMessage', ''))[:160]}",
+                    motivo=feedback["blockReason"])
             raise RuntimeError(
                 f"{self.model} nao devolveu candidato algum "
                 f"(promptFeedback={corpo.get('promptFeedback')}). "

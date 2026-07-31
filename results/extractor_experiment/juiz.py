@@ -77,7 +77,13 @@ SYSTEM = (
 
 def _cliente_local(local: threading.local):
     if not hasattr(local, "c"):
-        local.c = set_token_budget(make_client(MODELO_JUIZ), 512)
+        # 2048, nao 512: o veredito cabe em ~40 tokens, mas o modelo as vezes
+        # gasta centenas PENSANDO mesmo com thinkingBudget=0 — medido numa cena
+        # do corpus completo (490 tokens de pensamento, finishReason=STOP, zero
+        # texto). O payload manda budget 0 e e' honrado na maioria das chamadas;
+        # a folga existe para o resto, porque discutir com o modelo nao e' opcao
+        # e a alternativa e' a run inteira morrer numa cena.
+        local.c = set_token_budget(make_client(MODELO_JUIZ), 2048)
     return local.c
 
 
@@ -92,9 +98,33 @@ def julgar(pergunta: str, gold: str, cena: str, cliente) -> dict:
     caminho = CACHE / f"{chave}.json"
     if caminho.exists():
         return json.loads(caminho.read_text(encoding="utf-8"))
-    resposta = cliente.complete(
-        SYSTEM, f"QUESTION:\n{pergunta}\n\nSCENE:\n{cena}\n\n"
-                f"GOLD ANSWER:\n{gold}\n\nJSON:")
+    entrada = (f"QUESTION:\n{pergunta}\n\nSCENE:\n{cena}\n\n"
+               f"GOLD ANSWER:\n{gold}\n\nJSON:")
+    # Em algumas cenas o modelo gasta o orcamento PENSANDO apesar de
+    # thinkingBudget=0 e devolve texto vazio com finishReason=STOP. Medido:
+    # com teto 512 pensou 490; com 2048 pensou 1965. Ele consome o que houver,
+    # entao aumentar o teto nao conserta — so' da mais espaco para pensar.
+    # Uma segunda tentativa com semente diferente costuma sair do buraco; se
+    # nao sair, o juiz SE ABSTEM. Abstencao e' contada a parte e nunca vira
+    # "insuficiente": converter falha de infraestrutura em veredito negativo
+    # rebaixaria em silencio o arm que por acaso tem a cena problematica.
+    resposta = None
+    for tentativa in range(2):
+        try:
+            if tentativa:
+                cliente.seed = (cliente.seed or 0) + 1
+            resposta = cliente.complete(SYSTEM, entrada)
+            break
+        except RuntimeError as err:
+            if "VAZIO" not in str(err) or tentativa:
+                if "VAZIO" not in str(err):
+                    raise
+                veredito = {"suficiente": None, "trecho": "",
+                            "erro": f"abstencao: {str(err)[:120]}"}
+                CACHE.mkdir(exist_ok=True)
+                caminho.write_text(json.dumps(veredito, ensure_ascii=False),
+                                   encoding="utf-8")
+                return veredito
     inicio, fim = resposta.find("{"), resposta.rfind("}")
     try:
         veredito = json.loads(resposta[inicio:fim + 1])

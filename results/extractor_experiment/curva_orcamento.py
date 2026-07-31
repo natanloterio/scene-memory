@@ -87,7 +87,22 @@ def selecionar(linhas: list[str], consulta: str, orcamento: int) -> str:
         gasto += custo
         if gasto >= orcamento:
             break
+    if not escolhidas:
+        # NADA coube inteiro — acontece com unidades de ~1800 palavras num
+        # orcamento de 150. Pular tudo devolveria vazio e daria 2/44 ao texto
+        # bruto por ARTEFATO da selecao, nao por limitacao dele: um sistema real
+        # trunca o melhor item para caber. Sem isto eu estaria inflando a
+        # vantagem da extracao no regime exato em que ela e' o argumento.
+        return " ".join(linhas[ordem[0]].split()[:orcamento])
     return "\n".join(linhas[i] for i in sorted(escolhidas))
+
+
+# --k=0: usa TODAS as unidades da conversa em vez do top-5 do retriever. E' a
+# diferenca entre medir "o retriever ja entregou o contexto certo, extrair
+# ajuda?" e medir a arquitetura de verdade — extrair tudo offline e recuperar
+# SOBRE os fatos. Com ~51 unidades o bruto tem ~99 mil palavras por pergunta:
+# nao comprimir deixa de ser opcao.
+K = int(next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--k=")), "5"))
 
 
 def cenas_prompt_novo(arm: str, ids: list[str], tops: dict) -> dict[str, list[str]]:
@@ -124,13 +139,35 @@ def main() -> None:
     tops = {}
     for qid in ids:
         e = exemplos[qid]
+        if K <= 0:
+            tops[qid] = list(e.units)
+            continue
         por_id = {u.id: u for u in e.units}
-        tops[qid] = [por_id[r.unit_id] for r in retriever.retrieve(e.units, e.query, 5)]
+        tops[qid] = [por_id[r.unit_id] for r in retriever.retrieve(e.units, e.query, K)]
 
     fontes = {qid: [linha for u in tops[qid] for linha in u.text[:24000].split("\n")]
               for qid in ids}
 
-    configs: dict[str, dict[str, list[str]]] = {"texto bruto": fontes}
+    # DUAS linhas de base para o texto bruto, porque uma so' escolheria o
+    # resultado que me favorece:
+    #  - "bruto (linha)": BM25 sobre CADA LINHA das ~51 unidades. E' mais forte
+    #    que qualquer RAG real — ninguem recupera em granularidade de linha —
+    #    entao serve de teto pessimista para a extracao.
+    #  - "bruto (unidade)": as unidades inteiras na ordem do retriever ate o
+    #    orcamento. E' o que um sistema de verdade faz, e o piso.
+    # A extracao tem de ser julgada contra as duas.
+    unidades = {qid: [u.text[:24000] for u in tops[qid]] for qid in ids}
+    if K <= 0:                       # no modo completo o retriever ainda ordena
+        unidades = {qid: [por.text[:24000] for por in
+                          [ {u.id: u for u in exemplos[qid].units}[r.unit_id]
+                            for r in retriever.retrieve(exemplos[qid].units,
+                                                        exemplos[qid].query,
+                                                        len(exemplos[qid].units))]]
+                    for qid in ids}
+    configs: dict[str, dict[str, list[str]]] = {
+        "bruto (linha)": fontes,
+        "bruto (unidade)": unidades,
+    }
     for rotulo, arm in [("3-flash", "vertex_gemini-3-flash-preview"),
                         ("2.5-pro", "vertex_gemini-2.5-pro"),
                         ("2.5-flash", "vertex_gemini-2.5-flash")]:
@@ -141,7 +178,7 @@ def main() -> None:
             print(f"  (pulando {rotulo}: cache incompleto, {len(cenas)}/{len(ids)})")
 
     v4dir = HERE / "cache-v4frozen-vertex_gemini-3-flash-preview"
-    if v4dir.exists():
+    if v4dir.exists() and K > 0:   # v4 so' foi extraido no top-5
         from scene_memory.reader.clients import make_client, set_token_budget
         import scene_memory.reader.vertex  # noqa: F401
         cli = set_token_budget(make_client("vertex:gemini-3-flash-preview"), 32768)
@@ -157,8 +194,9 @@ def main() -> None:
             v4[qid] = render_scene(build_scene(top, f)).split("\n")
         configs["v4+a1 congelado"] = v4
 
+    escopo = "TODAS as unidades" if K <= 0 else f"top-{K} do retriever"
     print(f"\ngold sobrevivente em {len(ids)} perguntas nao enviesadas, "
-          f"por orcamento de palavras")
+          f"por orcamento de palavras   [contexto: {escopo}]")
     print(f"cada lado usa a sua melhor selecao (BM25 sobre as linhas)\n")
     largura = max(len(n) for n in configs)
     print(f"  {'configuracao':<{largura}}" + "".join(f"{o:>7}" for o in ORCAMENTOS)
@@ -174,6 +212,37 @@ def main() -> None:
         print(f"  {nome:<{largura}}" + "".join(celulas)
               + f"{inteiro:>8} ({palavras:.0f}p)")
     print(f"\n  colunas = orcamento em palavras; celula = gold sobrevive /{len(ids)}")
+
+    if "--juiz" not in sys.argv[1:]:
+        print("  (--juiz repete os pontos de cruzamento com o juiz LLM)")
+        return
+    # O matcher erra 6 de 44 NAS DUAS DIRECOES (VERTEX.md). A ORDENACAO da curva
+    # provavelmente aguenta, mas o CRUZAMENTO — onde as linhas se tocam — e'
+    # exatamente onde um erro de 6 decide quem ganha. So' os pontos de
+    # cruzamento sao rejulgados: julgar a curva inteira seria caro sem responder
+    # mais nada.
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    from juiz import julgar, _cliente_local
+    local = threading.local()
+    print(f"\n  === os mesmos pontos, pelo juiz LLM (piso) ===")
+    cruzamento = (300, 600, 1200)
+    print(f"  {'configuracao':<{largura}}" + "".join(f"{o:>7}" for o in cruzamento))
+    for nome, mapa in configs.items():
+        celulas = []
+        for orcamento in cruzamento:
+            recortes = {q: selecionar(mapa[q], str(exemplos[q].query), orcamento)
+                        for q in ids}
+            with ThreadPoolExecutor(24) as pool:
+                vs = list(pool.map(
+                    lambda q: julgar(str(exemplos[q].query),
+                                     str(exemplos[q].gold_answer),
+                                     recortes[q], _cliente_local(local)), ids))
+            sim = sum(1 for v in vs if v["suficiente"] is True)
+            absteve = sum(1 for v in vs if v["suficiente"] is None)
+            # abstencao aparece como "32?1", nunca somada ao lado negativo
+            celulas.append(f"{sim}{'?' + str(absteve) if absteve else '':>2}".rjust(7))
+        print(f"  {nome:<{largura}}" + "".join(celulas))
 
 
 if __name__ == "__main__":
