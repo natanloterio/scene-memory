@@ -38,6 +38,21 @@ from scene_memory.reader.clients import (  # noqa: E402
     make_client, request_fingerprint, set_token_budget)
 from scene_memory.scene.answer import SYSTEM as SYSTEM_LEITOR  # noqa: E402
 
+# Variante do leitor. O prompt do projeto termina com "Answer with ONLY the
+# value, no explanation" — instrucao de concisao que, medida em 41275add, custou
+# metade de uma resposta: o gabarito pedia o TITULO e o LINK do video, a
+# memoria tinha os dois, e o leitor devolveu so' o titulo.
+#
+# A correcao NAO e' pedir para falar mais. Concisao continua sendo o certo na
+# maioria das perguntas, e afrouxa-la em geral produziria explicacao onde nao se
+# pede. O que muda e' uma exigencia de COMPLETUDE: continue curto, mas se a
+# pergunta pede duas coisas, devolva as duas.
+SYSTEM_LEITOR_COMPLETO = SYSTEM_LEITOR.replace(
+    "Answer with ONLY the value, no explanation.",
+    "Answer with ONLY the value, no explanation — but give EVERY part the "
+    "question asks for. If it asks for a name and a link, give both; if the "
+    "answer is a list, give all of its items. Short is right; incomplete is not.")
+
 MODELO = "vertex:gemini-3-flash-preview"
 CACHE_RESPOSTA = HERE / "cache-leitor"
 CACHE_NOTA = HERE / "cache-corretor"
@@ -52,6 +67,13 @@ SYSTEM_CORRETOR = (
     "them. One of four is FALSE.\n"
     "- FALSE for a refusal, for \"I don't know\", and for an answer that names "
     "the topic without the value the reference asserts.\n"
+    "- FALSE when the reference is ONE item and the answer offers several "
+    "alternatives hoping one is right. Naming eight candidates is not "
+    "answering, even when the correct one is among them. Measured: asked for "
+    "one zombie name, an answer listing eight — with the right one inside — was "
+    "graded correct, and that turned a shotgun into a point.\n"
+    "- This does NOT apply when the reference itself is a list: there the "
+    "answer must give all of its items.\n"
     "- You are NOT shown the memory the answer came from. Do not speculate "
     "about whether the answer was reachable — grade only what is written."
 )
@@ -72,8 +94,9 @@ def _chamar(pasta: Path, cliente, system: str, user: str) -> str:
     return texto
 
 
-def responder(memoria: str, pergunta: str, cliente) -> str:
-    return _chamar(CACHE_RESPOSTA, cliente, SYSTEM_LEITOR,
+def responder(memoria: str, pergunta: str, cliente,
+              system: str = SYSTEM_LEITOR) -> str:
+    return _chamar(CACHE_RESPOSTA, cliente, system,
                    f"Facts:\n{memoria}\n\nQuestion: {pergunta}\nAnswer:")
 
 
