@@ -141,7 +141,43 @@ não a mede — só um critério de entidade a expõe.
 O `substring_match_relaxed` **não foi alterado** — os guardrails proíbem, e todo
 número publicado continua reproduzível. O juiz acrescenta uma coluna.
 
-## A curva de compressão — o que a sessão realmente descobriu
+## A CURVA DE ORÇAMENTO — a medição que faltava, e que inverte a conclusão
+
+Todas as comparações anteriores mediram cada configuração **no tamanho que ela
+por acaso produziu**. Isso só mostra que quem preserva mais texto acerta mais —
+obvio, e o regime em que a extração não pode ajudar por construção. A pergunta
+certa é quem acerta mais **no MESMO orçamento**.
+
+`curva_orcamento.py`, 44 perguntas não enviesadas, cada lado usando a sua melhor
+seleção (BM25 sobre as linhas da cena contra a pergunta; o bruto já chega
+ordenado pelo retriever). Zero chamadas de modelo.
+
+| orçamento (palavras) | 150 | 300 | 600 | 1200 | 2500 | 5000 | 10000 |
+|---|---|---|---|---|---|---|---|
+| texto bruto | 21 | 24 | 26 | 28 | 33 | 32 | **36** |
+| **prompt novo / 3-flash** | **29** | **32** | **32** | 32 | 32 | 32 | 32 |
+| prompt novo / 2.5-pro | 22 | 26 | 28 | 31 | 33 | 33 | 33 |
+| prompt novo / 2.5-flash | 25 | 26 | 27 | 29 | 31 | 31 | 31 |
+| v4+a1 congelado | 24 | 25 | 29 | 32 | 34 | 36 | **37** |
+
+**A 150 palavras: extração 29/44, bruto 21/44** — oito perguntas, 38% melhor.
+**300 palavras de fatos ≈ 2500 palavras de bruto** (32 contra 33): 8× de
+compressão com a mesma precisão. O cruzamento fica entre 1200 e 2500.
+
+**Retratação #9.** Concluí nesta sessão que "sob precisão com token irrelevante,
+não extraia — o bruto faz 44/44". A conclusão vinha de medir cada configuração
+no seu tamanho natural. Sob orçamento fixo a ordem se inverte, e é o orçamento
+fixo que descreve memória dentro de um contexto de LLM.
+
+Dois efeitos que o dado mostra e que eu não teria previsto:
+
+- **O 3-flash satura em 32.** A cena inteira dele tem 500 palavras: de 600 para
+  cima ele não usa o espaço que sobra. É um extrator sintonizado para o aperto —
+  vence lá e depois empata desperdiçando orçamento.
+- **O 2.5-pro, o mais preciso na cena completa, perde para o 3-flash em TODO
+  orçamento até 1200.** Mais precisão por cena não é mais precisão por token.
+
+## A curva de compressão — cada um no seu tamanho natural
 
 Com o **modelo constante** (`gemini-3-flash` nos dois lados), medindo também o
 texto bruto sem extração nenhuma:
