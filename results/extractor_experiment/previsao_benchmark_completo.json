@@ -1,0 +1,47 @@
+{
+  "data": "2026-07-31",
+  "registrado": "ANTES de rodar, e este arquivo nao pode ser editado depois",
+
+  "por_que_registrar": [
+    "Tudo que construi hoje foi ajustado em 44 perguntas de UMA categoria",
+    "(single-session-assistant), e eu inspecionei varias delas uma a uma para",
+    "escrever cada correcao: o aparo de borda, o prompt v5 e a conversao de",
+    "tabela nasceram de falhas que eu olhei individualmente. Isso e' receita de",
+    "sobreajuste. 369 das 422 perguntas eu nunca vi, e 63% do conjunto e'",
+    "multi-sessao ou raciocinio temporal — estruturalmente diferentes do que",
+    "otimizei. Sem previsao registrada, qualquer resultado eu explico depois."
+  ],
+
+  "configuracao": {
+    "memoria": "uniao v1+v5 + aparo de borda + celulas de tabela, 600 palavras por BM25",
+    "leitor": "scene_memory/scene/answer.py, o do projeto",
+    "corretor": "LLM, sem ver a memoria, rejeitando resposta em leque",
+    "modelo": "vertex:gemini-3-flash-preview",
+    "retriever": "bm25 top-5"
+  },
+
+  "medido_ate_aqui": {
+    "single-session-assistant, 44 nao enviesadas": "42/44 = 95%"
+  },
+
+  "previsao": {
+    "single-session-user": "60-80%. Mesma forma que assistant (resposta numa sessao so'), mas o extrator v1 foi escrito para fatos do USUARIO e o a1 para os do assistente; nao ha razao para cair muito.",
+    "single-session-preference": "50-75%. Preferencia costuma ser afirmada em prosa vaga ('prefiro', 'gosto mais de'), que a tripla lineariza pior que fato concreto.",
+    "single-session-assistant, as 56 completas": "80-95%. Inclui as 12 que eu excluí por vies; espero cair um pouco em relacao aos 95% das 44.",
+    "multi-session": "25-50%. A resposta exige combinar sessoes DIFERENTES, e nada do que fiz hoje ataca isso: a extracao e' por unidade e a selecao rankeia fatos soltos. Se ficar acima de 50% e' porque o top-5 ja junta o necessario e eu subestimei o retriever.",
+    "temporal-reasoning": "25-50%. Exige ordenar eventos, e a cena renderizada nao carrega tempo de forma utilizavel — os qualifiers de tempo existem mas a ordem entre fatos se perde na selecao por relevancia.",
+    "TOTAL 422": "45-65%"
+  },
+
+  "falsificacao": {
+    "as melhorias nao generalizam": "se single-session-user ficar abaixo de 55%, o ganho era especifico da categoria que eu olhei",
+    "eu sobreajustei": "se as 12 single-session-assistant que nunca vi ficarem 20+ pontos abaixo das 44 que vi, o ajuste foi nas perguntas e nao no sistema",
+    "o gargalo mudou de lugar": "se multi-session e temporal ficarem abaixo de 25%, o trabalho de hoje (fidelidade de extracao) e' irrelevante para 63% do benchmark, e a proxima frente e' outra"
+  },
+
+  "o_que_NAO_muda_com_este_resultado": [
+    "O corretor LLM nao e' comparavel com numeros historicos do projeto, que",
+    "usam substring_match_relaxed. Medi hoje que ele erra 6 de 44 nos dois",
+    "sentidos e subestima o leitor em 9 perguntas. Vou reportar os dois."
+  ]
+}
