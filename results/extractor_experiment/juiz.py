@@ -46,6 +46,7 @@ import scene_memory.reader.vertex  # noqa: E402,F401  registra o esquema
 
 MODELO_JUIZ = "vertex:gemini-3-flash-preview"
 CACHE = HERE / "cache-juiz"
+_SYS_HASH = ""   # preenchido abaixo, depois de SYSTEM existir
 WORKERS = 24
 
 SYSTEM = (
@@ -75,6 +76,9 @@ SYSTEM = (
 )
 
 
+_SYS_HASH = hashlib.sha1(SYSTEM.encode("utf-8")).hexdigest()[:8]
+
+
 def _cliente_local(local: threading.local):
     if not hasattr(local, "c"):
         # 2048, nao 512: o veredito cabe em ~40 tokens, mas o modelo as vezes
@@ -93,8 +97,14 @@ def julgar(pergunta: str, gold: str, cena: str, cliente) -> dict:
     # empresas RESPONDEM depende do que foi perguntado. A primeira versao
     # omitia a pergunta e reprovou esse caso por falta de contexto, nao por
     # falta de informacao na cena.
+    # O TEXTO DA INSTRUCAO entra na chave. Sem ele, reescrever o prompt do juiz
+    # no meio da sessao — que foi o que aconteceu em 2026-07-31 — faz vereditos
+    # da versao antiga conviverem com os da nova sob a mesma chave, e todo
+    # numero publicado vira uma mistura das duas. E' o mesmo defeito ja
+    # corrigido DUAS VEZES no cache de extracao (num_predict, hash do SYSTEM) e
+    # que eu nao apliquei ao juiz que acabara de escrever.
     chave = hashlib.sha1(
-        f"{MODELO_JUIZ}|{pergunta}|{gold}|{cena}".encode()).hexdigest()[:20]
+        f"{MODELO_JUIZ}|{_SYS_HASH}|{pergunta}|{gold}|{cena}".encode()).hexdigest()[:20]
     caminho = CACHE / f"{chave}.json"
     if caminho.exists():
         return json.loads(caminho.read_text(encoding="utf-8"))
