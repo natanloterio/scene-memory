@@ -1,0 +1,3378 @@
+[
+  {
+    "id": "001be529",
+    "categoria": "single-session-user",
+    "resposta": "Over a year",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "00ca467f",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "0100672e",
+    "categoria": "multi-session",
+    "resposta": "$12",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "06878be2",
+    "categoria": "single-session-preference",
+    "resposta": "I do not have any information about your photography setup in my records.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "06f04340",
+    "categoria": "single-session-preference",
+    "resposta": "Veggie-Packed Pasta Primavera",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "078150f1",
+    "categoria": "multi-session",
+    "resposta": "$0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "07b6f563",
+    "categoria": "single-session-preference",
+    "resposta": "InvisibleShield series",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "0862e8bf",
+    "categoria": "single-session-user",
+    "resposta": "Luna",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "0862e8bf_abs",
+    "categoria": "single-session-user",
+    "resposta": "I do not have information about a hamster; the facts only mention a cat named Luna.",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "08f4fc43",
+    "categoria": "temporal-reasoning",
+    "resposta": "30 days",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "099778bb",
+    "categoria": "multi-session",
+    "resposta": "20%",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "09ba9854",
+    "categoria": "multi-session",
+    "resposta": "¥11,980 - ¥16,980",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "09ba9854_abs",
+    "categoria": "multi-session",
+    "resposta": "¥16,800-26,800 ($151-241 USD)",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "09d032c9",
+    "categoria": "single-session-preference",
+    "resposta": "I'm sorry, but there is no information in the provided facts regarding phone battery life tips.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "0a34ad58",
+    "categoria": "single-session-preference",
+    "resposta": "Suica card",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "0a995998",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "0bb5a684",
+    "categoria": "temporal-reasoning",
+    "resposta": "7",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "0bc8ad92",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "0bc8ad93",
+    "categoria": "temporal-reasoning",
+    "resposta": "friend",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "0db4c65d",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "0e5e2d1a",
+    "categoria": "single-session-assistant",
+    "resposta": "38",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "0ea62687",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "0edc2aef",
+    "categoria": "single-session-preference",
+    "resposta": "I do not have information about hotels in Miami.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "10d9b85a",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "118b2229",
+    "categoria": "single-session-user",
+    "resposta": "45 minutes each way",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "1192316e",
+    "categoria": "multi-session",
+    "resposta": "1 hour 30 minutes",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "129d1232",
+    "categoria": "multi-session",
+    "resposta": "$5,250",
+    "certo_corretor": false,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "1568498a",
+    "categoria": "single-session-assistant",
+    "resposta": "28. Kg3",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "15745da0",
+    "categoria": "single-session-user",
+    "resposta": "three months",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "15745da0_abs",
+    "categoria": "single-session-user",
+    "resposta": "three months",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "157a136e",
+    "categoria": "multi-session",
+    "resposta": "75",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "16c90bf4",
+    "categoria": "single-session-assistant",
+    "resposta": "pilsner or lager",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "18dcd5a5",
+    "categoria": "single-session-assistant",
+    "resposta": "4",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "1903aded",
+    "categoria": "single-session-assistant",
+    "resposta": "Transcriptionist",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "195a1a1b",
+    "categoria": "single-session-preference",
+    "resposta": "winding down by 9:30 pm",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "19b5f2b3",
+    "categoria": "single-session-user",
+    "resposta": "two weeks",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "19b5f2b3_abs",
+    "categoria": "single-session-user",
+    "resposta": "two weeks",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "1a1907b4",
+    "categoria": "single-session-preference",
+    "resposta": "Pimm's Cup with a Twist, Cucumber Gimlet, Rose Petal Spritz, Gin-Gin Mule, Summer Solstice, or Hendrick's High Tea.",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "1a8a66a6",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "1b9b7252",
+    "categoria": "single-session-assistant",
+    "resposta": "Mindful.org",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "1c0ddc50",
+    "categoria": "single-session-preference",
+    "resposta": "Audiobooks, Podcasts, Language Learning, News and Updates, Mental Preparation, Music and Playlists, Storytelling Podcasts, Comedy and Humor, Nature and Relaxation",
+    "certo_corretor": false,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "1c549ce4",
+    "categoria": "multi-session",
+    "resposta": "$140",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "1d4da289",
+    "categoria": "single-session-assistant",
+    "resposta": "facial recognition",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "1d4e3b97",
+    "categoria": "single-session-preference",
+    "resposta": "user replaced: chain and cassette [time: February 1st]",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "1da05512",
+    "categoria": "single-session-preference",
+    "resposta": "considering",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "1de5cff2",
+    "categoria": "single-session-assistant",
+    "resposta": "Veja",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "1e043500",
+    "categoria": "single-session-user",
+    "resposta": "Summer Vibes",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "1f2b8d4f",
+    "categoria": "multi-session",
+    "resposta": "$750",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "1faac195",
+    "categoria": "single-session-user",
+    "resposta": "Denver",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "21436231",
+    "categoria": "single-session-user",
+    "resposta": "12",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "21d02d0d",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "2311e44b",
+    "categoria": "multi-session",
+    "resposta": "190",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "2311e44b_abs",
+    "categoria": "multi-session",
+    "resposta": "I do not have that information.",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "2318644b",
+    "categoria": "multi-session",
+    "resposta": "Unknown",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "25e5aa4f",
+    "categoria": "single-session-user",
+    "resposta": "UCLA",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "27016adc",
+    "categoria": "multi-session",
+    "resposta": "10%",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "2788b940",
+    "categoria": "multi-session",
+    "resposta": "3",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "28bcfaac",
+    "categoria": "single-session-assistant",
+    "resposta": "MusicTheory.net",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "28dc39ac",
+    "categoria": "multi-session",
+    "resposta": "110 hours",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "29f2956b",
+    "categoria": "single-session-user",
+    "resposta": "30 minutes",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "29f2956b_abs",
+    "categoria": "single-session-user",
+    "resposta": "I do not have information about your violin practice.",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "2a1811e2",
+    "categoria": "temporal-reasoning",
+    "resposta": "21",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "2b8f3739",
+    "categoria": "multi-session",
+    "resposta": "$120",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "2bf43736",
+    "categoria": "single-session-assistant",
+    "resposta": "Chapter 4 of Book 1",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "2c63a862",
+    "categoria": "temporal-reasoning",
+    "resposta": "14 days",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "2ce6a0f2",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "2e6d26dc",
+    "categoria": "multi-session",
+    "resposta": "4",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "2ebe6c90",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "2ebe6c92",
+    "categoria": "temporal-reasoning",
+    "resposta": "The Nightingale",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "311778f1",
+    "categoria": "single-session-user",
+    "resposta": "10 hours",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "32260d93",
+    "categoria": "single-session-preference",
+    "resposta": "The Message of the Sphinx: A Quest for the Hidden Legacy of Mankind",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "3249768e",
+    "categoria": "single-session-assistant",
+    "resposta": "Absinthe",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "352ab8bd",
+    "categoria": "single-session-assistant",
+    "resposta": "approximately 20%",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "35a27287",
+    "categoria": "single-session-preference",
+    "resposta": "World Language Day occurs on September 26th.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "36580ce8",
+    "categoria": "single-session-user",
+    "resposta": "bronchitis",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "36b9f61e",
+    "categoria": "multi-session",
+    "resposta": "$2,500",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "370a8ff4",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "37d43f65",
+    "categoria": "single-session-user",
+    "resposta": "16GB",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "37f165cf",
+    "categoria": "multi-session",
+    "resposta": "311 pages and 416 pages",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "38146c39",
+    "categoria": "single-session-preference",
+    "resposta": "replacing 1/4 to 1/2 of the granulated sugar with turbinado sugar",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "3a704032",
+    "categoria": "multi-session",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "3b6f954b",
+    "categoria": "single-session-user",
+    "resposta": "University of Melbourne",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "3c1045c8",
+    "categoria": "multi-session",
+    "resposta": "0.5 years",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "3d86fd0a",
+    "categoria": "single-session-user",
+    "resposta": "Coffee shop",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "3e321797",
+    "categoria": "single-session-assistant",
+    "resposta": "10 minutes",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "3f1e9474",
+    "categoria": "single-session-user",
+    "resposta": "Sarah",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "3fdac837",
+    "categoria": "multi-session",
+    "resposta": "12",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "3fe836c9",
+    "categoria": "multi-session",
+    "resposta": "$25,000",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "4100d0a0",
+    "categoria": "single-session-user",
+    "resposta": "Irish and Italian",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "41275add",
+    "categoria": "single-session-assistant",
+    "resposta": "How to Sit Properly at a Desk to Avoid Back Pain",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "4388e9dd",
+    "categoria": "single-session-assistant",
+    "resposta": "untidy, stained white shirt",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "46a3abf7",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "488d3006",
+    "categoria": "single-session-assistant",
+    "resposta": "GR-90",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "4adc0475",
+    "categoria": "multi-session",
+    "resposta": "7",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "4baee567",
+    "categoria": "single-session-assistant",
+    "resposta": "12",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "4bc144e2",
+    "categoria": "multi-session",
+    "resposta": "$65",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "4c36ccef",
+    "categoria": "single-session-assistant",
+    "resposta": "Roscioli",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "4dfccbf7",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "4dfccbf8",
+    "categoria": "temporal-reasoning",
+    "resposta": "ukulele lessons",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "4f54b7c9",
+    "categoria": "multi-session",
+    "resposta": "4",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "4fd1909e",
+    "categoria": "single-session-user",
+    "resposta": "Xfinity Center",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "5025383b",
+    "categoria": "multi-session",
+    "resposta": "cooking and photography",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "505af2f5",
+    "categoria": "single-session-preference",
+    "resposta": "homemade flavored creamer with almond milk, vanilla extract, and honey; you can also add cinnamon, a scoop of probiotic powder, a spoonful of probiotic-rich yogurt, or a teaspoon of collagen peptides, protein powder, or MCT oil.",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "51a45a95",
+    "categoria": "single-session-user",
+    "resposta": "Target",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "51b23612",
+    "categoria": "single-session-assistant",
+    "resposta": "Nu, pogodi!",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "51c32626",
+    "categoria": "multi-session",
+    "resposta": "February 1st",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "54026fce",
+    "categoria": "single-session-preference",
+    "resposta": "Virtual Coffee Breaks, Online Team Activities, Social Channels, Interest-Based Groups",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "545bd2b5",
+    "categoria": "single-session-user",
+    "resposta": "2 hours",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "55241a1f",
+    "categoria": "multi-session",
+    "resposta": "33",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "561fabcd",
+    "categoria": "single-session-assistant",
+    "resposta": "Glowing Goliath",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "577d4d32",
+    "categoria": "single-session-user",
+    "resposta": "7 pm",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "57f827a0",
+    "categoria": "single-session-preference",
+    "resposta": "60-67°F (15-19°C)",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "5809eb10",
+    "categoria": "single-session-assistant",
+    "resposta": "Not mentioned in the facts provided.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "58470ed2",
+    "categoria": "single-session-assistant",
+    "resposta": "a sphere whose exact center is any one of its hexagons and whose circumference is inaccessible.",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "58bf7951",
+    "categoria": "single-session-user",
+    "resposta": "The Glass Menagerie",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "58ef2f1c",
+    "categoria": "single-session-user",
+    "resposta": "February",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "5a7937c8",
+    "categoria": "multi-session",
+    "resposta": "3",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "5d3d2817",
+    "categoria": "single-session-user",
+    "resposta": "marketing specialist",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "5e1b23de",
+    "categoria": "temporal-reasoning",
+    "resposta": "today",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "60036106",
+    "categoria": "multi-session",
+    "resposta": "12,000",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "60159905",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "60472f9c",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "60bf93ed",
+    "categoria": "multi-session",
+    "resposta": "5",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "60bf93ed_abs",
+    "categoria": "multi-session",
+    "resposta": "I don't know.",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "60d45044",
+    "categoria": "single-session-user",
+    "resposta": "Japanese short-grain rice",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "61f8c8f8",
+    "categoria": "multi-session",
+    "resposta": "10 minutes",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "6222b6eb",
+    "categoria": "single-session-assistant",
+    "resposta": "6S radiative transfer model",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "6456829e",
+    "categoria": "multi-session",
+    "resposta": "5 tomato plants and 3 plants",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "6456829e_abs",
+    "categoria": "multi-session",
+    "resposta": "5 tomato plants",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "65240037",
+    "categoria": "single-session-assistant",
+    "resposta": "1:10 ratio",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "6613b389",
+    "categoria": "temporal-reasoning",
+    "resposta": "2",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "66f24dbb",
+    "categoria": "single-session-user",
+    "resposta": "yellow dress and a pair of earrings",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "67e0d0f2",
+    "categoria": "multi-session",
+    "resposta": "20",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "681a1674",
+    "categoria": "multi-session",
+    "resposta": "one",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "6ade9755",
+    "categoria": "single-session-user",
+    "resposta": "at home",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "6ae235be",
+    "categoria": "single-session-assistant",
+    "resposta": "Atmospheric distillation, Fluid catalytic cracking (FCC), Alkylation, Hydrotreating",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "6b168ec8",
+    "categoria": "single-session-user",
+    "resposta": "three",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "6b7dfb22",
+    "categoria": "single-session-preference",
+    "resposta": "Reach out to a friend or two or join a group or club",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "6c49646a",
+    "categoria": "multi-session",
+    "resposta": "1,800 miles",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "6cb6f249",
+    "categoria": "multi-session",
+    "resposta": "17",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "6d550036",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "6e984301",
+    "categoria": "temporal-reasoning",
+    "resposta": "6 weeks",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "6e984302",
+    "categoria": "temporal-reasoning",
+    "resposta": "faulty oxygen sensor",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "6f9b354f",
+    "categoria": "single-session-user",
+    "resposta": "lighter shade of gray",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "7024f17c",
+    "categoria": "multi-session",
+    "resposta": "0 hours of jogging, 0 hours of yoga",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "70b3e69b",
+    "categoria": "single-session-assistant",
+    "resposta": "Manolo García",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "71017276",
+    "categoria": "temporal-reasoning",
+    "resposta": "today",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "71017277",
+    "categoria": "temporal-reasoning",
+    "resposta": "friends",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "7161e7e2",
+    "categoria": "single-session-assistant",
+    "resposta": "8 am - 4 pm (Day Shift)",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "71a3fd6b",
+    "categoria": "single-session-assistant",
+    "resposta": "+49 (0) 62 32 / 14 23 - 0",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "720133ac",
+    "categoria": "multi-session",
+    "resposta": "$75",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "726462e0",
+    "categoria": "single-session-user",
+    "resposta": "10%",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "73d42213",
+    "categoria": "multi-session",
+    "resposta": "9:00 AM",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "7405e8b1",
+    "categoria": "multi-session",
+    "resposta": "Yes",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 596
+  },
+  {
+    "id": "7527f7e2",
+    "categoria": "single-session-user",
+    "resposta": "$800",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "75499fd8",
+    "categoria": "single-session-user",
+    "resposta": "Golden Retriever",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "75832dbd",
+    "categoria": "single-session-preference",
+    "resposta": "I do not have information about your recent publications or conferences.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "75f70248",
+    "categoria": "single-session-preference",
+    "resposta": "cat sheds a lot",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "76d63226",
+    "categoria": "single-session-user",
+    "resposta": "55-inch",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "778164c6",
+    "categoria": "single-session-assistant",
+    "resposta": "Grilled Snapper with Mango Salsa",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "77eafa52",
+    "categoria": "multi-session",
+    "resposta": "$300",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "7a8d0b71",
+    "categoria": "single-session-assistant",
+    "resposta": "$2,000",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "7e00a6cb",
+    "categoria": "single-session-assistant",
+    "resposta": "International Budget Hostel",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "8077ef71",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "80ec1f4f",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "80ec1f4f_abs",
+    "categoria": "multi-session",
+    "resposta": "0",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "81507db6",
+    "categoria": "multi-session",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8464fc84",
+    "categoria": "single-session-assistant",
+    "resposta": "Roscioli",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "853b0a1d",
+    "categoria": "single-session-user",
+    "resposta": "18",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "8550ddae",
+    "categoria": "single-session-user",
+    "resposta": "lavender gin fizz",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "85fa3a3f",
+    "categoria": "multi-session",
+    "resposta": "$50",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "86b68151",
+    "categoria": "single-session-user",
+    "resposta": "IKEA",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "86f00804",
+    "categoria": "single-session-user",
+    "resposta": "The Seven Husbands of Evelyn Hugo",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "8752c811",
+    "categoria": "single-session-assistant",
+    "resposta": "Sound effects",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "87f22b4a",
+    "categoria": "multi-session",
+    "resposta": "$120",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "88432d0a",
+    "categoria": "multi-session",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "88432d0a_abs",
+    "categoria": "multi-session",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "89527b6b",
+    "categoria": "single-session-assistant",
+    "resposta": "blue",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8979f9ec",
+    "categoria": "multi-session",
+    "resposta": "6",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8a137a7f",
+    "categoria": "single-session-user",
+    "resposta": "Philips LED bulb",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "8a2466db",
+    "categoria": "single-session-preference",
+    "resposta": "Adobe Premiere Pro",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8aef76bc",
+    "categoria": "single-session-assistant",
+    "resposta": "Mod Podge",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8b9d4367",
+    "categoria": "single-session-assistant",
+    "resposta": "Jaipur Rugs",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8c18457d",
+    "categoria": "temporal-reasoning",
+    "resposta": "Unknown",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8cf4d046",
+    "categoria": "multi-session",
+    "resposta": "3.8 out of 4.0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8cf51dda",
+    "categoria": "single-session-assistant",
+    "resposta": "1. To identify molecular subtypes of endometrial cancer using a combination of genomic and transcriptomic approaches\n2. To investigate the clinical and biological significance of the identified molecular subtypes\n3. To develop biomarkers for the early detection and prognosis of endometrial cancer based on the identified molecular subtypes",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "8e91e7d9",
+    "categoria": "multi-session",
+    "resposta": "I don't know.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8e9d538c",
+    "categoria": "single-session-user",
+    "resposta": "17",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "8ebdbe50",
+    "categoria": "single-session-user",
+    "resposta": "Data Science",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "91b15a6e",
+    "categoria": "multi-session",
+    "resposta": "$5,200",
+    "certo_corretor": false,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "92a0aa75",
+    "categoria": "multi-session",
+    "resposta": "I don't know.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "94f70d80",
+    "categoria": "single-session-user",
+    "resposta": "4 hours",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "95228167",
+    "categoria": "single-session-preference",
+    "resposta": "Fender Stratocaster (contoured body, bolt-on neck, 25.5\" scale, three single-coil pickups) or Gibson Les Paul (single-cutaway, set-in neck, 24.75\" scale, two humbucker pickups)",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "95bcc1c8",
+    "categoria": "single-session-user",
+    "resposta": "10",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "982b5123",
+    "categoria": "temporal-reasoning",
+    "resposta": "three months ago",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "982b5123_abs",
+    "categoria": "temporal-reasoning",
+    "resposta": "I have no record of an Airbnb booking in Sacramento.",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "993da5e2",
+    "categoria": "temporal-reasoning",
+    "resposta": "one week",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "9a707b81",
+    "categoria": "temporal-reasoning",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "9a707b82",
+    "categoria": "temporal-reasoning",
+    "resposta": "chocolate cake",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "9aaed6a3",
+    "categoria": "multi-session",
+    "resposta": "$0.75",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "9d25d4e0",
+    "categoria": "multi-session",
+    "resposta": "3",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "9ee3ecd6",
+    "categoria": "multi-session",
+    "resposta": "300 points",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "a06e4cfe",
+    "categoria": "single-session-user",
+    "resposta": "3:1",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "a08a253f",
+    "categoria": "multi-session",
+    "resposta": "3",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "a11281a2",
+    "categoria": "multi-session",
+    "resposta": "100",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "a1cc6108",
+    "categoria": "multi-session",
+    "resposta": "39",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "a3045048",
+    "categoria": "temporal-reasoning",
+    "resposta": "7",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "a3332713",
+    "categoria": "multi-session",
+    "resposta": "$200",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "a346bb18",
+    "categoria": "multi-session",
+    "resposta": "12 minutes",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "a3838d2b",
+    "categoria": "temporal-reasoning",
+    "resposta": "2",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "a40e080f",
+    "categoria": "single-session-assistant",
+    "resposta": "Patagonia and Southwest Airlines",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "a4996e51",
+    "categoria": "multi-session",
+    "resposta": "55 hours",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "a82c026e",
+    "categoria": "single-session-user",
+    "resposta": "Dark Souls 3 DLC",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "a89d7624",
+    "categoria": "single-session-preference",
+    "resposta": "Twist & Shout Records",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "a96c20ee",
+    "categoria": "multi-session",
+    "resposta": "Harvard University",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "a96c20ee_abs",
+    "categoria": "multi-session",
+    "resposta": "Harvard University",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "a9f6b44c",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "aae3761f",
+    "categoria": "multi-session",
+    "resposta": "15 hours",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "ac031881",
+    "categoria": "single-session-assistant",
+    "resposta": "LIV",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "ad7109d1",
+    "categoria": "single-session-user",
+    "resposta": "500 Mbps",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "af082822",
+    "categoria": "temporal-reasoning",
+    "resposta": "6 weeks ago",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "af8d2e46",
+    "categoria": "single-session-user",
+    "resposta": "7",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "afdc33df",
+    "categoria": "single-session-preference",
+    "resposta": "1/2 cup of baking soda and 1 cup of vinegar, or 1 tablespoon of rock salt and a few ice cubes.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "b0479f84",
+    "categoria": "single-session-preference",
+    "resposta": "The Reason I Jump, The Fire Next Time",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "b29f3365",
+    "categoria": "temporal-reasoning",
+    "resposta": "four weeks",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "b320f3f8",
+    "categoria": "single-session-user",
+    "resposta": "blue Snaggletooth",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "b3c15d39",
+    "categoria": "multi-session",
+    "resposta": "I don't know.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "b46e15ed",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "b46e15ee",
+    "categoria": "temporal-reasoning",
+    "resposta": "24-Hour Bike Ride",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "b5ef892d",
+    "categoria": "multi-session",
+    "resposta": "3",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "b6025781",
+    "categoria": "single-session-preference",
+    "resposta": "Grilled Chicken Tacos with Mango Salsa",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "b759caee",
+    "categoria": "single-session-assistant",
+    "resposta": "@jessica_poole_jewellery",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "b86304ba",
+    "categoria": "single-session-user",
+    "resposta": "triple what I paid",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "b9cfe692",
+    "categoria": "temporal-reasoning",
+    "resposta": "five and a half weeks",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "ba358f49",
+    "categoria": "multi-session",
+    "resposta": "Unknown",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "ba358f49_abs",
+    "categoria": "multi-session",
+    "resposta": "next year",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "bb7c3b45",
+    "categoria": "multi-session",
+    "resposta": "$300",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "bbf86515",
+    "categoria": "temporal-reasoning",
+    "resposta": "11",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "bc149d6b",
+    "categoria": "multi-session",
+    "resposta": "50-pound",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "bc8a6e93",
+    "categoria": "single-session-user",
+    "resposta": "lemon blueberry cake",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "bc8a6e93_abs",
+    "categoria": "single-session-user",
+    "resposta": "I don't know.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "bcbe585f",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "bf659f65",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "c14c00dd",
+    "categoria": "single-session-user",
+    "resposta": "Trader Joe's",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "c18a7dc8",
+    "categoria": "multi-session",
+    "resposta": "Unknown",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "c19f7a0b",
+    "categoria": "single-session-user",
+    "resposta": "around 6:30 pm",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "c2ac3c61",
+    "categoria": "multi-session",
+    "resposta": "5",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "c4a1ceb8",
+    "categoria": "multi-session",
+    "resposta": "3",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "c4f10528",
+    "categoria": "single-session-assistant",
+    "resposta": "Miss Bee Providore",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "c5e8278d",
+    "categoria": "single-session-user",
+    "resposta": "Johnson",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "c7cf7dfd",
+    "categoria": "single-session-assistant",
+    "resposta": "Nostalgia",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "c8090214",
+    "categoria": "temporal-reasoning",
+    "resposta": "7",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "c8090214_abs",
+    "categoria": "temporal-reasoning",
+    "resposta": "30",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "c8c3f81d",
+    "categoria": "single-session-user",
+    "resposta": "Nike",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "c8f1aeed",
+    "categoria": "single-session-assistant",
+    "resposta": "Pennsylvania",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "c960da58",
+    "categoria": "single-session-user",
+    "resposta": "20",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "c9f37c46",
+    "categoria": "temporal-reasoning",
+    "resposta": "Not mentioned",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "caf03d32",
+    "categoria": "single-session-preference",
+    "resposta": "planning in advance",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "caf9ead2",
+    "categoria": "single-session-user",
+    "resposta": "5 hours",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "cc06de0d",
+    "categoria": "multi-session",
+    "resposta": "$6",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "cc539528",
+    "categoria": "single-session-assistant",
+    "resposta": "Ruby, Python, or PHP",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "cc6d1ec1",
+    "categoria": "temporal-reasoning",
+    "resposta": "two months",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "ccb36322",
+    "categoria": "single-session-user",
+    "resposta": "Spotify",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "ceb54acb",
+    "categoria": "single-session-assistant",
+    "resposta": "1. Sexual fixations\n2. Problematic sexual behaviors\n3. Sexual impulsivity\n4. Compulsive sexuality",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "d01c6aa8",
+    "categoria": "temporal-reasoning",
+    "resposta": "27",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "d23cf73b",
+    "categoria": "multi-session",
+    "resposta": "4",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "d24813b1",
+    "categoria": "single-session-preference",
+    "resposta": "Lemon Lavender Pound Cake",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "d3ab962e",
+    "categoria": "multi-session",
+    "resposta": "115 miles",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "d52b4f67",
+    "categoria": "single-session-user",
+    "resposta": "Grand Ballroom",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "d596882b",
+    "categoria": "single-session-assistant",
+    "resposta": "farm-to-table restaurants",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "d6062bb9",
+    "categoria": "multi-session",
+    "resposta": "1,998 views",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "d6233ab6",
+    "categoria": "single-session-preference",
+    "resposta": "Be patient and kind to yourself",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "d682f1a2",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "d851d5ba",
+    "categoria": "multi-session",
+    "resposta": "$3,250",
+    "certo_corretor": false,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "d905b33f",
+    "categoria": "multi-session",
+    "resposta": "20%",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "dc439ea3",
+    "categoria": "single-session-assistant",
+    "resposta": "Hoop Dance",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "dccbc061",
+    "categoria": "single-session-user",
+    "resposta": "staunch atheist",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "dcfa8644",
+    "categoria": "temporal-reasoning",
+    "resposta": "14 days",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "dd2973ad",
+    "categoria": "multi-session",
+    "resposta": "I don't know.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "e01b8e2f",
+    "categoria": "single-session-user",
+    "resposta": "I do not have information about a week-long trip with your family.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "e25c3b8d",
+    "categoria": "multi-session",
+    "resposta": "$300",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "e3038f8c",
+    "categoria": "multi-session",
+    "resposta": "99",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "e3fc4d6e",
+    "categoria": "single-session-assistant",
+    "resposta": "Dr. Arati Prabhakar",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "e47becba",
+    "categoria": "single-session-user",
+    "resposta": "Business Administration",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "e48988bc",
+    "categoria": "single-session-assistant",
+    "resposta": "Patagonia",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "e4e14d04",
+    "categoria": "temporal-reasoning",
+    "resposta": "two weeks",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "e56a43b9",
+    "categoria": "multi-session",
+    "resposta": "$5",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "e5ba910e_abs",
+    "categoria": "multi-session",
+    "resposta": "$378",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "e6041065",
+    "categoria": "multi-session",
+    "resposta": "40%",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "e831120c",
+    "categoria": "multi-session",
+    "resposta": "three and a half",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "e8a79c70",
+    "categoria": "single-session-assistant",
+    "resposta": "2-3",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "e9327a54",
+    "categoria": "single-session-assistant",
+    "resposta": "The Sugar Factory",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "e982271f",
+    "categoria": "single-session-assistant",
+    "resposta": "Revolution Hall",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "eac54adc",
+    "categoria": "temporal-reasoning",
+    "resposta": "today",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "eac54add",
+    "categoria": "temporal-reasoning",
+    "resposta": "I have no record of a business milestone mentioned four weeks ago.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "eaca4986",
+    "categoria": "single-session-assistant",
+    "resposta": "G G G G A G F",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "ec81a493",
+    "categoria": "single-session-user",
+    "resposta": "500 copies",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "edced276",
+    "categoria": "multi-session",
+    "resposta": "Not specified",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "edced276_abs",
+    "categoria": "multi-session",
+    "resposta": "I do not have information about a trip to Seattle.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "eeda8a6d",
+    "categoria": "multi-session",
+    "resposta": "17",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "eeda8a6d_abs",
+    "categoria": "multi-session",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "ef66a6e5",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "ef9cf60a",
+    "categoria": "multi-session",
+    "resposta": "$300",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "efc3f7c2",
+    "categoria": "multi-session",
+    "resposta": "0 minutes",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "f0853d11",
+    "categoria": "temporal-reasoning",
+    "resposta": "14 days",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "f0e564bc",
+    "categoria": "multi-session",
+    "resposta": "$1,300",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "f35224e0",
+    "categoria": "multi-session",
+    "resposta": "27",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "f4f1d8a4",
+    "categoria": "single-session-user",
+    "resposta": "sister",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "f4f1d8a4_abs",
+    "categoria": "single-session-user",
+    "resposta": "stand mixer",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "f523d9fe",
+    "categoria": "single-session-assistant",
+    "resposta": "doc martin",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "f8c5f88b",
+    "categoria": "single-session-user",
+    "resposta": "sports store downtown",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "faba32e5",
+    "categoria": "single-session-user",
+    "resposta": "24 hours",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "fca70973",
+    "categoria": "single-session-preference",
+    "resposta": "Disneyland, Knott's Berry Farm, Six Flags Magic Mountain",
+    "certo_corretor": false,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "fca762bc",
+    "categoria": "single-session-assistant",
+    "resposta": "Memrise",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "fea54f57",
+    "categoria": "single-session-assistant",
+    "resposta": "Evolution",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_0a05b494",
+    "categoria": "temporal-reasoning",
+    "resposta": "tourist",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_0b2f1d21",
+    "categoria": "temporal-reasoning",
+    "resposta": "The malfunction of the stand mixer",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_15e38248",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_18c2b244",
+    "categoria": "temporal-reasoning",
+    "resposta": "1. I used a Buy One Get One Free coupon on Luvs diapers at Walmart\n2. I redeemed $12 cashback for a $10 Amazon gift card from Ibotta\n3. I signed up for the rewards program at ShopRite",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_1916e0ea",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_194be4b3",
+    "categoria": "multi-session",
+    "resposta": "3",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_1a1dc16d",
+    "categoria": "temporal-reasoning",
+    "resposta": "The meeting with Rachel",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_1d4ab0c9",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_1d80365e",
+    "categoria": "temporal-reasoning",
+    "resposta": "today",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_1e4a8aeb",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_1e4a8aec",
+    "categoria": "temporal-reasoning",
+    "resposta": "gardening workshop",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_213fd887",
+    "categoria": "temporal-reasoning",
+    "resposta": "charity 5K run",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_21adecb5",
+    "categoria": "temporal-reasoning",
+    "resposta": "Insufficient information",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_2312f94c",
+    "categoria": "temporal-reasoning",
+    "resposta": "Samsung Galaxy S22",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_2487a7cb",
+    "categoria": "temporal-reasoning",
+    "resposta": "Data Analysis using Python webinar",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_2655b836",
+    "categoria": "temporal-reasoning",
+    "resposta": "GPS system",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_2ba83207",
+    "categoria": "multi-session",
+    "resposta": "Walmart",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_2c50253f",
+    "categoria": "temporal-reasoning",
+    "resposta": "7:00 AM",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_2d58bcd6",
+    "categoria": "temporal-reasoning",
+    "resposta": "The Hate U Give",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_2f56ae70",
+    "categoria": "temporal-reasoning",
+    "resposta": "Apple TV+",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_2f584639",
+    "categoria": "temporal-reasoning",
+    "resposta": "customized photo album",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_2f8be40d",
+    "categoria": "multi-session",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_2f91af09",
+    "categoria": "multi-session",
+    "resposta": "22",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_31ff4165",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_372c3eed",
+    "categoria": "multi-session",
+    "resposta": "8",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_372c3eed_abs",
+    "categoria": "multi-session",
+    "resposta": "8 years",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_385a5000",
+    "categoria": "temporal-reasoning",
+    "resposta": "tomatoes",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_45189cb4",
+    "categoria": "temporal-reasoning",
+    "resposta": "1. Lakers take on the Chicago Bulls\n2. College Football National Championship game",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "gpt4_468eb063",
+    "categoria": "temporal-reasoning",
+    "resposta": "7",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_468eb064",
+    "categoria": "temporal-reasoning",
+    "resposta": "I don't know.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_483dd43c",
+    "categoria": "temporal-reasoning",
+    "resposta": "The Crown",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_4929293a",
+    "categoria": "temporal-reasoning",
+    "resposta": "Michael's engagement party",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_4929293b",
+    "categoria": "temporal-reasoning",
+    "resposta": "I don't know.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_4cd9eba1",
+    "categoria": "temporal-reasoning",
+    "resposta": "6.5",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_4edbafa2",
+    "categoria": "temporal-reasoning",
+    "resposta": "3rd of June",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_4ef30696",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_4fc4f797",
+    "categoria": "temporal-reasoning",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_5438fa52",
+    "categoria": "temporal-reasoning",
+    "resposta": "Spanish classes",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_5501fe77",
+    "categoria": "multi-session",
+    "resposta": "Twitter",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_59149c77",
+    "categoria": "temporal-reasoning",
+    "resposta": "Unknown",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_59149c78",
+    "categoria": "temporal-reasoning",
+    "resposta": "City Art Museum",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_59c863d7",
+    "categoria": "multi-session",
+    "resposta": "3",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_5dcc0aab",
+    "categoria": "temporal-reasoning",
+    "resposta": "white Adidas sneakers",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_61e13b3c",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_65aabe59",
+    "categoria": "temporal-reasoning",
+    "resposta": "mesh network system",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_68e94287",
+    "categoria": "temporal-reasoning",
+    "resposta": "vegan chili recipe",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_68e94288",
+    "categoria": "temporal-reasoning",
+    "resposta": "#PlankChallenge",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_6dc9b45b",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_6ed717ea",
+    "categoria": "temporal-reasoning",
+    "resposta": "training pads for Luna",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_70e84552",
+    "categoria": "temporal-reasoning",
+    "resposta": "fixing the fence",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_70e84552_abs",
+    "categoria": "temporal-reasoning",
+    "resposta": "fixing the fence",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_731e37d7",
+    "categoria": "multi-session",
+    "resposta": "$20",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_74aed68e",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_76048e76",
+    "categoria": "temporal-reasoning",
+    "resposta": "car",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_78cf46a3",
+    "categoria": "temporal-reasoning",
+    "resposta": "purchased: new phone case",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_7a0daae1",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_7abb270c",
+    "categoria": "temporal-reasoning",
+    "resposta": "1. The Natural History Museum\n2. The Royal Institution\n3. The Wellcome Collection\n4. The Royal Observatory, Greenwich\n5. The Museum of London\n6. The Francis Crick Institute",
+    "certo_corretor": false,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_7bc6cf22",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_7ca326fa",
+    "categoria": "temporal-reasoning",
+    "resposta": "Emma, Rachel, Alex",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_7ddcf75f",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_7de946e7",
+    "categoria": "temporal-reasoning",
+    "resposta": "persistent cough",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_7f6b06db",
+    "categoria": "temporal-reasoning",
+    "resposta": "Australia, Canada, Germany",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_7fce9456",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_8279ba02",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_8279ba03",
+    "categoria": "temporal-reasoning",
+    "resposta": "I don't have information about a kitchen appliance purchased 10 days ago.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_85da3956",
+    "categoria": "temporal-reasoning",
+    "resposta": "three weeks ago",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_88806d6e",
+    "categoria": "temporal-reasoning",
+    "resposta": "Mark and Sarah",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_8c8961ae",
+    "categoria": "temporal-reasoning",
+    "resposta": "Europe with family",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_8e165409",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_93159ced",
+    "categoria": "temporal-reasoning",
+    "resposta": "Unknown",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_93159ced_abs",
+    "categoria": "temporal-reasoning",
+    "resposta": "9 years",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_93f6379c",
+    "categoria": "temporal-reasoning",
+    "resposta": "Page Turners",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_98f46fc6",
+    "categoria": "temporal-reasoning",
+    "resposta": "charity bake sale",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_9a159967",
+    "categoria": "temporal-reasoning",
+    "resposta": "American Airlines",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_a1b77f9c",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_a2d1d1f6",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_a56e767c",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_ab202e7f",
+    "categoria": "multi-session",
+    "resposta": "2",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "gpt4_af6db32f",
+    "categoria": "temporal-reasoning",
+    "resposta": "today",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_b0863698",
+    "categoria": "temporal-reasoning",
+    "resposta": "today",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_b4a80587",
+    "categoria": "temporal-reasoning",
+    "resposta": "arrival of the new prime lens",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_b5700ca0",
+    "categoria": "temporal-reasoning",
+    "resposta": "Episcopal Church",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_b5700ca9",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_c27434e8",
+    "categoria": "temporal-reasoning",
+    "resposta": "Japanese Zero fighter plane",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_c27434e8_abs",
+    "categoria": "temporal-reasoning",
+    "resposta": "Ferrari 288 GTO model",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "gpt4_cd90e484",
+    "categoria": "temporal-reasoning",
+    "resposta": "The provided facts do not state the duration of binocular use prior to observing the American goldfinches.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_d12ceb0e",
+    "categoria": "multi-session",
+    "resposta": "41.25",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_d31cdae3",
+    "categoria": "temporal-reasoning",
+    "resposta": "family road trip across the American Southwest",
+    "certo_corretor": true,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_d6585ce8",
+    "categoria": "temporal-reasoning",
+    "resposta": "1. Music festival in Brooklyn\n2. Music festival in the city (The 1975, Billie Eilish)\n3. Free outdoor concert series in the park\n4. Billie Eilish show in Philly\n5. Jazz night at a local bar",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_d6585ce9",
+    "categoria": "temporal-reasoning",
+    "resposta": "group of friends",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_d84a3211",
+    "categoria": "multi-session",
+    "resposta": "$40",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_d9af6064",
+    "categoria": "temporal-reasoning",
+    "resposta": "new router",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_e05b82a6",
+    "categoria": "multi-session",
+    "resposta": "6",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_e061b84f",
+    "categoria": "temporal-reasoning",
+    "resposta": "I do not have information about sports events you participated in.",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_e061b84g",
+    "categoria": "temporal-reasoning",
+    "resposta": "Local Artisan Market",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_e072b769",
+    "categoria": "temporal-reasoning",
+    "resposta": "just",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_e414231e",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_e414231f",
+    "categoria": "temporal-reasoning",
+    "resposta": "mountain bike",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_ec93e27f",
+    "categoria": "temporal-reasoning",
+    "resposta": "train",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_f2262a51",
+    "categoria": "multi-session",
+    "resposta": "1",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_f420262c",
+    "categoria": "temporal-reasoning",
+    "resposta": "JetBlue",
+    "certo_corretor": false,
+    "certo_matcher": true,
+    "palavras_memoria": 597
+  },
+  {
+    "id": "gpt4_f420262d",
+    "categoria": "temporal-reasoning",
+    "resposta": "American Airlines",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_f49edff3",
+    "categoria": "temporal-reasoning",
+    "resposta": "the day I helped my cousin pick out stuff for her baby shower, the day I helped my friend prepare the nursery, the day I ordered a customized phone case for my friend's birthday",
+    "certo_corretor": false,
+    "certo_matcher": true,
+    "palavras_memoria": 600
+  },
+  {
+    "id": "gpt4_fa19884c",
+    "categoria": "temporal-reasoning",
+    "resposta": "0",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 598
+  },
+  {
+    "id": "gpt4_fa19884d",
+    "categoria": "temporal-reasoning",
+    "resposta": "Max Richter",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_fe651585",
+    "categoria": "temporal-reasoning",
+    "resposta": "Alex",
+    "certo_corretor": true,
+    "certo_matcher": true,
+    "palavras_memoria": 599
+  },
+  {
+    "id": "gpt4_fe651585_abs",
+    "categoria": "temporal-reasoning",
+    "resposta": "Alex",
+    "certo_corretor": false,
+    "certo_matcher": false,
+    "palavras_memoria": 599
+  }
+]

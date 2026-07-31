@@ -23,7 +23,7 @@ sys.path.insert(0, str(HERE))
 # defaults sem erro: rodava extract_qwen no modelo de referência, lia o cache do
 # baseline e SOBRESCREVIA results-extract_qwen-ollama_qwen3.5_27b.json com uma
 # run que parecia ser da variante. Destruía o baseline em silêncio.
-_VALIDOS = ('--prompt=', '--model=', '--limit=', '--num-predict=', '--think', '--workers=', '--k=')
+_VALIDOS = ('--prompt=', '--model=', '--limit=', '--num-predict=', '--think', '--workers=', '--k=', '--todas')
 for _a in sys.argv[1:]:
     if not _a.startswith(_VALIDOS):
         raise SystemExit(
@@ -144,7 +144,13 @@ def main() -> None:
     ssa = sorted(i for i, e in examples.items()
                  if e.category == "single-session-assistant"
                  and wants_assistant_facts(e.query))
-    todo = list(dict.fromkeys(target + ssa))
+    # --todas: o conjunto INTEIRO, nao so' as single-session-assistant. O
+    # default (alvo + ssa) e' o recorte em que este experimento foi desenvolvido,
+    # e medir nele de novo nao diz se as melhorias generalizam — 369 das 422
+    # perguntas nunca foram vistas, e 63% do conjunto e' multi-sessao ou
+    # raciocinio temporal, estruturalmente diferentes do que foi ajustado.
+    todo = (sorted(examples) if "--todas" in sys.argv[1:]
+            else list(dict.fromkeys(target + ssa)))
     for arg in sys.argv[1:]:
         if arg.startswith("--limit="):
             todo = todo[:int(arg.split("=", 1)[1])]
