@@ -1,0 +1,77 @@
+{
+  "data": "2026-07-31",
+  "registrado": "ANTES de rodar varredura_k.py — a extracao do top-20 ainda estava em curso",
+
+  "por_que_registrar": [
+    "O diagnostico de multi-sessao (commit 42a29dd) me deu uma explicacao que eu",
+    "gosto: 'o gargalo e' busca, nao raciocinio'. Gostar dela e' exatamente o",
+    "motivo de escrever o numero antes. Se eu rodar primeiro, qualquer resultado",
+    "eu encaixo — subiu, a busca era o gargalo; nao subiu, o corte de orcamento",
+    "comeu o ganho. As duas frases sao infalsificaveis depois do fato."
+  ],
+
+  "o_que_muda": {
+    "k": "quantas conversas o BM25 entrega ao extrator: 5, 10 ou 20 de ~50",
+    "orcamento": "quantas palavras da memoria chegam ao leitor: 600, 2000, ou tudo"
+  },
+
+  "medido_ate_aqui": {
+    "multi-session k=5 corte 600": "44%",
+    "multi-session k=5 sem corte": "47%",
+    "temporal-reasoning k=5 corte 600": "38%",
+    "cobertura completa multi-session": "64% em k=5, 80% em k=10, 88% em k=20",
+    "cobertura completa temporal": "74% em k=5, 84% em k=10, 94% em k=20"
+  },
+
+  "previsao": {
+    "multi-session k=20 sem corte": {
+      "faixa": "50-58%",
+      "conta": [
+        "Com a evidencia inteira o sistema acerta ~60%; sem ela, ~13%. Em k=5 a",
+        "cobertura completa e' 64%, e 0.64*0.60 + 0.36*0.13 = 43% — bate com os",
+        "44% medidos, entao o modelo de duas caixas descreve o que existe. Em",
+        "k=20 a cobertura vai a 88%: 0.88*0.60 + 0.12*0.13 = 54%.",
+        "A faixa e' larga para baixo porque a memoria quadruplica e o leitor pode",
+        "perder acerto com o barulho a mais — o modelo assume que a taxa 'com",
+        "cobertura' nao cai, e essa e' a parte fraca dele."
+      ]
+    },
+    "multi-session k=20 corte 600": {
+      "faixa": "abaixo ou igual a k=5 corte 600 (<= 44%)",
+      "conta": [
+        "Mesmo orcamento disputado por quatro vezes mais fatos. Se esta celula",
+        "vier ACIMA de 47%, o corte nao e' o gargalo que eu acho que e'."
+      ]
+    },
+    "temporal-reasoning k=20 sem corte": {
+      "faixa": "36-46%, praticamente parado",
+      "conta": [
+        "Aqui a cobertura NAO explica o erro. Cruzando as duas causas:",
+        "  gold escrito, cobertura completa   n=26  38%",
+        "  gold escrito, cobertura parcial    n=17  41%   <- mais alto",
+        "  gold nao escrito, completa         n=72  40%",
+        "  gold nao escrito, parcial          n=18  22%",
+        "Em multi-sessao a mesma tabela da' 63/22/57/10 — a cobertura decide. Em",
+        "temporal ela nao decide: com a evidencia toda na mao o sistema fica em",
+        "~40%. O teto nao esta' na busca, esta' em ordenar eventos no tempo, e",
+        "nada nesta varredura ataca isso.",
+        "RESSALVA: as duas primeiras celulas tem 26 e 17 casos. A inversao (41 >",
+        "38) e' ruido; o que sustento e' que nao ha ganho grande, nao que haja",
+        "perda."
+      ]
+    }
+  },
+
+  "falsificacao": {
+    "a busca era o gargalo em multi-sessao": "se k=20 sem corte ficar ABAIXO de 48%, ler mais nao resolve e o diagnostico do commit 42a29dd estava errado sobre a alavanca",
+    "temporal e' outra doenca": "se temporal subir ACIMA de 46% com o mesmo tratamento, as duas categorias eram o mesmo problema e eu li a tabela de 2x2 com vontade demais",
+    "o corte importa": "se k=20 corte 600 empatar com k=20 sem corte, o orcamento nunca foi restricao e os +3 pontos que medi eram ruido"
+  },
+
+  "o_que_este_experimento_NAO_responde": [
+    "Nada aqui ataca contagem de itens distintos espalhados por sessoes",
+    "('quantas aulas por semana' = 5, somando quatro conversas). Medido a mao em",
+    "tres casos: sem corte nenhum, com todos os fatos na mao, o leitor ainda",
+    "respondeu 1, 1 e 4. Se multi-sessao parar em ~55%, e' provavelmente aqui."
+  ]
+}
