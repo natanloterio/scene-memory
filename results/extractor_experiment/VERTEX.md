@@ -1,8 +1,15 @@
-# Extratores no Vertex AI — o primeiro ganho de Pareto do experimento
+# Extratores no Vertex AI — o medidor escondia a diferença entre os modelos
 
-Data: 2026-07-31. **EM ANDAMENTO**: as runs de 53 perguntas não fecharam.
-Tudo abaixo que fala das **9 alvo** está completo e medido; o que fala das
-**53 SSA** está marcado como parcial.
+Data: 2026-07-31. **COMPLETO**: três arms, 53 perguntas cada, `cut=0` em todos.
+
+**A manchete, sob o objetivo de precisão (custo não é restrição):** nas 44
+perguntas não enviesadas, o `gemini-2.5-pro` faz **40/44** contra 34/44 dos dois
+modelos flash. Sob o `substring_match_relaxed` os três davam 33/32/31 e pareciam
+empatados — **o instrumento comprimia uma diferença de seis perguntas em uma.**
+
+Este documento contém três retratações de afirmações que eu mesmo publiquei
+durante a sessão (#5, #6, #7). Todas têm a mesma origem: conclusão tirada de
+dentro do ruído do medidor.
 
 ## Por que
 
@@ -47,10 +54,14 @@ que o pipeline congelado perde (`baseline_12_alvo.ids_que_perdem`). Um arm que a
 recupera sobe o total sem ter melhorado nada onde ninguém escolheu a dedo. A
 única parte que estima alguma coisa são as **44 restantes**.
 
-| arm | 9 alvo | **44 não enviesadas** | total | palavras/cena | rejeição | eficiência |
-|---|---|---|---|---|---|---|
-| **gemini-3-flash-preview** | 6/9 | **32/44** | 38/53 | **500** | 17,3% | **1,46** |
-| gemini-2.5-flash | 6/9 | 31/44 | 37/53 | 2398 | 22,9% | 0,29 |
+| arm | 9 alvo | 44 não enviesadas | total | palavras/cena | rejeição |
+|---|---|---|---|---|---|
+| gemini-3-flash-preview | 6/9 | 32/44 | 38/53 | **500** | 17,3% |
+| gemini-2.5-flash | 6/9 | 31/44 | 37/53 | 2398 | 22,9% |
+| **gemini-2.5-pro** | **8/9** | **33/44** | **41/53** | 1844 | 13,2% |
+
+Pelo matcher os três parecem empatados nas 44 (33/32/31). **Não estão** — ver a
+seção do juiz: sob um medidor melhor a diferença é 40 contra 34 e 34.
 
 **Acurácia indistinguível, custo 4,8× menor.** Uma pergunta de diferença em 44 é
 ruído; 500 contra 2398 palavras não é. O `2.5-flash` emitiu 9.462 fatos contra
@@ -87,20 +98,45 @@ Validado contra 22 casos de verdade adjudicada à mão: **20/22, e as duas
 discordâncias são recusas indevidas**. Viés direcional ⇒ os números dele
 subestimam. Reporte como limite inferior, nunca como acurácia.
 
-| arm | matcher | juiz (piso) |
-|---|---|---|
-| gemini-3-flash-preview | 32/44 | **34/44** |
-| gemini-2.5-flash | 31/44 | **34/44** |
+| arm | matcher /44 | juiz /44 (piso) | pensamento/unid. |
+|---|---|---|---|
+| gemini-3-flash-preview | 32 | 34 | 0 |
+| gemini-2.5-flash | 31 | 34 | 0 |
+| **gemini-2.5-pro** | 33 | **40** | 7.563 |
 
-**Empate exato sob o medidor melhor.** Para o 3-flash os dois critérios
-discordam em OITO perguntas (5 recusas indevidas do matcher, 3 falsos
-positivos); a diferença entre os dois modelos era UMA.
+**O medidor escondia uma diferença de seis perguntas.** Sob o
+`substring_match_relaxed` os três dão 33/32/31 — indistinguíveis. Sob o juiz dão
+40/34/34. O `2.5-pro` abre +6 sobre ambos os flash (89% contra 77%).
 
-**Conclusão para "que arquitetura é precisa": o modelo extrator não é a
-alavanca.** Duas gerações, 5× de diferença em verbosidade e 4× em custo por
-unidade, mesma precisão. O que limita é o que resta depois: 4 perdas reais de
-extração, 2 perguntas sem resposta no texto, e um instrumento que discorda de si
-mesmo mais do que os candidatos discordam entre si.
+Nas cenas do `2.5-pro` o juiz aceita 7 que o matcher recusa e **derruba zero** —
+nenhum falso positivo.
+
+**Retratação #7.** Publiquei nesta sessão que "o modelo extrator não é a
+alavanca", a partir dos dois flash empatados em 34/44. **Errado**: o `2.5-pro`
+vale +6. Tirei uma conclusão arquitetural de dentro do ruído do instrumento —
+o mesmo erro que este documento inteiro descreve, cometido enquanto eu o
+descrevia.
+
+Hipótese não testada: o `2.5-pro` é o único que **não deixa desligar o
+raciocínio**. Os 7.563 tokens de pensamento por unidade que a seção de custo
+trata como pedágio podem ser o que compra as 6 perguntas. Sob custo irrelevante
+isso deixa de ser desvantagem, e o teste que falta é ligar raciocínio nos flash.
+
+### A lacuna no grounding: `subject` e `relation` não são verificados
+
+`extract_unit` valida `object ⊆ quote ⊆ fonte`, e `facts/grounding.py:validate`
+faz o mesmo. **Nenhum dos dois checa `subject` ou `relation`** — e o `subject` é
+quem diz de quem o fato fala. Um nome inventado ganha um predicado bem aterrado
+e vira fato com aparência de autoridade na cena renderizada.
+
+Medido: 1.448 sujeitos não-verbatim nos três arms. Quase tudo é **paráfrase
+legítima** (`"user's sister"`, `'omelette cooking'`, `'the user and his
+friend'`). Nomes próprios fabricados: **exatamente 1** — `SIAC_GEE` em
+`6222b6eb`, com `quote` e `object` perfeitamente aterrados.
+
+Custa uma pergunta (o 40/44 do `2.5-pro` vira 39/44), então **não muda o
+ranking**. Mas a lacuna é do contrato, não do modelo, e um teste de substring
+não a mede — só um critério de entidade a expõe.
 
 O `substring_match_relaxed` **não foi alterado** — os guardrails proíbem, e todo
 número publicado continua reproduzível. O juiz acrescenta uma coluna.
