@@ -122,6 +122,36 @@ def main() -> None:
         print("      ^ candidatas a teto do experimento: se nem um modelo de")
         print("        fronteira as resolve, o limite e' o matcher/gold, nao o extrator")
 
+    # -- as 44 nao enviesadas: a unica comparacao que estima alguma coisa -----
+    completos = [n for n in limpos if len(arms[n]) > len(alvo)]
+    if completos:
+        print(f"\n=== fora das {len(alvo)} alvo: as perguntas NAO escolhidas a dedo ===")
+        print("  As 9 alvo SAO, por definicao, os ids que o pipeline congelado")
+        print("  perde. Um arm que as recupera sobe o total sem ter melhorado nada")
+        print("  onde ninguem escolheu. Este bloco tira o vies.")
+        print(f"\n  {'arm':<32}{'alvo':>10}{'nao-enviesadas':>17}{'total':>10}")
+        for nome in completos:
+            linhas = arms[nome]
+            no_alvo = [linha for linha in linhas if linha["id"] in set(alvo)]
+            fora = [linha for linha in linhas if linha["id"] not in set(alvo)]
+            def _g(rs):
+                return sum(r[CHAVE] for r in rs)
+            print(f"  {nome:<32}{_g(no_alvo):>6}/{len(no_alvo):<3}"
+                  f"{_g(fora):>13}/{len(fora):<3}{_g(linhas):>6}/{len(linhas):<3}")
+        # Diferencas par a par SO' nas nao enviesadas.
+        if len(completos) > 1:
+            print("\n  diferencas nas nao enviesadas (id a id):")
+            resolve_fora = {n: {r["id"] for r in arms[n]
+                                if r["id"] not in set(alvo) and r[CHAVE]}
+                            for n in completos}
+            for i, a in enumerate(completos):
+                for b in completos[i + 1:]:
+                    so_a = sorted(resolve_fora[a] - resolve_fora[b])
+                    so_b = sorted(resolve_fora[b] - resolve_fora[a])
+                    print(f"    {a} ({len(resolve_fora[a])}) vs {b} ({len(resolve_fora[b])}):")
+                    print(f"        so' em {a}: {so_a or '-'}")
+                    print(f"        so' em {b}: {so_b or '-'}")
+
     # -- eficiencia, com o rotulo correto ------------------------------------
     print("\n=== custo e eficiencia (so' arms limpos, so' as 9 alvo) ===")
     print(f"  {'arm':<44}{'gold/9':>8}{'palavras':>10}{'rejeicao':>10}{'efic.':>8}")
@@ -138,5 +168,40 @@ def main() -> None:
               f"{taxa:>9.1%}{efic:>8.2f}")
 
 
+def custo() -> None:
+    """Tokens realmente gastos, do `usage` gravado por unidade.
+
+    Os tokens de PENSAMENTO entram na conta e sao faceis de esquecer: eles nao
+    aparecem na resposta, nao viram fato nenhum, e sao cobrados como saida. Um
+    modelo que nao deixa desliga-los (gemini-2.5-pro) paga isso em toda unidade.
+    """
+    import collections
+    por_arm = collections.defaultdict(lambda: [0, 0, 0, 0])
+    for diretorio in HERE.glob("cache-*"):
+        prompt, _, modelo = diretorio.name.removeprefix("cache-").partition("-")
+        rotulo = (prompt.removeprefix("extract_").split(".")[0] + "/"
+                  + modelo.removeprefix("ollama_").removeprefix("vertex_"))
+        for caminho in diretorio.glob("*.json"):
+            uso = json.loads(caminho.read_text(encoding="utf-8")).get("usage") or {}
+            if not uso:
+                continue                      # Ollama nao reporta; fica de fora
+            acc = por_arm[rotulo]
+            acc[0] += 1
+            acc[1] += uso.get("promptTokenCount", 0)
+            acc[2] += uso.get("candidatesTokenCount", 0)
+            acc[3] += uso.get("thoughtsTokenCount", 0)
+    if not por_arm:
+        return
+    print("\n=== tokens medidos (so' provedores que reportam usage) ===")
+    print(f"  {'arm':<32}{'unid.':>7}{'entrada':>11}{'saida':>10}"
+          f"{'pensam.':>10}{'pensam./unid.':>15}")
+    for nome, (n, entrada, saida, pensou) in sorted(por_arm.items()):
+        print(f"  {nome:<32}{n:>7}{entrada:>11,}{saida:>10,}{pensou:>10,}"
+              f"{pensou / max(n, 1):>15,.0f}")
+    print("  pensamento e' cobrado como saida e NAO vira fato: um modelo que nao")
+    print("  deixa desliga-lo paga esse pedagio em toda unidade.")
+
+
 if __name__ == "__main__":
     main()
+    custo()

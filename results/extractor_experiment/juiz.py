@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Juiz LLM para a sobrevivencia do gold — medida ADICIONAL, nao substituta.
+
+Por que existe: `substring_match_relaxed` exige a frase contigua do gold e
+recusa respostas corretas. Medido em 2026-07-31 nas 44 nao enviesadas do arm
+gemini-3-flash: das 12 falhas, SEIS tinham o nucleo da resposta no texto e na
+cena (GR-90, Sugar Factory, Pilsner, 1:10, Patagonia, blue scaly) e o matcher
+recusou todas. A diferenca entre os arms medidos e' de UMA pergunta; o erro do
+medidor e' SEIS. O experimento estava discriminando dentro do ruido do proprio
+instrumento.
+
+O que este script NAO faz: mexer no `substring_match_relaxed`. Ele acrescenta
+uma coluna. Todo numero ja publicado continua reproduzivel, e os dois criterios
+ficam lado a lado — se discordarem muito, isso e' informacao, nao um problema a
+esconder.
+
+VIES DE AUTO-JULGAMENTO: julgar a cena do gemini-3-flash com o proprio
+gemini-3-flash favorece esse arm. Por isso o juiz e' UM SO' para todos os arms e
+o script mede a concordancia do juiz com casos de resposta conhecida antes de
+qualquer numero ser usado (`--validar`). Um juiz que nao passa na validacao nao
+tem seu veredito reportado.
+
+Uso:
+  P=/home/loterio/anaconda3/bin/python3
+  $P results/extractor_experiment/juiz.py --validar
+  $P results/extractor_experiment/juiz.py --arm=vertex_gemini-3-flash-preview
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE))
+
+from extract_qwen import Extracted, render  # noqa: E402
+from scene_memory import datasets  # noqa: E402
+from scene_memory.eval.e2e import substring_match_relaxed as match  # noqa: E402
+from scene_memory.reader.clients import make_client, set_token_budget  # noqa: E402
+import scene_memory.reader.vertex  # noqa: E402,F401  registra o esquema
+
+MODELO_JUIZ = "vertex:gemini-3-flash-preview"
+CACHE = HERE / "cache-juiz"
+WORKERS = 24
+
+SYSTEM = (
+    "You decide whether a memory scene CONTAINS the content of a given answer. "
+    "Reply with ONLY a JSON object: "
+    '{"suficiente": true|false, "trecho": "<the exact line from the scene that '
+    'carries it, or empty>"}\n'
+    "\n"
+    "The QUESTION is context: it tells you what kind of thing is being asked. "
+    "It is NOT a checklist. Do NOT require the scene to confirm every "
+    "descriptive detail the question mentions. If the question asks for 'that "
+    "dessert shop with the giant milkshakes' and the scene names the shop and "
+    "its location, that is TRUE even when the scene never mentions milkshakes.\n"
+    "\n"
+    "Rules:\n"
+    "- TRUE when the scene carries the gold answer's key content — the names, "
+    "values, numbers it asserts. Wording may differ.\n"
+    "- When the gold answer lists SEVERAL items, the scene must carry ALL of "
+    "them. One of four is FALSE.\n"
+    "- FALSE when the scene only mentions the topic without the specific value "
+    "the gold answer asserts.\n"
+    "- Do NOT use outside knowledge. Not in the scene means FALSE, even when "
+    "you happen to know the answer.\n"
+    "- Judge CONTENT PRESENCE, not whether a reader could pick this answer out "
+    "of several candidates in the scene. Other plausible entries nearby do not "
+    "make it FALSE."
+)
+
+
+def _cliente_local(local: threading.local):
+    if not hasattr(local, "c"):
+        local.c = set_token_budget(make_client(MODELO_JUIZ), 512)
+    return local.c
+
+
+def julgar(pergunta: str, gold: str, cena: str, cliente) -> dict:
+    # A PERGUNTA entra no julgamento e na chave. Sem ela o juiz nao decide:
+    # em a40e080f a cena cita Patagonia e Southwest Airlines, e se as duas
+    # empresas RESPONDEM depende do que foi perguntado. A primeira versao
+    # omitia a pergunta e reprovou esse caso por falta de contexto, nao por
+    # falta de informacao na cena.
+    chave = hashlib.sha1(
+        f"{MODELO_JUIZ}|{pergunta}|{gold}|{cena}".encode()).hexdigest()[:20]
+    caminho = CACHE / f"{chave}.json"
+    if caminho.exists():
+        return json.loads(caminho.read_text(encoding="utf-8"))
+    resposta = cliente.complete(
+        SYSTEM, f"QUESTION:\n{pergunta}\n\nSCENE:\n{cena}\n\n"
+                f"GOLD ANSWER:\n{gold}\n\nJSON:")
+    inicio, fim = resposta.find("{"), resposta.rfind("}")
+    try:
+        veredito = json.loads(resposta[inicio:fim + 1])
+        veredito = {"suficiente": bool(veredito.get("suficiente")),
+                    "trecho": str(veredito.get("trecho", ""))[:200]}
+    except (ValueError, json.JSONDecodeError):
+        # Nao inventa um veredito: um juiz ilegivel vira abstencao explicita, que
+        # o chamador conta separado em vez de somar como "nao".
+        veredito = {"suficiente": None, "trecho": "", "erro": resposta[:200]}
+    CACHE.mkdir(exist_ok=True)
+    caminho.write_text(json.dumps(veredito, ensure_ascii=False), encoding="utf-8")
+    return veredito
+
+
+def cenas_do_arm(arm: str) -> dict[str, str]:
+    """Reconstroi a cena por pergunta a partir do cache de extracao."""
+    diretorio = next(HERE.glob(f"cache-*{arm}"), None)
+    if diretorio is None:
+        raise SystemExit(f"nenhum cache-*{arm} encontrado")
+    orcamento = max({p.name.split(".")[2] for p in diretorio.glob("*.json")
+                     if len(p.name.split(".")) > 2}, key=lambda s: int(s[2:]))
+    por_pergunta: dict[str, list[Extracted]] = {}
+    for caminho in diretorio.glob("*.json"):
+        partes = caminho.name.split(".")
+        if partes[2:3] != [orcamento]:
+            continue
+        bruto = json.loads(caminho.read_text(encoding="utf-8"))
+        por_pergunta.setdefault(partes[0], []).extend(
+            Extracted(**{**f, "qualifiers": tuple(tuple(q) for q in f["qualifiers"])})
+            for f in bruto["facts"])
+    return {qid: render(fatos) for qid, fatos in por_pergunta.items()}
+
+
+def _em_paralelo(itens, funcao):
+    local = threading.local()
+    with ThreadPoolExecutor(WORKERS) as pool:
+        return list(pool.map(lambda i: funcao(i, _cliente_local(local)), itens))
+
+
+def validar() -> bool:
+    """O juiz concorda onde a resposta ja e' conhecida?
+
+    Dois grupos com verdade estabelecida a mao nesta sessao:
+      - as 6 em que o nucleo da resposta esta na cena e o matcher recusou
+        (o juiz DEVE dizer suficiente=true);
+      - as 2 em que o nucleo nao esta em lugar nenhum do texto
+        (o juiz DEVE dizer suficiente=false).
+    Mais uma amostra das que o matcher ACEITA, onde ele quase nao erra para o
+    lado positivo — o juiz deve concordar.
+    """
+    exemplos = {e.id: e for e in datasets.load("lme_heldout_s")}
+    cenas = cenas_do_arm("vertex_gemini-3-flash-preview")
+    deve_sim = ["488d3006", "e9327a54", "89527b6b", "65240037", "16c90bf4", "a40e080f"]
+    # FALSOS POSITIVOS do matcher, adjudicados a mao em 2026-07-31. Ele aceita
+    # porque parte o gold em ',' e 'or' e casa UM fragmento:
+    #   6ae235be pede 4 processos de refino, a cena tem 1 ("Atmospheric
+    #            distillation") — o matcher aceita;
+    #   cc539528 pede "Ruby, Python or PHP", casou a palavra "Python" solta.
+    # A primeira versao desta validacao usava a saida do matcher como verdade e
+    # teria REPROVADO o juiz por acertar. Verdade de validacao nao pode vir do
+    # instrumento sob suspeita.
+    falso_positivo = ["6ae235be", "cc539528"]
+    deve_nao = ["b759caee", "6222b6eb"] + falso_positivo
+    aceitas = [q for q, c in cenas.items()
+               if q in exemplos and q not in falso_positivo
+               and match(c, str(exemplos[q].gold_answer))][:12]
+
+    casos = ([(q, True) for q in deve_sim] + [(q, False) for q in deve_nao]
+             + [(q, True) for q in aceitas])
+    vereditos = _em_paralelo(
+        casos, lambda caso, cli: julgar(str(exemplos[caso[0]].query),
+                                 str(exemplos[caso[0]].gold_answer),
+                                 cenas[caso[0]], cli))
+
+    acertos = falhas = abstencoes = 0
+    print(f"{'id':<11}{'esperado':>10}{'juiz':>8}   trecho")
+    for (qid, esperado), v in zip(casos, vereditos):
+        obtido = v["suficiente"]
+        if obtido is None:
+            abstencoes += 1
+            marca = "ABSTEVE"
+        elif obtido == esperado:
+            acertos += 1
+            marca = "ok"
+        else:
+            falhas += 1
+            marca = "DISCORDA"
+        print(f"{qid:<11}{str(esperado):>10}{str(obtido):>8}   {marca}: "
+              f"{v.get('trecho','')[:60]}")
+    total = len(casos)
+    print(f"\nconcordancia: {acertos}/{total}  discordancias: {falhas}  "
+          f"abstencoes: {abstencoes}")
+    # Criterio em DUAS faixas, porque "reprovado" seria a leitura errada de um
+    # juiz que erra sempre para o mesmo lado.
+    #
+    # Medido em 2026-07-31, apos tres iteracoes de prompt: 20/22, com as MESMAS
+    # duas discordancias resistindo a todas elas (e9327a54, c4f10528). As duas
+    # sao "me lembre o nome daquele X" com varios candidatos parecidos na cena,
+    # e nas duas o juiz recusa uma cena que CONTEM a resposta. O vies e'
+    # direcional: ele so' erra recusando.
+    #
+    # Um juiz assim nao da a verdade, da um PISO. E um piso com vies conhecido
+    # vale mais que o substring_match_relaxed, que erra nos DOIS sentidos
+    # (recusa 6 de 44 corretas, e aceita gold de 4 itens com 1 item na cena).
+    #
+    # Parei de iterar de proposito: 22 casos com verdade fixada por mim nao
+    # sustentam mais ajuste sem virar overfit ao meu proprio julgamento.
+    so_recusa = all(esperado is True
+                    for (qid, esperado), v in zip(casos, vereditos)
+                    if v["suficiente"] is not None and v["suficiente"] != esperado)
+    if abstencoes == 0 and falhas == 0:
+        print("JUIZ APROVADO — concorda em todos os casos de verdade conhecida")
+        return True
+    if abstencoes == 0 and so_recusa and acertos / total >= 0.85:
+        print(f"JUIZ APROVADO COMO PISO — {acertos}/{total}, e TODAS as "
+              f"discordancias sao recusas indevidas.\n"
+              f"  Os numeros dele SUBESTIMAM o arm. Reporte como limite "
+              f"inferior, nunca como acuracia.")
+        return True
+    print(f"JUIZ REPROVADO — {acertos}/{total}, {abstencoes} abstencoes, "
+          f"discordancias nos dois sentidos: nao ha como corrigir a leitura.")
+    return False
+
+
+def aplicar(arm: str) -> None:
+    exemplos = {e.id: e for e in datasets.load("lme_heldout_s")}
+    cenas = {q: c for q, c in cenas_do_arm(arm).items() if q in exemplos}
+    alvo = set(json.loads((HERE / "prediction.json").read_text(
+        encoding="utf-8"))["baseline_12_alvo"]["ids_que_perdem"])
+    ids = sorted(cenas)
+    vereditos = _em_paralelo(
+        ids, lambda q, cli: julgar(str(exemplos[q].query),
+                                   str(exemplos[q].gold_answer), cenas[q], cli))
+
+    for nome, conjunto in [("todas", set(ids)), ("44 nao enviesadas",
+                                                 set(ids) - alvo)]:
+        sub = [(q, v) for q, v in zip(ids, vereditos) if q in conjunto]
+        lex = sum(match(cenas[q], str(exemplos[q].gold_answer)) for q, _ in sub)
+        juiz = sum(1 for _, v in sub if v["suficiente"] is True)
+        vira = [q for q, v in sub
+                if v["suficiente"] and not match(cenas[q], str(exemplos[q].gold_answer))]
+        perde = [q for q, v in sub
+                 if v["suficiente"] is False and match(cenas[q], str(exemplos[q].gold_answer))]
+        print(f"\n{arm} — {nome} (n={len(sub)})")
+        print(f"  substring_match_relaxed: {lex}/{len(sub)}")
+        print(f"  juiz LLM:                {juiz}/{len(sub)}")
+        print(f"  o juiz aceita e o matcher nao: {len(vira)} {vira[:8]}")
+        print(f"  o matcher aceita e o juiz nao: {len(perde)} {perde[:8]}")
+
+
+if __name__ == "__main__":
+    if "--validar" in sys.argv[1:]:
+        raise SystemExit(0 if validar() else 1)
+    arm = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--arm=")), None)
+    if not arm:
+        raise SystemExit("use --validar ou --arm=<sufixo do cache>")
+    aplicar(arm)

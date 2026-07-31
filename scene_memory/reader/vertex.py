@@ -27,7 +27,9 @@ Três decisões vêm de defeitos já pagos neste projeto, não de preferência:
 from __future__ import annotations
 
 import json
+import random
 import subprocess
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -37,6 +39,27 @@ from .clients import register_client
 _HTTP_TIMEOUT_S = 300          # unidade de 20k chars com raciocínio é lenta
 _RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
 _THINKING_ZERO_RECUSADO = "thinking_budget"
+
+# Contador global de retentativas. Existe porque "subir a concorrência" é
+# indistinguível de "gerar backoff" sem medir: passado o limite de requisições
+# por minuto, mais threads não aceleram nada — só trocam espera por espera.
+# Quem aumenta workers precisa ver este número para saber em qual dos dois
+# regimes está. Separado por causa: 429 é quota nossa, 5xx é o servidor deles.
+_RETRIES = {"429": 0, "5xx": 0}
+_RETRIES_LOCK = threading.Lock()
+
+# Teto de espera entre tentativas. Medido em 2026-07-31 no gemini-2.5-pro: a
+# 6 threads a vazao foi 3 un/min com 40 retentativas; a 24 threads foi 13 un/min
+# com 163. As retentativas sao DESPERDICIO VISIVEL, nao perda de vazao — reduzir
+# a concorrencia olhando so' o contador de 429 piorou o tempo em 4x. O que
+# precisa de limite e' quanto cada espera dura, nao quantas acontecem.
+_BACKOFF_MAX_S = 45.0
+
+
+def retry_stats() -> dict[str, int]:
+    """Retentativas acumuladas no processo, por causa."""
+    with _RETRIES_LOCK:
+        return dict(_RETRIES)
 
 
 def _gcloud(*args: str) -> str:
@@ -61,7 +84,7 @@ class VertexClient:
     def __init__(self, model: str = "gemini-2.5-flash", *, project: str | None = None,
                  location: str = "global", max_tokens: int = 32,
                  temperature: float = 0.0, think: bool | None = None,
-                 seed: int | None = 42, max_retries: int = 4):
+                 seed: int | None = 42, max_retries: int = 8):
         self.model = model or "gemini-2.5-flash"
         self._project = project
         self.location = location
@@ -163,8 +186,20 @@ class VertexClient:
                     f"tokens de pensamento. Nao ha fallback silencioso aqui.")
             if status not in _RETRY_STATUS or tentativa == self.max_retries:
                 break
-            time.sleep(espera)
-            espera *= 2
+            with _RETRIES_LOCK:
+                _RETRIES["429" if status == 429 else "5xx"] += 1
+            # Jitter: sem ele, N threads que levam 429 no mesmo instante dormem
+            # o mesmo tempo e voltam JUNTAS — a manada reproduz o pico que
+            # causou o 429. Medido em 2026-07-31: 24 threads no gemini-2.5-pro
+            # geraram 163 retentativas em 50 unidades e a vazao caiu de 70 para
+            # 13 un/min. Espalhar as voltas e' metade da correcao; a outra
+            # metade e' menos threads, que o chamador escolhe.
+            time.sleep(espera * (0.5 + random.random()))
+            # Teto na espera. Dobrar 8 vezes a partir de 2s acumula ~510s por
+            # unidade: com max_retries=8 eu troquei "a run morre" por "a run
+            # dorme 8 minutos", que e' o mesmo defeito com outra cara. Mais
+            # tentativas so' valem se cada uma voltar rapido.
+            espera = min(espera * 2, _BACKOFF_MAX_S)
         raise RuntimeError(
             f"Vertex devolveu {status} para {self.model!r} apos "
             f"{self.max_retries + 1} tentativas: "

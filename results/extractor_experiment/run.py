@@ -10,7 +10,9 @@ from __future__ import annotations
 
 import json
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -21,7 +23,7 @@ sys.path.insert(0, str(HERE))
 # defaults sem erro: rodava extract_qwen no modelo de referência, lia o cache do
 # baseline e SOBRESCREVIA results-extract_qwen-ollama_qwen3.5_27b.json com uma
 # run que parecia ser da variante. Destruía o baseline em silêncio.
-_VALIDOS = ('--prompt=', '--model=', '--limit=', '--num-predict=', '--think')
+_VALIDOS = ('--prompt=', '--model=', '--limit=', '--num-predict=', '--think', '--workers=')
 for _a in sys.argv[1:]:
     if not _a.startswith(_VALIDOS):
         raise SystemExit(
@@ -135,12 +137,73 @@ def main() -> None:
     # de saida e o custo os inclui. Diga isso ao citar o numero dele.
     client.think = True if "--think" in sys.argv[1:] else False
 
+    tops = {}
+    for qid in todo:
+        exemplo = examples[qid]
+        por_id = {u.id: u for u in exemplo.units}
+        tops[qid] = [por_id[r.unit_id]
+                     for r in retriever.retrieve(exemplo.units, exemplo.query, 5)]
+
+    # Fase 1: preenche o cache em PARALELO. O laco original era serial porque foi
+    # escrito para o Ollama local, onde uma GPU serializa de qualquer forma. Numa
+    # API remota isso deixa 8 requisicoes de latencia na mesa por unidade: o
+    # gemini-2.5-flash levava 1,85 min/pergunta serial.
+    #
+    # UM CLIENTE POR THREAD, nao um compartilhado: last_finish_reason e
+    # last_usage sao estado de INSTANCIA, e um cliente unico faria cada unidade
+    # gravar o finishReason e o custo de outra. Corrupcao silenciosa justamente
+    # nos campos criados para parar de adivinhar truncagem e custo.
+    trabalhadores = next((int(a.split("=", 1)[1]) for a in sys.argv[1:]
+                          if a.startswith("--workers=")),
+                         8 if model.startswith("vertex:") else 1)
+    if trabalhadores > 1:
+        local = threading.local()
+
+        def _cliente():
+            if not hasattr(local, "cliente"):
+                novo = set_token_budget(make_client(model), NUM_PREDICT)
+                novo.think = client.think
+                local.cliente = novo
+            return local.cliente
+
+        pendentes = [(qid, unit) for qid in todo for unit in tops[qid]
+                     if not (CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}"
+                                     f".uc{UNIT_CHARS}.json").exists()]
+        if pendentes:
+            print(f"fase 1: {len(pendentes)} unidades em {trabalhadores} threads",
+                  flush=True)
+            feitas, t0 = [0], [time.time()]
+            trava = threading.Lock()
+
+            def _uma(par):
+                cached_extract(par[0], par[1], _cliente())
+                with trava:
+                    feitas[0] += 1
+                    if feitas[0] % 25 == 0 or feitas[0] == len(pendentes):
+                        # As retentativas dizem se a concorrencia esta ajudando
+                        # ou so' virando backoff. Sem isso, subir workers e'
+                        # fe, nao medicao.
+                        try:
+                            from scene_memory.reader.vertex import retry_stats
+                            extra = f"  retentativas={retry_stats()}"
+                        except ImportError:
+                            extra = ""
+                        decorrido = (time.time() - t0[0]) / 60
+                        print(f"  {feitas[0]}/{len(pendentes)} unidades  "
+                              f"{decorrido:.1f}min  "
+                              f"{feitas[0]/max(decorrido,0.01):.0f} un/min{extra}",
+                              flush=True)
+
+            with ThreadPoolExecutor(trabalhadores) as pool:
+                # list() forca o consumo: um erro numa tarefa TEM de propagar,
+                # senao a fase 2 leria um cache incompleto como "sem fatos".
+                list(pool.map(_uma, pendentes))
+
+    # Fase 2: monta as linhas lendo o cache. Sem chamada de rede, ordem estavel.
     rows, started = [], time.time()
     for index, qid in enumerate(todo, 1):
+        top = tops[qid]
         example = examples[qid]
-        by_id = {u.id: u for u in example.units}
-        top = [by_id[r.unit_id]
-               for r in retriever.retrieve(example.units, example.query, 5)]
         facts, rejected, hits, cut = [], [], 0, 0
         for unit in top:
             got, bad, cached = cached_extract(qid, unit, client)
@@ -188,9 +251,26 @@ def main() -> None:
           f"{sum(r['gold_survives_with_qualifiers'] for r in nine)}/{len(nine)}")
     seen_ssa = [r for r in rows if r["id"] in set(ssa)]
     if seen_ssa:
-        print(f"SSA processadas -> gold sobrevive: "
-              f"{sum(r['gold_survives_with_qualifiers'] for r in seen_ssa)}/{len(seen_ssa)}"
-              f"   (baseline 36/53 sobre as 53 completas)")
+        # A quebra 9-vs-resto vem ANTES do total, porque o total e' enganoso: as 9
+        # alvo SAO, por definicao, os ids que o pipeline congelado perde
+        # (baseline_12_alvo.ids_que_perdem). Um arm que as recupera sobe o total
+        # sem ter melhorado nada nas perguntas que ninguem escolheu a dedo.
+        alvo = set(lost)
+        vies = [r for r in seen_ssa if r["id"] in alvo]
+        limpo = [r for r in seen_ssa if r["id"] not in alvo]
+        g = lambda rs: sum(r["gold_survives_with_qualifiers"] for r in rs)  # noqa: E731
+        print(f"SSA: gold sobrevive {g(seen_ssa)}/{len(seen_ssa)}")
+        print(f"  nas {len(vies)} ALVO (escolhidas por terem falhado): {g(vies)}/{len(vies)}"
+              f"   <- enviesado por construcao, nao e' estimativa")
+        print(f"  nas {len(limpo)} restantes (nao enviesadas):          {g(limpo)}/{len(limpo)}"
+              f"   <- o numero que vale")
+        # O "baseline 36/53" que esta linha imprimia como comparacao NAO e'
+        # reproduzivel: foi escrito a mao em prediction.json sem registrar
+        # retriever, top-k nem truncagem, e nenhum script do repo o recalcula.
+        # Compara-lo com um arm medido aqui confunde diferenca de extrator com
+        # diferenca de arnes — e foi exatamente o que aconteceu em 2026-07-31.
+        print("  (o baseline 36/53 do prediction.json NAO e' reproduzivel neste "
+              "arnes — nao compare sem re-medi-lo aqui)")
     total_f = sum(r["facts"] for r in rows) or 1
     print(f"taxa de rejeicao: {sum(r['rejected'] for r in rows)}/"
           f"{total_f + sum(r['rejected'] for r in rows)}")

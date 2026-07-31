@@ -40,14 +40,95 @@ Ids: o 3-flash resolve `2bf43736`, `3e321797`, `51b23612`, `8aef76bc`,
 com mais capacidade" — pega três que só o qwen pegava e perde duas que o gemma
 pega. É outro perfil de extração.
 
-## Parcial nas 53 SSA — NÃO CITAR AINDA
+## O resultado limpo: as 44 não enviesadas
 
-`gemini-3-flash` e `gemini-2.5-flash` rodando; `gemini-2.5-pro` só nas 9.
+**As 9 alvo estão DENTRO das 53, não ao lado.** Elas *são*, por definição, os ids
+que o pipeline congelado perde (`baseline_12_alvo.ids_que_perdem`). Um arm que as
+recupera sobe o total sem ter melhorado nada onde ninguém escolheu a dedo. A
+única parte que estima alguma coisa são as **44 restantes**.
 
-**As 9 alvo estão DENTRO das 53, não ao lado.** Foram escolhidas por terem
-falhado, então um "X/53" contra o baseline `36/53` do pipeline congelado
-compararia um conjunto parcialmente escolhido a dedo com um que não foi. A parte
-não enviesada são as **44 restantes**, e é ela que vale como confirmação.
+| arm | 9 alvo | **44 não enviesadas** | total | palavras/cena | rejeição | eficiência |
+|---|---|---|---|---|---|---|
+| **gemini-3-flash-preview** | 6/9 | **32/44** | 38/53 | **500** | 17,3% | **1,46** |
+| gemini-2.5-flash | 6/9 | 31/44 | 37/53 | 2398 | 22,9% | 0,29 |
+
+**Acurácia indistinguível, custo 4,8× menor.** Uma pergunta de diferença em 44 é
+ruído; 500 contra 2398 palavras não é. O `2.5-flash` emitiu 9.462 fatos contra
+2.611 — acerta o mesmo enchendo a cena.
+
+O sinal que sustenta a métrica: a eficiência do 3-flash é **1,46 nas 9 viciadas e
+1,46 nas 44 limpas**. Não se move quando o viés sai — mede o extrator, não o
+conjunto. (A acurácia se move, como esperado: 67% contra 73%.)
+
+## O medidor erra mais que a diferença entre os modelos
+
+Classificando as 12 falhas do 3-flash nas 44 (nenhuma chamada de modelo — só o
+cache e o texto-fonte):
+
+| causa | n |
+|---|---|
+| corretas | 32 |
+| **o `substring_match_relaxed` não enxerga** | **6** |
+| falha real de extração | 4 |
+| resposta não existe no texto | 2 |
+
+As 6 têm o núcleo da resposta na cena e o matcher recusa: `GR-90`,
+`Sugar Factory`, `Pilsner`, `1:10`, `Patagonia`, `blue scaly`. **Não é
+retrieval** — a cobertura do gold é 36/44 com `k=5`, `k=20`, `k=50` e com a
+conversa inteira. Aumentar contexto não recupera nada.
+
+E ele erra para o outro lado também: parte o gold em `,` e `or` e aceita se UM
+fragmento casar. `6ae235be` pede quatro processos de refino, a cena tem um, e o
+matcher aprova. `cc539528` passa por ter casado a palavra `Python` solta.
+
+### O juiz LLM (`juiz.py`) — medida ADICIONAL, reportada como PISO
+
+Validado contra 22 casos de verdade adjudicada à mão: **20/22, e as duas
+discordâncias são recusas indevidas**. Viés direcional ⇒ os números dele
+subestimam. Reporte como limite inferior, nunca como acurácia.
+
+| arm | matcher | juiz (piso) |
+|---|---|---|
+| gemini-3-flash-preview | 32/44 | **34/44** |
+| gemini-2.5-flash | 31/44 | **34/44** |
+
+**Empate exato sob o medidor melhor.** Para o 3-flash os dois critérios
+discordam em OITO perguntas (5 recusas indevidas do matcher, 3 falsos
+positivos); a diferença entre os dois modelos era UMA.
+
+**Conclusão para "que arquitetura é precisa": o modelo extrator não é a
+alavanca.** Duas gerações, 5× de diferença em verbosidade e 4× em custo por
+unidade, mesma precisão. O que limita é o que resta depois: 4 perdas reais de
+extração, 2 perguntas sem resposta no texto, e um instrumento que discorda de si
+mesmo mais do que os candidatos discordam entre si.
+
+O `substring_match_relaxed` **não foi alterado** — os guardrails proíbem, e todo
+número publicado continua reproduzível. O juiz acrescenta uma coluna.
+
+## O baseline congelado NÃO é comparável — e isso retrata duas afirmações minhas
+
+Os `36/53` do `prediction.json` foram escritos à mão em 2026-07-30 **sem
+registrar retriever, top-k ou truncagem**, e nenhum script do repositório os
+recalcula. Compará-los com um arm medido aqui confunde diferença de extrator com
+diferença de arnês — exatamente o confound que a AUDIT §6 documenta (o default do
+`--retriever` mudou de `grep` para `bm25` nesta branch).
+
+**Retratação #5.** Publiquei que o 3-flash regride −4 nas 44 contra o congelado
+(36/44 → 32/44). **Não está estabelecido**: o lado do congelado não é
+reproduzível.
+
+**Retratação #6.** Apresentei "o pipeline congelado faz 0/9" como prova de que
+extração por LLM vence particionamento de string. É **circular**: as 9 são
+*definidas* como os ids que ele perde. Ele tira 0 por construção, não por
+medição. A tese pode continuar certa; este experimento não a demonstra.
+
+Para fechar isso é preciso re-medir o extrator v4+a1 neste arnês — mesmo
+retriever, mesmo top-k, mesma truncagem. Ele roda em Ollama, fora do escopo
+desta sessão. **Pendência explícita, não número.**
+
+O `run.py` deixou de imprimir "(baseline 36/53)" ao lado do resultado: foi essa
+linha que produziu a manchete errada. Agora imprime a quebra 9-vs-44 e diz que o
+baseline não é reproduzível.
 
 ## Custo, medido (não estimado)
 
@@ -109,7 +190,35 @@ sobrevivência do gold muda **zero** nos cinco arms (5/9→5/9, 8/9→8/9, 3/9�
 **É defeito de relato, não oportunidade** — e é a lição 1 do experimento
 chegando por outra porta: melhorar a rejeição não melhora a utilidade.
 
-**3. O orçamento de saída não ficava gravado.** Duas runs em orçamentos
+**3. Paralelismo: retentativa é desperdício visível, não perda de vazão.**
+O `run.py` era um laço serial escrito para o Ollama local, onde uma GPU
+serializa de qualquer jeito. Numa API remota isso deixava 8 requisições de
+latência na mesa por unidade. Fase 1 agora preenche o cache em paralelo (um
+cliente POR THREAD: `last_finish_reason` e `last_usage` são estado de instância,
+e um cliente compartilhado faria cada unidade gravar o `finishReason` e o custo
+de outra).
+
+Medido no `gemini-2.5-pro`, e o número desmente a leitura intuitiva:
+
+| threads | vazão | retentativas 429 |
+|---|---|---|
+| 6 | 3 un/min | 40 / 25 unid. |
+| 24 sem jitter | 13 un/min | 163 / 50 unid. |
+| 24 com jitter + teto | 11–14 un/min | 85 / 50 unid. |
+
+**Eu li o contador de 429 e baixei a concorrência sem olhar a vazão na mesma
+linha do log.** Ela não tinha caído — tinha subido 4×. Reagi ao número que
+confirmava a suspeita e ignorei o que a contradizia, com o instrumento que criei
+justamente para não fazer isso.
+
+Os dois consertos reais foram outros: **jitter** no backoff (sem ele, N threads
+que levam 429 juntas dormem o mesmo tempo e voltam juntas, reproduzindo o pico) e
+**teto de 45s por espera** (dobrar 8× a partir de 2s acumulava 510s por unidade —
+troquei "a run morre" por "a run dorme 8 minutos", o mesmo defeito com outra
+cara). Os flash sustentam 24 threads com ~1 retentativa em 199 unidades; a quota
+é por modelo.
+
+**4. O orçamento de saída não ficava gravado.** Duas runs em orçamentos
 diferentes escreviam o mesmo `results-*.json` e ficavam indistinguíveis depois.
 Agora `num_predict` e `unit_chars` vão em cada linha, e `comparar.py` avisa
 quando arms limpos rodaram em orçamentos diferentes.
