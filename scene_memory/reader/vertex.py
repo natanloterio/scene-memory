@@ -36,8 +36,14 @@ import urllib.request
 
 from .clients import register_client
 
-_HTTP_TIMEOUT_S = 300          # unidade de 20k chars com raciocínio é lenta
-_RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
+# 300s nao bastava: uma unidade de 20k chars COM raciocinio estoura, e o modelo
+# pode pensar por minutos antes do primeiro byte.
+_HTTP_TIMEOUT_S = 900
+# 599 nao existe no HTTP; e' o codigo interno para falha de TRANSPORTE (timeout,
+# conexao caida). Fica no conjunto retentavel porque e' a falha mais transitoria
+# de todas — tratava-la pior que um 503 era o defeito.
+_STATUS_TRANSPORTE = 599
+_RETRY_STATUS = frozenset({429, 500, 502, 503, 504, _STATUS_TRANSPORTE})
 _THINKING_ZERO_RECUSADO = "thinking_budget"
 
 # Contador global de retentativas. Existe porque "subir a concorrência" é
@@ -45,7 +51,7 @@ _THINKING_ZERO_RECUSADO = "thinking_budget"
 # por minuto, mais threads não aceleram nada — só trocam espera por espera.
 # Quem aumenta workers precisa ver este número para saber em qual dos dois
 # regimes está. Separado por causa: 429 é quota nossa, 5xx é o servidor deles.
-_RETRIES = {"429": 0, "5xx": 0}
+_RETRIES = {"429": 0, "5xx": 0, "transporte": 0}
 _RETRIES_LOCK = threading.Lock()
 
 # Teto de espera entre tentativas. Medido em 2026-07-31 no gemini-2.5-pro: a
@@ -161,8 +167,14 @@ class VertexClient:
             except json.JSONDecodeError:
                 return err.code, {"error": {"message": corpo[:500]}}
         except OSError as err:
-            raise RuntimeError(
-                f"chamada ao Vertex falhou para {self.model!r}: {err}") from err
+            # Timeout/queda de conexao vira status RETENTAVEL, nao excecao.
+            # Antes isto levantava direto e o pool.map derrubava a run INTEIRA:
+            # o arm 3-flash com raciocinio morreu assim depois de ~40 unidades
+            # pagas, por um unico "read operation timed out". O laco de retry ja
+            # sabia esperar 429 e 5xx — nao havia razao para tratar uma falha de
+            # transporte, que e' ainda mais transitoria, com menos tolerancia.
+            # Esgotadas as tentativas, `complete` levanta com a causa preservada.
+            return _STATUS_TRANSPORTE, {"error": {"message": f"{type(err).__name__}: {err}"}}
 
     def complete(self, system: str, user: str) -> str:
         payload = self._build_payload(system, user)
@@ -187,7 +199,9 @@ class VertexClient:
             if status not in _RETRY_STATUS or tentativa == self.max_retries:
                 break
             with _RETRIES_LOCK:
-                _RETRIES["429" if status == 429 else "5xx"] += 1
+                _RETRIES["429" if status == 429
+                         else "transporte" if status == _STATUS_TRANSPORTE
+                         else "5xx"] += 1
             # Jitter: sem ele, N threads que levam 429 no mesmo instante dormem
             # o mesmo tempo e voltam JUNTAS — a manada reproduz o pico que
             # causou o 429. Medido em 2026-07-31: 24 threads no gemini-2.5-pro

@@ -141,6 +141,55 @@ não a mede — só um critério de entidade a expõe.
 O `substring_match_relaxed` **não foi alterado** — os guardrails proíbem, e todo
 número publicado continua reproduzível. O juiz acrescenta uma coluna.
 
+## A curva de compressão — o que a sessão realmente descobriu
+
+Com o **modelo constante** (`gemini-3-flash` nos dois lados), medindo também o
+texto bruto sem extração nenhuma:
+
+| configuração | palavras/cena | matcher /44 | **juiz /44** | compressão |
+|---|---|---|---|---|
+| texto bruto, sem extrair | 8882 | 36 | **44** | 1× |
+| v4+a1 congelado | 5953 | 37 | **43** | 1,5× |
+| prompt novo, 2.5-pro | 1844 | 33 | 40 | 4,8× |
+| prompt novo, 3-flash | 500 | 32 | 34 | 17,8× |
+
+**Não é um ranking de extratores, é uma curva.** A precisão acompanha quanto
+texto sobra, monotonicamente, e a eficiência é exatamente invertida.
+
+O `v4+a1` "ganha" porque **quase não extrai**: preserva 67% das palavras do
+bruto. Os 43/44 dele são o texto original com poda leve.
+
+**Retratação #8.** Apresentei o resultado do v4 (37/44 contra 32/44 do prompt
+novo, mesmo modelo) como "o desenho congelado com particionamento de string
+vence a extração por LLM". Enganoso: os dois estão em pontos diferentes da curva
+de compressão, e a diferença é quanto cada um joga fora — não a técnica.
+
+Duas ressalvas que impedem de ler isto como "extração é inútil":
+
+- **O teto está saturado.** O juiz dá 44/44 no bruto e é um piso; ele não
+  distingue nada acima disso. Com n=44 este benchmark acabou nessa ponta.
+- **O bruto só cabe porque o retrieval já acertou.** São 5 unidades de ~51. A
+  extração existe para quando não se pode alimentar tudo, e esse caso não está
+  sendo testado: o experimento entrega o top-5 e pergunta se extrair ajuda.
+  Naturalmente não ajuda — o trabalho difícil já foi feito pelo retriever.
+
+## Raciocínio ligado: +1 na estimativa, +2 no conjunto viciado
+
+| arm | 9 alvo (viciadas) | 44 não enviesadas |
+|---|---|---|
+| gemini-2.5-flash | 6/9 → **7/9** | 31/44 → **32/44** |
+| gemini-3-flash | 6/9 → **8/9** | não fechou |
+
+Nas 9, raciocínio leva o 3-flash a 8/9 — o mesmo do `2.5-pro`, o que sugeriria
+que o raciocínio explica a vantagem dele. **Mas as 9 são escolhidas por terem
+falhado.** A única estimativa é o 2.5-flash nas 44: **+1 em 44**. A medição
+fraca é a que vale.
+
+O arm 3-flash nas 44 travou e foi morto: com `_HTTP_TIMEOUT_S=900` e timeout
+retentável 8 vezes, o pior caso por unidade virou **2 horas pendurado** — troquei
+"a run morre rápido" por "a run trava", a mesma forma do erro do backoff sem
+teto, três horas depois.
+
 ## O baseline congelado NÃO é comparável — e isso retrata duas afirmações minhas
 
 Os `36/53` do `prediction.json` foram escritos à mão em 2026-07-30 **sem

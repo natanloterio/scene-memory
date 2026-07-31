@@ -1,0 +1,320 @@
+[
+  {
+    "id": "0e5e2d1a",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 5281
+  },
+  {
+    "id": "1568498a",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 4062
+  },
+  {
+    "id": "16c90bf4",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": false,
+    "words": 7754
+  },
+  {
+    "id": "18dcd5a5",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6324
+  },
+  {
+    "id": "1903aded",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 4816
+  },
+  {
+    "id": "1b9b7252",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 7207
+  },
+  {
+    "id": "1d4da289",
+    "in_target_9": true,
+    "gold_survives_with_qualifiers": true,
+    "words": 5837
+  },
+  {
+    "id": "1de5cff2",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 5479
+  },
+  {
+    "id": "28bcfaac",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6329
+  },
+  {
+    "id": "2bf43736",
+    "in_target_9": true,
+    "gold_survives_with_qualifiers": true,
+    "words": 5876
+  },
+  {
+    "id": "3249768e",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6591
+  },
+  {
+    "id": "352ab8bd",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 5144
+  },
+  {
+    "id": "3e321797",
+    "in_target_9": true,
+    "gold_survives_with_qualifiers": true,
+    "words": 6092
+  },
+  {
+    "id": "41275add",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 5132
+  },
+  {
+    "id": "4388e9dd",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 4016
+  },
+  {
+    "id": "488d3006",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": false,
+    "words": 6392
+  },
+  {
+    "id": "4c36ccef",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6473
+  },
+  {
+    "id": "51b23612",
+    "in_target_9": true,
+    "gold_survives_with_qualifiers": true,
+    "words": 7235
+  },
+  {
+    "id": "561fabcd",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 5399
+  },
+  {
+    "id": "5809eb10",
+    "in_target_9": true,
+    "gold_survives_with_qualifiers": false,
+    "words": 3505
+  },
+  {
+    "id": "6222b6eb",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": false,
+    "words": 4568
+  },
+  {
+    "id": "65240037",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": false,
+    "words": 7105
+  },
+  {
+    "id": "6ae235be",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 7981
+  },
+  {
+    "id": "70b3e69b",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 3750
+  },
+  {
+    "id": "7161e7e2",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 5762
+  },
+  {
+    "id": "71a3fd6b",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 3345
+  },
+  {
+    "id": "778164c6",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6599
+  },
+  {
+    "id": "7a8d0b71",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 4517
+  },
+  {
+    "id": "7e00a6cb",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 10227
+  },
+  {
+    "id": "8464fc84",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 7225
+  },
+  {
+    "id": "8752c811",
+    "in_target_9": true,
+    "gold_survives_with_qualifiers": true,
+    "words": 4611
+  },
+  {
+    "id": "89527b6b",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": false,
+    "words": 8520
+  },
+  {
+    "id": "8aef76bc",
+    "in_target_9": true,
+    "gold_survives_with_qualifiers": true,
+    "words": 8813
+  },
+  {
+    "id": "8b9d4367",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6024
+  },
+  {
+    "id": "8cf51dda",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 3973
+  },
+  {
+    "id": "a40e080f",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": false,
+    "words": 5705
+  },
+  {
+    "id": "b759caee",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 3840
+  },
+  {
+    "id": "c4f10528",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 8491
+  },
+  {
+    "id": "c7cf7dfd",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 5293
+  },
+  {
+    "id": "c8f1aeed",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 4630
+  },
+  {
+    "id": "cc539528",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 3439
+  },
+  {
+    "id": "ceb54acb",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 3753
+  },
+  {
+    "id": "d596882b",
+    "in_target_9": true,
+    "gold_survives_with_qualifiers": true,
+    "words": 7238
+  },
+  {
+    "id": "dc439ea3",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6924
+  },
+  {
+    "id": "e3fc4d6e",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 5759
+  },
+  {
+    "id": "e48988bc",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 4950
+  },
+  {
+    "id": "e8a79c70",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6966
+  },
+  {
+    "id": "e9327a54",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": false,
+    "words": 7391
+  },
+  {
+    "id": "e982271f",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6747
+  },
+  {
+    "id": "eaca4986",
+    "in_target_9": true,
+    "gold_survives_with_qualifiers": true,
+    "words": 5556
+  },
+  {
+    "id": "f523d9fe",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 5629
+  },
+  {
+    "id": "fca762bc",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 6723
+  },
+  {
+    "id": "fea54f57",
+    "in_target_9": false,
+    "gold_survives_with_qualifiers": true,
+    "words": 9700
+  }
+]

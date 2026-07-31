@@ -179,3 +179,37 @@ def test_seed_fixo_entra_no_payload_para_runs_comparaveis():
     cliente = _cliente([_ok("[]")])
     cliente.complete("s", "u")
     assert cliente.chamadas[0][0]["generationConfig"]["seed"] == 42
+
+
+# -- falha de transporte: retentavel, nunca fatal na primeira ------------------
+
+def test_timeout_de_transporte_vira_status_retentavel(monkeypatch):
+    """A regressao: um 'read operation timed out' matava a run inteira.
+
+    O laco de retry so' olhava codigo HTTP; OSError levantava direto de _post e
+    o pool.map derrubava todas as unidades restantes. O arm 3-flash com
+    raciocinio morreu assim depois de ~40 unidades ja pagas.
+    """
+    import urllib.request
+    cliente = VertexClient(project="p")
+    cliente._token = "t"
+    monkeypatch.setattr(urllib.request, "urlopen",
+                        lambda *a, **k: (_ for _ in ()).throw(
+                            TimeoutError("The read operation timed out")))
+    status, corpo = cliente._post({"x": 1}, "t")
+    assert status == 599
+    assert "TimeoutError" in corpo["error"]["message"]
+
+
+def test_599_esta_no_conjunto_retentavel():
+    from scene_memory.reader.vertex import _RETRY_STATUS, _STATUS_TRANSPORTE
+    assert _STATUS_TRANSPORTE in _RETRY_STATUS
+
+
+def test_transporte_persistente_levanta_com_a_causa(monkeypatch):
+    monkeypatch.setattr("scene_memory.reader.vertex.time.sleep", lambda _: None)
+    cliente = _cliente([(599, {"error": {"message": "TimeoutError: read timed out"}})] * 4,
+                       max_retries=3)
+    with pytest.raises(RuntimeError, match="TimeoutError"):
+        cliente.complete("s", "u")
+    assert len(cliente.chamadas) == 4       # tentou, nao desistiu na primeira
