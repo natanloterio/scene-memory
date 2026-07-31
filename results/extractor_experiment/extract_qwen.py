@@ -89,9 +89,17 @@ def _parse(reply: str) -> tuple[list[dict], bool]:
     start = text.find("[")
     if start < 0:
         return [], False
+    # raw_decode em vez de find("[")..rindex("]")+json.loads: o par find/rindex
+    # engole QUALQUER coisa depois do array e o json.loads morre com "Extra
+    # data". O gemini-3-flash fechou uma resposta COMPLETA com "]]" e isto marcou
+    # a unidade como truncada — finishReason dizia STOP. Um falso positivo de
+    # truncagem custa mais que um verdadeiro: fez descartar um arm inteiro como
+    # contaminado e re-medi-lo no dobro do orcamento, sem nada errado com ele.
+    # raw_decode le um valor a partir de `start` e ignora o lixo posterior.
     try:
-        end = text.rindex("]")
-        return [i for i in json.loads(text[start:end + 1]) if isinstance(i, dict)], False
+        valor, _ = json.JSONDecoder().raw_decode(text, start)
+        if isinstance(valor, list):
+            return [i for i in valor if isinstance(i, dict)], False
     except (ValueError, json.JSONDecodeError):
         pass
     decoder, items, pos = json.JSONDecoder(), [], start + 1

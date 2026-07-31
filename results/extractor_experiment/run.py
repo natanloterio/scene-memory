@@ -21,7 +21,7 @@ sys.path.insert(0, str(HERE))
 # defaults sem erro: rodava extract_qwen no modelo de referência, lia o cache do
 # baseline e SOBRESCREVIA results-extract_qwen-ollama_qwen3.5_27b.json com uma
 # run que parecia ser da variante. Destruía o baseline em silêncio.
-_VALIDOS = ('--prompt=', '--model=', '--limit=')
+_VALIDOS = ('--prompt=', '--model=', '--limit=', '--num-predict=', '--think')
 for _a in sys.argv[1:]:
     if not _a.startswith(_VALIDOS):
         raise SystemExit(
@@ -33,13 +33,21 @@ Extracted, extract_unit, render = _mod.Extracted, _mod.extract_unit, _mod.render
 
 from scene_memory import datasets  # noqa: E402
 from scene_memory.eval.e2e import substring_match_relaxed as match  # noqa: E402
-from scene_memory.reader.clients import make_client  # noqa: E402
+from scene_memory.reader.clients import make_client, set_token_budget  # noqa: E402
 from scene_memory.retrieve.base import make as make_retriever  # noqa: E402
 from scene_memory.scene.answer import wants_assistant_facts  # noqa: E402
 
 MODEL = "ollama:qwen3.5:27b"   # override: --model=ollama:gemma4:12b
 NUM_PREDICT = 16384        # 2048 cut long units into unparseable JSON; 8192 still
                            # truncated 4 units across the runs of 2026-07-30.
+                           # Ajustavel por --num-predict=: 16384 bastou para os
+                           # arms Ollama (cut=0 nos quatro) e NAO bastou para o
+                           # gemini-3-flash, que extrai mais fatos por unidade.
+                           # Um arm truncado mede o MEU orcamento, nao o extrator,
+                           # entao subir o teto e' remover a minha limitacao da
+                           # medicao — mas o valor usado vai gravado em cada linha
+                           # do results, porque arms em orcamentos diferentes
+                           # precisam disso VISIVEL para serem comparados.
 UNIT_CHARS = 24000         # NO truncation: max unit in the target set is 20673 chars.
                            # An earlier 4000 silently cut 89% of units (median 11584) and
                            # would have measured the truncation, not the extractor —
@@ -59,20 +67,36 @@ def cached_extract(qid: str, unit, client) -> tuple[list[Extracted], list, bool]
                  for f in raw["facts"]]
         return facts, raw["rejected"], True
     facts, rejected, truncated = extract_unit(unit.text[:UNIT_CHARS], client)
+    # O Ollama nao diz se cortou, entao `truncated` acima e' heuristica do _parse
+    # (json.loads falhou -> salvamos objeto a objeto). O Vertex DIZ, em
+    # finishReason. Construir esse sinal e nao grava-lo seria deixar a resposta
+    # autoritativa de lado para continuar inferindo — grava.
+    finish = getattr(client, "last_finish_reason", None)
     path.write_text(json.dumps({
         "facts": [{**f.__dict__, "qualifiers": [list(q) for q in f.qualifiers]} for f in facts],
         "rejected": [[item, reason] for item, reason in rejected],
         "truncated": truncated,
+        "finish_reason": finish,
+        "truncated_autoritativo": None if finish is None else finish == "MAX_TOKENS",
+        # Custo real por unidade. Rodei um provedor pago sem registrar isto e
+        # fiquei com estimativa de memoria no lugar de numero medido — o mesmo
+        # descuido das outras medicoes, em outra moeda.
+        "usage": dict(getattr(client, "last_usage", {}) or {}),
     }, ensure_ascii=False), encoding="utf-8")
     return facts, rejected, False
 
 
 def main() -> None:
-    global CACHE
+    global CACHE, NUM_PREDICT
     model = MODEL
     for arg in sys.argv[1:]:
         if arg.startswith("--model="):
             model = arg.split("=", 1)[1]
+        elif arg.startswith("--num-predict="):
+            # Antes de qualquer extracao: NUM_PREDICT entra na chave do cache.
+            NUM_PREDICT = int(arg.split("=", 1)[1])
+            if NUM_PREDICT <= 0:
+                raise SystemExit(f"--num-predict precisa ser positivo, nao {NUM_PREDICT}")
     # One cache per model, or the control run would silently read the
     # treatment's extractions and "reproduce" them exactly.
     # Hash do TEXTO do SYSTEM, não o nome do módulo: editar extract_v3.py no lugar
@@ -94,10 +118,22 @@ def main() -> None:
         if arg.startswith("--limit="):
             todo = todo[:int(arg.split("=", 1)[1])]
 
+    if model.startswith("vertex:"):
+        import scene_memory.reader.vertex  # noqa: F401  registra o esquema 'vertex'
+
     retriever = make_retriever("bm25")
-    client = make_client(model)
-    client.num_predict = NUM_PREDICT
-    client.think = False          # clients.py only defaults this for gemma*
+    # Pelo set_token_budget, nao pelo nome do atributo: Ollama chama num_predict,
+    # Vertex chama max_tokens, e escrever um dos dois direto criaria um teto
+    # ignorado em silencio no outro provedor — resposta cortada sem aviso e' o
+    # defeito que ja custou uma medicao inteira aqui.
+    client = set_token_budget(make_client(model), NUM_PREDICT)
+    # Desligado por padrao: a comparabilidade entre arms depende disso, e modelo
+    # de raciocinio com orcamento de extracao devolve conteudo vazio.
+    # --think existe porque o gemini-2.5-pro RECUSA thinkingBudget=0 (minimo 128):
+    # sem a flag ele aborta na primeira chamada. Um arm com --think NAO esta na
+    # mesma regua dos outros — os tokens de pensamento saem do mesmo orcamento
+    # de saida e o custo os inclui. Diga isso ao citar o numero dele.
+    client.think = True if "--think" in sys.argv[1:] else False
 
     rows, started = [], time.time()
     for index, qid in enumerate(todo, 1):
@@ -116,7 +152,12 @@ def main() -> None:
             if "truncated" not in blob:      # written before the flag existed:
                 raise SystemExit(              # unknown is NOT clean
                     f"cache sem flag truncated: {qid}/{unit.id} — apague e re-extraia")
-            cut += bool(blob["truncated"])
+            # O sinal autoritativo manda quando existe. `truncated` e' heuristica
+            # do _parse e ja produziu falso positivo (resposta completa terminada
+            # em "]]" com finishReason=STOP). Provedor que informa finishReason
+            # responde a pergunta; nao ha por que continuar adivinhando.
+            autoritativo = blob.get("truncated_autoritativo")
+            cut += bool(blob["truncated"] if autoritativo is None else autoritativo)
         gold = str(example.gold_answer)
         rows.append({
             "id": qid,
@@ -128,6 +169,12 @@ def main() -> None:
             "gold_survives_bare_triple": match(render(facts, with_qualifiers=False), gold),
             "words": len(render(facts).split()),
             "units_truncated": cut,
+            # Gravados por linha porque um arm rodado com outro orcamento NAO e'
+            # comparavel em silencio. O nome do arquivo de results nao carrega o
+            # orcamento, entao sem isto duas runs diferentes ficariam
+            # indistinguiveis depois de escritas.
+            "num_predict": NUM_PREDICT,
+            "unit_chars": UNIT_CHARS,
         })
         elapsed = time.time() - started
         print(f"  [{index}/{len(todo)}] {qid} facts={len(facts)} rej={len(rejected)} "

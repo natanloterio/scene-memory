@@ -9,7 +9,11 @@ Um extrator mais capaz preserva respostas que o `gemma4:12b` com o extrator
 congelado (v4+a1) destrói na extração?
 
 Previsão registrada **antes** de rodar (`prediction.json`): qwen3.5:27b recupera
-≥4 das 9; falsificação em 0–1. Resultado: **7**.
+≥4 das 9; falsificação em 0–1. Resultado na métrica primária (cena renderizada,
+com qualifiers): **8**. Na tripla nua, sem qualifiers: 7.
+
+> Os dois números precisam do rótulo. Este parágrafo trazia um `7` solto ao lado
+> de uma tabela que diz 8, e não dizia qual métrica era qual.
 
 ## Desenho
 
@@ -139,9 +143,20 @@ não é: `AUDIT_2026-07-30.md` §5 mostra que ele sub-reporta ~34% dos erros.
 
 - **n=9, escolhidas por terem falhado.** Diagnóstico. Qualquer taxa aqui é
   enviesada por construção e não estima desempenho em população.
-- **As 2 que ninguém resolve** (`2bf43736`, `8752c811` no qwen) têm gold longo.
-  Pode ser perda de extração ou exigência do matcher por uma frase contígua —
-  são problemas diferentes e não os separamos.
+- **Nenhum arm sozinho resolve as 9.** O qwen chega mais perto e erra só
+  `8752c811`. Não sabemos se 9/9 é alcançável por um extrator só.
+
+  > **Retratação #4.** Esta linha dizia "as 2 que ninguém resolve
+  > (`2bf43736`, `8752c811`)". É falsa nos dois ids: `2bf43736` é resolvida por
+  > v1, v3 e qwen; `8752c811` por v1 e v2. **Zero perguntas ficam sem nenhum arm.**
+  > Era número da medição contaminada sobrevivendo numa seção que eu não reescrevi
+  > quando reescrevi as outras. Mesma família das outras três: comparei arms sem
+  > olhar id por id. `comparar.py` agora imprime esse conjunto a cada execução,
+  > para a afirmação não depender de eu conferir na hora certa.
+
+- **`8752c811` é resolvida pelos dois arms de span mais FROUXO** (v1 e v2) e
+  perdida pelos dois mais apertados (v3 e qwen). Compatível com o matcher premiar
+  uma frase contígua longa, mas com n=1 é **hipótese, não achado**.
 - **Nada foi medido end-to-end.** A métrica é write-side; se o leitor usa melhor
   ou pior uma cena com qualifiers, isto não diz.
 - **A cena do qwen é 2,4× a do gemma.** Sob orçamento de tokens apertado o

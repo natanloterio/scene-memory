@@ -30,7 +30,7 @@ const BASELINE = {
   'gemma4 v1':         { gold: 5, palavras: 660,  rejeicao: 0.534 },   // <- ponto a bater
   'gemma4 v2':         { gold: 3, palavras: 780,  rejeicao: 0.176 },   // span mínimo: PIOROU
   'gemma4 v3':         { gold: 5, palavras: 656,  rejeicao: 0.370 },   // empata com v1
-  'qwen3.5 (refer.)':  { gold: 8, palavras: 1708, rejeicao: 0.081 },   // NÃO é alvo: 4.68 gold/1k
+  'qwen3.5 (refer.)':  { gold: 8, palavras: 1708, rejeicao: 0.081 },   // NÃO é alvo: eficiência 0,52
 }
 const N_ALVO = 9                 // as 9 que o v4+a1 destrói. Escolhidas por terem
                                  // falhado: DIAGNÓSTICO, nunca estimativa.
@@ -43,9 +43,10 @@ const MIN_BUDGET_TOKENS = 40_000
 const LICOES = `
 LIÇÕES JÁ PAGAS NESTE EXPERIMENTO — não as repita:
 
-1. TAXA DE REJEIÇÃO É GUARDA, NÃO ALVO. O prompt v2 baixou a rejeição de 51,6%
-   para 20,4% e PIOROU o resultado (5/9 -> 4/9). Ela mede alucinação, não
-   utilidade. Rejeição alta condena um candidato; rejeição baixa não o promove.
+1. TAXA DE REJEIÇÃO É GUARDA, NÃO ALVO. O prompt v2 baixou a rejeição de 53,4%
+   para 17,6% (3,0x melhor, a MELHOR da tabela) e PIOROU o resultado de 5/9 para
+   3/9. Ela mede alucinação, não utilidade. Rejeição alta condena um candidato;
+   rejeição baixa não o promove.
    Nunca proponha uma variante cuja justificativa seja "reduz rejeição".
 
 2. TRUNCAGEM SILENCIOSA DESTRUIU TRÊS MEDIÇÕES. UNIT_CHARS cortava 89% das
@@ -54,23 +55,35 @@ LIÇÕES JÁ PAGAS NESTE EXPERIMENTO — não as repita:
    tratamento. Antes de acreditar em qualquer número, confirme cut=0 e que o
    cache é isolado por (prompt, modelo).
 
-3. A FRONTEIRA DO SPAN JÁ FOI EXPLORADA E EMPATOU. Trecho longo (v1) e a oração
-   (v3) dão o MESMO resultado: 5/9 com ~658 palavras, 7,6 gold/1k. O trecho
+3. A FRONTEIRA DO SPAN JÁ FOI EXPLORADA E EMPATOU NO TOTAL. Trecho longo (v1) e
+   a oração (v3) dão 5/9 com ~658 palavras, eficiência 0,84 e 0,85. O trecho
    mínimo (v2) piorou para 3/9. Uma variante nova que só mexa em onde o span
    começa e termina provavelmente empata de novo — proponha isso apenas com um
    mecanismo que explique por que seria diferente das três já medidas.
 
-4. O ALVO É O gemma4:12b. O qwen3.5:27b chega a 8/9 mas gasta 2,6x os tokens
-   (4,68 contra 7,6 gold/1k) — pior na métrica de eficiência, que é o objetivo.
-   Ele é referência de teto, nunca alvo. Nenhuma variante roda nele.
+4. O ALVO É O gemma4:12b. O qwen3.5:27b chega a 8/9 mas gasta 2,6x os tokens:
+   eficiência 0,52 contra 0,84 — pior no que é o objetivo. Ele é referência de
+   teto, nunca alvo. Nenhuma variante roda nele.
+   A MÉTRICA É (gold/9) ÷ MIL PALAVRAS de cena. Um "gold/1k" com numerador total
+   e denominador médio já foi publicado aqui e não era citável.
 
-6. TRÊS AFIRMAÇÕES MINHAS FORAM RETRATADAS por medir duas runs e conferir a
-   truncagem em uma só. Ao comparar candidato contra baseline, confirme cut=0
-   NOS DOIS antes de escrever qualquer conclusão.
+5. EMPATE NO AGREGADO NÃO É EXTRAÇÃO IGUAL. v1 e v3 empatam em 5/9 e trocam uma
+   pergunta: só a v3 resolve 5809eb10, só a v1 resolve 8752c811. Um candidato
+   NÃO precisa vencer nos mesmos ids — precisa vencer na fronteira.
+   Compare SEMPRE id por id, nunca pelo total. Rode:
+     /home/loterio/anaconda3/bin/python3 results/extractor_experiment/comparar.py
+   Ele imprime a matriz por id, as diferenças par a par e a truncagem por arm.
 
-5. GOLD LONGO PODE SER EXIGÊNCIA DO MATCHER, NÃO PERDA DE EXTRAÇÃO. Em
-   8752c811 a informação estava nos fatos e o gold exigia uma frase contígua.
-   Classifique antes de atribuir a falha ao extrator.
+6. QUATRO AFIRMAÇÕES MINHAS FORAM RETRATADAS, todas por comparar dois arms sem
+   olhar os ids ou sem conferir a truncagem nos dois. Antes de escrever qualquer
+   conclusão: cut=0 nos DOIS arms, e a diferença conferida id a id.
+
+7. NÃO EXISTE PERGUNTA QUE NENHUM ARM RESOLVA. Todas as 9 são resolvidas por
+   algum arm limpo; o que falta é um arm só que resolva todas.
+   A ex-lição "gold longo em 8752c811 é exigência do matcher, não perda de
+   extração" ESTAVA ERRADA e foi retratada: v1 e v2 resolvem essa pergunta, v3 e
+   qwen não. É perda real do extrator. Não classifique uma falha como artefato do
+   matcher sem antes checar se outro arm a resolve — comparar.py responde isso.
 `
 
 const GUARDRAILS = `
@@ -147,9 +160,13 @@ const guarda = await agent(`Verifique as guardas do experimento em ${REPO} ANTES
 
 Use ${PY} (um python3 pelado cai num venv sem numpy).
 
-1. Leia ${DIR}/REPORT.md e os results-*.json existentes. Os números do relatório
-   batem com os arquivos? (gemma4 v1: 5/9, 51,6%; gemma4 v2: 4/9, 20,4%;
-   qwen3.5 v1: 7/9, 9,2%)
+1. Rode ${PY} ${DIR}/comparar.py — ele DERIVA a verdade dos results-*.json:
+   matriz por id, diferenças par a par, truncagem e eficiência por arm.
+   Depois leia ${DIR}/REPORT.md e confira TODA afirmação numérica contra essa
+   saída, PROSA INCLUSIVE — não só as tabelas. Já aconteceu de a tabela ser
+   corrigida e nove frases ao redor dela continuarem com os números antigos.
+   Esta instrução não traz valores de referência de propósito: a versão anterior
+   trazia, envelheceu, e o guarda passou a acusar o relatório certo de errado.
 2. Some units_truncated em todos os results-*.json. Precisa ser 0. Se não for,
    qualquer comparação está contaminada — reporte ok=false.
 3. Confirme que existe um diretório cache-<prompt>-<modelo> separado por
@@ -167,7 +184,8 @@ if (!guarda.ok) {
 }
 log(`guardas ok — cut=${guarda.cut_total}, baseline confere`)
 
-let melhor = { gold: 5, palavras: 656, tag: 'v3' }   // gemma4: v1 e v3 empatados em ~7.6 gold/1k
+let melhor = { gold: 5, palavras: 656, tag: 'v3' }   // v1 e v3 empatam no TOTAL (efic. 0,84/0,85)
+                                                     // mas trocam ids: ver lição 5
 let secos = 0
 const aceitos = []
 
