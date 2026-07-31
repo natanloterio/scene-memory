@@ -62,7 +62,13 @@ def cached_extract(qid: str, unit, client) -> tuple[list[Extracted], list, bool]
     # key. Leaving num_predict out meant raising it silently reused answers that
     # had been cut off at the old budget — the one parameter that caused the
     # truncation was the one absent from the invalidation key.
-    path = CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}.uc{UNIT_CHARS}.json"
+    # THINK entra na chave. Ele muda a saida do modelo e ficava de fora: rodar
+    # --think releria as extracoes SEM raciocinio e mediria zero diferenca. E' a
+    # mesma falha de num_predict (2026-07-30) e do nome do modulo de prompt
+    # (2026-07-31) pela terceira vez: o parametro que muda a saida ausente da
+    # chave de invalidacao.
+    sufixo = ".think" if getattr(client, "think", False) else ""
+    path = CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}.uc{UNIT_CHARS}{sufixo}.json"
     if path.exists():
         raw = json.loads(path.read_text(encoding="utf-8"))
         facts = [Extracted(**{**f, "qualifiers": tuple(tuple(q) for q in f["qualifiers"])})
@@ -168,7 +174,8 @@ def main() -> None:
 
         pendentes = [(qid, unit) for qid in todo for unit in tops[qid]
                      if not (CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}"
-                                     f".uc{UNIT_CHARS}.json").exists()]
+                                     f".uc{UNIT_CHARS}"
+                                     f"{'.think' if client.think else ''}.json").exists()]
         if pendentes:
             print(f"fase 1: {len(pendentes)} unidades em {trabalhadores} threads",
                   flush=True)
@@ -210,8 +217,10 @@ def main() -> None:
             facts.extend(got)
             rejected.extend(bad)
             hits += cached
-            blob = json.loads((CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}.uc{UNIT_CHARS}.json")
-                              .read_text(encoding="utf-8"))
+            sufixo = ".think" if client.think else ""
+            blob = json.loads(
+                (CACHE / f"{qid}.{unit.id}.np{NUM_PREDICT}.uc{UNIT_CHARS}{sufixo}.json")
+                .read_text(encoding="utf-8"))
             if "truncated" not in blob:      # written before the flag existed:
                 raise SystemExit(              # unknown is NOT clean
                     f"cache sem flag truncated: {qid}/{unit.id} — apague e re-extraia")
@@ -244,7 +253,12 @@ def main() -> None:
               f"gold={'Y' if rows[-1]['gold_survives_with_qualifiers'] else 'n'} "
               f"cut={cut}/5 cached={hits}/5 {elapsed/60:.1f}min", flush=True)
 
-    out = HERE / f"results-{_PROMPT}-{model.replace(':', '_').replace('/', '_')}.json"
+    # O sufixo .think no NOME do results, nao so' no cache: sem ele a run com
+    # raciocinio sobrescreveria a run sem, e as duas ficariam indistinguiveis
+    # depois de escritas. Mesmo defeito que a forma "--x y" causava no baseline.
+    _tag = ".think" if client.think else ""
+    out = HERE / (f"results-{_PROMPT}-"
+                  f"{model.replace(':', '_').replace('/', '_')}{_tag}.json")
     out.write_text(json.dumps(rows, indent=2), encoding="utf-8")
     nine = [r for r in rows if r["in_target_9"]]
     print(f"\nas 9 perdidas no baseline -> recuperadas: "

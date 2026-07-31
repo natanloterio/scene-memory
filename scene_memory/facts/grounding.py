@@ -39,6 +39,42 @@ def validate(candidate: Candidate, turn: TextTurn) -> str | None:
         return "empty object"
     if not _contains_sequence(normalize(span.text).split(), object_words):
         return "object is not recoverable from its span"
+    nomeado = _nome_inventado(candidate.subject, turn.text)
+    if nomeado:
+        return (f"subject names {nomeado!r}, which does not appear in the source: "
+                f"a fact cannot be ABOUT an entity the source never mentions")
+    return None
+
+
+# Um nome: CamelCase, SIGLA, com_underscore, ou sigla com digito/hifen. Deixa de
+# fora palavra comum, inclusive capitalizada em inicio de frase — e' proposital.
+_NOME = re.compile(r"\b(?:[A-Z][a-z]*[A-Z][A-Za-z]*|[A-Za-z]+_[A-Za-z_]+"
+                   r"|[A-Z]{2,}[\w\-]*)\b")
+
+
+def _nome_inventado(subject: str, fonte: str) -> str | None:
+    """O primeiro nome próprio do sujeito que não existe na fonte, ou None.
+
+    Por que o sujeito não é validado como o objeto: ele quase nunca é verbatim.
+    Medido em 2026-07-31 sobre 23 mil fatos de três extratores — 1.448 sujeitos
+    não aparecem literalmente na fonte, e a amostra é dominada por PARÁFRASE
+    legítima: "user's sister", "omelette cooking", "the user and his friend".
+    Exigir o sujeito na fonte rejeitaria fatos bons em massa.
+
+    O que escapava era outra coisa. Nos mesmos 1.448, exatamente UM inventava um
+    nome próprio: `SIAC_GEE`, sujeito de um fato cujo `quote` e `object` estavam
+    perfeitamente aterrados. O nome atravessou porque nada olhava para o
+    sujeito, e virou fato com cara de autoridade na cena renderizada.
+
+    Então a regra mira o que falhou: o sujeito pode ser reformulado à vontade,
+    mas não pode ESTREAR um nome. Paráfrase passa; entidade nova não.
+    """
+    if not subject:
+        return None
+    minuscula = fonte.lower()
+    for token in _NOME.findall(subject):
+        if token.lower() not in minuscula:
+            return token
     return None
 
 
