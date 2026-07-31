@@ -46,8 +46,8 @@ recebia meia resposta com cara de resposta inteira. Pior: ele ficava ao lado de
 cena inteira e é de onde saem TODOS os números medidos — `eval/` não chama
 nenhum outro). Três caminhos públicos, três comportamentos, nenhuma pista de
 qual escolher. Os dois primeiros viraram `_ask` e `_recall`; a leitura pública é
-`answer_from_scene(memoria, pergunta, cliente)`, que recebe a MEMÓRIA para não
-perder a composição por falante.
+`SceneMemory.answer(pergunta)` — método da memória, não da cena, porque só ela
+sabe rodar a segunda extração e aplicar o portão.
 
 ### 3. Os mecanismos aceitos estavam fora do caminho público — RESOLVIDO
 Todo o ganho da pesquisa (composição por falante, coalescências, reparo de

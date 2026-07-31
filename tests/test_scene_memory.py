@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scene_memory import SceneMemory, answer_from_scene
+from scene_memory import SceneMemory
 
 
 class _ClienteDeTriplas:
@@ -97,6 +97,21 @@ def test_extracao_so_roda_para_o_turno_novo():
     assert set(memoria.scene.slots) == {"user|residence", "user|pet"}
 
 
+def test_answer_com_cena_vazia_nao_chama_o_modelo():
+    """Primeiro turno de qualquer conversa passa por aqui. Mandar a pergunta ao
+    modelo com a lista de fatos vazia paga uma chamada para receber invenção."""
+    assert _memoria(_ClienteQueAcusa()).answer("onde eu moro?") == ""
+
+
+def test_answer_valida_pergunta_vazia():
+    try:
+        _memoria(_ClienteQueAcusa()).answer("   ")
+    except ValueError as erro:
+        assert "vazia" in str(erro)
+    else:
+        raise AssertionError("esperava ValueError para pergunta vazia")
+
+
 def test_ask_abstem_com_cena_vazia():
     """Primeiro turno de qualquer conversa passa por aqui: nem erro, nem chamada."""
     recordacao = _memoria(_ClienteQueAcusa())._ask("onde eu moro?")
@@ -176,7 +191,7 @@ def test_composicao_por_falante_entra_so_quando_a_pergunta_e_ao_assistente():
     memoria.remember("eu moro em lisboa")
     assert set(memoria.scene.slots) == {"user|residence"}
 
-    answer_from_scene(memoria, "what did you recommend?", cliente)            # dirigida ao assistente
+    memoria.answer("what did you recommend?")            # dirigida ao assistente
     assert "a1" in cliente.versoes_vistas
 
 
@@ -188,7 +203,7 @@ def test_pergunta_sobre_o_usuario_nao_paga_a_segunda_extracao():
     memoria.remember("eu moro em lisboa")
     cliente.versoes_vistas.clear()
 
-    answer_from_scene(memoria, "onde eu moro?", cliente)
+    memoria.answer("onde eu moro?")
     assert "a1" not in cliente.versoes_vistas
 
 
@@ -204,7 +219,7 @@ def test_portao_do_assistente_e_trocavel_para_outro_idioma():
                           assistant_gate=lambda pergunta: "voce" in pergunta.lower())
     memoria.remember("eu moro em lisboa")
     cliente.versoes_vistas.clear()
-    answer_from_scene(memoria, "o que voce recomendou?", cliente)
+    memoria.answer("o que voce recomendou?")
     assert "a1" in cliente.versoes_vistas
 
 
@@ -213,7 +228,7 @@ def test_composicao_desligavel():
     memoria = SceneMemory(Path(tempfile.mkdtemp()), cliente, assistant_version=None)
     memoria.remember("eu moro em lisboa")
     cliente.versoes_vistas.clear()
-    answer_from_scene(memoria, "what did you recommend?", cliente)
+    memoria.answer("what did you recommend?")
     assert "a1" not in cliente.versoes_vistas
 
 

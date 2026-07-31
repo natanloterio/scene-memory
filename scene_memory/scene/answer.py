@@ -65,23 +65,19 @@ def render_scene(scene: Scene, include_assistant: bool = True) -> str:
     return "\n".join(f"{index + 1}. {text}" for index, (_, text) in enumerate(rows))
 
 
-def answer_from_scene(source: Scene, query: str, client,
+def answer_from_scene(scene: Scene, query: str, client,
                       gate_assistant: bool = False) -> str:
     """Generate an answer to `query` by reading the compressed scene.
 
     gate_assistant=True applies the read-side gate: assistant slots are shown
     only when the question addresses the assistant.
 
-    `source` is a `Scene` or a `SceneMemory`. It accepts the memory because this
-    is now the library's ONLY public read path, and a bare `memory.scene` would
-    silently lose the speaker composition: the extractor targets USER facts, and
-    the assistant's arrive from a second extraction that `SceneMemory` runs
-    lazily, only for questions addressed to the assistant. Reading `.scene`
-    directly answers "what did you recommend?" from a scene that never had the
-    recommendation in it. Passing the memory keeps that intact; the duck-typed
-    check stays inside the package, where the private name is ours to use."""
-    scene = (source._scene_for(query) if hasattr(source, "_scene_for")
-             else source)
+    INTERNAL. Takes a `Scene`, which is not enough to answer well: the assistant's
+    facts come from a second extraction that only `SceneMemory` knows how to run,
+    and only for questions addressed to the assistant. Callers outside the
+    library want `SceneMemory.answer`, which composes the scene first and then
+    calls this. Kept as a plain function because the eval harness builds scenes
+    by other routes and needs to read one directly."""
     include = True if not gate_assistant else wants_assistant_facts(query)
     facts = render_scene(scene, include_assistant=include)
     return client.complete(SYSTEM, f"Facts:\n{facts}\n\nQuestion: {query}\nAnswer:")

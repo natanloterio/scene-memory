@@ -27,10 +27,25 @@ from scene_memory.facts import FactStore
 from scene_memory.memory import SceneMemory
 
 
-def test_answer_from_scene_e_exportado_no_topo():
-    """É o caminho que o eval mede; tem de ser o que a biblioteca oferece."""
-    assert "answer_from_scene" in scene_memory.__all__
-    assert callable(scene_memory.answer_from_scene)
+def test_a_leitura_publica_e_um_metodo_da_memoria():
+    """`SceneMemory.answer` — não a função solta.
+
+    A função `answer_from_scene` recebe uma `Scene`, e uma `Scene` não é
+    suficiente para responder direito: os fatos do assistente vêm de uma
+    segunda extração que só a `SceneMemory` sabe rodar, e só para pergunta
+    dirigida a ele. Publicar a função obrigaria ou a perder isso em silêncio,
+    ou a fazê-la aceitar `Scene | SceneMemory` — um parâmetro que muda de tipo
+    para carregar uma diferença de comportamento. Quem tem tudo é a memória.
+    """
+    assert callable(SceneMemory.answer)
+    assert "answer_from_scene" not in scene_memory.__all__
+
+
+def test_a_scene_continua_sem_entrada_e_saida():
+    """`Scene` é estrutura pura: o eval e o caminho multi-hop constroem em cima
+    dela justamente por ela ser inerte. A leitura chama modelo, então mora na
+    memória, não na cena."""
+    assert not hasattr(scene_memory.Scene, "answer")
 
 
 def test_os_dois_caminhos_antigos_nao_sao_mais_publicos():

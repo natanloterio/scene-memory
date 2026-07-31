@@ -15,7 +15,7 @@ from urllib.error import URLError
 
 from protocolo import PROTOCOLO_CONGELADO, Protocolo
 
-from scene_memory import Scene, SceneMemory, answer_from_scene, make_client
+from scene_memory import Scene, SceneMemory, make_client
 
 
 @dataclass(frozen=True)
@@ -32,7 +32,7 @@ class Resposta:
     """O que a cena responde a uma pergunta, e de onde isso veio.
 
     `slot`, `turno_de_origem` e `outros_slots` só têm valor no caminho de
-    travessia filtrada. A leitura normal passou a ser `answer_from_scene`, que
+    travessia filtrada. A leitura normal passou a ser `SceneMemory.answer`, que
     lê a cena INTEIRA e devolve uma frase: não há um slot de origem para
     apontar, porque a resposta pode ter vindo de vários. Ficam vazios em vez de
     sumir para não quebrar o painel de inspeção — e vazio aqui quer dizer "não
@@ -51,7 +51,7 @@ class Resposta:
         """Resposta de um slot só quando outros casaram a pergunta.
 
         Era o aviso do `ask()`, que lia um slot e podia estar respondendo meia
-        pergunta. `answer_from_scene` lê a cena inteira, então o aviso perdeu o
+        pergunta. `SceneMemory.answer` lê a cena inteira, então o aviso perdeu o
         sentido nesse caminho e fica falso.
         """
         return bool(self.outros_slots)
@@ -73,7 +73,6 @@ class MemoriaDeConversa:
         self._protocolo = protocolo
         cliente = make_client(f"ollama:{protocolo.modelo}",
                               max_tokens=protocolo.tokens_da_resposta)
-        self._cliente = cliente        # a leitura precisa dele: answer_from_scene
         self._memoria = SceneMemory(
             diretorio_cache, cliente, conversation_id=chave_da_conversa,
             version=protocolo.versao_extrator, passes=protocolo.passadas,
@@ -116,11 +115,11 @@ class MemoriaDeConversa:
                 )
                 return resposta
             else:
-                # O caminho de leitura da biblioteca, e o único público. Recebe
-                # a MEMÓRIA, não `memoria.scene`: é assim que a composição por
-                # falante continua valendo — os fatos do assistente saem de uma
-                # segunda extração que só roda para pergunta dirigida a ele.
-                texto = answer_from_scene(self._memoria, pergunta, self._cliente)
+                # O caminho de leitura da biblioteca, e o único público. É
+                # método da MEMÓRIA porque a cena sozinha não basta: os fatos do
+                # assistente saem de uma segunda extração que só ela sabe rodar,
+                # e só para pergunta dirigida a ele.
+                texto = self._memoria.answer(pergunta)
         except (URLError, OSError) as erro:
             raise _erro_de_ollama(erro, self._protocolo) from erro
         valor = (texto or "").strip() or None

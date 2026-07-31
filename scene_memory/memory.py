@@ -11,12 +11,11 @@ O ciclo inteiro, agora:
 
     memoria = SceneMemory(cache_dir=..., client=cliente_ollama)
     memoria.remember("me mudei para o Porto")     # extrai e atualiza a cena
-    answer_from_scene(memoria, "onde eu moro?", cliente)   # -> str
+    memoria.answer("onde eu moro?")               # -> str
     memoria.scene                                 # inspeção: slots, histórico
 
-LEITURA É UMA SÓ, e é `answer_from_scene`. A resolução por slot (`_ask`) virou
-privada: ela devolve UM slot, e a assinatura não dizia isso. Ver o docstring
-dela.
+LEITURA É UMA SÓ, e é `answer`. A resolução por slot (`_ask`) virou privada: ela
+devolve UM slot, e a assinatura não dizia isso. Ver o docstring dela.
 
 `Scene` continua sendo estrutura pura, sem cache nem rede — é ela que o eval
 usa e que o caminho multi-hop pré-registra. Quem carrega o mundo externo é este
@@ -35,7 +34,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .client import check_client
-from .scene.answer import wants_assistant_facts
+from .scene.answer import answer_from_scene, wants_assistant_facts
 from .scene.assembly import build_scene
 from .scene.query import matching_slots, resolve_query_llm_select
 from .scene.scene import Scene
@@ -195,6 +194,30 @@ class SceneMemory:
             list(units), self._client, cache_key=self._conversation_id,
             version=self._version, passes=self._passes, progress=False,
             cache_dir=self._cache_dir)
+
+    def answer(self, question: str) -> str:
+        """A leitura da biblioteca: lê a cena inteira e responde em texto.
+
+        Método da MEMÓRIA, não da cena. A `Scene` é estrutura pura — nenhum
+        método dela toca em rede — e é por isso que o eval e o caminho multi-hop
+        constroem em cima dela. Além disso a cena sozinha não basta: os fatos do
+        assistente vêm de uma segunda extração (`_scene_for`) que só roda para
+        pergunta dirigida a ele, e ler a cena crua responderia "what did you
+        recommend?" a partir de uma cena que nunca teve a recomendação dentro.
+        Quem tem a cena, o portão e o cliente é este objeto.
+
+        Cena vazia devolve "" SEM chamar o modelo. Perguntar sobre uma memória
+        que não tem nada dentro é o primeiro turno de toda conversa; mandar isso
+        ao modelo com a lista de fatos vazia paga uma chamada para receber
+        invenção.
+        """
+        clean = (question or "").strip()
+        if not clean:
+            raise ValueError("pergunta vazia")
+        if not self._scene.slots:
+            return ""
+        return answer_from_scene(self._scene_for(clean), clean,
+                                 self._select_client)
 
     def _ask(self, question: str) -> Recollection:
         """Resolução por slot — PRIVADA, e é por causa do limite abaixo.
