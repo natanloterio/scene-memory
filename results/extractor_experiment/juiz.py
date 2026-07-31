@@ -56,6 +56,13 @@ SYSTEM = (
     '{"suficiente": true|false, "trecho": "<the exact line from the scene that '
     'carries it, or empty>"}\n'
     "\n"
+    "`trecho` must be COPIED character for character from the scene, in the "
+    "scene's own language. Do not translate it, do not rephrase it, do not fix "
+    "its grammar. A `trecho` that does not appear literally in the scene "
+    "invalidates the whole verdict — measured: a citation was returned as "
+    "\"Veja produz:\" when the scene said \"Veja produces:\", and a citation was "
+    "invented outright for a fact the conversation never contained.\n"
+    "\n"
     "The QUESTION is context: it tells you what kind of thing is being asked. "
     "It is NOT a checklist. Do NOT require the scene to confirm every "
     "descriptive detail the question mentions. If the question asks for 'that "
