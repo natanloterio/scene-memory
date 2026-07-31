@@ -238,3 +238,48 @@ def test_transporte_persistente_levanta_com_a_causa(monkeypatch):
     with pytest.raises(RuntimeError, match="TimeoutError"):
         cliente.complete("s", "u")
     assert len(cliente.chamadas) == 4       # tentou, nao desistiu na primeira
+
+
+# -- disparada de raciocinio: repetir com outra semente ------------------------
+
+def _cortado_por_pensar(texto="[]", pensou=31455, saida=1309):
+    return 200, {"candidates": [{"content": {"parts": [{"text": texto}]},
+                                 "finishReason": "MAX_TOKENS"}],
+                 "usageMetadata": {"thoughtsTokenCount": pensou,
+                                   "candidatesTokenCount": saida}}
+
+
+def test_raciocinio_disparado_repete_com_outra_semente():
+    """70 de 2.861 unidades: 31.455 tokens pensando, 1.309 de resposta, teto
+    32.768. Aumentar o teto nao conserta — o modelo consome o que houver."""
+    cliente = _cliente([_cortado_por_pensar(), _ok("resposta boa")],
+                       max_tokens=32768)
+    assert cliente.complete("s", "u") == "resposta boa"
+    assert len(cliente.chamadas) == 2
+    sementes = [c[0]["generationConfig"]["seed"] for c in cliente.chamadas]
+    assert sementes[0] != sementes[1], "repetiu com a MESMA semente"
+
+
+def test_semente_volta_ao_valor_original_depois():
+    """Sem isto a proxima chamada herdaria a semente da tentativa anterior e as
+    execucoes deixariam de ser comparaveis."""
+    cliente = _cliente([_cortado_por_pensar(), _ok("ok")], max_tokens=32768)
+    cliente.complete("s", "u")
+    assert cliente.seed == 42
+
+
+def test_max_tokens_sem_pensamento_nao_repete():
+    """Cortado por gerar fato demais e' outro caso: a saida vale, o _parse
+    salva o que deu, e repetir so' gastaria dinheiro."""
+    cliente = _cliente([_cortado_por_pensar(texto="[{}]", pensou=0, saida=32768)],
+                       max_tokens=32768)
+    assert cliente.complete("s", "u") == "[{}]"
+    assert len(cliente.chamadas) == 1
+
+
+def test_desiste_depois_de_duas_repeticoes():
+    """Nao insistir para sempre: devolve o que veio e o chamador ve o
+    finishReason gravado."""
+    cliente = _cliente([_cortado_por_pensar(texto="parcial")] * 3, max_tokens=32768)
+    assert cliente.complete("s", "u") == "parcial"
+    assert len(cliente.chamadas) == 3

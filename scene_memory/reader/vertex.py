@@ -195,10 +195,24 @@ class VertexClient:
         payload = self._build_payload(system, user)
         espera = 2.0
         ultimo: dict = {}
+        semente_original = self.seed
         for tentativa in range(self.max_retries + 1):
             status, corpo = self._post(payload, self._access_token())
             if status == 200:
-                return self._extrair(corpo)
+                texto = self._extrair(corpo)
+                if not self._raciocinio_disparou() or tentativa >= 2:
+                    self.seed = semente_original
+                    return texto
+                # DISPARADA DE RACIOCINIO: o modelo ignorou thinkingBudget=0 e
+                # gastou quase todo o orcamento pensando, batendo em MAX_TOKENS
+                # com uma resposta curta. Medido em 70 de 2.861 unidades: 31.455
+                # tokens de pensamento contra 1.309 de saida, num teto de 32.768.
+                # Aumentar o teto NAO conserta — ele consome o que houver (no
+                # juiz: 512 -> pensou 490; 2048 -> pensou 1965). Trocar a semente
+                # costuma tirar o modelo do buraco, e e' o que sobra.
+                self.seed = (self.seed or 0) + 1_000 + tentativa
+                payload = self._build_payload(system, user)
+                continue          # sem isto cai no tratamento de erro e sai pelo break
             ultimo = corpo
             mensagem = str(corpo.get("error", {}).get("message", ""))
             if status == 401:
@@ -233,6 +247,13 @@ class VertexClient:
             f"Vertex devolveu {status} para {self.model!r} apos "
             f"{self.max_retries + 1} tentativas: "
             f"{str(ultimo.get('error', {}).get('message', ultimo))[:400]}")
+
+    def _raciocinio_disparou(self) -> bool:
+        """O pensamento comeu o orcamento e a resposta saiu cortada."""
+        if self.last_finish_reason != "MAX_TOKENS":
+            return False
+        pensou = (self.last_usage or {}).get("thoughtsTokenCount", 0)
+        return pensou > self.max_tokens // 2
 
     def _extrair(self, corpo: dict) -> str:
         self.last_usage = corpo.get("usageMetadata", {}) or {}
