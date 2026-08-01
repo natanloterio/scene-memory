@@ -1,0 +1,33 @@
+{
+  "escrita_em": "2026-08-01, ANTES de qualquer braco de leitura rodar (e commitada antes)",
+  "pergunta": "Com a data no pedido do extrator, o fato nasce datado. Isso sobe o teto que a passada de resolucao nao podia subir?",
+
+  "o_que_ja_se_sabe_e_entra_na_previsao": {
+    "piloto": "20 unidades: 45% dos fatos ganharam `when`, zero truncagem, 25,4 fatos por unidade nos dois extratores",
+    "teto_anterior": "a passada de resolucao (205322e) anotou 6,1% das linhas e rendeu +2 em multi-sessao e +0 em temporal",
+    "o_extrator_NAO_e_deterministico": "mesmo prompt, duas rodadas, sobreposicao de triplas de 11%, 15%, 57% e 71% em 4 unidades; nenhuma repetiu o conjunto. Por isso existe o braco sorteio2."
+  },
+
+  "regra_de_leitura_combinada_agora": "a distancia entre o CONTROLE e o SORTEIO2 e' a faixa de ruido do extrator. Efeito menor que ela nao afirma nada — e' sorteio, nao data. Esta regra vale para os dois lados e nao sera afrouxada depois de ver o numero.",
+
+  "previsao": {
+    "sorteio2_piso_de_ruido": {
+      "multi-session": {"controle": 0.54, "faixa": [0.50, 0.58]},
+      "temporal-reasoning": {"controle": 0.41, "faixa": [0.37, 0.45]},
+      "em_palavras": "acerto e' robusto a parafrase: espero |sorteio2 - controle| <= 4 pontos apesar da sobreposicao baixa de triplas"
+    },
+    "datado_sem_data_na_renderizacao": {
+      "temporal-reasoning": {"controle": 0.41, "faixa": [0.50, 0.62], "ponto": 0.56},
+      "multi-session": {"controle": 0.54, "faixa": [0.50, 0.58], "ponto": 0.54},
+      "em_palavras": "45% dos fatos datados contra 6% da passada de resolucao — em temporal deve capturar boa parte do +24 que o prefixo de sessao deu; em multi-sessao espero neutro, porque a data pura ja' machucou la'"
+    },
+    "datado_mais_prefixo_de_sessao": {
+      "temporal-reasoning": {"braco_sessao": 0.65, "faixa": [0.63, 0.73], "ponto": 0.68},
+      "multi-session": {"braco_sessao": 0.47, "faixa": [0.45, 0.55], "ponto": 0.50}
+    }
+  },
+
+  "falsificacao": "se `datado` ficar dentro da faixa de ruido do sorteio2 em temporal, datar no extrator nao acrescenta nada sobre datar na renderizacao, e a linha inteira termina em 'prefixo da data da sessao, so' em temporal'.",
+
+  "confundimento_aceito_de_proposito": "com a data no pedido o modelo pode extrair fatos diferentes, nao so' datar os mesmos. Foi por isso que a passada de resolucao veio antes — ela isolou a data pura. A sobreposicao de triplas entre antigo e datado deu 18%, mas ela NAO mede o confundimento: o proprio extrator sorteia nessa faixa. O sorteio2 e' quem separa as duas coisas."
+}
