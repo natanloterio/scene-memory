@@ -70,6 +70,23 @@ SYSTEM_ENUMERAR = SYSTEM_PROJETO.replace(
     "The value alone, no explanation. If the facts do not settle it, "
     "ANSWER: I don't know.")
 
+# v2: SO' o procedimento. A v1 trocava a ultima frase do prompt do projeto por um
+# bloco com DUAS coisas — enumerar E uma licenca explicita para dizer que nao
+# sabe — e nas outras tres categorias a segunda dominou: -15 em 156, com o
+# leitor se abstendo de perguntas que acertava ('Target' -> "I don't know").
+# Defeito de desenho meu, nao do conserto. A v2 tira a licenca e mantem o resto
+# palavra por palavra.
+SYSTEM_ENUMERAR_V2 = SYSTEM_ENUMERAR.replace(
+    " If the facts do not settle it, ANSWER: I don't know.", "")
+
+VARIANTES = {"v1": SYSTEM_ENUMERAR, "v2": SYSTEM_ENUMERAR_V2}
+
+
+def variante_escolhida() -> tuple[str, str]:
+    nome = next((a.split("=", 1)[1] for a in sys.argv[1:]
+                 if a.startswith("--variante=")), "v1")
+    return nome, VARIANTES[nome]
+
 RESPOSTA = re.compile(r"ANSWER:\s*(.+?)\s*$", re.S | re.I)
 
 
@@ -112,7 +129,9 @@ def main() -> None:
         return local.c
 
     resultados = {}
-    for nome, system in (("base1024", SYSTEM_PROJETO), ("enumerar", SYSTEM_ENUMERAR)):
+    rot, sys_enum = variante_escolhida()
+    print(f"  variante do leitor: {rot}\n")
+    for nome, system in (("base1024", SYSTEM_PROJETO), ("enumerar", sys_enum)):
         with ThreadPoolExecutor(16) as pool:
             brutas = list(pool.map(
                 lambda q: L.responder(memorias[q], str(exemplos[q].query), _cli(), system),
@@ -182,7 +201,7 @@ def main() -> None:
             ac += a > g
         print(f"  erros de contagem em {nome:<9} {ab} abaixo, {ac} acima")
 
-    destino = HERE / "resultados_enumerar.json"
+    destino = HERE / f"resultados_enumerar_{rot}.json"
     destino.write_text(json.dumps(
         {"n": len(qids),
          "base1024": {k: v for k, v in resultados["base1024"].items() if k != "brutas"},

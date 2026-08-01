@@ -37,8 +37,8 @@ from aterrar_aparado import aparar  # noqa: E402
 from cache_paths import caminho, cliente_de  # noqa: E402
 from extract_qwen import Extracted, render  # noqa: E402
 from olhar_multissessao import carregar  # noqa: E402
-from sonda_enumerar import (AGREGACAO, SYSTEM_ENUMERAR, cliente,  # noqa: E402
-                            extrair_resposta)
+from sonda_enumerar import (AGREGACAO, cliente, extrair_resposta,  # noqa: E402
+                            variante_escolhida)
 from tabela_para_triplas import triplas  # noqa: E402
 
 from scene_memory.retrieve.base import make as make_retriever  # noqa: E402
@@ -112,7 +112,9 @@ def main() -> None:
         return local.c
 
     saida = {}
-    for nome, system in (("base1024", SYSTEM_PROJETO), ("enumerar", SYSTEM_ENUMERAR)):
+    rot, sys_enum = variante_escolhida()
+    print(f"  variante do leitor: {rot}\n")
+    for nome, system in (("base1024", SYSTEM_PROJETO), ("enumerar", sys_enum)):
         with ThreadPoolExecutor(16) as pool:
             brutas = list(pool.map(
                 lambda q: L.responder(memorias[q], str(exemplos[q].query), _cli(), system),
@@ -168,7 +170,7 @@ def main() -> None:
               f"       base     {saida['base1024']['respostas'][q][:70]!r}\n"
               f"       enumerar {saida['enumerar']['respostas'][q][:70]!r}")
 
-    destino = HERE / "resultados_enumerar_outras.json"
+    destino = HERE / f"resultados_enumerar_outras_{rot}.json"
     destino.write_text(json.dumps({"n": len(qids), **saida}, indent=2,
                                   ensure_ascii=False), encoding="utf-8")
     print(f"\nescrito em {destino.name}")

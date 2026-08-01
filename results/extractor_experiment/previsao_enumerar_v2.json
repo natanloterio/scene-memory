@@ -1,0 +1,15 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar a v2 (e commitada antes)",
+  "o_que_a_v1_mostrou": {
+    "multi-session": "+9 (13 ganhas, 4 perdidas)",
+    "outras_tres_categorias": "-15 em 156 — FALSIFICADA, previ [-4,+4]",
+    "defeito_de_desenho_meu": "a v1 trocava a ultima frase do prompt do projeto por um bloco com DUAS coisas: o procedimento de enumerar E uma licenca explicita de dizer 'I don't know'. Nas outras categorias a segunda dominou — 'Target' virou \"I don't know\", 'GR-90' virou \"I don't know\"."
+  },
+  "a_v2": "identica a v1 menos a frase da licenca, palavra por palavra. Isola o procedimento.",
+  "previsao": {
+    "outras_156": {"faixa": [-4, 4], "ponto": 0, "em_palavras": "se a licenca era a causa, a deriva some"},
+    "multi-session_133": {"v1": 9, "faixa": [4, 10], "ponto": 6, "em_palavras": "o +9 deve ENCOLHER: 2 das 13 ganhas eram perguntas sem resposta que a licenca explica melhor que o enumerar. Se ficar em +9 inteiro, o bonus 'listar expoe a ausencia' que celebrei era mesmo do enumerar."}
+  },
+  "falsificacao": "se a v2 continuar em -5 ou pior nas 156, quem quebra as outras categorias e' o ENUMERAR e nao a licenca. Ai o conserto nao pode ficar no prompt: o gatilho tem de ser decidido EM CODIGO pelo formato da pergunta, e o leitor so' recebe a instrucao quando ela se aplica.",
+  "o_que_isso_ensina_alem_do_numero": "eu escrevi 'substitui a ultima frase em vez de empilhar, para as instrucoes nao se contradizerem' e me senti cuidadoso — e no mesmo movimento coloquei duas mudancas dentro de uma. O confundimento nao estava na comparacao, estava DENTRO do tratamento."
+}
