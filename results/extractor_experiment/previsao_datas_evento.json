@@ -1,0 +1,29 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar o braco (e commitada antes)",
+  "pergunta": "A data do EVENTO conserta o que a data da SESSAO quebrou em multi-sessao, sem perder o ganho de temporal?",
+
+  "de_onde_vem": "105373a: data da sessao deu temporal 41%->65% e multi-sessao 54%->47%. A suspeita registrada la foi que a sessao diz QUANDO SE FALOU e nao QUANDO ACONTECEU. Ressalva que continua valendo: a hipotese do filtro de periodo foi testada e MORREU, entao nao tenho mecanismo verificado para o dano em multi-sessao. Esta previsao e' um tiro, e esta' dito.",
+
+  "desenho": {
+    "braco": "identico ao de 105373a (mesmas linhas, mesma ordem, prefixo da data da sessao, 'Today:'), MAIS a data do evento anexada no qualifier: [time: last month] vira [time: last month (2022-10)]",
+    "uma_variavel_so": "a comparacao primaria e' contra o braco da data da sessao, nao contra o controle. A unica diferenca entre os dois e' a data do evento no qualifier.",
+    "nao_e_re_extracao": "de proposito. Mandar a data ao extrator mudaria a data E o conjunto de fatos extraidos, e nenhum ganho se atribuiria. Aqui os fatos sao os mesmos.",
+    "resolucao_medida_antes": "datar_eventos.py: 4624 pares distintos, 2284 resolvidos (49%), cobrindo 3770 de 7188 ocorrencias (52%). 'recently', 'lately', 'per day' voltam null de proposito."
+  },
+
+  "alavanca_e_pequena_e_isso_e_declarado_antes": {
+    "linhas_com_qualifier_de_tempo": "7188 de 62221 = 11,5%",
+    "linhas_que_recebem_data_de_evento": "3770 de 62221 = 6,1%",
+    "regra_de_leitura_combinada_agora": "um resultado PARADO nao falsifica a ideia da data do evento — fica ambiguo entre 'nao ajuda' e 'quase nenhuma linha recebeu uma'. So' um resultado NEGATIVO (pior que o braco da sessao) fala contra a ideia. Para falsificar de verdade seria preciso subir a cobertura, e o caminho para isso e' a re-extracao com a data no prompt do extrator."
+  },
+
+  "previsao": {
+    "multi-session": {"braco_sessao": 0.47, "controle_sem_data": 0.54, "faixa": [0.48, 0.58], "ponto": 0.52,
+      "em_palavras": "conserto PARCIAL: melhor que a data da sessao sozinha, sem garantia de bater o controle"},
+    "temporal-reasoning": {"braco_sessao": 0.65, "faixa": [0.62, 0.70], "ponto": 0.66,
+      "em_palavras": "praticamente parado: para tempo decorrido a ancora da sessao ja' resolvia"},
+    "custo_em_palavras": "+2 palavras por qualifier resolvido, ~14 por memoria — desprezivel perto dos 2229 do braco anterior"
+  },
+
+  "falsificacao": "multi-session <= 47% (nao melhora nada sobre a data da sessao) mata a linha da data do evento COMO ELA ESTA', com a ressalva de cobertura acima. temporal < 62% seria custo inesperado e pediria explicacao antes de qualquer recomendacao."
+}
