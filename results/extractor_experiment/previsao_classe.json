@@ -1,0 +1,15 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar (e commitada antes)",
+  "objetivo": "consertar a contagem. Alvo: as 113 perguntas de contagem de multi-sessao.",
+  "hipotese": "o defeito que sobra e' de ESCRITA, nao de leitura. 13 das 27 subcontagens tinham tudo na memoria sem serem contadas, e o caso que abre o balde e' a consulta medica extraida como 'user noticed: numbness in my left hand [time: March 15th]' — veio da sessao certa, com a data certa, e nao e' contavel como consulta. Uma CLASSE no fato torna aquilo contavel; nenhum rearranjo de leitura torna.",
+  "desenho": "extrator identico (uniao v1+v5) mais a instrucao de dar `class` a cada fato: substantivo curto que nomeia o tipo contavel, MESMA string para fatos que uma pessoa contaria junto, null quando nao e' instancia de nada. Leitor: enumerar v2, o melhor conhecido. Uma variavel contra o mesmo leitor sobre a extracao simples.",
+  "piloto": "20 unidades: 84% dos fatos com classe, zero truncagem, 467 fatos contra 508 da extracao simples nas mesmas unidades (dentro da variacao do extrator, que e' alta na FORMA)",
+  "piso_de_ruido_ja_medido": "sorteio2 em multi-sessao: 1 pergunta em 122. Extracao nova contra extracao antiga custa ~1 pergunta de sorteio.",
+  "custo_declarado": "[class: ...] gasta ~3 palavras por linha do orcamento de 2000, entao cabem MENOS linhas. Se a classe ganhar apesar disso, o numero e' um piso.",
+  "calibracao_minha": "minhas tres ultimas previsoes em multi-sessao vieram otimistas demais: oraculo previ 80% e deu 62%, varredura previ 61% e deu 49%, fact store previ 56% e deu 50%. Estou sombreando para baixo de proposito.",
+  "previsao": {
+    "as_113_de_contagem_com_leitor_v2": {"extracao_simples": 0.56, "faixa": [0.55, 0.68], "ponto": 0.60},
+    "assimetria": "abaixo/acima deve cair de 69% (v2 sobre extracao simples) para 55-65%"
+  },
+  "falsificacao": "<= 56%, empate com a extracao simples no mesmo leitor, significa que o alvo de extracao tambem nao e' a alavanca. Nesse ponto eu PARO de propor consertos e meco o TETO POR CATEGORIA antes de gastar mais — porque quatro intervencoes falhadas em fila dizem que eu posso estar perseguindo um alvo acima do teto, que e' exatamente o que o loop melhoria-leitor fez por 16 ciclos."
+}
