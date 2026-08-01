@@ -1,0 +1,22 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar (e commitada antes)",
+  "por_que_agora": "compromisso registrado em 3e20f58 e cumprido: na quinta intervencao falhada, parar de propor conserto e medir o teto. Precedente da casa: o loop melhoria-leitor perseguiu por 16 ciclos uma meta acima do teto auditado.",
+  "desenho": "tres degraus nas mesmas 113 perguntas de contagem, mesmo corretor. (1) sistema, 56% medido. (2) texto CRU das sessoes que contem a resposta, sem extracao e sem corte, leitor v2. (3) o mesmo com think=True.",
+  "o_que_cada_intervalo_significa": {
+    "1->2": "o que a extracao e a busca custam juntas",
+    "2->3": "o que o orcamento de raciocinio custa",
+    "100-3": "o que sobra: pergunta ambigua, gabarito ruim, ou limite da tarefa"
+  },
+  "previsao": {
+    "degrau_2_texto_cru": {"faixa": [0.65, 0.82], "ponto": 0.73},
+    "degrau_3_com_raciocinio": {"faixa": [0.72, 0.88], "ponto": 0.80},
+    "sistema_em_percentual_do_teto": "56/80 = 70%"
+  },
+  "o_que_cada_resultado_manda_fazer": {
+    "teto >= 78%": "ha' 20+ pontos de folga e o gargalo esta' na extracao e na busca. Vale continuar, e o proximo alvo e' o degrau 1->2.",
+    "teto entre 65% e 78%": "folga real mas modesta. Vale continuar com expectativa calibrada, e o ganho de +3 do enumerar deixa de parecer pequeno.",
+    "teto <= 65%": "o sistema esta' perto do alcancavel e o problema NAO e' de engenharia de memoria — e' a pergunta ou o gabarito. A conclusao honesta seria auditar os gabaritos de contagem antes de qualquer outro conserto."
+  },
+  "ressalva": "o degrau 2 e' generoso de proposito — evidencia perfeita, sem perda de extracao, sem competicao de orcamento. E' um TETO, nao uma proposta implementavel: ele supoe conhecer de antemao quais sessoes contem a resposta.",
+  "calibracao_minha": "em multi-sessao eu errei para cima quatro vezes seguidas (oraculo 80/62, varredura 61/49, fact store 56/50, classe 60/55). Se este tambem vier abaixo da faixa, a leitura certa nao e 'mais um conserto', e' que meu modelo desta categoria esta' sistematicamente otimista."
+}
