@@ -1,0 +1,37 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar a sonda",
+  "pergunta": "A memoria guarda 'recent' onde havia uma data. Dar a data da sessao em cada linha, mais o dia de hoje, destrava temporal-reasoning?",
+
+  "mecanismo": [
+    "scene_memory/datasets/lme.py:46 grava ts=session_idx (a posicao da sessao), nao a data.",
+    "haystack_dates e question_date existem nas 500 perguntas do arquivo bruto e nao sao lidos em lugar nenhum do codigo.",
+    "O extrator recebe so 'role: content', entao copia a expressao relativa do texto: 'user visited: Science Museum [time: recent]'.",
+    "Com isso 'quantos meses faz' nao tem ancora nem referencia de hoje. Caso observado: 0bc8ad92, ouro 5, resposta 'recent'."
+  ],
+
+  "desenho": {
+    "ponto_de_operacao": "k=10, orcamento 2000 palavras, categoria temporal-reasoning (133)",
+    "controle": "a celula ja medida em d30d723 (cache, zero chamada nova): 41% pelo corretor",
+    "tratamento": "MESMAS linhas de fato, MESMA ordem, mesmas 2000 palavras de texto de fato; cada linha ganha o prefixo [AAAA/MM/DD] da sessao de onde veio, e a memoria comeca com 'Today: <question_date>'",
+    "por_que_e_uma_variavel_so": "render() e' um map por fato, sem agrupamento entre fatos — renderizar por unidade da as MESMAS linhas na MESMA ordem. A selecao por orcamento roda sobre as linhas cruas nos dois bracos. A unica diferenca e' o texto da data.",
+    "custo_declarado": "o prefixo aumenta as palavras totais em ~20%. E' o preco do tratamento, nao um segundo botao: nenhum fato novo entra. E a varredura ja mostrou que mais palavras nao ajuda sozinho aqui (k=10 sem corte, 2708 palavras, deu 38% contra 41% do corte de 2000).",
+    "o_que_NAO_muda": "leitor com think=False e 256 tokens, igual ao controle. Se a sonda falhar, 'sem orcamento de raciocinio para fazer conta de data' continua sendo explicacao viva e nao foi testada."
+  },
+
+  "previsao": {
+    "primaria_133_temporais": {"controle": 0.41, "faixa": [0.46, 0.54], "ponto": 0.49},
+    "secundaria_56_de_conta_de_dias": {"controle": 0.21, "faixa": [0.30, 0.45], "ponto": 0.36},
+    "deriva_nas_77_demais": {"controle": 0.55, "faixa": [0.50, 0.60]},
+    "caso_marcado": {
+      "id": "0bc8ad92",
+      "hoje": "responde 'recent'",
+      "previsto": "responde um NUMERO de meses. Pode errar o numero; o que a sonda falsifica e' a FORMA da resposta continuar sendo uma palavra relativa."
+    }
+  },
+
+  "falsificacao": "ganho <= +2 pontos nas 133 significa que a ancora nao e' a restricao que prende — e a linha de datas deixa de justificar re-extracao.",
+
+  "o_que_ainda_nao_foi_pedido": {
+    "multi-session": "varias perguntas de contagem sao recortadas por periodo ('quantas consultas medicas em marco'). Sem data o leitor nao sabe quais sessoes sao de marco, e isso explicaria parte da subcontagem. Previsao registrada para quando/se for rodado: 56% -> [58%, 66%] nas 121 respondiveis do k=10/2000. NAO RODADO nesta sonda."
+  }
+}
