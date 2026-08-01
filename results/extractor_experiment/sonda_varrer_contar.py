@@ -53,7 +53,7 @@ import scene_memory.reader.vertex  # noqa: E402,F401
 
 MODELO = "vertex:gemini-3-flash-preview"
 CATEGORIA = "multi-session"
-K_VARRER, TOKENS = 20, 1024
+K_VARRER, TOKENS, TOKENS_VARRER = 20, 1024, 4096
 
 SYSTEM_VARRER = (
     "You are given facts about the user, in time order, and a question that "
@@ -68,7 +68,8 @@ SYSTEM_VARRER = (
     "- Two lines describing the SAME event are both copied. Deduplication is "
     "not your job.\n"
     "- Do not count. Do not total. Do not answer the question.\n"
-    "- If no line qualifies, output nothing."
+    "- If no line qualifies, output the single word NONE. Never reply with "
+    "an empty message."
 )
 
 SYSTEM_CONTAR = (
@@ -114,14 +115,24 @@ def main() -> None:
             local.c = cliente(TOKENS)
         return local.c
 
+    def _cli_varrer():
+        # orcamento maior SO' na varredura: ela copia linhas, a contagem devolve
+        # um valor. Um limite apertado aqui cortaria a selecao em silencio, que
+        # e' o modo de falha que esta bancada ja pagou quatro vezes.
+        if not hasattr(local, "cv"):
+            local.cv = cliente(TOKENS_VARRER)
+        return local.cv
+
     def _varrer(qid):
-        return L._chamar(L.CACHE_RESPOSTA, _cli(), SYSTEM_VARRER,
+        return L._chamar(L.CACHE_RESPOSTA, _cli_varrer(), SYSTEM_VARRER,
                          f"Facts:\n{candidatos[qid]}\n\n"
                          f"Question: {exemplos[qid].query}\nSelected lines:")
 
     with ThreadPoolExecutor(16) as pool:
         selecionadas = dict(zip(qids, pool.map(_varrer, qids)))
 
+    selecionadas = {q: ("" if v.strip().upper() == "NONE" else v)
+                    for q, v in selecionadas.items()}
     vazias = sum(1 for q in qids if not selecionadas[q].strip())
     print(f"  passada 1: {vazias} perguntas com selecao VAZIA")
     print(f"  linhas selecionadas por pergunta: "
@@ -129,7 +140,7 @@ def main() -> None:
 
     def _contar(qid):
         return L._chamar(L.CACHE_RESPOSTA, _cli(), SYSTEM_CONTAR,
-                         f"Selected facts:\n{selecionadas[qid].strip()}\n\n"
+                         f"Selected facts:\n{selecionadas[qid].strip() or '(none)'}\n\n"
                          f"Question: {exemplos[qid].query}\nAnswer:")
 
     with ThreadPoolExecutor(16) as pool:
