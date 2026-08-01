@@ -1,0 +1,29 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar (e commitada antes)",
+  "pergunta": "O leitor conta a menos porque responde de uma vez so'. Enumerar antes de contar conserta?",
+
+  "por_eliminacao": [
+    "nao e' busca: em 62% das subcontagens todas as sessoes de evidencia ja estavam na memoria",
+    "nao e' ler mais: k de 10 para 20 deixou 32 subcontagens em 31",
+    "nao e' data: extrator datado -3, prefixo de sessao -9",
+    "NAO E' DISTRACAO: o oraculo, com so' a evidencia e um terco do texto, deu 62% contra 64% (75f6c12)"
+  ],
+
+  "desenho": {
+    "base1024": "o leitor DO PROJETO, prompt intocado, 1024 tokens de saida em vez de 256 — isola o orcamento, que a variante precisa mudar para caber a lista",
+    "enumerar": "o mesmo, com a ultima frase do prompt SUBSTITUIDA: em pergunta de quantidade, listar um item por linha citando o fato, depois somar/contar, e fechar com 'ANSWER: <valor>'",
+    "so_o_numero_vai_ao_corretor": "a lista fica no rascunho; o corretor recebe o que vem depois de ANSWER:. Respostas sem essa linha sao contadas e reportadas.",
+    "condicional": "a instrucao so' morde em pergunta de quantidade; a deriva nas outras 20 e' medida"
+  },
+
+  "previsao": {
+    "as_133": {"controle_256": 0.54, "base1024_faixa": [0.51, 0.57], "enumerar_faixa": [0.58, 0.70], "enumerar_ponto": 0.64},
+    "as_113_de_contagem": {"controle": 0.53, "enumerar_faixa": [0.57, 0.72], "enumerar_ponto": 0.64},
+    "as_20_demais": {"controle": 0.60, "faixa": [0.50, 0.70], "em_palavras": "instrucao condicional nao deveria mexer, mas prompt novo mexe em tudo um pouco"},
+    "direcao_do_erro": "a assimetria abaixo/acima deve CAIR de ~75% abaixo para 50-65%. Se o acerto subir e a assimetria ficar em 75%, o ganho veio de outro lugar e nao da contagem."
+  },
+
+  "falsificacao": "enumerar <= 57% nas 133 (ou seja, <= +3 sobre base1024) mata o conserto de procedimento. Ai o defeito nao esta' no leitor: sobra a representacao — os fatos na memoria nao enumeram os itens que a pergunta quer contar — e o proximo braco e' de escrita, nao de leitura.",
+
+  "risco_conhecido": "8450f33: variante que empurrou o leitor a listar fez o corretor aceitar oito nomes com o certo dentro. Por isso a saida e' so' a linha ANSWER. Se o numero subir MUITO nas nao-contagem, desconfiar disto primeiro."
+}
