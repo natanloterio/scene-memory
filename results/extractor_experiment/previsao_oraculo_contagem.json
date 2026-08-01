@@ -1,0 +1,33 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar (e commitada antes)",
+  "pergunta": "O leitor nao sabe contar, ou nao sabe contar no meio de distracao?",
+
+  "o_que_ja_esta_medido": {
+    "multi-sessao de contagem": "113 de 133 perguntas",
+    "direcao do erro": "76% (k=10) e 74% (k=20) das respostas numericas erradas ficam ABAIXO do gabarito",
+    "nao_e_busca": "em 62% das subcontagens TODAS as sessoes de evidencia ja estavam na memoria",
+    "nao_e_ler_mais": "dobrar k de 10 para 20 deixou as subcontagens em 32 -> 31",
+    "nao_e_data": "extrator datado e prefixo de sessao pioram multi-sessao (-3 e -9)",
+    "subconjunto_deste_braco": "as 89 perguntas de contagem cujas sessoes de evidencia estao TODAS no top-10. Controle k=10/2000 nelas: 57/89 = 64%. Media de 2,5 sessoes de evidencia por pergunta."
+  },
+
+  "desenho": {
+    "oraculo": "a memoria passa a ter SO' os fatos das sessoes que contem a resposta — mesma extracao, mesmo render, mesmo seletor de 2000 palavras (que quase nunca vai morder, com 2,5 sessoes), mesmo leitor, mesmo corretor",
+    "o_que_isso_isola": "distracao. Se o acerto sobe muito, o leitor SABE contar e o problema e' escopo. Se nao sobe, ele nao sabe contar nem com a evidencia limpa, e o conserto e' o procedimento de contar.",
+    "confundimento_declarado": "junto com a distracao sai tambem o TAMANHO da memoria. Nao da' para separar os dois neste braco, e o numero de palavras sera' reportado dos dois lados."
+  },
+
+  "previsao": {
+    "controle_no_subconjunto": 0.64,
+    "faixa": [0.75, 0.88],
+    "ponto": 0.80
+  },
+
+  "regra_de_decisao_combinada_antes_de_ver_o_numero": {
+    ">= 80%": "contar funciona quando o escopo esta' limpo. O conserto e' de ESCOPO — dar ao leitor como restringir aos itens que contam — e nao da aritmetica dele.",
+    "<= 70%": "ele nao conta nem com a evidencia limpa. O conserto e' o PROCEDIMENTO: enumerar os itens antes de contar, e devolver so' o numero.",
+    "entre 70% e 80%": "os dois defeitos existem e o proximo braco tem de separa-los, nao escolher um."
+  },
+
+  "risco_herdado_de_8450f33": "uma variante de leitor que empurre para listar ja' foi medida e o corretor pagou: oito nomes com o certo dentro foram aceitos. Em pergunta de contagem o gabarito e' um numero, entao a saida tem de continuar sendo SO' o numero. Se o proximo braco for o do procedimento, essa e' a restricao."
+}
