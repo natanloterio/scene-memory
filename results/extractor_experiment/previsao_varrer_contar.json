@@ -1,0 +1,20 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar (e commitada antes)",
+  "objetivo": "consertar a contagem — as 113 perguntas de multi-sessao que perguntam quantos/quanto",
+  "onde_estamos": {"controle_k10_2000": 0.53, "melhor_ate_agora_enumerar_v2": 0.56},
+  "ja_eliminado_com_medicao": {
+    "ler mais (k 5->10->20)": "plano, e interage mal com o corte",
+    "tirar distracao (oraculo)": "0, com um terco do texto",
+    "datas": "negativo em multi-sessao (-3 e -9)",
+    "ranquear pela frase de origem (fact store)": "-6",
+    "enumerar numa passada": "+3 atribuivel, o unico que pagou"
+  },
+  "hipotese": "ranking e' a primitiva errada para 'quantos X'. Ele devolve os k mais parecidos, nao TODOS os que se qualificam. Varrer candidatos amplos, tipar o que e' instancia, e so' entao contar deve alcancar as 11 subcontagens de busca e parte das 13 que estavam na memoria sem serem contadas.",
+  "desenho": "duas passadas. (1) candidatos de k=20 SEM corte (~5300 palavras), o leitor copia verbatim as linhas que sao instancia do que se conta, incluindo as que dizem a coisa com outras palavras, e NAO conta. (2) so' essa lista vai para a segunda chamada, que deduplica, aplica o filtro da pergunta e devolve o valor. Custa DUAS chamadas por pergunta.",
+  "gatilho_em_codigo": "so' perguntas de contagem entram. A v1 do enumerar mostrou que instrucao nova solta no prompt vaza para categorias que nao pediram nada (-15 em 156).",
+  "previsao": {"faixa": [0.55, 0.68], "ponto": 0.61,
+    "em_palavras": "alcanca as 11 de busca e parte das 13 de tipo; a passada 1 sobre 5300 palavras vai perder itens sozinha, entao nao espero o teto"},
+  "previsao_secundaria": "a assimetria abaixo/acima deve cair abaixo de 65%. Se o acerto subir e a assimetria ficar, o ganho nao veio da contagem.",
+  "falsificacao": "<= 56% (empate com o enumerar v2) mata a mudanca de primitiva COMO ESTA': varrer sobre k=20 nao alcanca o que falta, e o proximo passo teria de ser varrer sobre TODAS as sessoes, o que custa extrair ~51 unidades por pergunta.",
+  "risco_conhecido": "a passada 1 pode copiar linha alterada em vez de verbatim, ou selecionar demais. As duas coisas sao inspecionaveis no JSON de saida e serao olhadas antes de eu acreditar no numero."
+}
