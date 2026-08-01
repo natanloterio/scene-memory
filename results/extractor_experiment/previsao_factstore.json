@@ -1,0 +1,16 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar (e commitada antes)",
+  "pergunta": "Quanto do problema o fact store JA' construido resolve, sem construir nada novo?",
+  "achado_de_leitura_de_codigo_antes_de_medir": {
+    "render_budgeted_nao_renderiza_grupos": "ele recebe uma sequencia PLANA de statements e emite uma linha por statement. project(), que agrupa por (sujeito, relacao) e separa vivo de superseded, NAO e chamado pelo renderizador. O substrato do grafo existe; a parte que levaria o agrupamento ao prompt, nao.",
+    "logo_este_braco_mede": "o RANQUEADOR (pontua a frase de origem, nao a tripla nua) e a contagem de orcamento no candidato juntado. Nao mede agrupamento, porque agrupamento nao chega ao prompt.",
+    "supersessao_nao_muda_nada_hoje": "CUMULATIVE e o padrao e nenhuma relacao esta registrada como FUNCTIONAL — o que para contagem e o certo"
+  },
+  "desenho": "MESMO conjunto de fatos do controle (mesma extracao, mesmo k=10, mesmas celulas de tabela), so muda como as linhas sao escolhidas para caber em 2000 palavras. Uma variavel.",
+  "previsao": {
+    "multi-session": {"controle": 0.54, "faixa": [0.52, 0.60], "ponto": 0.56},
+    "em_palavras": "ranquear pela frase de origem deve ajudar modestamente: das 27 subcontagens que sobraram, so 3 eram do corte de orcamento. O ranqueador melhor mexe em quais linhas ficam, entao pode ajudar alem dessas 3, mas nao alcanca as 11 de busca (a sessao nem entrou no top-10) nem as 13 em que tudo ja estava na memoria."
+  },
+  "falsificacao": "dentro de [-2, +2] significa que ligar o que existe nao paga sozinho, e o valor do fact store esta TODO na parte que ainda nao foi construida — renderizar por grupo e recuperar por grupo em vez de por linha.",
+  "o_que_este_braco_nao_testa": "a hipotese do grafo. Ela precisa de duas coisas que nao existem: render por GRUPO (todas as instancias de uma relacao juntas) e recuperacao por VARREDURA em vez de ranking. Este braco so diz de que altura essas duas partem."
+}
