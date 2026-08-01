@@ -46,6 +46,12 @@ import scene_memory.reader.vertex  # noqa: E402,F401
 MODELO = "vertex:gemini-3-flash-preview"
 CATEGORIA = "multi-session"
 TOKENS = 2048
+# O braco COM RACIOCINIO precisa de orcamento proprio: com 2048 o modelo gastou
+# tudo pensando e 49 de 113 respostas sairam SEM a linha ANSWER — o parse caiu
+# para a resposta inteira e o corretor recebeu rascunho. Nao e' "raciocinio
+# custa 15", e' medicao quebrada. Guardado, nao relaxado: o numero de respostas
+# sem ANSWER continua sendo impresso e um braco com muitas nao vale.
+TOKENS_PENSANDO = 8192
 CHARS_MAX = 120000        # teto de contexto; quanto foi cortado e' reportado
 
 
@@ -85,7 +91,7 @@ def main() -> None:
     def _cli(pensar):
         nome = "cp" if pensar else "cs"
         if not hasattr(local, nome):
-            setattr(local, nome, cliente(TOKENS, pensar))
+            setattr(local, nome, cliente(TOKENS_PENSANDO if pensar else TOKENS, pensar))
         return getattr(local, nome)
 
     saida = {}
