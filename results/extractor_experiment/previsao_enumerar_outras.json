@@ -1,0 +1,13 @@
+{
+  "escrita_em": "2026-08-01, ANTES de rodar (e commitada antes)",
+  "pergunta": "Enumerar antes de contar quebra as categorias que NAO sao de contagem?",
+  "por_que_este_braco_existe": "o +9 foi medido em UMA categoria. O leitor da biblioteca atende as 422, e em 8450f33 uma variante de leitor que parecia ganhar trocou uma pergunta por outra e foi rejeitada. Sem este braco eu estaria levando para o codigo uma mudanca medida em 32% do benchmark.",
+  "desenho": "156 perguntas das outras tres categorias, k=5 e corte de 600 — o ponto onde elas tem controle (benchmark de 06322d2). base1024 e enumerar no MESMO ponto, para a comparacao ser de uma variavel. Nao e' o ponto recomendado, e o que se mede aqui e' deriva.",
+  "previsao": {
+    "base1024_vs_benchmark": "sem mudanca alem de ruido, +-4 nas 156",
+    "enumerar_vs_base1024": {"faixa": [-4, 4], "ponto": 0, "em_palavras": "a instrucao e' condicional e essas categorias quase nao tem pergunta de quantidade; em multi-sessao as 20 nao-contagem ficaram em 60% nos dois bracos, sem UMA troca"},
+    "single-session-assistant": "e' a categoria mais fragil historicamente (era todo o deficit de H1); se algo quebrar, quebra aqui primeiro"
+  },
+  "falsificacao": "perda liquida maior que 4 nas 156 significa que a mudanca NAO pode ser global como esta'. Nesse caso o conserto e' estreitar o gatilho (so' quando a pergunta casa o padrao de quantidade, decidido em codigo e nao pelo modelo) e medir de novo — nao e' abandonar o ganho de +9.",
+  "regra_de_ouro_herdada": "so' a linha ANSWER vai ao corretor. Se aparecer resposta longa sendo aceita, desconfiar de metrica sendo jogada antes de comemorar."
+}
