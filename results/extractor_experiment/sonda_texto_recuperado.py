@@ -50,7 +50,10 @@ CATEGORIA = "multi-session"
 # teto e' a que este braco existe para fazer, entao o orcamento de saida
 # acompanha ELA, nao o controle do sistema. Declarado na previsao.
 TOKENS = 2048
-CHARS_MAX = 120000
+# Subido de 120000 para o braco amplo: com o teto antigo, 74 de 113 textos do
+# top-10 batiam nele. Quanto ainda corta continua sendo contado e impresso.
+CHARS_MAX = int(next((a.split('=', 1)[1] for a in sys.argv[1:]
+                      if a.startswith('--chars=')), '120000'))
 KS = tuple(int(x) for x in next(
     (a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--ks=')),
     '3,5').split(','))
@@ -76,7 +79,8 @@ def main() -> None:
             exemplo = exemplos[qid]
             por_id = {u.id: u for u in exemplo.units}
             top = [por_id[r.unit_id]
-                   for r in retriever.retrieve(exemplo.units, exemplo.query, k)]
+                   for r in retriever.retrieve(exemplo.units, exemplo.query,
+                                        min(k, len(exemplo.units)))]
             texto = "\n\n".join(u.text for u in top)
             if len(texto) > CHARS_MAX:
                 cortados[k] += 1
