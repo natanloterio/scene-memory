@@ -1,0 +1,26 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "o D1 (09b9041) ligou o raciocinio na rota temporal e rendeu +6 onde eu previ +15. A decomposicao do teto dizia que ~14 dos 21 pontos eram raciocinio — mas aquele teto raciocinava sobre TEXTO CRU das sessoes de ouro, e a rota temporal raciocina sobre 2000 palavras de LINHA DE FATO datada. Raciocinar melhor sobre evidencia pior nao recupera o que a evidencia nao tem.",
+  "o_que_ja_estava_medido_e_eu_nao_liguei": "na contagem, com a MESMA evidencia, texto cru da 84% e linha de fato da 71%. Treze pontos de leitura. Ninguem nunca mediu isso em temporal, porque o conserto de temporal nasceu como uma mudanca de RENDERIZACAO — prefixar a data em cada linha de fato — e ficou preso ao formato de linha por acidente de origem, nao por escolha.",
+  "hipotese": "o sinal de data nao depende da linha de fato. Prefixar a data em cada SESSAO de texto cru preserva o mesmo sinal e entrega ao leitor a evidencia que ele le' 13 pontos melhor. Com raciocinio ligado por cima, e' a configuracao do teto com busca real no lugar do oraculo.",
+  "desenho": "as 133 de temporal-reasoning. Texto CRU do top-k do BM25, cada sessao prefixada por '[AAAA-MM-DD]' e a memoria aberta por 'Today: <question_date>' — o mesmo par de sinais que rendeu +30 na renderizacao de linha, no formato que le' melhor. Leitor do projeto, think=True, 8192 tokens, identico ao D1 para que a unica diferenca seja a FORMA da evidencia.",
+  "k_declarado_antes": "k=10. A curva de degradacao por comprimento desta bancada e' plana ate 19 mil palavras e o top-10 cru da' ~20 mil; ir a k=20 dobraria o texto para comprar cobertura que em temporal nao foi medida como gargalo (o teto atribui ~8 dos 21 pontos a evidencia e ~14 ao raciocinio). Um segundo braco em k=20 so' roda se o k=10 pagar.",
+  "previsao": {
+    "D1 (linha de fato datada + raciocinio)": 100,
+    "teto do oraculo (texto cru do ouro + raciocinio)": 124,
+    "texto cru datado + raciocinio": {"ponto": 110, "faixa": [96, 120]},
+    "calibracao": "errei para MAIS duas vezes seguidas em temporal (previ +12 e veio +30 nas datas; previ +15 e veio +6 no raciocinio). O ponto aqui e' a media geometrica do que os dois mecanismos ja' pagaram, e a faixa inclui o cenario de NAO pagar nada, que e' o que acontece se o ganho do texto cru na contagem for especifico de contar."
+  },
+  "falsificacao": {
+    "morre_se": "<= 104, ou seja +4 sobre o D1. Abaixo disso a forma da evidencia nao e' o que segura temporal, e as 24 perguntas ate o teto sao busca — o que seria surpreendente, porque a cobertura em temporal e melhor que em multi-sessao e nenhum braco de busca pagou ate hoje.",
+    "confirma_forte_se": ">= 115, que fecharia mais da metade do vao ate o teto por uma mudanca de formato"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "regua V3, com o substring_match_relaxed ao lado",
+    "respostas sem resposta util e finish_reason MAX_TOKENS sao contados e reportados — com think=True isso ja quebrou uma medicao aqui",
+    "o controle e o D1 (100/133), medido hoje na mesma regua e com o mesmo leitor; nao comparo com o 95/133 publicado na V1",
+    "diferenca de 1 ou 2 perguntas nao vira conclusao",
+    "o corte de caracteres e contado e, se morder sessao de ouro, entra na leitura"
+  ],
+  "o_que_isto_nao_e": "nao e uma proposta de trocar a memoria de fatos pelo texto cru em todo lugar. E a rota temporal do roteador recebendo o mesmo tratamento que a rota de contagem ja recebeu, pela mesma razao medida."
+}
