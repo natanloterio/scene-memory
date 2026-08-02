@@ -1,0 +1,54 @@
+{
+  "nome": "corretor_pergunta",
+  "o_que_muda": "UMA variavel: a CHAVE do interruptor do corretor. Hoje a regra anti-espingarda e a regra de completude chaveiam na forma do GABARITO ('exceto quando o gabarito e' uma lista'). Passam a chavear na forma da PERGUNTA: se a pergunta pede UM valor, varias alternativas e' falso e so' aquele valor conta; se pede uma lista, conselho ou recomendacao, julga-se o conteudo. Nada mais do prompt muda de intencao: o bullet de conteudo-chave, o de recusa e o de 'voce nao ve a memoria' ficam com o mesmo sentido.",
+
+  "de_onde_vem": [
+    "Os dois furos foram nomeados na Fase 0 e eu os localizei no dado ANTES de rodar, sem chamar leitor nenhum.",
+    "FURO 1 (aceita espingarda contra gabarito longo): em single-session-preference, 24 gradings com cara de espingarda (>=2 virgulas ou um 'or') foram ACEITOS pelo corretor antigo. Exemplo real, benchmark_completo: pergunta 'Any suggestions?' de coquetel, gabarito longo sobre ESTILO de resposta, resposta = 'Pimm's Cup with a Twist, Cucumber Gimlet, Rose Petal Spritz, Gin-Gin Mule, Summer Solstice, or Hendrick's High Tea' -> aceita. O gabarito longo foi lido como 'lista', o que desligou a regra anti-espingarda.",
+    "FURO 2 (recusa contagem correta contra gabarito que enumera): 47 perguntas de 'how many/how much/total number' tem gabarito >30 caracteres que enumera os itens contados. Em 17 gradings o numero da resposta e' EXATAMENTE o do gabarito e a nota antiga e' FALSO. Exemplos: gpt4_2f8be40d gabarito 'I attended three weddings. The couples were Rachel and Mike, Emily and Sarah, and Jen and Tom.' resposta '3' -> FALSO; gpt4_59c863d7 'five model kits' + escalas, resposta '5' -> FALSO; gpt4_ab202e7f 'five items: faucet, mat, toaster, coffee maker, shelves', resposta '5' -> FALSO.",
+    "O universo re-corrigivel: 41 bracos publicados que guardaram o TEXTO da resposta, 6225 gradings, 1422 pares unicos (pergunta,resposta). resultados_varredura_k.json guardou so' booleano e fica FORA — re-corrigi-lo exigiria chamar o leitor, o que esta proibido nesta tarefa.",
+    "Verificacao de que o 'antes' e' mesmo o corretor: 5707 dos 6225 gradings ainda estao no cache-corretor antigo e a nota reconstruida do cache bate com a publicada em 5707 de 5707, zero discordancia."
+  ],
+
+  "hipotese": "Os dois furos sao reais e direcionais. Trocar a chave do interruptor para a forma da PERGUNTA deve (a) subir multi-session, onde moram as contagens com gabarito que enumera, e (b) descer single-session-preference, onde a espingarda estava sendo paga como acerto. As tres categorias restantes (single-session-user, single-session-assistant, temporal-reasoning) sao dominadas por pergunta de UM valor com gabarito curto, forma em que a regra velha e a nova concordam: devem ficar praticamente paradas.",
+
+  "risco_declarado": [
+    "CONFUNDIMENTO ASSUMIDO E NAO SEPARAVEL NESTE DESENHO: o prompt novo e' mais longo que o velho. Um rubrica maior pode deixar o juiz mais literal em geral e mover numeros por razao que nada tem a ver com a chave do interruptor. Nao ha braco de controle 'mesmo tamanho, mesma chave' nesta rodada. Se o movimento vazar para as categorias que eu previ paradas, e' este risco se realizando — nao um efeito do tratamento.",
+    "DOIS BULLETS MUDAM DE TEXTO, e a licao 3 desta bancada custou -15 por juntar duas coisas num braco so'. A defesa e' que os dois bullets chaveiam HOJE na mesma coisa (a forma do gabarito) e nao ha como mover a chave de um sem mover a do outro: seria um corretor que julga espingarda pela pergunta e completude pelo gabarito, incoerente por construcao. Declaro como UM mecanismo. Se as duas metades andarem em direcoes contraditorias, a alegacao de mecanismo unico esta errada e isso e' reportavel.",
+    "O corretor e' um LLM: seed=42 e temperature=0 estao fixos no cliente, mas isso nao e' garantia de determinismo do provedor. Nao ha re-sorteio nesta rodada, entao parte do movimento que eu vou medir e' ruido do juiz e nao consigo separar.",
+    "single-session-preference tem n=30 perguntas e 210 gradings. Qualquer numero dessa categoria carrega barra de erro grande.",
+    "Reescrever SYSTEM_CORRETOR invalida as 2352 entradas do cache-corretor para toda medicao futura. Mitigacao: o texto antigo fica congelado em SYSTEM_CORRETOR_V1 no mesmo arquivo, para o cache velho continuar legivel e reproduzivel."
+  ],
+
+  "previsao": {
+    "gradings_que_viram_de_nota": {"ponto": "4% dos 6225 (~250)", "faixa": "1% a 10% (62 a 620)"},
+    "multi-session": {"ponto": "+1.5 pontos percentuais", "faixa": "0 a +5"},
+    "single-session-preference": {"ponto": "-3 pontos percentuais", "faixa": "-20 a +3"},
+    "single-session-user": {"ponto": "0", "faixa": "-2 a +2"},
+    "single-session-assistant": {"ponto": "0", "faixa": "-2 a +2"},
+    "temporal-reasoning": {"ponto": "0", "faixa": "-2 a +2"},
+    "ordem_dos_bracos": "a ordem dos bracos por acerto dentro de cada categoria nao se inverte em nenhum par cuja distancia antiga passe de 3 pontos"
+  },
+
+  "falsificacao": [
+    "BARRA 1 (o interruptor nao era carga): se menos de 62 dos 6225 gradings (1%) mudarem de nota, a chave do interruptor nao estava fazendo trabalho e a reescrita nao compra nada. Hipotese morta.",
+    "BARRA 2 (o furo da contagem nao existe): se o saldo liquido em multi-session for <= 0, isto e', se as viradas falso->verdadeiro nao superarem as verdadeiro->falso nessa categoria, a metade 'recusa contagem correta' esta falsificada.",
+    "BARRA 3 (o furo da preferencia nao existe): se o saldo liquido em single-session-preference for >= 0, a metade 'aceita espingarda' esta falsificada.",
+    "BARRA 4 (a mudanca nao e' local): se single-session-user OU single-session-assistant se mover mais de 3 pontos percentuais em modulo, a reescrita nao e' um conserto de dois furos — e' uma regua nova, e todo numero publicado do repositorio precisa ser relido pela tabela, nao so' os das duas categorias fracas. Isto nao mata o conserto; mata a alegacao de que ele e' localizado, e e' publicavel do mesmo jeito."
+  ],
+
+  "regras_de_leitura_declaradas_antes": [
+    "ANTES = o booleano publicado dentro de cada resultados_*.json. Ja' verificado identico ao corretor antigo em 5707 de 5707 gradings ainda em cache. Nao vou re-chamar o corretor antigo.",
+    "DEPOIS = corretor novo, MESMO cliente (vertex:gemini-3-flash-preview, 256 tokens de saida, think=False, seed=42, temperature=0), MESMA mensagem de usuario byte a byte. So' o texto do system muda.",
+    "Abstencao (o parser nao acha JSON) NUNCA conta como erro. Conto e reporto separadamente, antes e depois.",
+    "finish_reason de TODA chamada nova e' contado. Se qualquer resposta do corretor voltar com MAX_TOKENS, o braco nao vale e eu reporto o corte em vez de publicar o numero (licao 5 e 6).",
+    "substring_match_relaxed e' reportado lado a lado como coluna INVARIANTE: ele nao muda por construcao, e serve para o leitor ver quanto de cada numero publicado dependia do corretor.",
+    "PISO DE RUIDO = 1 pergunta em 122 (0.8%). Movimento de braco menor que 1 pergunta nao e' conclusao e vai reportado como parado.",
+    "A tabela sai por CATEGORIA e por BRACO, com antes, depois, delta, e as duas contagens de virada (falso->verdadeiro, verdadeiro->falso) separadas — saldo liquido esconde furo que troca de lado.",
+    "Nenhuma chamada de leitor. Zero. O texto das respostas ja' esta nos arquivos publicados.",
+    "resultados_varredura_k.json fica de fora e isso vai dito na tabela, nao omitido."
+  ],
+
+  "interpretador": "/home/loterio/anaconda3/bin/python3",
+  "data": "2026-08-02"
+}
