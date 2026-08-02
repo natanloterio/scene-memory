@@ -1,0 +1,94 @@
+{
+  "rodado_em": "2026-08-02",
+  "arquivos": {
+    "previsao": "previsao_teto_quatro.json (commitada em 3267420, ANTES de rodar)",
+    "sonda": "sonda_teto_quatro.py",
+    "dados_crus": "resultados_teto_quatro.json",
+    "auditoria": "resultados_teto_quatro_auditoria.json"
+  },
+
+  "tabela": {
+    "temporal-reasoning": {
+      "n": 133, "hoje": "95 = 71%", "texto_cru": "105 = 79%",
+      "TETO_com_raciocinio": "124 = 93%", "folga": "+22 pontos",
+      "fora_de_alcance": 9, "matcher_no_teto": "33%"
+    },
+    "single-session-user": {
+      "n": 70, "hoje": "60 = 86%", "texto_cru": "63 = 90%",
+      "TETO_com_raciocinio": "65 = 93%", "folga": "+7 pontos",
+      "fora_de_alcance": 5, "matcher_no_teto": "69%"
+    },
+    "single-session-assistant": {
+      "n": 56, "hoje": "50 = 89%", "texto_cru": "56 = 100%",
+      "TETO_com_raciocinio": "55 = 98%", "folga": "+9 pontos",
+      "fora_de_alcance": 1, "matcher_no_teto": "80%"
+    },
+    "single-session-preference": {
+      "n": 30, "hoje": "5 = 17%", "texto_cru": "17 = 57%",
+      "TETO_com_raciocinio": "17 = 57%", "folga": "+40 pontos",
+      "fora_de_alcance": 13, "matcher_no_teto": "7%"
+    }
+  },
+
+  "guardas": {
+    "respostas_vazias": "0 em todos os oito bracos",
+    "corretor_sem_nota": "0 em todos os oito bracos",
+    "respostas_acima_de_60_palavras": {
+      "temporal cru": "0%", "temporal pensando": "1%",
+      "user cru": "0%", "user pensando": "0%",
+      "assistant cru": "0%", "assistant pensando": "0%",
+      "preference cru": "17% (5 de 30) — ACIMA da barra de 15% declarada antes",
+      "preference pensando": "7%"
+    },
+    "consequencia": "O braco 'cru' de preference NAO vale como degrau intermediario, pela barra que eu mesmo declarei antes. O TETO de preference vem do braco COM raciocinio (7%, dentro da barra) e continua valendo. Os dois deram 17/30, entao o numero nao muda — mas a regra e' a regra e fica registrada."
+  },
+
+  "barras": {
+    "validade (teto >= hoje em toda categoria)": "PASSOU nas quatro. Nenhum braco invalido.",
+    "temporal >= 78%": "PASSOU com folga: 93%. A hipotese 'temporal tem folga real' sobrevive.",
+    "user e assistant com menos de 10 pontos de folga": "PASSOU, mas por pouco e com uma ressalva que precisa ser dita: user +7, assistant +9. O braco SEM raciocinio de assistant deu 56/56 = 100%, que seria +11 e QUEBRARIA a barra. Ela so' sobrevive porque a regra declarada antes define o teto pelo braco com raciocinio. Nao mexi na regra; registro que o resultado depende dela.",
+    "preference <= 50%": "FALSIFICADA. O teto deu 57%. A minha hipotese — 'o buraco de preference e' do medidor, a memoria nao deixava nada na mesa' — esta' MORTA: entregar a sessao certa levou 5 -> 17 acertos, +12 perguntas, +40 pontos. A memoria E a busca estavam custando a maior parte daquele buraco."
+  },
+
+  "previsao_contra_resultado": {
+    "temporal-reasoning": "previ 84% (faixa 74-92). Deu 93% — ACIMA da faixa. Errei para BAIXO, pela primeira vez nesta bancada.",
+    "single-session-user": "previ 93% (86-99). Deu 93%. No ponto.",
+    "single-session-assistant": "previ 95% (88-100). Deu 98%. Dentro da faixa.",
+    "single-session-preference": "previ 27% (7-53). Deu 57% — ACIMA da faixa e acima da barra de falsificacao."
+  },
+
+  "de_onde_vem_a_folga": {
+    "temporal": "dos 22 pontos, 8 vem da evidencia perfeita (71 -> 79) e 14 vem do RACIOCINIO (79 -> 93). E' o inverso da contagem, onde a evidencia pagou +24 e o raciocinio +6. O gargalo de temporal nao e' achar a sessao, e' fazer a conta de datas.",
+    "preference": "os 40 pontos sao TODOS da evidencia (17 -> 57); o raciocinio pagou 0. E' o inverso de temporal.",
+    "user_e_assistant": "quase nada em qualquer um dos dois eixos. As categorias estao praticamente resolvidas."
+  },
+
+  "fora_de_alcance": {
+    "total": "28 de 289 perguntas",
+    "tally_pela_regra_declarada_antes": {
+      "temporal-reasoning": {"fora": 9, "M1": 0, "M2": 5, "M3": 1, "M4": 1, "medidor": 7, "so_sistema": 2},
+      "single-session-user": {"fora": 5, "M1": 0, "M2": 2, "M3": 1, "M4": 1, "medidor": 3, "so_sistema": 2},
+      "single-session-assistant": {"fora": 1, "M1": 0, "M2": 0, "M3": 1, "M4": 0, "medidor": 1, "so_sistema": 0},
+      "single-session-preference": {"fora": 13, "M1": 13, "M2": 0, "M3": 0, "M4": 0, "medidor": 13, "so_sistema": 0},
+      "total": "23 de 28 = 82% etiquetados como defeito do MEDIDOR"
+    },
+    "leitura_pos_hoc_NAO_declarada_antes": {
+      "por_que_existe": "Duas etiquetas automaticas erram de direcao quando se le o caso, e esconder isso seria pior que declarar. Esta releitura NAO substitui o tally acima — ela fica ao lado, rotulada como minha.",
+      "M3_erra_de_direcao_em_2_casos": "gpt4_7abb270c (ordem dos seis museus, com os dois primeiros trocados) e cc539528 (seis linguagens onde tres foram recomendadas): nos dois o corretor LLM esta' CERTO e quem esta' leniente e' o substring_match_relaxed. Sao erro do SISTEMA, nao do medidor.",
+      "um_gabarito_ERRADO_encontrado": "370a8ff4 — 'quantas semanas desde que me recuperei da gripe ate' o 10o jog'. Recuperacao em 2023/01/19, 10o jog em 2023/04/10: 81 dias = 11,6 semanas. O leitor respondeu 11,57. O gabarito diz 15. O gabarito nao fecha com as datas das proprias sessoes.",
+      "um_gabarito_que_briga_com_o_texto": "6e984301 — o gabarito diz 3 semanas (pelas datas das sessoes) e o proprio usuario diz no texto 'taking sculpting classes for about 6 weeks now'. O leitor respondeu 9 e errou pelos dois criterios, entao conta como sistema — mas os dados se contradizem.",
+      "uma_armadilha_de_dados_em_user": "118b2229 — o USUARIO diz 'my daily commute, which takes 45 minutes each way' e o ASSISTENTE responde tres vezes 'an hour each way'. O leitor seguiu o assistente. Evidencia perfeita na mao: e' falha de leitura, nao de memoria.",
+      "preference_relido_caso_a_caso": "dos 13, 8 sao do medidor/formato (resposta que JA' atende a rubrica e o corretor recusa: 09d032c9, 1d4e3b97, fca70973; ou o contrato 'ONLY the value' produzindo 'Yes' / 'I don't know' onde a tarefa pede recomendacao: 0edc2aef, 35a27287, 57f827a0, 75f70248, d6233ab6) e 5 sao do sistema de verdade — a resposta ignora o detalhe pessoal que estava na memoria (06f04340, 1c0ddc50, 1da05512, 38146c39, caf03d32).",
+      "total_pos_hoc": "18 de 28 = 64% do medidor; 10 de 28 do sistema"
+    },
+    "o_maior_bloco_unico": "10 das 28 sao perguntas de ABSTENCAO (_abs): 5 em temporal, 2 em user, e as demais ja' eram acerto. O prompt do leitor nao tem licenca para dizer 'nao sei', e dar essa licenca custou -15 em 156 perguntas (licao 3). Enquanto isso nao for resolvido por DESPACHO e nao por instrucao global, essas perguntas sao inalcancaveis por construcao."
+  },
+
+  "o_que_isto_manda_fazer": {
+    "temporal-reasoning": "e' agora o maior alvo do repositorio: 22 pontos de folga, e 14 deles saem de RACIOCINIO com a mesma evidencia. Nao e' mais um experimento de representacao.",
+    "single-session-preference": "40 pontos de folga, todos de cobertura de evidencia — e a categoria NUNCA foi tocada. Mas o teto e' 57%, entao a meta honesta e' 57%, nao 90%.",
+    "single-session-user": "7 pontos, dos quais 2 sao _abs. Meta honesta 93%.",
+    "single-session-assistant": "9 pontos pela regra declarada (11 pelo braco sem raciocinio). Uma unica pergunta fora de alcance em 56. Categoria essencialmente resolvida.",
+    "corretor": "reportado lado a lado, como manda a casa: o substring_match_relaxed daria 33% em temporal onde o corretor da' 93%, e 7% em preference onde o corretor da' 57%. Ele nao serve para nenhuma destas quatro categorias."
+  }
+}

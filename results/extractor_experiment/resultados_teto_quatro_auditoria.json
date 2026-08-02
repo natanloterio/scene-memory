@@ -1,0 +1,42 @@
+{
+  "temporal-reasoning": {
+    "fora_de_alcance": 9,
+    "M1": 0,
+    "M2": 5,
+    "M3": 1,
+    "M4": 1,
+    "so_sistema": 2,
+    "medidor_uniao": 7,
+    "fracao_medidor": 0.7777777777777778
+  },
+  "single-session-user": {
+    "fora_de_alcance": 5,
+    "M1": 0,
+    "M2": 2,
+    "M3": 1,
+    "M4": 1,
+    "so_sistema": 2,
+    "medidor_uniao": 3,
+    "fracao_medidor": 0.6
+  },
+  "single-session-assistant": {
+    "fora_de_alcance": 1,
+    "M1": 0,
+    "M2": 0,
+    "M3": 1,
+    "M4": 0,
+    "so_sistema": 0,
+    "medidor_uniao": 1,
+    "fracao_medidor": 1.0
+  },
+  "single-session-preference": {
+    "fora_de_alcance": 13,
+    "M1": 13,
+    "M2": 0,
+    "M3": 0,
+    "M4": 0,
+    "so_sistema": 0,
+    "medidor_uniao": 13,
+    "fracao_medidor": 1.0
+  }
+}

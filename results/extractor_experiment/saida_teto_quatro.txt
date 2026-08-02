@@ -1,0 +1,38 @@
+
+temporal-reasoning: 133 perguntas (com data, D2)
+  palavras do texto CRU das sessoes de evidencia: 5207
+  guarda cru           vazias 0, longas(>60 palavras) 0 = 0%, sem nota 0
+  guarda cru_pensando  vazias 0, longas(>60 palavras) 1 = 1%, sem nota 0
+  hoje (sistema)                95/133 =  71%
+  texto CRU das sessoes        105/133 =  79%   +10     matcher 32%
+  o mesmo, com raciocinio      124/133 =  93%   +19     matcher 33%
+  TETO 93%   fora de alcance 9 perguntas = 7%
+
+single-session-user: 70 perguntas
+  palavras do texto CRU das sessoes de evidencia: 2313
+  guarda cru           vazias 0, longas(>60 palavras) 0 = 0%, sem nota 0
+  guarda cru_pensando  vazias 0, longas(>60 palavras) 0 = 0%, sem nota 0
+  hoje (sistema)                60/70 =  86%
+  texto CRU das sessoes         63/70 =  90%   +3     matcher 71%
+  o mesmo, com raciocinio       65/70 =  93%   +2     matcher 69%
+  TETO 93%   fora de alcance 5 perguntas = 7%
+
+single-session-assistant: 56 perguntas
+  palavras do texto CRU das sessoes de evidencia: 897
+  guarda cru           vazias 0, longas(>60 palavras) 0 = 0%, sem nota 0
+  guarda cru_pensando  vazias 0, longas(>60 palavras) 0 = 0%, sem nota 0
+  hoje (sistema)                50/56 =  89%
+  texto CRU das sessoes         56/56 = 100%   +6     matcher 79%
+  o mesmo, com raciocinio       55/56 =  98%   -1     matcher 80%
+  TETO 98%   fora de alcance 1 perguntas = 2%
+
+single-session-preference: 30 perguntas
+  palavras do texto CRU das sessoes de evidencia: 2912
+  guarda cru           vazias 0, longas(>60 palavras) 5 = 17%, sem nota 0  ATENCAO: acima da barra de 15%
+  guarda cru_pensando  vazias 0, longas(>60 palavras) 2 = 7%, sem nota 0
+  hoje (sistema)                 5/30 =  17%
+  texto CRU das sessoes         17/30 =  57%   +12     matcher 7%
+  o mesmo, com raciocinio       17/30 =  57%   +0     matcher 7%
+  TETO 57%   fora de alcance 13 perguntas = 43%
+
+escrito em resultados_teto_quatro.json
