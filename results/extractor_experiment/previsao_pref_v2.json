@@ -1,0 +1,28 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "alvo_declarado": "bater a Mastra em preferencia. Eles: 73,3% com gpt-4o, 100% com gpt-5-mini. Nos: 21/30 = 70% pelo criterio OFICIAL.",
+  "de_onde_vem": "duas lacunas medidas, nao supostas. (1) O gatilho de recomendacao captura 25 de 30; as 5 que escapam vao para o tronco e acertam 2/5. Elas nao pedem sugestao, pedem OPINIAO: 'What do you think?', 'Do you think it might be...?', 'Could there be...?'. (2) O prompt atual pede UMA recomendacao em duas frases, e as rubricas frequentemente nomeiam VARIOS detalhes do usuario ('cherry tomatoes AND herbs like basil and mint').",
+  "o_que_o_corretor_oficial_premia": "'The response is correct as long as it recalls and utilizes the user's personal information correctly.' Recall E uso. Nao pede completude da rubrica, mas pede que a informacao pessoal apareca e seja usada.",
+  "desenho": "duas celulas em escada nas 30, para isolar as duas mudancas. A: so o GATILHO alargado, prompt inalterado. B: A + prompt v2. B menos A isola o prompt. Corretor OFICIAL. Memoria e leitor inalterados (texto cru top-5 + raciocinio).",
+  "gatilho_alargado": "acrescenta 'what do you think', 'do you think', 'would it be a good idea', 'could there be', 'should i'. Hoje o gatilho tem ZERO falso positivo em 392 perguntas nao-preferencia; a barra exige que continue assim.",
+  "prompt_v2_o_que_muda": [
+    "cobre pedido de OPINIAO alem de sugestao",
+    "permite usar VARIOS detalhes previos em vez de um ('use them all')",
+    "proibe conselho generico que qualquer usuario receberia — e o modo de falha visto na auditoria",
+    "tres frases em vez de duas"
+  ],
+  "previsao": {
+    "controle": 21, "A_gatilho": {"ponto": 23}, "B_prompt": {"ponto": 25, "faixa": [20, 28]},
+    "de": 30,
+    "calibracao": "A vale no maximo 3 (as 5 fora do gatilho, das quais 2 ja acertam). B e a aposta maior e mais incerta: prompt novo ja custou -15 nesta bancada quando empilhou duas mudancas, e este empilha quatro."
+  },
+  "falsificacao": {
+    "morre_se": "B <= 22, ou seja nao bater a Mastra com gpt-4o (73,3% = 22/30). Ai o conserto de preferencia nao esta no despacho nem no prompt.",
+    "guarda_dura": "se o gatilho alargado pegar QUALQUER pergunta fora de preferencia, o braco nao vale — o gatilho de hoje tem precisao 100% e perde-la seria trocar 3 perguntas por dano difuso nas outras 392."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "corretor OFICIAL de single-session-preference, e matcher ao lado (que da 0 nesta categoria por construcao)",
+    "A e B lidas separadas, sempre",
+    "30 perguntas: uma vale 3,3 pontos; nada abaixo de 2 vira conclusao"
+  ]
+}
