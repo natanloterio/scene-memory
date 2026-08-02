@@ -1,0 +1,9 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "O acervo inteiro rendeu +4, +2 e +2 nas outras tres rotas. A de recomendacao ficou de fora e continua lendo top-5 (9,5 mil palavras). E' a ultima rota, e sem ela o sistema fica com duas politicas de memoria.",
+  "desenho": "UMA variavel: a memoria vira o acervo inteiro, ordem do BM25, teto de 700 mil caracteres. Prompt de recomendacao, orcamento e raciocinio identicos. As 30 perguntas da rota, que sao as 30 de preferencia.",
+  "controle": 26,
+  "previsao": {"ponto": 26, "faixa": [21, 29], "razao": "aposto em nada. Preferencia nao e' problema de cobertura — o gabarito e' uma regua sobre o ESTILO da resposta, e o teto de oraculo com evidencia perfeita ficou ABAIXO do sistema (15 contra 26). Se cobertura nunca foi o gargalo, dar mais texto so' pode diluir. E' a rota onde o mecanismo tem menos razao para funcionar."},
+  "falsificacao": {"morre_se": "nao bater 26 por 3 ou mais, ou seja < 29", "o_que_um_resultado_negativo_diz": "confirma a leitura das outras tres celulas: o acervo compra COBERTURA, e onde cobertura nao falta ele nao compra nada. Isso vale como confirmacao, nao como fracasso."},
+  "o_alvo_real": "empatar com a Mastra em preferencia exige 30/30, e superar e' impossivel. Faltam 4."
+}
