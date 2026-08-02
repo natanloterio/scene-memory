@@ -1,0 +1,39 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "Duas medicoes desta sessao apontam para o MESMO defeito, uma de cada lado do sistema. (1) O conferente v1 disparava em 20% das perguntas ja' certas porque procurava a RESPOSTA e nao a ENTIDADE — e resposta de agregacao nunca esta escrita, e' calculada. (2) A auditoria dos 19 erros de temporal achou QUATRO recusas falsas, e as quatro sao exatamente isto: 'How many days did it take me to finish The Nightingale' -> 'not mentioned', com o oraculo acertando 21 dias. O sistema le a licenca de abstencao como 'a resposta nao esta escrita' em vez de 'a coisa perguntada nunca foi mencionada'.",
+
+  "o_pote_medido": "21 recusas nas 422. Doze estao certas (gabarito de abstencao). NOVE sao falsas, e OITO delas estao na rota de contagem — a unica com a licenca no prompt. Por categoria: temporal 4, multi-sessao 3, user 2.",
+
+  "por_que_esta_e_diferente_das_quatro_que_morreram": "as quatro tentativas anteriores queriam ABSTER MAIS. Esta quer abster MENOS, e num caso nomeado. E ela nao adiciona instrucao nova: corrige a que ja' esta la' e que ja' foi medida pagando +3 na rota de contagem. A licenca continua, com uma clausula a mais.",
+
+  "a_evidencia_de_que_a_clausula_funciona": "no conferente v2 a mesma clausula — 'uma quantidade nunca e a coisa que falta; total, contagem, media, preco por item, dias entre duas datas sao CALCULADOS a partir dos fatos' — limpou 24 dos 72 falsos positivos SEM perder um unico disparo verdadeiro (23 de 23). Ela e' especifica de um jeito que a redacao anterior nao era.",
+
+  "desenho": "UMA variavel. A rota de contagem, com LICENCA_V3 = LICENCA + a clausula de valor derivado. Memoria, leitor, orcamento, raciocinio, tudo identico byte a byte ao sistema de hoje. As outras tres rotas nao rodam — a licenca so' existe nesta.",
+
+  "as_populacoes_medidas_separadas": [
+    "as 8 recusas FALSAS da rota (o alvo)",
+    "as 10 recusas CERTAS da rota (o que nao pode quebrar)",
+    "as outras 117 perguntas da rota (dano difuso, que e' como as quatro anteriores morreram)"
+  ],
+
+  "previsao": {
+    "recupera_das_8_falsas": {"ponto": 5, "faixa": [2, 8]},
+    "perde_das_10_certas": {"ponto": 2, "faixa": [0, 5]},
+    "dano_nas_outras_117": {"ponto": 0, "faixa": [-3, 1]},
+    "contagem_total": {"controle": 115, "n": 135, "ponto": 118, "faixa": [112, 123]},
+    "calibracao": "A clausula e' cirurgica e ja' foi medida uma vez com esse perfil — limpa parte do falso sem tocar no verdadeiro. Mas ela ALARGA o prompt do leitor, e alargar prompt nesta bancada ja' custou -15, -13 e -6. Por isso as 117 tem faixa negativa e por isso o ponto e' +3 e nao +8."
+  },
+
+  "falsificacao": {
+    "morre_se": "a contagem ficar <= 115, ou seja o conserto nao pagar nada. E ai' o eixo da abstencao fecha nas DUAS direcoes: cinco mecanismos para abster mais, um para abster menos, nenhum paga.",
+    "guarda_dura": "se perder 4 ou mais das 10 recusas certas, o braco nao vale nem se o total subir — seria trocar acerto de abstencao por acerto de contagem, que e' mover o problema e nao resolve-lo. Reportado separado, sempre."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "corretor OFICIAL, template ABSTENTION nas _abs e o da categoria nas outras",
+    "as tres populacoes separadas, sempre, e o total so' depois delas",
+    "por CATEGORIA tambem, nao so' por rota: a licenca paga em multi-sessao e cobra em temporal, e foi so' por rota que isso ficou escondido ate' hoje",
+    "135 perguntas: nada abaixo de 3 vira conclusao no total da rota"
+  ]
+}
