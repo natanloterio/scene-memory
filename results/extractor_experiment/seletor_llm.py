@@ -89,6 +89,20 @@ SYSTEM = (
 )
 
 LINHA = re.compile(r"SCORE:\s*(-?\d+)", re.I)
+# O SEGUNDO CRITERIO, e nao um relaxamento da guarda.
+#
+# A regra declarada antes dizia: resposta sem a linha SCORE vale -1. Ela existe
+# para pegar saida quebrada. As 82 que ela pegou na rodada das 24 NAO estao
+# quebradas — sao a string "0". O pedido termina em "SCORE:" e o modelo
+# completou a frase com o numero, sem repetir o rotulo. Chamar isso de
+# "resposta ausente" e joga-la para baixo de tudo e' o parser errando, nao o
+# modelo. E' o mesmo falso positivo de truncagem que ja' quase invalidou um
+# braco aqui: verifique o que veio antes de invalidar.
+#
+# O criterio declarado CONTINUA sendo reportado. Os dois aparecem lado a lado,
+# como o corretor LLM e o substring_match_relaxed, e a conclusao so' vale se
+# sobreviver aos dois.
+NUMERO_SO = re.compile(r"^\s*(-?\d+)\s*$")
 
 
 def build_user_de(pergunta: str):
@@ -182,31 +196,45 @@ def pontuar(exemplos, alvos, trabalhadores: int) -> None:
 
 
 def ler_scores(exemplos, alvos, modelo_cli):
-    """{qid: {unit_id: score}} mais os contadores de defeito."""
-    scores, sem_linha, bloqueadas, cortadas, faltando = {}, 0, 0, 0, 0
+    """({qid: {unit_id: score}} estrito, o mesmo tolerante, contadores)."""
+    estrito, tolerante = {}, {}
+    d_cont = {"sem_linha_score": 0, "numero_sem_rotulo": 0, "ilegivel": 0,
+              "bloqueadas": 0, "finish_reason_nao_stop": 0, "sem_cache": 0}
     for qid in alvos:
         build_user = build_user_de(str(exemplos[qid].query))
-        por_unidade = {}
+        est, tol = {}, {}
         for unidade in exemplos[qid].units:
             alvo = caminho(CACHE, qid, unidade, modelo_cli, SYSTEM, build_user,
                            UNIT_CHARS)
             if not alvo.exists():
-                faltando += 1
-                por_unidade[unidade.id] = -1
+                d_cont["sem_cache"] += 1
+                est[unidade.id] = tol[unidade.id] = -1
                 continue
             d = json.loads(alvo.read_text(encoding="utf-8"))
             if d.get("bloqueado"):
-                bloqueadas += 1
+                d_cont["bloqueadas"] += 1
             if d.get("finish_reason") not in (None, "STOP"):
-                cortadas += 1
-            achado = LINHA.search(d.get("texto") or "")
-            if not achado:
-                sem_linha += 1
-                por_unidade[unidade.id] = -1
+                d_cont["finish_reason_nao_stop"] += 1
+            texto = d.get("texto") or ""
+            achado = LINHA.search(texto)
+            if achado:
+                est[unidade.id] = tol[unidade.id] = _clamp(achado.group(1))
                 continue
-            por_unidade[unidade.id] = max(0, min(100, int(achado.group(1))))
-        scores[qid] = por_unidade
-    return scores, sem_linha, bloqueadas, cortadas, faltando
+            d_cont["sem_linha_score"] += 1
+            est[unidade.id] = -1
+            nu = NUMERO_SO.match(texto)
+            if nu:
+                d_cont["numero_sem_rotulo"] += 1
+                tol[unidade.id] = _clamp(nu.group(1))
+            else:
+                d_cont["ilegivel"] += 1
+                tol[unidade.id] = -1
+        estrito[qid], tolerante[qid] = est, tol
+    return estrito, tolerante, d_cont
+
+
+def _clamp(bruto: str) -> int:
+    return max(0, min(100, int(bruto)))
 
 
 def main() -> None:
@@ -220,43 +248,41 @@ def main() -> None:
     pontuar(exemplos, alvos, trabalhadores)
 
     modelo_cli = cliente_de(MODELO, TOKENS, False)
-    scores, sem_linha, bloqueadas, cortadas, faltando = ler_scores(
-        exemplos, alvos, modelo_cli)
+    estrito, tolerante, cont = ler_scores(exemplos, alvos, modelo_cli)
     total_ch = sum(len(exemplos[q].units) for q in alvos)
-    print(f"\nDEFEITOS  sem a linha SCORE: {sem_linha}/{total_ch}"
-          f"   bloqueadas: {bloqueadas}   finish_reason != STOP: {cortadas}"
-          f"   sem cache: {faltando}")
-    if cortadas:
+    print(f"\nDEFEITOS de {total_ch} chamadas")
+    for chave, valor in cont.items():
+        print(f"  {chave:<26}{valor:>6}")
+    if cont["finish_reason_nao_stop"]:
         print("  BRACO INVALIDO ate' descobrir o que cortou.")
 
     retriever = make_retriever("bm25")
-    por_pergunta, distrib = {}, []
+    KS = (5, 10, 20, 30)
+    por_pergunta = {}
     for qid in alvos:
         exemplo = exemplos[qid]
-        por_id = {u.id: u for u in exemplo.units}
         rank_bm25 = {r.unit_id: i for i, r in enumerate(
             retriever.retrieve(exemplo.units, exemplo.query, len(exemplo.units)))}
-        ordem = sorted(
-            exemplo.units,
-            key=lambda u: (-scores[qid].get(u.id, -1),
-                           rank_bm25.get(u.id, len(exemplo.units))))
         ouro = set(bruto[qid].get("answer_session_ids", []))
-        distrib += list(scores[qid].values())
-        por_pergunta[qid] = {
-            "n_sessoes": len(exemplo.units),
-            "n_ouro": len(ouro),
-            "ordem_llm": [u.session_id for u in ordem],
-            "rank_llm_do_ouro": sorted(
-                i + 1 for i, u in enumerate(ordem) if u.session_id in ouro),
-            "rank_bm25_do_ouro": sorted(
-                rank_bm25[u.id] + 1 for u in exemplo.units
-                if u.session_id in ouro),
-            "palavras_top10": len(" ".join(
-                u.text for u in ordem[:10]).split()),
-            "palavras_top20": len(" ".join(
-                u.text for u in ordem[:20]).split()),
-            "acima_de_50": sum(v >= 50 for v in scores[qid].values()),
-        }
+        linha = {"n_sessoes": len(exemplo.units), "n_ouro": len(ouro),
+                 "rank_bm25_do_ouro": sorted(
+                     rank_bm25[u.id] + 1 for u in exemplo.units
+                     if u.session_id in ouro)}
+        for rotulo_p, tabela in (("estrito", estrito), ("tolerante", tolerante)):
+            ordem = sorted(exemplo.units,
+                           key=lambda u: (-tabela[qid].get(u.id, -1),
+                                          rank_bm25.get(u.id, len(exemplo.units))))
+            linha[f"rank_llm_do_ouro_{rotulo_p}"] = sorted(
+                i + 1 for i, u in enumerate(ordem) if u.session_id in ouro)
+            linha[f"palavras_top10_{rotulo_p}"] = len(
+                " ".join(u.text for u in ordem[:10]).split())
+            linha[f"palavras_top20_{rotulo_p}"] = len(
+                " ".join(u.text for u in ordem[:20]).split())
+        linha["scores_do_ouro"] = sorted(
+            tolerante[qid].get(u.id, -1) for u in exemplo.units
+            if u.session_id in ouro)
+        linha["acima_de_50"] = sum(v >= 50 for v in tolerante[qid].values())
+        por_pergunta[qid] = linha
 
     def _plena(ranks: list[int], n_ouro: int, k: int) -> bool:
         """TODAS as sessoes de ouro dentro do top-k. Ouro ausente do acervo
@@ -264,45 +290,53 @@ def main() -> None:
         esconderia."""
         return bool(ranks) and len(ranks) == n_ouro and max(ranks) <= k
 
-    def cobertura(k: int) -> float:
-        return statistics.mean(
-            float(_plena(d["rank_llm_do_ouro"], d["n_ouro"], k))
-            for d in por_pergunta.values())
-
-    def cobertura_bm25(k: int) -> float:
-        return statistics.mean(
-            float(_plena(d["rank_bm25_do_ouro"], d["n_ouro"], k))
-            for d in por_pergunta.values())
+    def cobertura(campo: str, k: int) -> float:
+        return statistics.mean(float(_plena(d[campo], d["n_ouro"], k))
+                               for d in por_pergunta.values())
 
     n = len(alvos)
-    print(f"\nDISTRIBUICAO DOS SCORES ({len(distrib)} sessoes)")
-    for corte in (100, 90, 75, 50, 25, 10, 1):
-        print(f"  >= {corte:>3}: {sum(v >= corte for v in distrib):>5}"
-              f"  ({sum(v >= corte for v in distrib)/len(distrib):>5.1%})")
+    distrib = [v for qid in alvos for v in tolerante[qid].values()]
+    print(f"\nDISTRIBUICAO DOS SCORES, leitura tolerante ({len(distrib)} sessoes)")
+    for corte in (100, 90, 75, 50, 25, 1, 0):
+        marca = sum(v >= corte for v in distrib)
+        print(f"  >= {corte:>3}: {marca:>5}  ({marca / len(distrib):>5.1%})")
     print(f"  sessoes com score >= 50, por pergunta: "
-          f"{statistics.mean(d['acima_de_50'] for d in por_pergunta.values()):.1f}")
+          f"{statistics.mean(d['acima_de_50'] for d in por_pergunta.values()):.1f}"
+          f"   sessoes de OURO por pergunta: "
+          f"{statistics.mean(d['n_ouro'] for d in por_pergunta.values()):.1f}")
+    ouro_zero = sum(v <= 0 for d in por_pergunta.values()
+                    for v in d["scores_do_ouro"])
+    ouro_total = sum(len(d["scores_do_ouro"]) for d in por_pergunta.values())
+    print(f"  sessoes de OURO que o seletor pontuou 0: {ouro_zero}/{ouro_total}"
+          f"  ({ouro_zero / max(ouro_total, 1):.0%}) <- a recall do seletor")
 
     print(f"\nCOBERTURA — TODAS as sessoes de ouro dentro do top-k ({n} perguntas)")
-    print(f"  {'k':>4}{'seletor LLM':>16}{'BM25':>14}")
-    for k in (5, 10, 20, 30):
-        print(f"  {k:>4}{cobertura(k):>15.0%}{cobertura_bm25(k):>14.0%}")
-    print(f"\n  palavras cruas medias no top-10: "
-          f"{statistics.mean(d['palavras_top10'] for d in por_pergunta.values()):.0f}"
-          f"   no top-20: "
-          f"{statistics.mean(d['palavras_top20'] for d in por_pergunta.values()):.0f}")
+    print(f"  {'k':>4}{'LLM estrito':>16}{'LLM tolerante':>16}{'BM25':>10}")
+    for k in KS:
+        print(f"  {k:>4}{cobertura('rank_llm_do_ouro_estrito', k):>15.0%}"
+              f"{cobertura('rank_llm_do_ouro_tolerante', k):>16.0%}"
+              f"{cobertura('rank_bm25_do_ouro', k):>10.0%}")
+    for rotulo_p in ("estrito", "tolerante"):
+        print(f"  palavras cruas ({rotulo_p}) top-10: "
+              f"{statistics.mean(d[f'palavras_top10_{rotulo_p}'] for d in por_pergunta.values()):.0f}"
+              f"   top-20: "
+              f"{statistics.mean(d[f'palavras_top20_{rotulo_p}'] for d in por_pergunta.values()):.0f}")
 
     destino = HERE / f"resultados_seletor_llm_{rotulo}.json"
     destino.write_text(json.dumps({
         "alvo": rotulo, "n": n, "modelo": MODELO,
-        "defeitos": {"sem_linha_score": sem_linha, "bloqueadas": bloqueadas,
-                     "finish_reason_nao_stop": cortadas, "sem_cache": faltando,
-                     "chamadas": total_ch},
-        "cobertura_llm": {str(k): cobertura(k) for k in (5, 10, 20, 30)},
-        "cobertura_bm25": {str(k): cobertura_bm25(k) for k in (5, 10, 20, 30)},
-        "palavras_top10": statistics.mean(
-            d["palavras_top10"] for d in por_pergunta.values()),
-        "palavras_top20": statistics.mean(
-            d["palavras_top20"] for d in por_pergunta.values()),
+        "defeitos": {**cont, "chamadas": total_ch},
+        "cobertura_llm_estrito": {
+            str(k): cobertura("rank_llm_do_ouro_estrito", k) for k in KS},
+        "cobertura_llm_tolerante": {
+            str(k): cobertura("rank_llm_do_ouro_tolerante", k) for k in KS},
+        "cobertura_bm25": {
+            str(k): cobertura("rank_bm25_do_ouro", k) for k in KS},
+        "palavras": {
+            f"top{k}_{p}": statistics.mean(
+                d[f"palavras_top{k}_{p}"] for d in por_pergunta.values())
+            for k in (10, 20) for p in ("estrito", "tolerante")},
+        "ouro_pontuado_zero": [ouro_zero, ouro_total],
         "por_pergunta": por_pergunta,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nescrito em {destino.name}")
