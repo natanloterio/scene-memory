@@ -1,109 +1,128 @@
-# Handoff — 2026-08-02
+# Handoff — 2026-08-02 (noite)
 
-Estado, o que está medido, e onde continuar. Tudo abaixo é reprodutível: cada
-número tem um braço, e cada braço tem uma previsão commitada **antes** da rodada.
+Meta declarada: **superar todos os indicadores da Mastra com gpt-5-mini.**
+Traduzida em perguntas, ela pede 475/500. O estado reprodutível é 439/500.
 
-## Onde o sistema está
+## Onde o sistema está, agora que ele existe em código
 
-Critério: o corretor **oficial** do LongMemEval (`xiaowu0162/LongMemEval`,
-`get_anscheck_prompt`), transcrito verbatim em
-`results/extractor_experiment/corretor_oficial.py`. Os números abaixo são
-comparáveis com a literatura; os anteriores a 2026-08-02 usam um corretor
-próprio (V1) e **não são**.
+`results/extractor_experiment/sistema.py` e `sistema_ku.py` rodam o sistema
+inteiro. Antes desta sessão ele não existia em código — os oito braços que
+produziram o estado publicado commitaram **resultado sem código**, inclusive a
+rodada ponta a ponta das 422.
 
-| categoria | nosso | Mastra gpt-4o | Mastra gpt-5-mini |
-|---|---:|---:|---:|
-| single-session-assistant | **100%** (56/56) | 82,1% | 94,6% |
-| knowledge-update | 88,5% (69/78) | 85,9% | 96,2% |
-| single-session-preference | 87% (26/30) | 73,3% | 100% |
-| single-session-user | 91% (63/70) | 98,6% | 95,7% |
-| multi-session | 86% | 79,7% | 87,2% |
-| temporal-reasoning | 86% (114/133) | 85,7% | 95,5% |
-| **agregado não ponderado** | **89,8%** | 84,23% | 94,87% |
+| categoria | reprodutível | publicado | Mastra gpt-5-mini | falta para superar |
+|---|---:|---:|---:|---:|
+| single-session-assistant | **56/56** | 56 | 53 | já acima |
+| multi-session | 115/133 | 115 | 116 | +2 |
+| single-session-user | 64/70 | 64 | 67 | +4 |
+| temporal-reasoning | 114/133 | 114 | 127 | +14 |
+| knowledge-update | **64**/78 | 69 | 75 | +12 |
+| single-session-preference | 26/30 | 26 | 30 | +4 (empate é o máximo) |
+| **TOTAL** | **439/500** | 444 | 474 | **+36** |
 
-`444/500 = 89%` micro. Em julho, sob o mesmo critério: **55%**.
+Os 5 de diferença em KU são reais: a memória híbrida que os produziu não tem
+receita em lugar nenhum, e 54 combinações testadas não batem no cache.
 
-Referências: RAG ingênuo 52% · Zep 71,2% · melhor RAG do paper 72% ·
-Oracle GPT-4o 82,4% · Emergence AI 86%.
+## O que a reconstrução provou
 
-## A arquitetura
+O cache é o verificador — `request_fingerprint` deriva a chave do pedido real,
+então pedido byte a byte igual dá cache hit.
 
-Seis rotas escolhidas por **forma da pergunta**, em código, sem olhar o rótulo
-do benchmark. Precisão do despacho: custa 2 perguntas contra saber a categoria.
+| rota | cache hit | acerto |
+|---|---:|---:|
+| temporal | 129/129 = 100% | 114/129 |
+| contagem | 135/135 = 100% | 115/135 |
+| tronco | 128/128 = 100% | 120/128 |
+| recomendação | 0/30 (prompt reescrito) | 26/30 |
+| KU fatos | 78/78 = 100% | 64/78 |
 
-| rota | memória | leitor |
-|---|---|---|
-| contagem | texto cru top-20 **denso** (qwen3/trecho) | enumerar v2 + raciocínio + licença de abstenção |
-| temporal | texto cru **datado** top-20 BM25 | leitor do projeto + raciocínio |
-| knowledge-update | **híbrido**: sumário de fatos datado (2000 pal.) + texto cru top-20 | leitor do projeto + raciocínio |
-| recomendação | texto cru top-5 | **prompt v2** de recomendação (gatilho `can you suggest` etc.) |
-| tronco | texto cru top-5 | leitor do projeto + raciocínio |
+**392 de 392 perguntas fora de preferência têm o mesmo veredito da rodada
+publicada.** Zero divergência.
 
-Custo: ~36 mil palavras de entrada por pergunta. **O joelho da curva está em
-k=5**: 76% na contagem por 10 mil palavras, 3,4× mais barato.
+## O achado que muda a direção
 
-## As cinco leis medidas
+**O teto de oráculo não é um teto.** Re-corrigidos sob o critério oficial, os
+oráculos ficam assim:
 
-1. **Texto cru lê melhor que linha de fato** — +11 a +18 em cinco categorias.
-   E **perde por 28** em knowledge-update, onde o trabalho é escolher entre
-   versões do mesmo fato. A arquitetura certa é rotear, não escolher.
-2. **Instrução global custa mais do que compra** — cinco medições: enumerar v1
-   −15, licença v1 −6, licença v2 −13, conferência de identidade −3.
-   **Instrução com gatilho por forma paga**: enumerar +6, recomendação +5.
-3. **Raciocínio rende conforme a evidência** — +6 sobre linha de fato, +23
-   sobre texto cru, mesmas perguntas.
-4. **Busca densa serve onde a evidência está espalhada** — +7 na contagem
-   (cobertura 79%→90%), −1 em temporal (94%→96%). Não é upgrade global.
-5. **O modelo leitor não é alavanca simples aqui** — contagem −2, preferência
-   −5, KU +3 com `gemini-2.5-pro`. Mas a Mastra ganha +10,5 pontos trocando
-   gpt-4o por gpt-5-mini na mesma arquitetura. Contradição não resolvida.
+| categoria | hoje | teto oficial | alvo | folga de evidência |
+|---|---:|---:|---:|---:|
+| temporal | 114 | 124 | 128 | +10 |
+| user | 64 | 65 | 68 | +1 |
+| assistant | 56 | 56 | 53 | 0 |
+| preference | 26 | **15** | 30 | **−11** |
+| multi-session (113) | 98 | **97** | — | **−1** |
 
-## Onde continuar, em ordem
+Em duas categorias o sistema, com evidência **imperfeita**, acerta mais que o
+oráculo com evidência **perfeita**. Isso é impossível para um teto de verdade. A
+causa está medida: a sonda de teto usou o leitor do projeto em toda categoria, e
+o sistema troca de leitor por rota. O teto congelou no leitor de ontem.
 
-**1. Temporal (+13 para bater a Mastra).** O alvo é 127/133 e o teto de oráculo
-medido é **124** — o alvo está acima da evidência perfeita. Duas categorias já
-furaram os próprios tetos hoje (assistant e preference), então o teto está
-subestimado. O próximo passo é **investigação de medição**: por que o oráculo
-erra 9, e quantos desses são artefato. Não é mais um prompt.
+**Consequência para a meta:** com evidência perfeita e o leitor de hoje sobram no
+máximo +11 das +36 que faltam. As outras ~25 têm que vir do **leitor**. Isso
+também explica o número da concorrência que a lei 5 não explicava — a Mastra
+ganha 10,5 pontos trocando gpt-4o por gpt-5-mini sem tocar na arquitetura.
 
-**2. A curva de custo, aplicada.** O joelho está medido só na contagem. Medir
-nas outras cinco rotas e escolher o ponto de operação transforma o resultado em
-sistema utilizável. Barato, sem infraestrutura.
+## O maior pote identificado: abstenção, +10
 
-**3. O `+3` do leitor pro em KU** está na borda do legível e precisa de sorteio
-independente. Não confirmado.
+As 9 perguntas que o oráculo erra em temporal, auditadas uma a uma:
+
+- **5 são de abstenção** — o gabarito diz "a informação não é suficiente" e o
+  oráculo responde com um valor;
+- 2 são aritmética de data errada (11,57 semanas contra 15; 9 contra 3);
+- 1 é ordenação (uma troca numa sequência de seis museus);
+- 1 é artefato de correção (o oráculo lista as peças, o gabarito diz "meu
+  conjunto de ferramentas" — e o sistema acerta essa).
+
+**Nenhuma das 9 é problema de evidência.** As nove são do leitor.
+
+Nas 422: 24 perguntas de abstenção, o sistema acerta 14. Em temporal, 1 de 6.
+
+| população | acerto |
+|---|---:|
+| abstenção (24) | 58% |
+| normais (398) | 89% |
+
+Três tentativas já morreram aqui — licença v1 (−15), licença v2 (−13),
+conferência de identidade (−3). **As três eram instrução no prompt de resposta.**
+O mecanismo que ainda não foi tentado é uma **segunda chamada separada**, que só
+pode converter resposta em recusa e não toca no que não dispara.
+
+## O que fazer, em ordem
+
+1. **Segunda passada de abstenção.** Vale +10 e é cross-categoria. Medir as duas
+   populações separadas, sempre — foi somá-las que escondeu o efeito que matou a
+   licença v1.
+2. **Híbrido no tronco.** Hoje KU só roda porque alguém disse que a pergunta é de
+   KU — não existe gatilho de forma para "qual é a versão atual deste fato". Se a
+   memória híbrida no tronco segurar o ganho de KU sem machucar o resto, a rota
+   passa a ser por forma e o total vira comparável. Hoje não é.
+3. **Recuperar o híbrido de KU** ou refazê-lo com receita commitada. São 5
+   perguntas que existem só como número.
+4. **O leitor, que é a alavanca medida.** ~25 das 36 estão do lado dele.
 
 ## O que NÃO refazer
 
-Vinte e nove braços rodaram; doze pagaram. Falsificados e documentados:
+Trinta braços rodaram. Além dos 29 já listados no handoff anterior:
 
-mais busca (k=5→20) ~0 · acervo inteiro −1 · mais orçamento ~0 · escopo perfeito
-0 · união de sorteios −1 · classe no fato −1 · datas em multi-sessão −3/−9 ·
-citação no lugar da tripla +1 (conserta 12, quebra 11) · ranquear pela frase −6
-· varredura em duas passadas −5 · localizador por fatos 31% vs 51% · seletor LLM
-+0 · auto-consistência +2 · sub-listagem (instrumento inválido) · rubrica ≡ V3 ·
-denso em temporal −1 · datar a contagem −4 · modelo maior −2 · híbrido na
-contagem −13 · gatilho alargado em preferência +0 · conferência de identidade −3
-· sub-rota de duração em temporal (arriscaria 13 por 4)
+teto de oráculo sob o corretor oficial (a régua não move nada em temporal, user e
+assistant; e **derruba** preferência de 17 para 15) · híbrido de KU reconstruído
+com `---` e top-5 (64, cinco abaixo, e 0% de cache hit — não falsifica o
+original, só não o reproduz)
 
-## A disciplina, que é o ativo
+## A ressalva que precisa ir junto do número
 
-Toda medição tem: previsão em `previsao_*.json` **commitada antes**, barra
-numérica de falsificação, regras de leitura declaradas antes, e guardas que
-falham alto. Cinco erros meus foram pegos por essas guardas hoje. Braço
-falsificado é publicado com o mesmo destaque que braço que pagou.
-
-**O padrão mais caro do dia:** quatro vezes classifiquei trabalho meu como
-limite do benchmark — abstenção, preferência, gabaritos multi-frase,
-knowledge-update. Nas quatro estava errado, e três viraram consertos. Dois
-ultrapassaram o próprio teto medido. Antes de escrever "isso é limite da
-tarefa", rode a medição barata que separa limite externo de falha do sistema.
+**KU é rota por rótulo, não por forma.** Os 64/78 (ou 69) dela são número de
+envelope: a memória híbrida destrói a contagem (−13, medido), então ela só pode
+rodar em quem já sabe que a pergunta é de KU. Comparar 439/500 com um sistema
+que não vê a categoria é comparar coisas diferentes, e isso vale para qualquer
+total que inclua as 78 enquanto o item 2 não for medido.
 
 ## Arquivos
 
-- `results/extractor_experiment/RELATORIO_ARQUITETURAS.md` — relatório consolidado
-- `results/extractor_experiment/corretor_oficial.py` — o juiz oficial, verbatim
-- `results/extractor_experiment/roteador.py` — as rotas por forma
-- `docs/workflow-arquiteturas.html` — o fluxo de exploração, em diagrama
-- tag `lme-88` — o estado anterior a preferência v2
+- `sistema.py` — o sistema: despacho por forma, memória e leitor por rota.
+  `--verificar` roda só a impressão digital, sem gastar chamada.
+- `sistema_ku.py` — a rota de KU, com o que voltou e o que não voltou marcado
+- `teto_oficial.py` — re-correção dos oráculos sob o critério oficial
+- `resultados_teto_oficial_veredito.json` — o veredito do instrumento quebrado
+- `corretor_oficial.py` — o juiz oficial, verbatim
 - `benchmark_testing/LEIA-ME-ANTES.md` — por que aqueles 100% não são resultados
