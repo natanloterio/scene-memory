@@ -1,0 +1,61 @@
+{
+  "timestamp": 1785339479.7357845,
+  "locomo": {
+    "multi_hop_accuracy": 1.0,
+    "avg_latency": 0.0001503626505533854,
+    "test_results": [
+      {
+        "question": "Where does the founder of Microsoft live?",
+        "answer": "ChainResult(value='technology company', hops=[Hop(entity='microsoft', relation='is', value='technology company', unit_id='2', fanout=1, decided_by='unique')], abstained_at=None)",
+        "latency": 0.0003662109375,
+        "llm_calls": 0
+      },
+      {
+        "question": "What is the industry of the company where John works?",
+        "answer": "ChainResult(value='technology company', hops=[Hop(entity='john', relation='works_at', value='Microsoft', unit_id='1', fanout=1, decided_by='unique'), Hop(entity='microsoft', relation='is', value='technology company', unit_id='2', fanout=1, decided_by='unique')], abstained_at=None)",
+        "latency": 4.839897155761719e-05,
+        "llm_calls": 0
+      },
+      {
+        "question": "Who founded the company where John works?",
+        "answer": "ChainResult(value='technology company', hops=[Hop(entity='john', relation='works_at', value='Microsoft', unit_id='1', fanout=1, decided_by='unique'), Hop(entity='microsoft', relation='is', value='technology company', unit_id='2', fanout=1, decided_by='unique')], abstained_at=None)",
+        "latency": 3.647804260253906e-05,
+        "llm_calls": 0
+      }
+    ]
+  },
+  "longmemeval": {
+    "retention_score": 1.0,
+    "avg_latency": 1.2516975402832031e-05,
+    "test_results": [
+      {
+        "query": "What is the current budget of Project Alpha?",
+        "result": "[Slot(coordinates=None, metadata={'type': 'project', 'start_date': '2023-01-01', 'budget': 1000000}, embedding=None, bounding_box=None, subject='Project Alpha', relation='started', key='project alpha|started', values=[SlotValue(obj='January 2023', unit=MemoryUnit(id='1', text='Project Alpha started in January 2023 with a budget of $1M', session_id='', ts=1, speaker='user', meta={}), core='')]), Slot(coordinates=None, metadata={'type': 'project', 'start_date': '2023-01-01', 'budget': 1500000, 'update_date': '2023-03-01'}, embedding=None, bounding_box=None, subject='Project Alpha', relation='budget', key='Project Alpha_budget', values=[SlotValue(obj='$1.5M', unit=MemoryUnit(id='2', text='Project Alpha budget increased to $1.5M in March 2023', session_id='', ts=2, speaker='user', meta={}), core='')])]",
+        "latency": 1.5497207641601562e-05
+      },
+      {
+        "query": "When did Project Alpha start?",
+        "result": "[Slot(coordinates=None, metadata={'type': 'project', 'start_date': '2023-01-01', 'budget': 1000000}, embedding=None, bounding_box=None, subject='Project Alpha', relation='started', key='project alpha|started', values=[SlotValue(obj='January 2023', unit=MemoryUnit(id='1', text='Project Alpha started in January 2023 with a budget of $1M', session_id='', ts=1, speaker='user', meta={}), core='')]), Slot(coordinates=None, metadata={'type': 'project', 'start_date': '2023-01-01', 'budget': 1500000, 'update_date': '2023-03-01'}, embedding=None, bounding_box=None, subject='Project Alpha', relation='budget', key='Project Alpha_budget', values=[SlotValue(obj='$1.5M', unit=MemoryUnit(id='2', text='Project Alpha budget increased to $1.5M in March 2023', session_id='', ts=2, speaker='user', meta={}), core='')])]",
+        "latency": 9.5367431640625e-06
+      }
+    ]
+  },
+  "memoryagentbench": {
+    "precision_score": 1.0,
+    "avg_latency": 9.059906005859375e-06,
+    "test_results": [
+      {
+        "query": "When was the transformer architecture introduced?",
+        "result": "[Slot(coordinates=None, metadata={'domain': 'AI', 'year': 2017, 'topic': 'architecture'}, embedding=None, bounding_box=None, subject='Transformer architecture', relation='introduced', key='transformer architecture|introduced', values=[SlotValue(obj='2017', unit=MemoryUnit(id='1', text='Transformer architecture was introduced in 2017', session_id='', ts=1, speaker='user', meta={}), core='')])]",
+        "latency": 1.0728836059570312e-05,
+        "retrieved_count": 1
+      },
+      {
+        "query": "What is deep learning?",
+        "result": "[Slot(coordinates=None, metadata={'domain': 'AI', 'topic': 'neural_networks'}, embedding=None, bounding_box=None, subject='Deep learning', relation='uses', key='deep learning|uses', values=[SlotValue(obj='neural networks', unit=MemoryUnit(id='2', text='Deep learning uses neural networks with multiple layers', session_id='', ts=2, speaker='user', meta={}), core='')])]",
+        "latency": 7.3909759521484375e-06,
+        "retrieved_count": 1
+      }
+    ]
+  }
+}
