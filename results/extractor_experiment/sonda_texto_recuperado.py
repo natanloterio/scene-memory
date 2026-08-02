@@ -51,7 +51,9 @@ CATEGORIA = "multi-session"
 # acompanha ELA, nao o controle do sistema. Declarado na previsao.
 TOKENS = 2048
 CHARS_MAX = 120000
-KS = (3, 5)
+KS = tuple(int(x) for x in next(
+    (a.split('=', 1)[1] for a in sys.argv[1:] if a.startswith('--ks=')),
+    '3,5').split(','))
 
 
 def cliente():
@@ -165,7 +167,7 @@ def main() -> None:
               f"{cc/max(len(com),1):.0%}   sem {cs}/{len(sem)} = "
               f"{cs/max(len(sem),1):.0%}")
 
-    destino = HERE / "resultados_texto_recuperado.json"
+    destino = HERE / f"resultados_texto_recuperado{'' if KS == (3, 5) else '_' + '_'.join(map(str, KS))}.json"
     destino.write_text(json.dumps(
         {"n": n, "sistema": s, "teto_texto_cru": tc, "teto_pensando": tp, **saida},
         indent=2, ensure_ascii=False), encoding="utf-8")
