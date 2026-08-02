@@ -1,0 +1,23 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "A data foi o que destravou KU. A lei numero 1 do projeto dizia que texto cru perde por 23 em knowledge-update; com o acervo DATADO ele passa a ganhar por 5. O que faltava era a data, nao a compressao. E duas rotas ainda leem o acervo SEM data: tronco e contagem. Temporal e KU ja' leem datado.",
+
+  "o_que_ja_foi_medido_contra": "'datar a contagem -4' esta na lista do que nao refazer. Foi medido com cabecalho de sessao sobre 35 mil palavras de texto cru do TOP-20 — outra condicao de memoria. O mesmo padrao ja' se repetiu duas vezes hoje: k sobre linha de fato comprimida rendia ~0 e sobre texto cru rende +10; texto cru sem data perdia por 23 em KU e com data ganha por 5. A condicao de memoria muda o veredito, e agora a memoria e' o acervo.",
+
+  "desenho": "duas celulas, uma variavel cada. A memoria de acervo das rotas TRONCO e CONTAGEM ganha o prefixo [AAAA/MM/DD] por sessao e 'Today: <data da pergunta>' no topo — a renderizacao exata que temporal e KU ja' usam. Leitor, orcamento, raciocinio e ordem identicos as celulas de acervo ja' medidas.",
+
+  "controles": {"tronco": 122, "contagem": 117},
+
+  "previsao": {
+    "tronco": {"ponto": 124, "faixa": [117, 128], "de": 128, "razao": "o tronco carrega user e assistant, e tem 8 perguntas de categoria temporal que caem para 4 no acervo. Datar deveria devolver parte dessas e nao atrapalhar as de sessao unica, que nao dependem de tempo."},
+    "contagem": {"ponto": 115, "faixa": [109, 121], "de": 135, "razao": "APOSTO CONTRA. Datar a contagem ja' custou -4 uma vez, e contar sobre 50 blocos com cabecalho por bloco poe 50 numeros novos no meio do que se conta. E' a celula em que espero perder."}
+  },
+
+  "falsificacao": {
+    "morre_se": "por celula, o total da rota nao subir. As duas sao independentes e vao lidas separadas — se o tronco pagar e a contagem custar, a data entra so' onde paga, e isso e' gatilho por rota, que e' o formato que ja' pagou tres vezes aqui.",
+    "guarda": "sessoes sem data alinhada. Se houver, a celula nao roda para aquela pergunta e o numero delas e' reportado."
+  },
+
+  "o_alvo": "user precisa de +1 para superar a Mastra e esta em 67 de 70. Duas das tres erradas dele sao de abstencao e uma e' recusa falsa; nenhuma e' de data. Entao esta celula ataca o tronco pelo lado das outras categorias, e o +1 de user pode nao vir daqui."
+}
