@@ -1,0 +1,23 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "Em temporal a curva de k e MONOTONICA do top-5 ao acervo inteiro: 104, 109, 114, 118. Nao ha' joelho. As outras duas rotas nunca foram medidas assim, e o tronco le' CINCO sessoes — 9,5 mil palavras contra as 79 mil que acabaram de render +4 em temporal.",
+
+  "a_leitura_que_isto_testa": "que o ganho de temporal e' de COBERTURA e nao de datas. Se for cobertura, a rota de contagem — a que tem o pior problema de cobertura medido, 79% no BM25 top-20, e onde trocar para busca densa rendeu +7 justamente subindo cobertura para 90% — deve ser a que mais ganha. Se for coisa da rota temporal, as outras duas nao se mexem.",
+
+  "desenho": "UMA variavel por celula: a memoria vira o acervo INTEIRO, todas as sessoes, sem corte de contexto (teto de 700 mil caracteres, que cobre a maior base sem morder). Duas celulas, tronco e contagem. Leitor, orcamento, raciocinio e renderizacao identicos aos de hoje em cada rota — inclusive o enumerar v2 com licenca na contagem e o leitor do projeto no tronco. A ordem de apresentacao das sessoes segue o ranqueador de hoje de cada rota (BM25 no tronco, denso na contagem); com o acervo inteiro a ordem deixa de selecionar e passa a ser so' ordem.",
+
+  "controles": {"tronco": 120, "contagem": 115, "n_tronco": 128, "n_contagem": 135},
+
+  "previsao": {
+    "tronco": {"ponto": 121, "faixa": [113, 126], "razao": "ja' esta em 94% e a maioria das perguntas dele e' de sessao unica, onde o top-5 provavelmente ja' pega a sessao certa. Sobra pouco para comprar por cobertura e ha' bastante para perder por ruido. E a rota onde eu apostaria contra."},
+    "contagem": {"ponto": 121, "faixa": [112, 128], "razao": "e' onde a cobertura mais falta e onde subir cobertura ja' pagou uma vez (+7 com busca densa). O acervo leva a cobertura a 100% por construcao. Mas contar sobre 79 mil palavras tambem e' onde mais se perde item, entao a faixa e' larga dos dois lados."}
+  },
+
+  "falsificacao": {
+    "morre_se": "por celula: nao bater o controle por 3 ou mais. Se as DUAS morrerem, o ganho de temporal e' especifico daquela rota e nao vira principio — e ai' a explicacao mais provavel deixa de ser cobertura e passa a ser a data, que so' temporal usa.",
+    "guarda": "cortes de contexto e respostas vazias contados e reportados por celula. Foi essa guarda que pegou o colapso das duas celulas de k alto ontem, e ela fica."
+  },
+
+  "o_custo_vai_junto": "o acervo multiplica o custo de leitura por 8 no tronco (9,5 mil -> 79 mil palavras) e por 2 na contagem. Ponto de operacao e' acerto E palavras, nunca so' acerto. Uma celula que compre 3 perguntas por 8x de custo e' um resultado com ressalva, nao uma recomendacao."
+}
