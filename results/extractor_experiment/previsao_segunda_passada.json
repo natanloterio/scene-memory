@@ -1,0 +1,35 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "A auditoria das 9 que o oraculo erra em temporal: CINCO sao perguntas de abstencao, o gabarito diz 'a informacao nao e suficiente' e o oraculo responde um valor. Nenhuma das 9 e problema de evidencia. Nas 422 sao 24 perguntas de abstencao e o sistema acerta 14 — 58%, contra 89% nas 398 normais. E o pote maior que sobrou depois que o teto de oraculo mostrou que a evidencia ja' esta perto do fim.",
+
+  "por_que_este_mecanismo_e_diferente_dos_tres_que_morreram": "licenca v1 (-15), licenca v2 (-13) e conferencia de identidade (-3) eram todas INSTRUCAO NO PROMPT DE RESPOSTA: mudavam o comportamento do leitor em TODAS as perguntas, inclusive nas 398 que ele ja' acertava. Esta e uma SEGUNDA CHAMADA separada, depois da resposta pronta. Ela nao pode melhorar resposta nenhuma — so' pode converter resposta em recusa. O dano fica limitado as perguntas em que ela dispara, e o numero de disparos e' medido antes de qualquer politica.",
+
+  "desenho": "duas etapas, uma chamada nova por pergunta. (1) A resposta de hoje, INTOCADA — ja' esta gravada em resultados_sistema.json, entao a etapa 1 nao custa nada. (2) Um conferente recebe a MESMA memoria da rota e a pergunta, e responde so' se a pergunta fala de alguma coisa que os fatos nunca mencionam. Saida em JSON: {ausente, falta}. Quando dispara, a resposta e' trocada por uma recusa que NOMEIA o que falta — que e' a forma do gabarito de abstencao.",
+
+  "o_conferente_defaulta_para_PRESENTE": "a instrucao exige evidencia de AUSENCIA, nao duvida. 'Answer ausente=true ONLY when the facts never mention it at all. If the facts mention it but do not settle the question, that is NOT absent.' A licenca v1 morreu por convidar a desistir na duvida; esta separa as duas coisas de proposito.",
+
+  "as_duas_populacoes_medidas_separadas": "as 24 de abstencao e as 398 normais, sempre. Somar as duas foi exatamente o que escondeu o efeito que matou a licenca v1.",
+
+  "previsao": {
+    "abstencao": {"controle": 14, "n": 24, "ponto": 19, "faixa": [15, 23]},
+    "normais": {"controle": 356, "n": 398, "ponto": 352, "faixa": [344, 356]},
+    "liquido": {"ponto": "+1", "faixa": [-8, 13]},
+    "calibracao": "O conferente tem uma tarefa MUITO mais facil que responder — procurar mencao, nao raciocinar. Mas nas 356 normais que o sistema ja' acerta a entidade esta na memoria POR CONSTRUCAO (foi de la' que a resposta certa saiu), entao todo disparo ali e' falso positivo puro. Espero 1% a 3% de falso positivo, que sao 4 a 12 perguntas. O ponto liquido e quase zero e a faixa cruza o zero — isto e' um braco que pode perfeitamente morrer."
+  },
+
+  "falsificacao": {
+    "morre_se": "o liquido for <= 0, ou seja o mecanismo cobrar tanto quanto compra. Ai' o problema de abstencao nao e' de deteccao e a quarta tentativa fecha a familia: nem instrucao no prompt nem verificacao em segunda passada resolvem, e o proximo lugar de olhar e' o contrato de pontuacao.",
+    "guarda_dura": "se o conferente disparar em mais de 8% das 398 normais, a politica nao vale nem discutir — e' um detector que grita, e um detector que grita transforma um sistema de 89% num de 82% para comprar 10 perguntas."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "corretor OFICIAL, template ABSTENTION nas terminadas em _abs e o template da categoria nas outras",
+    "as duas populacoes separadas, sempre, e o liquido so' depois das duas",
+    "a matriz de confusao do conferente vai publicada inteira: disparos nas 24, disparos nas 398, e disparos nas 356 que hoje estao certas",
+    "a POLITICA PRIMARIA e' declarada aqui e agora: ausente=true -> a resposta vira recusa. Qualquer politica afinada depois de ver os numeros vai marcada como EXPLORATORIA e nao entra no total",
+    "24 perguntas de abstencao: uma vale 4 pontos naquela populacao. Nada abaixo de 3 vira conclusao la'"
+  ],
+
+  "o_que_este_braco_NAO_faz": "nao mexe em knowledge-update. As 78 nao entram porque a rota delas e por rotulo e o total que as inclui ja' vem com ressalva. Se o mecanismo pagar nas 422, KU vira o passo seguinte."
+}
