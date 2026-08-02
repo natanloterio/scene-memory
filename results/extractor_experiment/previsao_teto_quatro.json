@@ -1,0 +1,72 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "So' a contagem tem teto medido: 82% em 113 perguntas (sonda_teto_contagem.py, resultados_teto_contagem.json: sistema 63, texto cru 87, com raciocinio 93). Temporal, single-session-user, single-session-assistant e single-session-preference nao tem teto nenhum, e sem teto nao existe meta honesta para elas — o precedente da casa e' o loop melhoria-leitor perseguindo por 16 ciclos uma meta acima do proprio teto auditado. Tarefa 0.3.",
+
+  "desenho": "A receita de sonda_teto_contagem.py aplicada as quatro categorias: memoria = texto CRU das sessoes que contem a resposta (answer_session_ids), sem extracao e sem corte de orcamento, leitor, dois bracos — 2048 tokens sem raciocinio e 8192 tokens com think=True. Corretor LLM como criterio primario e substring_match_relaxed reportado ao lado, sempre.",
+
+  "n_por_categoria": {
+    "temporal-reasoning": 133,
+    "single-session-user": 70,
+    "single-session-assistant": 56,
+    "single-session-preference": 30
+  },
+
+  "acerto_de_hoje_declarado_antes": {
+    "temporal-reasoning": "95/133 = 71% (resultados_datado_sessao_temporal-reasoning.json, k=10/2000, data da sessao no render + extrator datado)",
+    "single-session-user": "60/70 = 86% (resultados_benchmark_completo.json, k=5/600)",
+    "single-session-assistant": "50/56 = 89% (resultados_benchmark_completo.json, k=5/600)",
+    "single-session-preference": "5/30 = 17% (resultados_benchmark_completo.json, k=5/600)"
+  },
+
+  "desvios_da_receita_declarados_antes": {
+    "D1_leitor": "O leitor e' o SYSTEM do projeto (scene_memory/scene/answer.py), NAO o SYSTEM_ENUMERAR_V2 usado na sonda de contagem. Razao: um teto tem que limitar o sistema DE HOJE daquela categoria, e enumerar v2 e' um desvio de multi-sessao. A sonda de contagem usou exatamente o leitor da propria categoria (enumerar v2) pela mesma razao. Consequencia: nao existe linha 'ANSWER:' aqui, entao a guarda da licao 6 vira outra coisa, declarada em guardas_de_saida.",
+    "D2_datas_em_temporal": "SO' em temporal-reasoning, cada sessao de ouro entra com o prefixo [AAAA/MM/DD] da sua data e a memoria comeca com 'Today: <question_date>' — identico ao render de hoje (sonda_datas.py:129-131). Razao: o sistema de hoje em temporal JA' entrega as datas (e' o que o levou a 71%); texto cru sem data carrega MENOS informacao que o sistema, e um teto abaixo do sistema nao e' teto, e' braco quebrado. As outras tres categorias nao levam data porque a configuracao delas nao tem data.",
+    "D3_confundimento_de_orcamento": "O braco do teto tem 2048/8192 tokens de saida contra 256 do benchmark completo. NAO esta' isolado e nao precisa estar — o teto e' generoso de proposito. Mas isso significa que 'teto menos hoje' NAO e' puramente evidencia: parte pode ser orcamento de saida. Declarado antes, nao descoberto depois."
+  },
+
+  "guardas_de_saida": "Sem linha ANSWER para contar, contam-se e reportam-se por braco: (a) respostas vazias — o cliente Vertex LEVANTA em conteudo vazio, entao isto nao passa em silencio; (b) respostas com mais de 60 palavras, suspeitas de rascunho de raciocinio no lugar do valor; (c) corretor devolvendo None (falha de parse / abstencao). Se (b) passar de 15% das respostas de um braco, o braco NAO vale como teto e a leitura e' 'o orcamento de raciocinio vazou para a saida', igual ao caso das 49 respostas sem ANSWER.",
+
+  "hipotese": "1. Temporal tem folga real: com a evidencia perfeita e as datas, sobra bem mais que os 71% de hoje, porque o que sobra la' e' busca e perda de extracao. 2. user e assistant estao quase no teto — a folga e' menor que 10 pontos e o esforco nao deve sair delas. 3. preference NAO e' um buraco de memoria: o gabarito e' uma RUBRICA ('The user would prefer suggestions that...'), o leitor e' instruido a responder 'ONLY the value, no explanation', e o corretor pede que a resposta 'afirme o conteudo-chave da referencia'. Uma rubrica nao tem conteudo a afirmar. Entao o teto de preference fica BAIXO mesmo com a evidencia perfeita, e a maioria do que sobra e' defeito do MEDIDOR, nao do sistema.",
+
+  "previsao": {
+    "temporal-reasoning": {"ponto": 0.84, "faixa": [0.74, 0.92], "ponto_em_perguntas": "112/133"},
+    "single-session-user": {"ponto": 0.93, "faixa": [0.86, 0.99], "ponto_em_perguntas": "65/70"},
+    "single-session-assistant": {"ponto": 0.95, "faixa": [0.88, 1.0], "ponto_em_perguntas": "53/56"},
+    "single-session-preference": {"ponto": 0.27, "faixa": [0.07, 0.53], "ponto_em_perguntas": "8/30"},
+    "fracao_do_fora_de_alcance_que_e_defeito_do_medidor": {
+      "single-session-preference": {"ponto": 0.8, "faixa": [0.5, 1.0]},
+      "as_outras_tres": {"ponto": 0.35, "faixa": [0.15, 0.6]}
+    }
+  },
+
+  "falsificacao": {
+    "barra_de_validade": "Teto ABAIXO do acerto de hoje em qualquer categoria = braco invalido para aquela categoria (a evidencia entregue foi pior que a do sistema). Reporta-se como medicao quebrada, nunca como teto.",
+    "barra_temporal": "A hipotese 'temporal tem folga real' morre se o teto ficar ABAIXO de 78% (104/133) — sobrariam menos de 7 pontos e o esforco teria que sair de temporal.",
+    "barra_user_assistant": "A hipotese 'user e assistant estao quase no teto' morre se teto menos hoje for MAIOR OU IGUAL a 10 pontos em qualquer uma das duas.",
+    "barra_preference": "A hipotese 'preference e' defeito do medidor' morre se o teto de preference PASSAR de 50% (16/30) — ai' a memoria e o leitor deixavam pontos na mesa de verdade. Morre tambem se menos de 50% do que ficar fora de alcance cair nas etiquetas M1..M4 declaradas abaixo.",
+    "barra_de_guarda": "Qualquer braco com mais de 15% de respostas acima de 60 palavras nao vale como teto."
+  },
+
+  "regras_de_leitura_declaradas_antes": {
+    "criterio_primario": "corretor LLM (leitor.corrigir), como em todo numero publicado deste repositorio. substring_match_relaxed vai LADO A LADO, nunca como primario — ele erra nos dois sentidos.",
+    "piso_de_ruido": "1 pergunta em 122. Em preference (n=30) uma pergunta vale 3,3 pontos: nada abaixo de 2 perguntas e' conclusao la'.",
+    "fora_de_alcance": "errada pelo corretor LLM no MELHOR braco (o com raciocinio).",
+    "etiquetas_de_defeito_do_MEDIDOR_fixadas_antes": {
+      "M1_gabarito_rubrica": "o gabarito descreve uma PREFERENCIA ('The user would prefer...' / 'They may not prefer...') em vez de afirmar um valor. Nenhuma resposta pode 'afirmar o conteudo-chave' de uma rubrica, entao o corretor nao tem como dar certo.",
+      "M2_abstencao": "pergunta _abs, gabarito do tipo 'You did not mention this information...' / 'The information provided is not enough'. O prompt do leitor nao da licenca para se abster, e dar essa licenca custou -15 em 156 perguntas (licao 3). Pedir abstencao a um prompt que a proibe e' defeito do medidor.",
+      "M3_desacordo_a_favor": "substring_match_relaxed diz certo e o corretor LLM diz errado.",
+      "M4_furo_conhecido_do_corretor": "a regra anti-espingarda chaveia na forma do GABARITO: gabarito que enumera contra resposta que conta certo, ou gabarito de um item contra resposta com alternativas. Etiquetado por leitura minha do caso, nao por regra automatica.",
+      "resto": "S = defeito do sistema ou limite da tarefa."
+    },
+    "como_as_etiquetas_sao_aplicadas": "M1, M2 e M3 por regra automatica; M4 lendo cada caso. Reporto a contagem de cada etiqueta e o total M = M1|M2|M3|M4 (uniao, sem dupla contagem).",
+    "nada_muda_depois": "alvo, subconjunto e barras estao aqui. Nao se mexe em nenhum deles depois de ver o numero."
+  },
+
+  "risco_declarado": [
+    "D2 e' o maior risco: se eu errar o formato da data, temporal ganha um render diferente do de hoje e a comparacao com os 71% fica contaminada. Mitigacao: copio o formato de sonda_datas.py linha por linha ('Today: ' + question_date sem o dia da semana; prefixo [AAAA/MM/DD] por sessao).",
+    "'ONLY the value, no explanation' com think=True e 8192 tokens pode devolver rascunho no lugar do valor. E' por isso que a contagem de respostas acima de 60 palavras e' uma BARRA, nao um comentario.",
+    "preference tem n=30. Uma pergunta vale 3,3 pontos e a faixa que declarei e' larga de proposito.",
+    "As sessoes de ouro das perguntas _abs destas categorias EXISTEM no acervo (verificado antes: 6 em user, 6 em temporal, todas com texto). Diferente da contagem, onde a memoria saia vazia. Entao _abs aqui nao e' 'sem evidencia', e' 'evidencia que quase responde'.",
+    "CALIBRACAO: em multi-sessao eu errei para cima quatro vezes seguidas. Temporal e' a categoria mais parecida com multi-sessao entre as quatro. Se temporal vier abaixo de 74%, a leitura certa NAO e' 'mais um conserto' — e' que meu modelo destas categorias e' otimista."
+  ]
+}
