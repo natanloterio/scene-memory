@@ -1,0 +1,61 @@
+{
+  "nome": "cobertura_embeddings",
+  "data": "2026-08-02",
+  "previsao": "previsao_cobertura_embeddings.json, commitada em 734195b ANTES da rodada",
+  "n": 113,
+  "chamadas_de_leitor": 0,
+  "chamadas_de_modelo_gerador": 0,
+  "custo": "duas GPUs-hora nao, doze minutos de RTX 5090. 61.051 pedidos de embedding, 56.756 textos unicos. Zero dolar de API.",
+
+  "veredito": "A BARRA CAIU, e com folga que nao cabe em ruido. As QUATRO configs puras pre-registradas passam nos DOIS criterios. O melhor top-10 e' 91% contra 79% do BM25 (+13 perguntas); o melhor top-20 e' 98% contra 88% (+12). O piso de ruido deste banco e' 1 pergunta.",
+
+  "tabela": {
+    "legenda": "cobertura COMPLETA do ouro (todas as answer_session_ids no top-k), 113 perguntas de contagem de multi-session. Absolutos em /113.",
+    "linhas": {
+      "bm25 (linha de base)": {"3": 58, "5": 69, "10": 89, "20": 99, "palavras_top5": 10423, "palavras_top10": 20149},
+      "qwen3-0.6b/sessao": {"3": 67, "5": 90, "10": 102, "20": 108, "palavras_top5": 9271, "palavras_top10": 15865},
+      "qwen3-0.6b/trecho": {"3": 70, "5": 94, "10": 102, "20": 110, "palavras_top5": 10621, "palavras_top10": 19557},
+      "bge-m3/sessao": {"3": 36, "5": 63, "10": 103, "20": 111, "palavras_top5": 5985, "palavras_top10": 16024},
+      "bge-m3/trecho": {"3": 43, "5": 65, "10": 102, "20": 111, "palavras_top5": 6212, "palavras_top10": 15977},
+      "RRF bm25+qwen3-0.6b/trecho": {"3": 66, "5": 86, "10": 100, "20": 108, "palavras_top10": 21002},
+      "RRF bm25+bge-m3/sessao": {"3": 70, "5": 86, "10": 97, "20": 108, "palavras_top10": 20853}
+    },
+    "bm25_reproduziu": "sim — 51/61/79/88, identico ao declarado. O arnes esta certo."
+  },
+
+  "config_recomendada": {
+    "qual": "Qwen/Qwen3-Embedding-0.6B, granularidade de trecho (janela 200 palavras, passo 150, sessao pontua pelo melhor trecho)",
+    "porque": "e' a unica que nao perde para o BM25 em NENHUM k. A bge-m3 ganha por 1 pergunta no top-10 e no top-20 — dentro do piso de ruido — e perde por 31 no top-5.",
+    "o_numero_que_muda_o_projeto": "no top-5 ela cobre 94/113 (83%) gastando 10.621 palavras. O BM25 no top-10 cobre 89/113 (79%) gastando 20.149. MAIS cobertura com METADE do texto — e a tabela de degradacao por comprimento diz que texto mais curto tambem le' melhor. Os dois eixos andam juntos pela primeira vez neste experimento."
+  },
+
+  "onde_a_previsao_ERROU": [
+    "PONTO FORA DA FAIXA. Previ qwen3/trecho top-10 em 0,76 com faixa [0,62, 0,88]. Deu 0,90 — fora da faixa que eu mesmo declarei, para cima. Errei por pessimismo, ancorado nos onze bracos falsificados.",
+    "PROBABILIDADE ERRADA. Dei 40% de chance de bater a barra. Bateram as quatro configs, nos dois criterios.",
+    "O MECANISMO PREVISTO ESTA FALSIFICADO. Previ trecho > sessao com folga >= 8 pontos, citando o proprio VERTEX.md ('granularidade abaixo do documento'). No k que interessa NAO HA DIFERENCA: qwen3 da' 102 e 102 no top-10; bge-m3 da' 103 de sessao contra 102 de trecho. Trecho so' paga em k pequeno (qwen3: +3 no top-3, +4 no top-5). Acertei a direcao e errei a razao — a diluicao do documento inteiro nao e' o gargalo que eu disse que era.",
+    "A FUSAO NAO AJUDA, ATRAPALHA. Previ o RRF como exploratorio sem direcao. Ele fica ABAIXO do embedding puro em todo k >= 5 (100 contra 102 no top-10, 108 contra 110 no top-20): misturar o BM25 de volta gasta vagas do top-k com sessoes que o embedding ja' tinha descartado com razao. Nao ha' ganho em hibrido aqui."
+  ],
+
+  "a_ressalva_que_pode_encolher_o_numero": {
+    "o_que": "guarda de consulta TROCADA (cobertura_embeddings_guarda.py): cada pergunta recebe o vetor de consulta de OUTRA pergunta. Mede quanto da cobertura e' casamento pergunta-evidencia e quanto e' so' 'esta sessao parece do dominio das perguntas'.",
+    "motivo": "no LongMemEval as sessoes de ouro sao ESCRITAS e INJETADAS num palheiro do ShareGPT. Ouro parece vida pessoal, palheiro parece despejo tecnico. Um modelo denso pode ranquear o estilo e acertar a cobertura sem nunca ter entendido a pergunta.",
+    "medido_top10": {"acaso": 0.01, "bm25 trocada": 0.12, "qwen3/trecho trocada": 0.25, "bge-m3/sessao trocada": 0.18},
+    "leitura_honesta": "Os dois lados tem prior de estilo, e o embedding tem MAIS que o BM25 (25% contra 12% no top-10). Isso e' real e nao da' para varrer para baixo do tapete: parte da vantagem de +13 perguntas no top-10 e' o modelo denso explorando um artefato do banco. A distancia real-menos-trocada no top-10 fica parecida nos dois (65 pontos no qwen3, 67 no BM25). NO TOP-5 a conclusao sobrevive limpa: 71 pontos de distancia no qwen3 contra 54 no BM25 — la' o embedding ganha por casar a pergunta, nao por reconhecer o estilo.",
+    "o_que_isto_NAO_e": "subtrair a linha trocada da real nao e' decomposicao valida — cobertura completa e' conjuntiva, nao aditiva. A linha trocada e' um PISO para um ranqueador cego a consulta, nao uma parcela para descontar.",
+    "consequencia": "o ganho medido aqui e' real NESTE banco e vale para o proximo passo. Num corpus onde ouro e distrator vem da mesma distribuicao ele provavelmente encolhe, e a parte que mais deve encolher e' a do top-10 — nao a do top-5."
+  },
+
+  "complementaridade_top10": {
+    "so_bm25": 4,
+    "so_embedding": 17,
+    "uniao": 106,
+    "leitura": "quase inclusao: o embedding pega 17 que o BM25 perde e perde 4 que o BM25 pega. A uniao (106/113, 94%) e' o teto de qualquer fusao, e o RRF nao chega perto dele (100) — as 4 exclusivas do BM25 sao caras de resgatar sem estragar o resto."
+  },
+
+  "o_que_isto_NAO_estabelece": [
+    "NAO mediu acerto. Cobertura e' pre-requisito, nao resultado. Pelo corte ja' medido neste banco (81% quando coberta, 12% quando nao), +13 perguntas de cobertura no top-10 sugerem cerca de +9 de acerto — isso e' EXTRAPOLACAO e a proxima etapa e' medi-la com o leitor.",
+    "So' as 113 de contagem de multi-session. Nao diz nada de temporal-reasoning, nem das tres single-session, nem da preference que faz 17% e nunca foi tocada.",
+    "Janela 200 / passo 150 e o teto de 4096 tokens do qwen3 sao os PRIMEIROS valores, escolhidos antes de qualquer numero e nao sintonizados.",
+    "Multiplicidade declarada antes: quatro configs, a barra le' o maximo. Como a folga e' de 12 a 13 perguntas e o inflacionamento por maximo-de-quatro e' de ~4 pontos, isso nao explica o resultado — mas explicaria uma passagem apertada."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "n": 113,
+  "complementaridade": {
+    "qwen3-0.6b/sessao": {
+      "3": {
+        "bm25": 58,
+        "emb": 67,
+        "so_bm25": 5,
+        "so_emb": 14,
+        "uniao": 72,
+        "uniao_frac": 0.6371681415929203
+      },
+      "5": {
+        "bm25": 69,
+        "emb": 90,
+        "so_bm25": 2,
+        "so_emb": 23,
+        "uniao": 92,
+        "uniao_frac": 0.8141592920353983
+      },
+      "10": {
+        "bm25": 89,
+        "emb": 102,
+        "so_bm25": 3,
+        "so_emb": 16,
+        "uniao": 105,
+        "uniao_frac": 0.9292035398230089
+      },
+      "20": {
+        "bm25": 99,
+        "emb": 108,
+        "so_bm25": 3,
+        "so_emb": 12,
+        "uniao": 111,
+        "uniao_frac": 0.9823008849557522
+      }
+    },
+    "qwen3-0.6b/trecho": {
+      "3": {
+        "bm25": 58,
+        "emb": 70,
+        "so_bm25": 3,
+        "so_emb": 15,
+        "uniao": 73,
+        "uniao_frac": 0.6460176991150443
+      },
+      "5": {
+        "bm25": 69,
+        "emb": 94,
+        "so_bm25": 1,
+        "so_emb": 26,
+        "uniao": 95,
+        "uniao_frac": 0.8407079646017699
+      },
+      "10": {
+        "bm25": 89,
+        "emb": 102,
+        "so_bm25": 4,
+        "so_emb": 17,
+        "uniao": 106,
+        "uniao_frac": 0.9380530973451328
+      },
+      "20": {
+        "bm25": 99,
+        "emb": 110,
+        "so_bm25": 1,
+        "so_emb": 12,
+        "uniao": 111,
+        "uniao_frac": 0.9823008849557522
+      }
+    },
+    "bge-m3/sessao": {
+      "3": {
+        "bm25": 58,
+        "emb": 36,
+        "so_bm25": 27,
+        "so_emb": 5,
+        "uniao": 63,
+        "uniao_frac": 0.5575221238938053
+      },
+      "5": {
+        "bm25": 69,
+        "emb": 63,
+        "so_bm25": 15,
+        "so_emb": 9,
+        "uniao": 78,
+        "uniao_frac": 0.6902654867256637
+      },
+      "10": {
+        "bm25": 89,
+        "emb": 103,
+        "so_bm25": 2,
+        "so_emb": 16,
+        "uniao": 105,
+        "uniao_frac": 0.9292035398230089
+      },
+      "20": {
+        "bm25": 99,
+        "emb": 111,
+        "so_bm25": 1,
+        "so_emb": 13,
+        "uniao": 112,
+        "uniao_frac": 0.9911504424778761
+      }
+    },
+    "bge-m3/trecho": {
+      "3": {
+        "bm25": 58,
+        "emb": 43,
+        "so_bm25": 18,
+        "so_emb": 3,
+        "uniao": 61,
+        "uniao_frac": 0.5398230088495575
+      },
+      "5": {
+        "bm25": 69,
+        "emb": 65,
+        "so_bm25": 14,
+        "so_emb": 10,
+        "uniao": 79,
+        "uniao_frac": 0.6991150442477876
+      },
+      "10": {
+        "bm25": 89,
+        "emb": 102,
+        "so_bm25": 2,
+        "so_emb": 15,
+        "uniao": 104,
+        "uniao_frac": 0.9203539823008849
+      },
+      "20": {
+        "bm25": 99,
+        "emb": 111,
+        "so_bm25": 1,
+        "so_emb": 13,
+        "uniao": 112,
+        "uniao_frac": 0.9911504424778761
+      }
+    }
+  },
+  "nota": "DESCRITIVO. A uniao NAO e' um recuperador — e' o teto de qualquer fusao dos dois, e so' pode ser realizado gastando 2k sessoes em vez de k."
+}
