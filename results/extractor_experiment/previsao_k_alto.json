@@ -1,0 +1,25 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "A varredura de k em temporal deu monotonica e a curva NAO dobrou: k=5 da 104, k=10 da 109, k=20 da 114. Cada duplicacao compra cinco perguntas, e o ponto de operacao de hoje (k=20) esta no meio da subida, nao no joelho. O item 2 do handoff pedia achar o joelho desta rota — ele nao esta em 20.",
+
+  "o_tamanho_do_acervo": "42 a 65 sessoes por pergunta, mediana 50. Usar TODAS custa ~79 mil palavras, o dobro das 39 mil de hoje. k=40 nao cobre o acervo de nenhuma das 129, entao k=40 e acervo inteiro sao celulas diferentes de verdade.",
+
+  "desenho": "UMA variavel, a mesma de antes: k. Duas celulas novas, k=40 e acervo INTEIRO (todas as sessoes, na ordem do BM25). Memoria montada identica — texto cru datado, 'Today:' no topo, prefixo de data por sessao — leitor do projeto, 8192 tokens, raciocinio. Controle: os 114 de k=20, ja' em cache.",
+
+  "a_extrapolacao_declarada_antes": "se +5 por duplicacao valesse ate' o fim, k=40 daria 119 e o acervo inteiro (~50, uma duplicacao e um terco) daria ~121. NAO aposto nisso: cobertura satura — o top-20 do BM25 ja' pega a sessao de ouro em 94% das perguntas em temporal, entao sobra pouco para comprar, e a partir dai' o texto novo e' so' ruido.",
+
+  "previsao": {
+    "k20_controle": 114,
+    "k40": {"ponto": 117, "faixa": [110, 122]},
+    "acervo_inteiro": {"ponto": 117, "faixa": [108, 123]},
+    "calibracao": "Ponto igual nas duas de proposito: espero que a curva DOBRE entre 20 e 40 e fique plana dali para cima, porque o que faltava de cobertura era 6%. Se as duas vierem iguais e acima de 114, o joelho esta em 40. Se o acervo inteiro cair abaixo do k=40, achei o ponto em que o ruido passa a cobrar."
+  },
+
+  "falsificacao": {
+    "morre_se": "nenhuma das duas bater 114 por 3 ou mais. Ai' o k=20 e' o joelho depois de tudo, a rota temporal nao tem conserto por busca, e o que sobra la' e leitor.",
+    "guarda": "o acervo inteiro poe ~79 mil palavras no pedido. Conto e reporto quantas memorias batem no corte de 400 mil caracteres, e quantas respostas voltam vazias — memoria grande demais e' o modo de falha classico."
+  },
+
+  "o_custo_se_pagar": "acervo inteiro dobra o custo de leitura da rota. Isso nao e' de graca e vai reportado junto do acerto, sempre — palavras por pergunta e acerto sao o ponto de operacao, nao so' o acerto."
+}
