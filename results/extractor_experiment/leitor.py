@@ -156,10 +156,20 @@ def _chamar(pasta: Path, cliente, system: str, user: str) -> str:
     return texto
 
 
+def user_leitor(memoria: str, pergunta: str) -> str:
+    """A mensagem do leitor, montada num lugar so'.
+
+    Mesma razao de `user_corretor`: a chave do cache vem do pedido real, e
+    quem precisa saber se uma pergunta ja' esta em cache tem de derivar o
+    caminho DESTE texto. Montar a string num segundo lugar e' exatamente como
+    se le o cache errado em silencio.
+    """
+    return f"Facts:\n{memoria}\n\nQuestion: {pergunta}\nAnswer:"
+
+
 def responder(memoria: str, pergunta: str, cliente,
               system: str = SYSTEM_LEITOR) -> str:
-    return _chamar(CACHE_RESPOSTA, cliente, system,
-                   f"Facts:\n{memoria}\n\nQuestion: {pergunta}\nAnswer:")
+    return _chamar(CACHE_RESPOSTA, cliente, system, user_leitor(memoria, pergunta))
 
 
 def user_corretor(pergunta: str, gold: str, resposta: str) -> str:
