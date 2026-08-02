@@ -1,0 +1,19 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "sob o corretor OFICIAL o sistema faz 88% nas 422 nao-KU, contra 82,4% do Oracle GPT-4o e 86% da Emergence. Mas os numeros publicados sao sobre 500 perguntas, incluindo as 78 de knowledge-update. Comparar 422 com 500 e comparar conjuntos diferentes, e essa ressalva nao sai sem rodar as 78.",
+  "o_confundimento_que_NAO_sai_nem_assim": "as 78 de KU sao a categoria em que este projeto se desenvolveu durante meses. Elas NAO sao held-out. O numero das 500 sera' comparavel em CONJUNTO com o publicado, e continuara' contaminado em DESENVOLVIMENTO — e isso tem de ir junto do numero, sempre.",
+  "desenho": "as 78 de KU pelo MESMO sistema roteado de hoje, sem nenhum ajuste para elas, corrigidas pelo prompt oficial de knowledge-update (que tem template proprio: aceita resposta com informacao antiga junto, desde que a atualizada esteja la).",
+  "previsao": {
+    "ku_criterio_oficial": {"ponto": 68, "faixa": [55, 76], "de": 78},
+    "total_500": {"ponto": 438, "pct": "88%"},
+    "calibracao": "KU e' a categoria mais fácil do benchmark para um sistema que le texto cru recente — a resposta e' o valor MAIS NOVO, e o nosso leitor ja recebe as sessoes em ordem com data em uma das rotas. Ponto alto de proposito; se vier baixo, o sistema perdeu a capacidade que o projeto passou meses construindo."
+  },
+  "falsificacao": {
+    "morre_se": "< 55 de 78 (70%). A arquitetura de hoje ignora completamente o mecanismo de deconflito temporal que o scene_memory foi construido para fazer — se KU cair abaixo de 70%, o texto cru comprou as outras categorias VENDENDO aquela, e isso e' um custo que nenhum dos 23 bracos de hoje mediu."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "o numero das 500 vai SEMPRE com a nota de que 78 delas nao sao held-out",
+    "criterio oficial e matcher lado a lado",
+    "KU reportada separada tambem, porque e' a unica categoria contaminada"
+  ]
+}
