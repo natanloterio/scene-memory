@@ -1,0 +1,91 @@
+{
+  "nome": "roteador",
+  "quando": "2026-08-02",
+  "pergunta": "Nao existe representacao unica — esta medido nas duas direcoes. Despachar por FORMA DA PERGUNTA, com o gatilho em codigo, supera a representacao unica nas 422 inteiras?",
+
+  "de_onde_vem": {
+    "1_nao_existe_formato_unico": "Onze bracos falsificados. Datar ajuda temporal +30 e fere multi-sessao -9; citar ajuda contagem e fere temporal -6. As duas categorias fracas querem representacoes OPOSTAS.",
+    "2_o_despacho_ja_funciona_em_miniatura": "O `enumerar` e' ligado por um regex de contagem (AGREGACAO em sonda_enumerar.py) e rendeu +6 nas 113 — o unico braco que pagou.",
+    "3_as_tres_rotas_ja_tem_numero": {
+      "contagem": "texto cru do top-20 + enumerar v2 = 70% nas 113 de multi-sessao (resultados_texto_recuperado_20_999.json), contra 59% do sistema de fatos",
+      "temporal": "extrator datado + data da sessao no render = 71% nas 133 temporais (resultados_datado_sessao_temporal-reasoning.json), contra 41%",
+      "tronco": "uniao v1+v5, k=5, 600 palavras = 86% / 89% / 17% nas tres single-session (resultados_benchmark_completo.json)"
+    },
+    "4_precedencia_medida": "Nas 33 perguntas multi-sessao que casam CONTA_DE_DIAS, a rota temporal da' 24% e a rota contagem 64%. Nas 54 temporais que casam o mesmo regex, a rota temporal da' 85% e o tronco 19%. A ordem entre os gatilhos NAO e' cosmetica: vale ~40 pontos no grupo disputado.",
+    "5_como_os_regex_foram_desenhados": "LENDO as 422 perguntas e calibrando contra o ROTULO DE CATEGORIA (precisao/recall), NUNCA contra o acerto por pergunta. E' ajuste no dev set — declarado como tal em `risco_declarado`."
+  },
+
+  "hipotese": "Um roteador cujo gatilho e' um regex sobre o TEXTO DA PERGUNTA, sem nenhum rotulo do benchmark, entrega as tres rotas a quem elas servem e supera o tronco unico nas 422 por uma margem muito maior que o piso de ruido. E o regex chega perto do que o rotulo de categoria entregaria.",
+
+  "o_roteador_congelado": {
+    "gatilho": "codigo, deterministico, funcao SO' do texto da pergunta. A rota de cada uma das 422 e' gravada no resultado, pergunta a pergunta.",
+    "precedencia": "TEMPORAL > CONTAGEM > TRONCO. Declarada antes: as clausulas do gatilho temporal sao estritamente mais especificas ('how many days AGO/PASSED/BETWEEN') que 'how many' da AGREGACAO.",
+    "TEMPORAL_regex": [
+      "how (many|long)\\b[^?]*\\b(ago|passed|elapsed|since|between|before)\\b",
+      "\\b(order of|earliest to latest|happened first|most recently)\\b",
+      "\\b(which|who|what)\\b[^?]*\\bfirst\\b",
+      "\\bdid i\\b[^?]*\\bfirst\\b",
+      "\\bago\\b",
+      "\\blast (mon|tues|wednes|thurs|fri|satur|sun)day\\b",
+      "how long (had|have|did) i\\b"
+    ],
+    "CONTAGEM_regex": "\\b(how many|how much|total|in all|combined|altogether|average)\\b   (o AGREGACAO que ja' existe em sonda_enumerar.py, palavra por palavra)",
+    "rota_temporal": "extrator DATADO (extract_datado, uniao v1+v5 com a data da conversa no pedido), k=10 do BM25, selecao por orcamento de 2000 palavras, cada linha prefixada com [AAAA-MM-DD] da sessao de origem, memoria comecando com 'Today: <question_date>'. Leitor DO PROJETO, 256 tokens de saida.",
+    "rota_contagem": "TEXTO CRU das 20 sessoes do top-20 do BM25, corte em 400000 chars (nenhum dos 113 textos chega la': o maior tem 293107). Leitor = SYSTEM_ENUMERAR_V2, 2048 tokens de saida, resposta = o que vem depois de 'ANSWER:'.",
+    "rota_tronco": "uniao v1+v5 de fatos, k=5, orcamento de 600 palavras, leitor do projeto, 256 tokens — a resposta e' a JA' PUBLICADA em resultados_benchmark_completo.json, nao uma re-chamada.",
+    "particao_medida_antes_de_qualquer_chamada": {
+      "temporal": {"n": 129, "por_categoria": {"temporal-reasoning": 119, "multi-session": 6, "single-session-user": 4}},
+      "contagem": {"n": 135, "por_categoria": {"multi-session": 109, "single-session-user": 14, "single-session-assistant": 6, "temporal-reasoning": 6}},
+      "tronco": {"n": 158, "por_categoria": {"single-session-user": 52, "single-session-assistant": 50, "single-session-preference": 30, "multi-session": 18, "temporal-reasoning": 8}},
+      "gatilho_temporal_contra_o_rotulo": "recall 119/133 = 89%, precisao 119/129 = 92%"
+    }
+  },
+
+  "os_tres_bracos": {
+    "A_tronco": "o tronco nas 422 (o braco publicado em 06322d2), RE-CORRIGIDO com o corretor V2. Zero chamada de leitor.",
+    "B_roteador_forma": "PRIMARIO. O roteador acima nas 422.",
+    "C_oraculo_categoria": "REFERENCIA, nao tratamento: o mesmo despacho, mas decidido pelo ROTULO do benchmark (temporal-reasoning -> rota temporal; multi-session que casa AGREGACAO -> rota contagem; o resto -> tronco). Zero chamada de leitor nova: usa as respostas ja' publicadas dos dois bracos. Existe para responder 'quanto custa o regex contra saber o rotulo'."
+  },
+
+  "previsao": {
+    "A_tronco_422": {"ponto": 233, "pct": "55%", "faixa": "228 a 242"},
+    "B_roteador_422": {"ponto": 303, "pct": "72%", "faixa": "288 a 316 (68% a 75%)"},
+    "C_oraculo_422": {"ponto": 308, "pct": "73%", "faixa": "298 a 318"},
+    "delta_B_menos_A": {"ponto": "+70 perguntas (+16,6 pontos)", "faixa": "+50 a +85"},
+    "delta_B_menos_C": {"ponto": "-5 perguntas", "faixa": "-14 a +2"},
+    "as_30_celulas_nunca_medidas": {
+      "20 single-session (14 user + 6 assistant) que a AGREGACAO leva para a rota contagem": "tronco acerta 20/20; previsao da rota contagem: 17 (perde 3 para as 39 mil palavras)",
+      "6 temporais que a AGREGACAO leva para a rota contagem": "tronco acerta 1/6; previsao: 3",
+      "4 single-session-user que o gatilho temporal leva para a rota temporal": "tronco acerta 3/4; previsao: 3"
+    },
+    "por_categoria_no_roteador": {
+      "multi-session": "~63%", "temporal-reasoning": "~70%",
+      "single-session-user": "~83%", "single-session-assistant": "~89%",
+      "single-session-preference": "~30% (so' o corretor V2 se move — a categoria continua sem rota propria)"
+    }
+  },
+
+  "falsificacao": {
+    "B1_a_hipotese_central": "O roteador supera o tronco nas 422. MORRE se o ganho for <= +12 perguntas. (Piso de ruido medido: 1 pergunta em 122; escalado para 422 sao 3,5. A barra e' 3x isso.)",
+    "B2_o_gatilho_por_forma_e_caro": "O gatilho arranca 36 perguntas da categoria de casa da rota (26 para contagem, 10 para temporal). MORRE — e a conclusao vira 'o regex por forma precisa de guarda' — se, sob o MESMO corretor, o roteador acertar 6 ou mais dessas 36 A MENOS que o tronco.",
+    "B3_o_regex_substitui_o_rotulo": "MORRE se o roteador por forma ficar mais de 8 perguntas abaixo do oraculo de categoria nas 422. Acima disso a conclusao honesta e' que roteamento precisa de classificador, nao de regex.",
+    "B4_guarda_nao_hipotese": "Qualquer MAX_TOKENS nas chamadas NOVAS invalida a rodada — nao se relaxa o guarda, descobre-se o que cortou. E o numero de respostas sem a linha 'ANSWER:' na rota contagem e' contado e reportado SEMPRE, mesmo zero."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "Metrica primaria: corretor LLM V2 (SYSTEM_CORRETOR em leitor.py). Os TRES bracos corrigidos pelo MESMO corretor — o corretor mudou em a352b24 e comparar V1 com V2 mediria a regua.",
+    "substring_match_relaxed reportado lado a lado, nunca sozinho. O corretor tem dois furos conhecidos e o matcher erra nos dois sentidos.",
+    "Diferenca menor que 4 perguntas nas 422 nao e' conclusao (piso de ruido 1/122 escalado).",
+    "CONFUNDIMENTO DECLARADO: uma rota e' um PACOTE — representacao + leitor + orcamento de entrada + orcamento de saida. O delta A->B NAO isola 'roteamento'; ele mede tres pacotes despachados por forma contra um pacote unico. A parte atribuivel ao DESPACHO e' (i) a decomposicao por rota, (ii) a distancia ao oraculo de categoria, (iii) o saldo nas 36 roubadas.",
+    "Pergunta sem cache completo fica FORA da conta e o numero de excluidas e' impresso; a comparacao roda no conjunto comum aos tres bracos.",
+    "A rota de cada pergunta vai gravada no resultado. Sem isso o efeito nao e' atribuivel e o braco nao vale."
+  ],
+
+  "risco_declarado": [
+    "AJUSTE NO DEV SET. As 422 do lme_heldout_s ja' foram gastas e os regex foram desenhados lendo estas mesmas perguntas. O numero e' EXPLORATORIO por construcao. O que reduz o ajuste: a calibracao foi contra o ROTULO DE CATEGORIA (alvo grosseiro, 5 classes), nunca contra o acerto por pergunta.",
+    "O gatilho por forma rouba 36 perguntas da casa delas, e em 20 dessas o tronco acerta 100%. E' exatamente a soma-zero que matou onze bracos: uma mudanca global compra uma categoria com outra. B2 existe para essa possibilidade.",
+    "A rota contagem entrega 39 mil palavras a perguntas de sessao unica. A curva de degradacao por comprimento medida nesta bancada e' -3 pontos em 39 mil e -11 em 79 mil.",
+    "O corretor V2 e' mais frouxo que o V1 (131 F->V contra 5 V->F). Por isso o NIVEL de qualquer braco sobe; le-se o DELTA entre bracos corrigidos pelo mesmo corretor, nunca o nivel contra numero historico.",
+    "A rota temporal precisa de extracao datada nova em 4 perguntas single-session-user (4 x 10 unidades x 2 pedidos = 80 chamadas). Se alguma truncar, essas 4 saem da conta e isso vai dito."
+  ]
+}
