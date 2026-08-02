@@ -1,0 +1,23 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "o diagnostico 81abf77 achou que raciocinio vale +4 em contagem de ITEM DISCRETO e -2 em UNIDADE CONTINUA. A regra foi escrita DEPOIS de ver o corte, entao aquilo e exploratorio e eu mesmo escrevi que so vira resultado com previsao propria em dado que nao escolheu a regra.",
+  "hipotese_mecanica": "raciocinio serve a VARREDURA EXAUSTIVA e nao a ARITMETICA CURTA. Enumerar todas as ocorrencias num palheiro se beneficia de pensar em voz alta; achar dois numeros e subtrair nao, e o rascunho longo so acrescenta ruido.",
+  "populacao_que_NAO_gerou_a_hipotese": "as 133 de temporal-reasoning. A regra saiu das 113 de multi-sessao; nenhuma pergunta temporal entrou naquele corte. Dentro de temporal, o mesmo regex separa unidade continua (quantos dias, quanto tempo) de item discreto.",
+  "desenho": "temporal k=20, texto cru datado — a configuracao campea, 118/133 com raciocinio. Um unico braco novo: a MESMA memoria com think=False e 2048 tokens. A comparacao e' dentro de cada fatia, e a previsao e sobre o SINAL da interacao, nao sobre o total.",
+  "previsao": {
+    "controle (com raciocinio, ja medido)": 118,
+    "sem raciocinio, total": {"ponto": 108, "faixa": [95, 118]},
+    "interacao": "na fatia de UNIDADE CONTINUA o raciocinio deve valer <= +2; na fatia DISCRETA deve valer >= +4. E o mesmo sinal medido na contagem.",
+    "calibracao": "o total deve CAIR, porque em temporal o raciocinio pagou +6 sozinho e a maioria das perguntas la e deducao de intervalo — que e varredura curta mas deducao. O que se testa aqui e o corte, nao o total."
+  },
+  "falsificacao": {
+    "morre_se": "o raciocinio ajudar a fatia de UNIDADE CONTINUA em mais de 2 perguntas. Nesse caso o mecanismo nao e 'varredura versus aritmetica': o -2 da contagem foi sorteio, e o split exploratorio de 85/113 nao deve ser adotado.",
+    "confirma_se": "o sinal for o mesmo nas duas fatias e a diferenca entre as fatias for >= 4 perguntas"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "a leitura e sobre o SINAL DA INTERACAO dentro de cada fatia, nunca sobre o total — o total deve cair e isso ja esta previsto",
+    "regua V3, matcher ao lado",
+    "respostas vazias contadas",
+    "as fatias tem ~40 e ~90 perguntas: diferenca de 1 ou 2 nao vira conclusao em nenhuma das duas"
+  ]
+}
