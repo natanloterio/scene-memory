@@ -1,0 +1,24 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "O acervo inteiro mudou o que a ordem significa. Enquanto a memoria era top-k, a ordem do ranqueador SELECIONAVA — as k primeiras entravam e o resto ficava fora. Com o acervo inteiro todas entram, e a ordem virou so' APRESENTACAO. E a apresentacao de hoje na rota temporal e' por parecenca com a pergunta, o que embaralha o tempo: a sessao de marco pode vir depois da de setembro. Numa rota que existe para responder 'o que veio primeiro' e 'quantos dias entre X e Y', isso e' adversarial.",
+
+  "o_que_ja_esta_medido_e_sustenta_isto": "as 19 perguntas erradas de temporal, abertas uma a uma: 6 sao 'entidade errada' (escolheu o museu errado, o voo errado), 1 e' 'ordem trocada' e 3 sao de conta de data. Dez das 19 dependem de por eventos em linha. E a data de cada sessao JA VAI no prefixo — o leitor tem a informacao e precisa reordenar 50 blocos de cabeca.",
+
+  "desenho": "UMA variavel: a ordem dos blocos na rota temporal passa de BM25 para CRONOLOGICA (data da sessao, mais antiga primeiro). Mesmo acervo inteiro, mesmo prefixo [AAAA/MM/DD], mesmo 'Today:' no topo, mesmo leitor, mesmo raciocinio, mesmo teto de 700 mil caracteres. Controle: os 118 do acervo em ordem de BM25.",
+
+  "gatilho_por_forma": "so' a rota temporal, que ja' e' selecionada por forma da pergunta em codigo. Esta bancada mediu seis vezes que instrucao global custa e tres vezes que intervencao com gatilho por forma paga — esta tem gatilho.",
+
+  "previsao": {
+    "controle_acervo_bm25": 118,
+    "cronologica": {"ponto": 122, "faixa": [114, 127], "de": 129},
+    "calibracao": "Aposto que paga porque o trabalho que a ordem faz de graca — por eventos em linha — e' exatamente o que dez das 19 erradas precisam. Aposto pouco porque o leitor ja' recebe a data de cada bloco e um modelo com raciocinio deveria conseguir ordenar sozinho; se conseguisse, a ordem seria irrelevante e o resultado dara' zero."
+  },
+
+  "falsificacao": {
+    "morre_se": "nao bater 118 por 3 ou mais. E ai' o resultado e util na mesma: significa que o leitor JA ordena de cabeca e que os erros de temporal nao sao de ordenacao — o que manda olhar para a conta de datas, nao para a apresentacao.",
+    "guarda": "sessoes sem data alinhada nao podem entrar em lugar arbitrario da linha do tempo. Se houver alguma, ela vai para o fim e o numero delas e' reportado."
+  },
+
+  "o_alvo": "temporal precisa de 128 para superar a Mastra e esta em 116 na categoria (118 na rota). E' a segunda maior lacuna que sobra."
+}
