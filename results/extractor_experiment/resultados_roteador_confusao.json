@@ -1,0 +1,677 @@
+{
+  "o_que_e": "tabela de confusao do roteador de forma de pergunta (passo 2.2)",
+  "custo": "zero chamadas — recorte do cache",
+  "1_quantas_cada_regra_captura": {
+    "R_contagem": {
+      "nas_422": 189,
+      "por_categoria": {
+        "multi-session": {
+          "total": 133,
+          "capturadas": 113
+        },
+        "temporal-reasoning": {
+          "total": 133,
+          "capturadas": 56
+        },
+        "single-session-user": {
+          "total": 70,
+          "capturadas": 14
+        },
+        "single-session-assistant": {
+          "total": 56,
+          "capturadas": 6
+        },
+        "single-session-preference": {
+          "total": 30,
+          "capturadas": 0
+        }
+      }
+    },
+    "R_temporal": {
+      "nas_422": 105,
+      "por_categoria": {
+        "multi-session": {
+          "total": 133,
+          "capturadas": 17
+        },
+        "temporal-reasoning": {
+          "total": 133,
+          "capturadas": 68
+        },
+        "single-session-user": {
+          "total": 70,
+          "capturadas": 12
+        },
+        "single-session-assistant": {
+          "total": 56,
+          "capturadas": 8
+        },
+        "single-session-preference": {
+          "total": 30,
+          "capturadas": 0
+        }
+      }
+    },
+    "as_duas_regras_na_mesma_pergunta": {
+      "n": 50,
+      "por_categoria": {
+        "multi-session": 12,
+        "temporal-reasoning": 37,
+        "single-session-user": 0,
+        "single-session-assistant": 1,
+        "single-session-preference": 0
+      }
+    },
+    "nenhuma_regra": {
+      "n": 178,
+      "por_categoria": {
+        "multi-session": 15,
+        "temporal-reasoning": 46,
+        "single-session-user": 44,
+        "single-session-assistant": 43,
+        "single-session-preference": 30
+      }
+    }
+  },
+  "2_confusao_por_regra": {
+    "R_contagem -> enumerar v2 | multi-session": {
+      "nota": "k=10/2000 · categoria de casa da regra",
+      "n_no_escopo": 133,
+      "excluidas_por_falta_de_cache": 0,
+      "CAPTUROU": {
+        "n": 113,
+        "alvo_corretor": 63,
+        "base_corretor": 59,
+        "delta_corretor": 4,
+        "alvo_matcher": 50,
+        "base_matcher": 48,
+        "delta_matcher": 2
+      },
+      "NAO_CAPTUROU_e_teria_ganho_na_rota_alvo": {
+        "n": 20,
+        "alvo_corretor": 14,
+        "base_corretor": 12,
+        "delta_corretor": 2,
+        "alvo_matcher": 14,
+        "base_matcher": 12,
+        "delta_matcher": 2
+      },
+      "sem_linha_answer_alvo": 0,
+      "sem_linha_answer_base": 0,
+      "CAPTUROU_e_o_ouro_bate_com_a_rota": {
+        "n": 47,
+        "alvo_corretor": 25,
+        "base_corretor": 22,
+        "delta_corretor": 3,
+        "alvo_matcher": 25,
+        "base_matcher": 20,
+        "delta_matcher": 5
+      },
+      "CAPTUROU_POR_ENGANO_ouro_nao_bate": {
+        "n": 66,
+        "alvo_corretor": 38,
+        "base_corretor": 37,
+        "delta_corretor": 1,
+        "alvo_matcher": 25,
+        "base_matcher": 28,
+        "delta_matcher": -3
+      }
+    },
+    "R_contagem -> enumerar v2 | as_156_single": {
+      "nota": "k=5/600 · FORA da categoria de casa",
+      "n_no_escopo": 156,
+      "excluidas_por_falta_de_cache": 0,
+      "CAPTUROU": {
+        "n": 20,
+        "alvo_corretor": 19,
+        "base_corretor": 20,
+        "delta_corretor": -1,
+        "alvo_matcher": 13,
+        "base_matcher": 14,
+        "delta_matcher": -1
+      },
+      "NAO_CAPTUROU_e_teria_ganho_na_rota_alvo": {
+        "n": 136,
+        "alvo_corretor": 100,
+        "base_corretor": 94,
+        "delta_corretor": 6,
+        "alvo_matcher": 73,
+        "base_matcher": 74,
+        "delta_matcher": -1
+      },
+      "sem_linha_answer_alvo": 0,
+      "sem_linha_answer_base": 0,
+      "CAPTUROU_e_o_ouro_bate_com_a_rota": {
+        "n": 8,
+        "alvo_corretor": 8,
+        "base_corretor": 8,
+        "delta_corretor": 0,
+        "alvo_matcher": 8,
+        "base_matcher": 8,
+        "delta_matcher": 0
+      },
+      "CAPTUROU_POR_ENGANO_ouro_nao_bate": {
+        "n": 12,
+        "alvo_corretor": 11,
+        "base_corretor": 12,
+        "delta_corretor": -1,
+        "alvo_matcher": 5,
+        "base_matcher": 6,
+        "delta_matcher": -1
+      }
+    },
+    "R_temporal -> render datado | temporal-reasoning": {
+      "nota": "k=10/2000 · categoria de casa da regra",
+      "n_no_escopo": 133,
+      "excluidas_por_falta_de_cache": 0,
+      "CAPTUROU": {
+        "n": 68,
+        "alvo_corretor": 43,
+        "base_corretor": 23,
+        "delta_corretor": 20,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "NAO_CAPTUROU_e_teria_ganho_na_rota_alvo": {
+        "n": 65,
+        "alvo_corretor": 44,
+        "base_corretor": 31,
+        "delta_corretor": 13,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "sem_linha_answer_alvo": null,
+      "sem_linha_answer_base": null,
+      "CAPTUROU_e_o_ouro_bate_com_a_rota": {
+        "n": 28,
+        "alvo_corretor": 22,
+        "base_corretor": 9,
+        "delta_corretor": 13,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "CAPTUROU_POR_ENGANO_ouro_nao_bate": {
+        "n": 40,
+        "alvo_corretor": 21,
+        "base_corretor": 14,
+        "delta_corretor": 7,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      }
+    },
+    "R_temporal -> render datado | multi-session": {
+      "nota": "k=10/2000 · FORA da categoria de casa",
+      "n_no_escopo": 133,
+      "excluidas_por_falta_de_cache": 0,
+      "CAPTUROU": {
+        "n": 17,
+        "alvo_corretor": 6,
+        "base_corretor": 8,
+        "delta_corretor": -2,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "NAO_CAPTUROU_e_teria_ganho_na_rota_alvo": {
+        "n": 116,
+        "alvo_corretor": 57,
+        "base_corretor": 64,
+        "delta_corretor": -7,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "sem_linha_answer_alvo": null,
+      "sem_linha_answer_base": null,
+      "CAPTUROU_e_o_ouro_bate_com_a_rota": {
+        "n": 5,
+        "alvo_corretor": 2,
+        "base_corretor": 3,
+        "delta_corretor": -1,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "CAPTUROU_POR_ENGANO_ouro_nao_bate": {
+        "n": 12,
+        "alvo_corretor": 4,
+        "base_corretor": 5,
+        "delta_corretor": -1,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      }
+    },
+    "R_amplo -> k=10/2000 | multi-session": {
+      "nota": "orcamento · categoria de casa",
+      "n_no_escopo": 133,
+      "excluidas_por_falta_de_cache": 0,
+      "CAPTUROU": {
+        "n": 113,
+        "alvo_corretor": 60,
+        "base_corretor": 47,
+        "delta_corretor": 13,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "NAO_CAPTUROU_e_teria_ganho_na_rota_alvo": {
+        "n": 20,
+        "alvo_corretor": 12,
+        "base_corretor": 11,
+        "delta_corretor": 1,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "sem_linha_answer_alvo": null,
+      "sem_linha_answer_base": null,
+      "CAPTUROU_e_o_ouro_bate_com_a_rota": {
+        "n": 47,
+        "alvo_corretor": 23,
+        "base_corretor": 19,
+        "delta_corretor": 4,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "CAPTUROU_POR_ENGANO_ouro_nao_bate": {
+        "n": 66,
+        "alvo_corretor": 37,
+        "base_corretor": 28,
+        "delta_corretor": 9,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      }
+    },
+    "R_amplo -> k=10/2000 | temporal-reasoning": {
+      "nota": "orcamento · FORA da categoria de casa",
+      "n_no_escopo": 133,
+      "excluidas_por_falta_de_cache": 0,
+      "CAPTUROU": {
+        "n": 56,
+        "alvo_corretor": 12,
+        "base_corretor": 11,
+        "delta_corretor": 1,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "NAO_CAPTUROU_e_teria_ganho_na_rota_alvo": {
+        "n": 77,
+        "alvo_corretor": 42,
+        "base_corretor": 39,
+        "delta_corretor": 3,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "sem_linha_answer_alvo": null,
+      "sem_linha_answer_base": null,
+      "CAPTUROU_e_o_ouro_bate_com_a_rota": {
+        "n": 10,
+        "alvo_corretor": 1,
+        "base_corretor": 1,
+        "delta_corretor": 0,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "CAPTUROU_POR_ENGANO_ouro_nao_bate": {
+        "n": 46,
+        "alvo_corretor": 11,
+        "base_corretor": 10,
+        "delta_corretor": 1,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      }
+    }
+  },
+  "3_celulas_nao_medaveis": {
+    "R_contagem em temporal-reasoning": "o braco enumerar NUNCA rodou em temporal. A regra captura 56 perguntas la' e nao existe cache para dizer o que acontece com elas.",
+    "R_temporal nas 156 single-session": "o braco datado NUNCA rodou nas single-session. A regra captura 20 perguntas la' e nao existe cache para dizer o que acontece com elas.",
+    "por_que_isso_importa": "sao capturas reais de um roteador real. Ficam VAZIAS, nunca zeradas."
+  },
+  "4_roteador_contra_globais": {
+    "R_contagem -> enumerar v2 | multi-session": {
+      "n": 133,
+      "roteador": 75,
+      "sempre_alvo": 77,
+      "sempre_base": 71,
+      "roteador_menos_melhor_global": -2
+    },
+    "R_contagem -> enumerar v2 | as_156_single": {
+      "n": 156,
+      "roteador": 113,
+      "sempre_alvo": 119,
+      "sempre_base": 114,
+      "roteador_menos_melhor_global": -6
+    },
+    "R_temporal -> render datado | temporal-reasoning": {
+      "n": 133,
+      "roteador": 74,
+      "sempre_alvo": 87,
+      "sempre_base": 54,
+      "roteador_menos_melhor_global": -13
+    },
+    "R_temporal -> render datado | multi-session": {
+      "n": 133,
+      "roteador": 70,
+      "sempre_alvo": 63,
+      "sempre_base": 72,
+      "roteador_menos_melhor_global": -2
+    },
+    "R_amplo -> k=10/2000 | multi-session": {
+      "n": 133,
+      "roteador": 71,
+      "sempre_alvo": 72,
+      "sempre_base": 58,
+      "roteador_menos_melhor_global": -1
+    },
+    "R_amplo -> k=10/2000 | temporal-reasoning": {
+      "n": 133,
+      "roteador": 51,
+      "sempre_alvo": 54,
+      "sempre_base": 50,
+      "roteador_menos_melhor_global": -3
+    }
+  },
+  "5_barras": {
+    "BARRA_PRIMARIA": {
+      "texto": "as capturas POR ENGANO das duas regras custam <= 2 perguntas (delta >= -2) => erro do roteador imaterial, hipotese FALSIFICADA",
+      "medido_delta_corretor": -2,
+      "passou_a_hipotese": false
+    },
+    "B1_vazamento": {
+      "texto": "R_contagem captura < 20 fora de multi-session E R_temporal < 20 dentro de multi-session",
+      "R_contagem_fora_de_multi_session": 76,
+      "R_temporal_dentro_de_multi_session": 17,
+      "regras_vazam": true
+    },
+    "B3_precedencia": {
+      "texto": "as duas regras se sobrepoem em < 10 perguntas",
+      "sobreposicao": 50,
+      "precedencia_e_problema": true
+    }
+  },
+  "6_precedencia_leitura_derivada": {
+    "temporal-reasoning": {
+      "so_R_temporal (vai datado nas duas ordens)": {
+        "n": 31,
+        "alvo_corretor": 16,
+        "base_corretor": 14,
+        "delta_corretor": 2,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "AS DUAS (a ordem decide)": {
+        "n": 37,
+        "alvo_corretor": 27,
+        "base_corretor": 9,
+        "delta_corretor": 18,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "so_R_contagem (vai enumerar, rota SEM cache aqui)": {
+        "n": 19,
+        "alvo_corretor": 16,
+        "base_corretor": 3,
+        "delta_corretor": 13,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "nenhuma (fica no tronco)": {
+        "n": 46,
+        "alvo_corretor": 28,
+        "base_corretor": 28,
+        "delta_corretor": 0,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "quantas_chegam_ao_datado": {
+        "ordem_temporal_primeiro": 68,
+        "ordem_contagem_primeiro": 31,
+        "de_um_total_de": 133
+      }
+    },
+    "multi-session": {
+      "so_R_temporal (vai datado nas duas ordens)": {
+        "n": 5,
+        "alvo_corretor": 2,
+        "base_corretor": 3,
+        "delta_corretor": -1,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "AS DUAS (a ordem decide)": {
+        "n": 12,
+        "alvo_corretor": 4,
+        "base_corretor": 5,
+        "delta_corretor": -1,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "so_R_contagem (vai enumerar, rota SEM cache aqui)": {
+        "n": 101,
+        "alvo_corretor": 46,
+        "base_corretor": 55,
+        "delta_corretor": -9,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "nenhuma (fica no tronco)": {
+        "n": 15,
+        "alvo_corretor": 11,
+        "base_corretor": 9,
+        "delta_corretor": 2,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "quantas_chegam_ao_datado": {
+        "ordem_temporal_primeiro": 17,
+        "ordem_contagem_primeiro": 5,
+        "de_um_total_de": 133
+      }
+    }
+  },
+  "7_onde_mora_o_ganho_leitura_derivada": {
+    "R_contagem -> enumerar v2 | multi-session": {
+      "ganho_por_pergunta_CAPTURADA": 0.035398230088495575,
+      "ganho_por_pergunta_NAO_capturada": 0.1,
+      "ganho_total_da_rota_global": 6,
+      "fracao_do_ganho_que_o_roteador_ENTREGA": 0.6666666666666666,
+      "fracao_das_perguntas_que_a_regra_captura": 0.849624060150376
+    },
+    "R_contagem -> enumerar v2 | as_156_single": {
+      "ganho_por_pergunta_CAPTURADA": -0.05,
+      "ganho_por_pergunta_NAO_capturada": 0.04411764705882353,
+      "ganho_total_da_rota_global": 5,
+      "fracao_do_ganho_que_o_roteador_ENTREGA": -0.2,
+      "fracao_das_perguntas_que_a_regra_captura": 0.1282051282051282
+    },
+    "R_temporal -> render datado | temporal-reasoning": {
+      "ganho_por_pergunta_CAPTURADA": 0.29411764705882354,
+      "ganho_por_pergunta_NAO_capturada": 0.2,
+      "ganho_total_da_rota_global": 33,
+      "fracao_do_ganho_que_o_roteador_ENTREGA": 0.6060606060606061,
+      "fracao_das_perguntas_que_a_regra_captura": 0.5112781954887218
+    },
+    "R_temporal -> render datado | multi-session": {
+      "ganho_por_pergunta_CAPTURADA": -0.11764705882352941,
+      "ganho_por_pergunta_NAO_capturada": -0.0603448275862069,
+      "ganho_total_da_rota_global": -9,
+      "fracao_do_ganho_que_o_roteador_ENTREGA": 0.2222222222222222,
+      "fracao_das_perguntas_que_a_regra_captura": 0.12781954887218044
+    },
+    "R_amplo -> k=10/2000 | multi-session": {
+      "ganho_por_pergunta_CAPTURADA": 0.11504424778761062,
+      "ganho_por_pergunta_NAO_capturada": 0.05,
+      "ganho_total_da_rota_global": 14,
+      "fracao_do_ganho_que_o_roteador_ENTREGA": 0.9285714285714286,
+      "fracao_das_perguntas_que_a_regra_captura": 0.849624060150376
+    },
+    "R_amplo -> k=10/2000 | temporal-reasoning": {
+      "ganho_por_pergunta_CAPTURADA": 0.017857142857142856,
+      "ganho_por_pergunta_NAO_capturada": 0.03896103896103896,
+      "ganho_total_da_rota_global": 4,
+      "fracao_do_ganho_que_o_roteador_ENTREGA": 0.25,
+      "fracao_das_perguntas_que_a_regra_captura": 0.42105263157894735
+    }
+  },
+  "8_dois_criterios_no_global": {
+    "enumerar v2 | multi-session": {
+      "n": 133,
+      "alvo_corretor": 77,
+      "base_corretor": 71,
+      "delta_corretor": 6,
+      "alvo_matcher": 64,
+      "base_matcher": 60,
+      "delta_matcher": 4
+    },
+    "enumerar v2 | as 156 single": {
+      "n": 156,
+      "alvo_corretor": 119,
+      "base_corretor": 114,
+      "delta_corretor": 5,
+      "alvo_matcher": 86,
+      "base_matcher": 88,
+      "delta_matcher": -2
+    }
+  },
+  "9_hipotese_post_hoc_para_o_proximo_braco": {
+    "regex": "how (many|long)\\b.*\\b(day|days|week|weeks|month|months|year|years)\\b",
+    "AVISO": "post-hoc. Nao e' achado deste braco; e' o braco seguinte, que precisa de previsao propria commitada antes.",
+    "origem": "CONTA_DE_DIAS, ja existente em sonda_datas.py",
+    "temporal-reasoning": {
+      "CAPTUROU": {
+        "n": 54,
+        "alvo_corretor": 42,
+        "base_corretor": 11,
+        "delta_corretor": 31,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "NAO_CAPTUROU": {
+        "n": 79,
+        "alvo_corretor": 45,
+        "base_corretor": 43,
+        "delta_corretor": 2,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      }
+    },
+    "multi-session": {
+      "CAPTUROU": {
+        "n": 33,
+        "alvo_corretor": 7,
+        "base_corretor": 9,
+        "delta_corretor": -2,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      },
+      "NAO_CAPTUROU": {
+        "n": 100,
+        "alvo_corretor": 56,
+        "base_corretor": 63,
+        "delta_corretor": -7,
+        "alvo_matcher": null,
+        "base_matcher": null,
+        "delta_matcher": null,
+        "nota": "sem respostas guardadas — so' o corretor existe nesta celula"
+      }
+    }
+  },
+  "0_veredito": {
+    "barra_primaria": "as capturas por engano custam <= 2 => hipotese FALSIFICADA",
+    "medido": "-2 perguntas — a barra PEGOU. A hipotese que eu registrei esta FALSIFICADA.",
+    "o_que_matou_o_roteador_nao_foi_o_que_eu_previ": "Eu previ que o dano viria de FALSO POSITIVO: a regra disparando fora de casa e levando a representacao oposta para uma categoria que ia bem. Isso custa -2 no total, dentro do piso de ruido. O que derruba o roteador e' FALSO NEGATIVO: em seis pares de rota, o despacho perde para o melhor global em TODOS (-1, -6, -13, -2, -1, -3), porque o tratamento tambem paga nas perguntas que a regra nao reconhece.",
+    "o_achado_mecanico": "A mesma forma de pergunta quer rotas OPOSTAS em categorias diferentes. As 'how many' que R_contagem pega sozinha valem +13 em 19 perguntas temporais e -9 em 101 multi-sessao, com a MESMA rota datada. Forma de pergunta sozinha nao identifica a rota; e' a licao 2 da bancada aparecendo dentro do proprio roteador.",
+    "previsao_contra_resultado": {
+      "P1_R_contagem_nas_422": {
+        "previsto": "175 [140,215]",
+        "medido": 189,
+        "dentro": true,
+        "erro_por_categoria": "temporal previsto 25 [10,45], medido 56 — FORA"
+      },
+      "P2_R_temporal_nas_422": {
+        "previsto": "210 [160,260]",
+        "medido": 105,
+        "dentro": false,
+        "detalhe": "errei para MAIS nas tres celulas: temporal 68 (previ 105), multi-session 17 (previ 55), single 20 (previ 50)"
+      },
+      "P3_as_duas": {
+        "previsto": "60 [30,100]",
+        "medido": 50,
+        "dentro": true
+      },
+      "P4_enumerar_nas_capturas_por_engano": {
+        "previsto": "-3 [-8,1]",
+        "medido": -1,
+        "dentro": true
+      },
+      "P5_datar_em_multi_session_capturadas": {
+        "previsto": "-4 [-9,0]",
+        "medido": -2,
+        "dentro": true,
+        "ressalva": "so' 17 perguntas — a regra quase nao dispara la'"
+      },
+      "P6_roteador_contra_o_melhor_global": {
+        "previsto": "+2 [-6,8]",
+        "medido": "-1,-6,-13,-2,-1,-3",
+        "dentro": false,
+        "detalhe": "errei o SINAL. O roteador nao empata: perde nos seis"
+      }
+    },
+    "guardas": {
+      "sem_linha_ANSWER": "0 em todos os bracos de enumerar (base e alvo, nas duas rodadas)",
+      "piso_de_ruido": "1 pergunta em 122 — -2 da barra primaria e' do tamanho do ruido, e a leitura publicada e' 'nao ha' dano', nao 'ha' dano pequeno'",
+      "confundimento_declarado": "base1024 e a celula k=10|2000 sao controles diferentes do mesmo ponto (tokens de saida). Cada regra foi comparada so' contra o seu proprio controle; os dois controles nunca sao comparados entre si",
+      "os_dois_criterios": "corretor e substring_match_relaxed discordam de SINAL no global das 156 (corretor +5, matcher -2). Nenhum ganho do enumerar fora de multi-session e' afirmado aqui",
+      "celulas_sem_cache": "56 capturas de R_contagem em temporal e 20 de R_temporal nas single nao tem braco medido. Ficam vazias"
+    }
+  }
+}

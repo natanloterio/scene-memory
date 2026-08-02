@@ -1,0 +1,120 @@
+============================================================================================
+1. QUANTAS PERGUNTAS CADA REGRA CAPTURA  (regex congelada na previsao)
+
+  categoria                     total   R_contagem   R_temporal   as duas   nenhuma
+  multi-session                   133     113  85%      17  13%        12        15
+  temporal-reasoning              133      56  42%      68  51%        37        46
+  single-session-user              70      14  20%      12  17%         0        44
+  single-session-assistant         56       6  11%       8  14%         1        43
+  single-session-preference        30       0   0%       0   0%         0        30
+  TODAS                           422     189  45%     105  25%        50       178
+
+============================================================================================
+2. A CONFUSAO — disparou? x acerto na rota que tomou e na que NAO tomou
+
+  R_contagem -> enumerar v2   [multi-session]  — k=10/2000 · categoria de casa da regra
+    celula                                          n  rota TOMADA  rota NAO tomada   delta
+    CAPTUROU                                      113           63               59      +4   [matcher 50 vs 48, +2]
+      das quais o ouro BATE com a rota             47           25               22      +3   [matcher 25 vs 20, +5]
+      das quais CAPTURA POR ENGANO                 66           38               37      +1   [matcher 25 vs 28, -3]
+    NAO CAPTUROU (ficou na rota base)              20           14               12      +2   [matcher 14 vs 12, +2]
+
+  R_contagem -> enumerar v2   [as_156_single]  — k=5/600 · FORA da categoria de casa
+    celula                                          n  rota TOMADA  rota NAO tomada   delta
+    CAPTUROU                                       20           19               20      -1   [matcher 13 vs 14, -1]
+      das quais o ouro BATE com a rota              8            8                8      +0   [matcher 8 vs 8, +0]
+      das quais CAPTURA POR ENGANO                 12           11               12      -1   [matcher 5 vs 6, -1]
+    NAO CAPTUROU (ficou na rota base)             136          100               94      +6   [matcher 73 vs 74, -1]
+
+  R_temporal -> render datado   [temporal-reasoning]  — k=10/2000 · categoria de casa da regra
+    celula                                          n  rota TOMADA  rota NAO tomada   delta
+    CAPTUROU                                       68           43               23     +20
+      das quais o ouro BATE com a rota             28           22                9     +13
+      das quais CAPTURA POR ENGANO                 40           21               14      +7
+    NAO CAPTUROU (ficou na rota base)              65           44               31     +13
+
+  R_temporal -> render datado   [multi-session]  — k=10/2000 · FORA da categoria de casa
+    celula                                          n  rota TOMADA  rota NAO tomada   delta
+    CAPTUROU                                       17            6                8      -2
+      das quais o ouro BATE com a rota              5            2                3      -1
+      das quais CAPTURA POR ENGANO                 12            4                5      -1
+    NAO CAPTUROU (ficou na rota base)             116           57               64      -7
+
+  R_amplo -> k=10/2000   [multi-session]  — orcamento · categoria de casa
+    celula                                          n  rota TOMADA  rota NAO tomada   delta
+    CAPTUROU                                      113           60               47     +13
+      das quais o ouro BATE com a rota             47           23               19      +4
+      das quais CAPTURA POR ENGANO                 66           37               28      +9
+    NAO CAPTUROU (ficou na rota base)              20           12               11      +1
+
+  R_amplo -> k=10/2000   [temporal-reasoning]  — orcamento · FORA da categoria de casa
+    celula                                          n  rota TOMADA  rota NAO tomada   delta
+    CAPTUROU                                       56           12               11      +1
+      das quais o ouro BATE com a rota             10            1                1      +0
+      das quais CAPTURA POR ENGANO                 46           11               10      +1
+    NAO CAPTUROU (ficou na rota base)              77           42               39      +3
+
+============================================================================================
+3. CELULAS QUE O CACHE NAO COBRE (capturas reais, resultado desconhecido)
+
+  R_contagem em temporal-reasoning: o braco enumerar NUNCA rodou em temporal. A regra captura 56 perguntas la' e nao existe cache para dizer o que acontece com elas.
+  R_temporal nas 156 single-session: o braco datado NUNCA rodou nas single-session. A regra captura 20 perguntas la' e nao existe cache para dizer o que acontece com elas.
+  por_que_isso_importa: sao capturas reais de um roteador real. Ficam VAZIAS, nunca zeradas.
+
+============================================================================================
+4. O ROTEADOR INTEIRO CONTRA OS DOIS GLOBAIS (so' onde as duas rotas existem)
+
+  R_contagem -> enumerar v2 | multi-session            n= 133  roteador  75 ( 56%)   sempre-alvo  77   sempre-base  71   roteador-melhor global -2
+  R_contagem -> enumerar v2 | as_156_single            n= 156  roteador 113 ( 72%)   sempre-alvo 119   sempre-base 114   roteador-melhor global -6
+  R_temporal -> render datado | temporal-reasoning     n= 133  roteador  74 ( 56%)   sempre-alvo  87   sempre-base  54   roteador-melhor global -13
+  R_temporal -> render datado | multi-session          n= 133  roteador  70 ( 53%)   sempre-alvo  63   sempre-base  72   roteador-melhor global -2
+  R_amplo -> k=10/2000 | multi-session                 n= 133  roteador  71 ( 53%)   sempre-alvo  72   sempre-base  58   roteador-melhor global -1
+  R_amplo -> k=10/2000 | temporal-reasoning            n= 133  roteador  51 ( 38%)   sempre-alvo  54   sempre-base  50   roteador-melhor global -3
+
+============================================================================================
+5. AS BARRAS DECLARADAS ANTES
+
+  BARRA_PRIMARIA: {"texto": "as capturas POR ENGANO das duas regras custam <= 2 perguntas (delta >= -2) => erro do roteador imaterial, hipotese FALSIFICADA", "medido_delta_corretor": -2, "passou_a_hipotese": false}
+  B1_vazamento: {"texto": "R_contagem captura < 20 fora de multi-session E R_temporal < 20 dentro de multi-session", "R_contagem_fora_de_multi_session": 76, "R_temporal_dentro_de_multi_session": 17, "regras_vazam": true}
+  B3_precedencia: {"texto": "as duas regras se sobrepoem em < 10 perguntas", "sobreposicao": 50, "precedencia_e_problema": true}
+
+============================================================================================
+6. PRECEDENCIA — a mesma pergunta capturada pelas DUAS regras vai para onde?
+
+  [temporal-reasoning]  ganho do render datado dentro de cada grupo:
+    so_R_temporal (vai datado nas duas ordens)             31  datado  16  controle  14    +2
+    AS DUAS (a ordem decide)                               37  datado  27  controle   9   +18
+    so_R_contagem (vai enumerar, rota SEM cache aqui)      19  datado  16  controle   3   +13
+    nenhuma (fica no tronco)                               46  datado  28  controle  28    +0
+    chegam ao datado: 68 se temporal tem precedencia, 31 se contagem tem — de 133
+
+  [multi-session]  ganho do render datado dentro de cada grupo:
+    so_R_temporal (vai datado nas duas ordens)              5  datado   2  controle   3    -1
+    AS DUAS (a ordem decide)                               12  datado   4  controle   5    -1
+    so_R_contagem (vai enumerar, rota SEM cache aqui)     101  datado  46  controle  55    -9
+    nenhuma (fica no tronco)                               15  datado  11  controle   9    +2
+    chegam ao datado: 17 se temporal tem precedencia, 5 se contagem tem — de 133
+
+============================================================================================
+7. ONDE MORA O GANHO — por pergunta, dentro e fora da captura (derivado)
+
+  R_contagem -> enumerar v2 | multi-session            capturada   0.035 /pergunta   nao capturada     0.1 /pergunta   regra pega  85% das perguntas e entrega 67% do ganho
+  R_contagem -> enumerar v2 | as_156_single            capturada   -0.05 /pergunta   nao capturada   0.044 /pergunta   regra pega  13% das perguntas e entrega -20% do ganho
+  R_temporal -> render datado | temporal-reasoning     capturada   0.294 /pergunta   nao capturada     0.2 /pergunta   regra pega  51% das perguntas e entrega 61% do ganho
+  R_temporal -> render datado | multi-session          capturada  -0.118 /pergunta   nao capturada   -0.06 /pergunta   regra pega  13% das perguntas e entrega 22% do ganho
+  R_amplo -> k=10/2000 | multi-session                 capturada   0.115 /pergunta   nao capturada    0.05 /pergunta   regra pega  85% das perguntas e entrega 93% do ganho
+  R_amplo -> k=10/2000 | temporal-reasoning            capturada   0.018 /pergunta   nao capturada   0.039 /pergunta   regra pega  42% das perguntas e entrega 25% do ganho
+
+============================================================================================
+8. OS DOIS CRITERIOS LADO A LADO — a rota aplicada GLOBALMENTE (licao 8)
+
+  enumerar v2 | multi-session      n= 133  corretor  +6   matcher  +4
+  enumerar v2 | as 156 single      n= 156  corretor  +5   matcher  -2   DISCORDAM DE SINAL
+
+============================================================================================
+9. HIPOTESE PARA O PROXIMO BRACO — regra escolhida DEPOIS de ver a secao 6
+
+  [temporal-reasoning]  capturadas  54  delta  +31   |   nao capturadas  79  delta   +2
+  [multi-session]  capturadas  33  delta   -2   |   nao capturadas 100  delta   -7
+
+escrito em resultados_roteador_confusao.json
