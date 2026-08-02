@@ -1,0 +1,18 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "a rodada ponta a ponta perdeu 7 perguntas que os bracos isolados acertavam. Cinco delas sao de DURACAO roteadas para contagem — 'how many days did it take me to finish The Nightingale', 'how many weeks in total do I spent on reading'. A rota de contagem entrega texto cru SEM data; a temporal entrega com.",
+  "porque_nao_conserto_o_roteador": "o 2.2 mediu que a MESMA forma quer rotas opostas: 'how many days' vale +13 em 19 temporais e -9 em 101 multi-sessao com a mesma rota datada. Forma de pergunta nao separa as duas, e um gatilho melhor nao existe. Entao em vez de acertar o roteamento, removo o CUSTO de errar.",
+  "hipotese": "prefixar a data da sessao no texto cru da rota de contagem custa ~10 palavras por sessao num orcamento de 35 mil e da a uma pergunta de duracao mal roteada a informacao de que ela precisa.",
+  "risco_declarado_e_grande": "datar JA FERIU multi-sessao duas vezes: -3 e -9. Mas as duas foram com a data prefixada em CADA LINHA DE FATO dentro de um orcamento de 2000 palavras, onde cada prefixo comia espaco de outra linha. Aqui e um cabecalho por sessao em texto cru. O mecanismo do dano anterior nao existe nesta forma — e se o acerto cair mesmo assim, o dano das datas em multi-sessao e mais fundo do que competicao por orcamento, o que seria um resultado.",
+  "desenho": "as 135 perguntas da rota de contagem, na configuracao ponta a ponta de hoje (denso top-20 + enumerar v2 + raciocinio + licenca). UMA variavel: cada sessao ganha '[AAAA-MM-DD]' e a memoria abre com 'Today:'. Controle: as MESMAS 135 da rodada e2e.",
+  "previsao": {"controle": 115, "ponto": 117, "faixa": [110, 121],
+    "calibracao": "recupero no maximo as 5 mal roteadas e arrisco o dano historico das datas. Ponto +2."},
+  "falsificacao": {
+    "morre_se": "<= 115, ou seja nao subir. Ai a data nao ajuda a rota de contagem nem quando ela chega de graca em texto cru, e as 5 perguntas de duracao mal roteadas sao perda estrutural do despacho por forma."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "regua V3, matcher ao lado",
+    "as perguntas de duracao mal roteadas sao contadas SEPARADAS das outras 130 — e nelas que a hipotese vive",
+    "diferenca de 1 ou 2 nao vira conclusao no agregado"
+  ]
+}
