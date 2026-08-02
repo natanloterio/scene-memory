@@ -26,6 +26,19 @@ def _bracos_no(no, arquivo: str, caminho: str, saida: list) -> None:
         return
     respostas = no.get("respostas")
     notas = next((no[k] for k in NOTAS if isinstance(no.get(k), dict)), None)
+    # Um arquivo pode agrupar VARIOS bracos sob a mesma chave: `resultados_
+    # roteador.json` guarda {"respostas": {"A_tronco": {qid: texto}, ...}} com
+    # `certo` na mesma forma. A versao anterior tratava isso como um braco so' e
+    # morria com "unhashable type: dict" ao montar o par (pergunta, resposta).
+    # Descer um nivel e' o certo, e nao pular: o roteador e' o resultado mais
+    # recente da bancada e ficaria fora da re-correcao em silencio.
+    if (isinstance(respostas, dict) and isinstance(notas, dict)
+            and respostas and all(isinstance(v, dict) for v in respostas.values())
+            and set(respostas) == set(notas)):
+        for sub in sorted(respostas):
+            _bracos_no({"respostas": respostas[sub], "certo": notas[sub]},
+                       arquivo, f"{caminho}/{sub}", saida)
+        return
     if isinstance(respostas, dict) and isinstance(notas, dict):
         saida.append({
             "arquivo": arquivo,

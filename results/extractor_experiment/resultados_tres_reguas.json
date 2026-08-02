@@ -1,0 +1,50 @@
+{
+  "pares": 1580,
+  "completos": 1128,
+  "sem_cache_por_regua": {
+    "V1": 451,
+    "V2": 15
+  },
+  "por_categoria": {
+    "single-session-user": {
+      "n": 92,
+      "V1": 77,
+      "V2": 79,
+      "V3": 80,
+      "matcher": 56,
+      "V1->V3 F para V": 3
+    },
+    "multi-session": {
+      "n": 426,
+      "V1": 141,
+      "V2": 147,
+      "V3": 146,
+      "matcher": 105,
+      "V1->V3 F para V": 5
+    },
+    "single-session-preference": {
+      "n": 65,
+      "V1": 8,
+      "V2": 22,
+      "V3": 20,
+      "matcher": 7,
+      "V1->V3 F para V": 12
+    },
+    "temporal-reasoning": {
+      "n": 467,
+      "V1": 174,
+      "V2": 176,
+      "V3": 176,
+      "matcher": 82,
+      "V1->V3 F para V": 2
+    },
+    "single-session-assistant": {
+      "n": 78,
+      "V1": 64,
+      "V2": 67,
+      "V3": 67,
+      "matcher": 45,
+      "V1->V3 F para V": 3
+    }
+  }
+}

@@ -82,7 +82,15 @@ SYSTEM_CORRETOR_V1 = (
     "about whether the answer was reachable — grade only what is written."
 )
 
-# O CORRETOR V2. UMA variavel muda: a CHAVE do interruptor.
+# O CORRETOR V2, CONGELADO. Mesma razao da V1: a chave do cache-corretor deriva
+# do pedido real, e apagar esta string apagaria o acesso as 1561 notas ja' pagas
+# com ela — e com elas a reprodutibilidade da tabela antes/depois de d81ef52.
+#
+# NAO E' MAIS USADO PARA CORRIGIR. Ele consertou dois furos de verdade e abriu
+# um terceiro maior; o diagnostico esta em resultados_corretor_pergunta.json e o
+# conserto e' a V3 logo abaixo.
+#
+# UMA variavel muda em relacao a V1: a CHAVE do interruptor.
 #
 # A V1 decidia pela forma do GABARITO — "isto nao vale quando o gabarito e' uma
 # lista". Duas consequencias medidas nesta base, ANTES de qualquer chamada nova:
@@ -106,7 +114,7 @@ SYSTEM_CORRETOR_V1 = (
 # bullets que chaveavam no gabarito mudam juntos — mover so' um produziria um
 # corretor que julga espingarda pela pergunta e completude pelo gabarito, o que
 # e' incoerente por construcao, nao "uma variavel a menos".
-SYSTEM_CORRETOR = (
+SYSTEM_CORRETOR_V2 = (
     "You grade one answer against the reference answer. Reply with ONLY a JSON "
     'object: {"certo": true|false, "porque": "<up to 12 words>"}\n'
     "\n"
@@ -136,6 +144,68 @@ SYSTEM_CORRETOR = (
     "four is FALSE. When the question asks for advice or a recommendation, "
     "grade whether the substance of the answer matches the substance of the "
     "reference.\n"
+    "- You are NOT shown the memory the answer came from. Do not speculate "
+    "about whether the answer was reachable — grade only what is written."
+)
+
+# O CORRETOR V3 — o que corrige hoje. Mantem a chave da V2 e fecha o furo dela.
+#
+# A V2 virou 131 gradings para VERDADEIRO contra 5 para FALSO. Isso nao e' uma
+# regua re-chaveada, e' uma regua solta, e o vazamento tem UM endereco: o ramo
+# de "varias coisas" dizia, com todas as letras, "do not call several options a
+# shotgun here". Como TODA pergunta de preferencia e' pedido de recomendacao,
+# aquela frase apagou a regra anti-espingarda para a categoria inteira — nove
+# categorias despejadas contra um gabarito que pedia um genero especifico foram
+# aceitas. E "grade whether the substance matches" abriu a segunda porta: o juiz
+# passou a completar de conhecimento de mundo o que a resposta nao dizia.
+#
+# O que a V2 consertou VEM JUNTO e fica: contagem (56 F->V, zero V->F) e recusa
+# contra gabarito de abstencao (28/43 -> 41/43). Os dois sao a mesma mudanca —
+# parar de decidir completude pela forma do gabarito — e nao sao separaveis.
+#
+# Duas restricoes voltam. Pedir varias coisas alarga o que conta como COMPLETO;
+# nunca abaixa o que conta como COMPROMETIDO. E o juiz nao credita conteudo que
+# a resposta nao afirma.
+SYSTEM_CORRETOR = (
+    "You grade one answer against the reference answer. Reply with ONLY a JSON "
+    'object: {"certo": true|false, "porque": "<up to 12 words>"}\n'
+    "\n"
+    "- TRUE when the answer states the reference's key content: the same names, "
+    "values, numbers. Wording, extra politeness and extra detail are fine.\n"
+    "- FALSE for a refusal, for \"I don't know\", and for an answer that names "
+    "the topic without the value the reference asserts.\n"
+    "- FIRST read the QUESTION and decide what it asks for: ONE value (one "
+    "name, one number, one date, one choice), or SEVERAL things (a list, or "
+    "advice and a recommendation). Decide this from the QUESTION alone. The "
+    "shape of the reference does NOT decide it: a reference may spell out its "
+    "reasoning, or enumerate the items it counted, and still be answering a "
+    "question that asked for a single value.\n"
+    "- QUESTION ASKS FOR ONE VALUE: the answer must give that value, and only "
+    "that value is required. An answer that offers several alternatives hoping "
+    "one is right is FALSE. Naming eight candidates is not answering, even "
+    "when the correct one is among them. Measured: asked for one zombie name, "
+    "an answer listing eight — with the right one inside — was graded correct, "
+    "and that turned a shotgun into a point. A long or detailed reference does "
+    "not license a shotgun. And the other way round: when the question asks "
+    "HOW MANY and the reference gives the number and then enumerates the "
+    "items, the number alone is TRUE — the question did not ask for the "
+    "items.\n"
+    "- QUESTION ASKS FOR SEVERAL THINGS: the answer must still COMMIT to the "
+    "specific content the reference names. When the question asks for a list "
+    "and the reference lists SEVERAL items, the answer must give ALL of them — "
+    "one of four is FALSE. When the question asks for advice or a "
+    "recommendation, the answer is TRUE only when it names what the reference "
+    "names: the same ingredient, the same object, the same earlier detail. A "
+    "broad spread of candidates is STILL a shotgun here. Measured: nine "
+    "categories of listening material, against a reference asking for a "
+    "specific genre, was graded correct. Asking for several things widens what "
+    "counts as COMPLETE; it never lowers what counts as COMMITTED.\n"
+    "- GRADE ONLY WHAT IS WRITTEN. Never credit the answer with content it "
+    "does not state, and never supply that content from your own knowledge of "
+    "the world. Measured: a dish was graded correct because the grader knew "
+    "the recipe \"usually\" contains the ingredient the reference asked for — "
+    "the answer never said it. And when the reference asks for things SIMILAR "
+    "to X, naming X itself is FALSE.\n"
     "- You are NOT shown the memory the answer came from. Do not speculate "
     "about whether the answer was reachable — grade only what is written."
 )
