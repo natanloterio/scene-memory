@@ -1,0 +1,70 @@
+{
+  "nome": "acerto_seletor",
+  "escrito_em": "2026-08-02",
+  "o_que_e": "O ACERTO do seletor LLM. A etapa anterior mediu so' COBERTURA e ela passou: top-10 tolerante cobre 89% contra 79% do BM25, com 20292 palavras contra 38889 do top-20 do BM25. Agora o leitor entra. UMA variavel muda em relacao as celulas de texto cru ja' publicadas: DE ONDE VEM a ordem das sessoes. Leitor, prompt, orcamento de saida, construcao do texto e corretor sao os mesmos.",
+  "mede": "ACERTO nas 113 perguntas de contagem de multi-sessao, texto cru do top-k, k em (10, 20), ordem do seletor (parser tolerante E parser estrito) contra ordem do BM25.",
+
+  "de_onde_vem": {
+    "decomposicao_113": "sistema de fatos 59%, texto cru top-10 66%, top-20 70%, acervo inteiro 70%, oraculo 81%. A ultima coluna: acerto QUANDO coberta e' 81% no top-10 e 78% no top-20, contra 12-14% quando nao coberta. Os 12 pontos entre 70% e o teto foram atribuidos INTEIRAMENTE a cobertura de busca depois de onze intervencoes em representacao darem zero ou negativo.",
+    "cobertura_medida_antes": "resultados_seletor_llm_113.json (75b596c). top-10: BM25 78.8%, LLM estrito 79.6%, LLM tolerante 89.4%. top-20: BM25 87.6%, estrito 81.4%, tolerante 92.0%.",
+    "cruzamento_de_cobertura_calculado_antes_de_qualquer_chamada_de_leitor": {
+      "top10_tolerante": "GANHA cobertura em 16 perguntas (o BM25 acerta 2 delas), PERDE em 4 (o BM25 acerta 4 de 4). Liquido +12.",
+      "top20_tolerante": "GANHA 9 (BM25 acerta 1), PERDE 4 (BM25 acerta 4 de 4). Liquido +5.",
+      "top10_estrito": "GANHA 14 (BM25 acerta 1), PERDE 13 (BM25 acerta 8). Liquido +1.",
+      "top20_estrito": "GANHA 8 (BM25 acerta 1), PERDE 15 (BM25 acerta 11). Liquido -7.",
+      "base_de_conversao": "BM25 top-10: 72/89 coberta, 3/24 nao coberta. BM25 top-20: 77/99 coberta, 2/14 nao coberta."
+    },
+    "quanto_do_braco_e_identico_ao_controle_por_construcao": "top-10: o texto do seletor tolerante e' IGUAL ao do BM25 em 46 das 113 (mesmo conjunto em 85, mesma ordem em 46). top-20: igual em 46, mesmo conjunto em 95. Logo 67 perguntas em cada k podem mudar, e as outras 46 batem no mesmo cache por construcao."
+  },
+
+  "hipotese": "Os 12 pontos de cobertura que o seletor compra no top-10 viram acerto na taxa que a decomposicao previu (81% quando coberta contra 12% quando nao), e o top-10 do seletor — 20292 palavras — supera o top-20 do BM25 — 38834 palavras — porque tem a mesma cobertura pela metade do comprimento, num regime em que a degradacao por comprimento medida e' -3 pontos em 39 mil palavras.",
+
+  "risco_declarado": [
+    "COBERTURA NAO E' RESPONDIBILIDADE. Uma sessao de ouro dentro do top-k nao garante que o leitor a use: nas 24 perguntas descobertas o teto era 67%, nao 100%. As perguntas que o seletor ganha sao exatamente as dificeis, e podem converter bem abaixo dos 81% da base.",
+    "NO k=20 O EXPERIMENTO E' QUASE SO' DE ORDEM. O seletor e o BM25 escolhem o MESMO conjunto de 20 sessoes em 95 das 113; so' a ordem difere em 49 delas. Diferenca no k=20 pode ser efeito de posicao em contexto longo e nao de cobertura. Declarado aqui porque nao da' para separar sem um terceiro braco, e este braco nao vai adicionar bracos.",
+    "AS 4 PERDAS SAO CARAS. As 4 perguntas em que o seletor perde cobertura no top-10 sao 4 acertos do BM25 de 4. Elas ja' foram diagnosticadas (as respostas em que o modelo devolveu o score seguido do texto da regua) e NAO foram consertadas: o parser que as conserta foi escrito depois de ver quais perguntas viraria, entao nao entra.",
+    "O ORCAMENTO DE SAIDA E' VARIAVEL: 2048 tokens, think=False, o mesmo das celulas de texto cru publicadas. Respostas sem a linha ANSWER sao CONTADAS e reportadas — foi o defeito que quase publicou 'raciocinio custa 15 perguntas' nesta bancada.",
+    "finish_reason != STOP invalida o braco ate' se descobrir o que cortou. Nao se relaxa a guarda."
+  ],
+
+  "confundimentos_que_sobram_declarados_antes": {
+    "1_ordem": "A ordem das sessoes dentro do texto muda junto com a selecao — e' o que 'vir do seletor' significa. Em 39 perguntas no k=10 e 49 no k=20 o conjunto e' identico ao do BM25 e SO' a ordem muda. Qualquer efeito nessas e' de posicao, nao de recuperacao. Vai medido e reportado separado.",
+    "2_truncagem": "As duas celulas de texto cru publicadas NAO rodaram com a mesma truncagem. A do top-10 (75/113) rodou com CHARS_MAX=120000 e cortou 74 dos 113 textos — o leitor viu 18724 palavras, nao as 20149 do top-10 inteiro. A do top-20 e a do acervo rodaram sem truncagem efetiva. Este braco roda TUDO sem truncagem (CHARS_MAX=1e9) e por isso o 75/113 NAO e' o meu controle de k=10: entra um controle NOVO, BM25 top-10 sem truncagem, cujas 113 respostas ja' estao no cache do leitor com a mesma configuracao e portanto custam ZERO chamada de leitor. So' a correcao dele e' nova.",
+    "3_corretor": "O controle de 79/113 e o teto de 91/113 foram corrigidos pelo corretor V1. A bancada trocou para o V2 em 2026-08-02 (a352b24), e as MESMAS respostas guardadas dao 82/113 e 95/113 sob o V2 (resultados_corretor_pergunta.json). Toda celula deste braco vai corrigida pelos DOIS, e toda barra e' uma DIFERENCA sob corretor FIXO. Nenhuma conclusao sai de comparar V1 com V2.",
+    "4_mesmo_modelo": "O seletor e o leitor sao o mesmo modelo (gemini-3-flash-preview). O seletor escolhe as sessoes que o leitor vai ler. Nao e' confundimento entre os bracos — o controle BM25 tem o mesmo leitor — mas limita a leitura de 'um recuperador melhor', porque o seletor pode estar escolhendo o que ESTE leitor usa bem."
+  },
+
+  "previsao": {
+    "controle_novo_bm25_top10_sem_truncagem": {"ponto": 76, "de": 113, "faixa": [72, 80], "corretor": "V1", "de_onde": "a celula truncada deu 75; tirar o corte de 74 textos so' pode ajudar pouco"},
+    "seletor_tolerante_top10": {"ponto": 81, "de": 113, "faixa": [75, 88], "corretor": "V1"},
+    "seletor_tolerante_top20": {"ponto": 81, "de": 113, "faixa": [75, 87], "corretor": "V1"},
+    "seletor_estrito_top10": {"ponto": 78, "de": 113, "faixa": [71, 85], "corretor": "V1"},
+    "seletor_estrito_top20": {"ponto": 76, "de": 113, "faixa": [69, 83], "corretor": "V1"},
+    "acerto_nas_16_que_o_top10_tolerante_ganha_em_cobertura": {"ponto": 9, "de": 16, "faixa": [4, 13]},
+    "acerto_nas_4_que_o_top10_tolerante_perde_em_cobertura": {"ponto": 1, "de": 4, "faixa": [0, 3]},
+    "sem_a_linha_ANSWER": {"ponto": 0, "faixa": [0, 15], "de": 452},
+    "finish_reason_nao_STOP": {"ponto": 0, "faixa": [0, 0]},
+    "chamadas_novas_de_leitor": 337,
+    "modelo_de_conversao_que_gera_estes_pontos": "cada pergunta que GANHA cobertura converte a ~60% (a decomposicao diz 81%, mas as ganhas sao as dificeis); cada uma que PERDE cai para ~25% (a decomposicao diz 12%, mas cobertura parcial as vezes basta). Media com o modelo ingenuo da decomposicao pura. Os pontos previstos ficam ABAIXO da barra principal de proposito: minha crenca honesta e' que a conversao e' fraca demais para pagar o seletor, e a barra e' o que faria pagar."
+  },
+
+  "falsificacao": {
+    "B1_a_barra_da_DECISAO": "seletor tolerante top-10 MENOS controle BM25 top-20, sob o MESMO corretor, >= +4 perguntas, e nos DOIS corretores. E' a alegacao que faz o seletor valer 5601 chamadas: mesma cobertura, metade da leitura, mais acerto. Morre com <= +3 em qualquer um dos dois corretores.",
+    "B2_a_barra_do_MECANISMO": "seletor tolerante top-10 MENOS controle BM25 top-10 sem truncagem (mesmo k, mesmo comprimento, 20292 contra 20149 palavras), sob o mesmo corretor, >= +4 nos dois corretores. Se falha, os +12 pontos de cobertura NAO viram acerto e a atribuicao 'os 12 pontos entre 70% e 82% sao inteiramente cobertura de busca' esta errada.",
+    "B3_a_taxa_de_CONVERSAO": "nas 16 perguntas em que o top-10 tolerante ganha cobertura e o BM25 nao tem, acerto >= 8 de 16 (50%). A decomposicao previa 81%; o BM25 acerta 2 delas. Abaixo de 8 a conversao de cobertura em acerto e' fraca e o teto por recuperacao e' bem menor que 12 pontos. n=16 e' pequeno e isso esta dito antes: e' diagnostico, nao publicacao isolada.",
+    "B4_a_MONOTONICIDADE_no_sentido_negativo": "o seletor ESTRITO top-20 tem cobertura 81.4%, ABAIXO dos 87.6% do BM25 top-20. Ele deve ficar ABAIXO do controle top-20. Se um braco com cobertura PIOR acertar igual ou mais (diferenca > +1), entao cobertura nao e' o que dirige o acerto neste regime e a decomposicao inteira cai — inclusive a leitura otimista da etapa de cobertura.",
+    "consequencia_de_B1_e_B2_falharem_juntas": "a cobertura foi comprada e nao virou acerto. Os 12 pontos entre 70% e o teto NAO sao alcancaveis por recuperacao melhor, o resultado de cobertura da etapa anterior fica sendo um pre-requisito que nao basta, e o gargalo esta no leitor dentro de um contexto longo — nao na busca. Isso e' resultado publicavel e fecha a linha de recuperacao, incluindo o braco de embeddings que compra a mesma cobertura de graca."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "ordem das sessoes no texto: a ordem do ranking (score decrescente, empate desfeito pelo rank do BM25 crescente) — a mesma regra da etapa de cobertura. Para o controle, a ordem do BM25.",
+    "texto = os textos crus das k sessoes juntados por linha em branco, exatamente como sonda_texto_recuperado.py monta.",
+    "CHARS_MAX = 1e9 em TODAS as celulas, inclusive as de controle. Nenhum texto e' cortado. Quantos SERIAM cortados a 120000 e' contado e reportado.",
+    "leitor: vertex:gemini-3-flash-preview, SYSTEM_ENUMERAR_V2, 2048 tokens de saida, think=False. Identico as celulas de texto cru publicadas.",
+    "resposta = a ULTIMA linha ANSWER (extrair_resposta). Sem a linha, vai o texto inteiro ao corretor e a pergunta e' CONTADA no relatorio.",
+    "corretor: V1 congelado E V2 atual, os dois em toda celula, lado a lado com substring_match_relaxed. Toda barra e' diferenca sob corretor fixo.",
+    "abstencao do corretor (JSON ilegivel) e' contada a' parte e NUNCA somada como erro.",
+    "controles reaproveitados sem re-rodar o leitor: BM25 top-20 e acervo inteiro vem de resultados_texto_recuperado_20_999.json, o oraculo vem de resultados_teto_contagem.json, o BM25 top-10 sem truncagem vem do cache do leitor. Se qualquer um deles nao reproduzir a nota publicada sob o corretor V1, o braco PARA e o desacordo e' reportado.",
+    "nenhum braco novo depois de ver numero. nenhuma barra movida depois de ver numero. as quatro barras acima sao as unicas."
+  ]
+}
