@@ -1,0 +1,89 @@
+{
+  "data": "2026-08-02",
+  "registrado": "ANTES de rodar bakeoff_instancia.py. Zero chamada de leitor e zero chamada de extrator: so' cobertura, que custa CPU.",
+
+  "de_onde_vem": [
+    "A decomposicao publicada diz que os 12 pontos entre 70% e o teto de 82% na",
+    "contagem multi-sessao sao INTEIRAMENTE cobertura de busca. Onze intervencoes",
+    "em representacao ja foram gastas; a busca nunca foi trocada.",
+    "Duas tentativas de troca ja falharam e este braco precisa nao ser nenhuma",
+    "das duas:",
+    "  guloso por cobertura de TERMOS sobre sessoes ... empatou (79% no top-10)",
+    "  localizador de sessao pontuada pelos FATOS dela .. 31% contra 51% do BM25",
+    "Baseline reproduzido nesta bancada hoje, antes de escrever esta previsao,",
+    "e' identico ao publicado: 89/113 (78.8%) no top-10, 99/113 (87.6%) no",
+    "top-20, 38834 palavras no top-20. A reproducao do baseline nao e' o",
+    "tratamento — e' a checagem de que o aparelho le' o mesmo numero de sempre."
+  ],
+
+  "hipotese": {
+    "frase": "O BM25 pontua a sessao INTEIRA. Uma pergunta de contagem precisa de sessoes que contem UMA instancia curta do evento, diluida em ~1600 palavras sobre outro assunto. Trocar a agregacao de SOMA-sobre-a-sessao para MAXIMO-sobre-a-passagem faz a sessao entrar pela sua melhor passagem, nao pela sua media.",
+    "por_que_nao_e_o_guloso_de_termos": [
+      "O guloso otimizava quais TERMOS da pergunta o conjunto cobre. Numa pergunta",
+      "de contagem as 2,6 sessoes de ouro sao instancias do MESMO evento e contem",
+      "os MESMOS termos: a novidade de termo satura na primeira sessao e o guloso",
+      "degenera em BM25 — que e' exatamente o empate medido. O eixo de diversidade",
+      "certo nao e' termo novo, e' INSTANCIA nova."
+    ],
+    "por_que_nao_e_o_bm25_b0": [
+      "b e' um botao global: reescala toda sessao pelo comprimento dela, monotono,",
+      "e continua somando os casamentos ao longo da sessao inteira. Max-pooling nao",
+      "e' reescala — muda a unidade de agregacao. Uma sessao com 8 mencoes fracas",
+      "espalhadas sobe na soma e desce no maximo; uma sessao com 1 mencao",
+      "concentrada desce na soma e sobe no maximo. Sao ordenacoes diferentes, nao",
+      "a mesma ordenacao com outra escala."
+    ],
+    "deduplicacao_por_evento": "cada sessao ocupa UMA vaga so', na posicao da sua melhor instancia. E' o que impede que as 10 vagas do top-10 sejam gastas em 10 passagens da mesma conversa."
+  },
+
+  "o_que_muda": "so' o ranqueador de sessoes. O que e' entregue continua sendo SESSAO INTEIRA, para que a contagem de palavras e a definicao de cobertura sejam comparaveis linha a linha com a tabela publicada.",
+
+  "bracos": {
+    "par-max": "PRIMARIO. instancia = turno do usuario + o turno do assistente logo depois; pontuacao da sessao = maior BM25 entre as instancias dela",
+    "turno-max": "exploratorio. instancia = um turno",
+    "janela-max": "exploratorio. instancia = janela fixa de 120 tokens, passo 60 — controla o comprimento variavel do turno, que e' o risco declarado abaixo",
+    "par-soma2": "exploratorio. melhor + 0,5 x segunda melhor instancia — testa se contar DUAS passagens por sessao ajuda",
+    "par-hibrido": "exploratorio. max-instancia normalizado + BM25-de-sessao normalizado, pesos iguais"
+  },
+
+  "previsao": {
+    "par-max top-10": {"ponto": "82% (93/113)", "faixa": "74-88%"},
+    "par-max top-20": {"ponto": "90% (102/113)", "faixa": "84-94%"},
+    "palavras no top-10": "sem mudanca material, 19000-21000 — a selecao continua sendo de 10 sessoes inteiras; o baseline sem corte mede 20149",
+    "melhor exploratorio": "janela-max empata ou fica 1-2 perguntas acima do par-max; a hipotese e' de granularidade, nao de fronteira exata"
+  },
+
+  "risco_declarado": [
+    "Turno curto infla BM25: um turno de 5 palavras contendo UM termo da pergunta",
+    "chega perto da pontuacao maxima com b=0,75, e sessoes de barulho sobem. O",
+    "braco janela-max existe para separar isso — janela de tamanho fixo torna a",
+    "normalizacao de comprimento inofensiva.",
+    "CONFUNDIMENTO QUE ESTE DESENHO NAO SEPARA: o IDF passa a ser contado sobre",
+    "instancias e nao sobre sessoes, entao os pesos de termo mudam junto com a",
+    "agregacao. Se o braco ganhar, nao sei ainda qual das duas coisas pagou.",
+    "Fica declarado agora, nao depois de ver o numero."
+  ],
+
+  "falsificacao": {
+    "literal_do_pedido": "o braco so' vale se BATER 79% no top-10 (>= 90/113) OU 88% no top-20 (>= 100/113)",
+    "barra_que_eu_uso_para_vale_a_pena": "+3 perguntas sobre o baseline em qualquer um dos dois cortes: top-10 >= 92/113 (81,4%) OU top-20 >= 102/113 (90,3%). E' MAIS DURA que a literal de proposito — o piso de ruido desta bancada e' 1 pergunta em 122 e a regra da casa proibe concluir de 1 ou 2 perguntas. Nao mexo nela depois de ver o resultado.",
+    "hipotese_morta_se": "todos os cinco bracos ficarem dentro de 87-91/113 no top-10. Isso quer dizer que a granularidade nao e' o gargalo e que a sessao de ouro perdida nao contem passagem alguma que case com a pergunta — ou seja, o problema e' vocabulario, nao dilucao, e nenhum ranqueador lexical resolve."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "COBERTURA = todas as sessoes de ouro dentro do top-k. Nao recall medio.",
+    "Alvo = as 113 de multi-sessao que casam com AGREGACAO. Nao muda.",
+    "Palavras contadas sem corte de caracteres. O 18724 publicado veio com teto",
+    "de 120000 chars; o numero sem teto do MESMO baseline e' 20149, e a comparacao",
+    "aqui e' sempre sem teto contra sem teto.",
+    "Diferenca de 1 ou 2 perguntas = empate, e sera' escrita como empate.",
+    "Se o vencedor for exploratorio e nao o primario, isso vai dito — o primario",
+    "e' o par-max e foi nomeado antes."
+  ],
+
+  "o_que_este_experimento_NAO_responde": [
+    "Nao mede acerto. Cobertura e' pre-requisito de acerto, nao acerto.",
+    "Nao testa entregar PASSAGEM ao leitor no lugar de sessao inteira. Isso seria",
+    "uma segunda variavel no mesmo braco, e a licao de -15 pontos ja foi paga."
+  ]
+}
