@@ -1,0 +1,131 @@
+{
+  "data": "2026-08-02",
+  "nome": "gabaritos_impossiveis",
+  "registrado": "ANTES de rodar qualquer contagem nas cinco categorias",
+
+  "de_onde_vem": [
+    "`is_unsatisfiable_gold` (scene_memory/eval/e2e.py) ja' contou 36 gabaritos em",
+    "lme_heldout_s: 34 temporal-reasoning e 2 multi-session. Sao gabaritos que",
+    "afirmam uma resposta e sancionam a alternativa numa SEGUNDA frase; o",
+    "`substring_match_relaxed` parte em `or / ( ) ; ,` e NAO na fronteira de frase,",
+    "entao as duas alternativas colapsam num unico texto contiguo que nenhum",
+    "sistema bem comportado emite.",
+    "`is_rubric_gold` ja' seleciona as 30 de single-session-preference (mediana 58",
+    "palavras, marcador 'would prefer').",
+    "A Tarefa 0.2 pede a MESMA auditoria nas cinco categorias, com motivo:",
+    "(a) o comparador nao alcanca, (b) o gabarito e' regua e nao resposta,",
+    "(c) o gabarito e' ambiguo ou esta' errado."
+  ],
+
+  "hipotese": [
+    "H1 CONCENTRACAO: o gabarito impossivel nao esta' espalhado. Ele mora em",
+    "temporal-reasoning (alternativa na segunda frase) e em single-session-",
+    "preference (regua). Nas outras tres categorias o gabarito e' curto e",
+    "checavel, e o numero publicado com matcher mede o sistema, nao a regua.",
+    "H2 GENERALIZACAO: o marcador 'is also acceptable' e' apenas o caso mais",
+    "visivel de um defeito maior — TRAVA DE CONTIGUIDADE: qualquer gabarito de",
+    "duas ou mais frases cuja PRIMEIRA frase e' recusada pelo proprio matcher",
+    "exige que a resposta atravesse a fronteira de frase para passar.",
+    "H3 REGUA VS SISTEMA: em preferencia o corretor LLM enxerga o que o matcher",
+    "nao enxerga; os 17% publicados sao em boa parte artefato de medida."
+  ],
+
+  "risco_declarado": [
+    "P3 (trava de contiguidade) e' um predicado NOVO, escrito por mim, e o",
+    "docstring de `is_unsatisfiable_gold` avisa exatamente contra ele: gabarito de",
+    "enumeracao ('Fui a tres casamentos. Os casais eram...') tem CONTEUDO",
+    "obrigatorio na segunda frase e nao e' impossivel — flagra-lo esconderia",
+    "falha real. Ou seja: P3 vai gerar falso positivo por construcao. Por isso ele",
+    "e' declarado como ALARME e nao como conta final, e a conta de 'impossivel'",
+    "so' sobe com leitura manual.",
+    "Risco 2: eu QUERO que preferencia seja artefato de regua — e' a categoria em",
+    "17% que ninguem nunca tocou, e chama-la de defeito do medidor e' a saida",
+    "confortavel. A barra B2 esta' escrita para me tirar isso.",
+    "Risco 3: P4 vem de UM braco so'."
+  ],
+
+  "o_que_vou_rodar": {
+    "P1": "is_rubric_gold (congelado) por categoria",
+    "P2": "is_unsatisfiable_gold (congelado) por categoria",
+    "P3": "NOVO — trava_de_contiguidade: gabarito com >=2 frases (mesmo _SENTENCE_SPLIT) cuja primeira frase NAO passa em substring_match_relaxed(frase1, gabarito)",
+    "P4": "EMPIRICO — por categoria, do arquivo resultados_benchmark_completo.json (422 perguntas, k=5/600, gemini-3-flash-preview): quantas tem certo_corretor=true E certo_matcher=false",
+    "P5": "o inverso: certo_corretor=false E certo_matcher=true (o corretor nao e' so' mais frouxo)",
+    "P6": "leitura manual de ate' 10 gabaritos flagados por categoria, para separar (a), (b) e (c)"
+  },
+
+  "previsao": {
+    "P1_regua": {"single-session-preference": 30, "outras_quatro": 0,
+                 "faixa": "exatamente 30/0/0/0/0 — e' regressao, ja' esta' documentado"},
+    "P2_alternativa_na_segunda_frase": {
+      "temporal-reasoning": 34, "multi-session": 2,
+      "single-session-user": 0, "single-session-assistant": 0,
+      "single-session-preference": 0,
+      "faixa": "exatamente 34/2/0/0/0 — regressao"},
+    "P3_trava_de_contiguidade_BRUTO": {
+      "temporal-reasoning": {"ponto": 60, "faixa": "40-85"},
+      "multi-session": {"ponto": 25, "faixa": "10-50"},
+      "single-session-user": {"ponto": 10, "faixa": "3-25"},
+      "single-session-assistant": {"ponto": 8, "faixa": "2-20"},
+      "single-session-preference": {"ponto": 28, "faixa": "20-30"}},
+    "P4_corretor_sim_matcher_nao_pct": {
+      "temporal-reasoning": {"ponto": "25%", "faixa": "15-40%"},
+      "multi-session": {"ponto": "9%", "faixa": "3-18%"},
+      "single-session-user": {"ponto": "9%", "faixa": "3-18%"},
+      "single-session-assistant": {"ponto": "9%", "faixa": "3-18%"},
+      "single-session-preference": {"ponto": "15%", "faixa": "0-40%"}},
+    "P5_corretor_nao_matcher_sim_pct": {
+      "todas": {"ponto": "2%", "faixa": "0-8%"}}
+  },
+
+  "falsificacao": {
+    "B1_concentracao": [
+      "H1 morre se single-session-user E single-session-assistant tiverem, AS DUAS,",
+      "mais de 15% de perguntas com corretor=true e matcher=false. Nesse caso o",
+      "artefato e' global, nenhuma comparacao por categoria feita com matcher se",
+      "sustenta, e a recomendacao tem que ser global — trocar a regua — e nao",
+      "'excluir um punhado de gabaritos'."
+    ],
+    "B2_preferencia_e_regua": [
+      "H3 morre se o corretor LLM aprovar MENOS de 40% das 30 de preferencia (<=11).",
+      "Se aprovar pouco, a preferencia nao e' explicada pela regua sozinha: ou o",
+      "sistema falha de verdade nessa categoria, ou o corretor herda o mesmo",
+      "problema do gabarito. Nos dois casos, excluir a categoria esconderia erro,",
+      "e a recomendacao vira 'pontuar a parte com juiz declarado', nao 'excluir'."
+    ],
+    "B3_a_generalizacao_acrescenta": [
+      "H2 morre se P3 flagar MENOS de 40 em temporal-reasoning (P2 sozinho ja' da'",
+      "34), ou se em multi-session P3 for subconjunto de P2. Aí a 'trava de",
+      "contiguidade' nao e' um defeito maior: o marcador 'is also acceptable' era",
+      "a historia inteira e o predicado congelado ja' a contava."
+    ]
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "1. Estas contagens sao deterministicas (codigo sobre dados, zero chamada de",
+    "   modelo). Nao ha piso de ruido amostral para P1, P2, P3. O piso de 1",
+    "   pergunta em 122 continua valendo para qualquer ACERTO derivado daqui.",
+    "2. P3 e' ALARME. Nenhum gabarito entra na conta final de 'impossivel' por",
+    "   P3 sozinho: so' entra o que eu ler e confirmar. Reporto P3-bruto e",
+    "   P3-confirmado separados, com o tamanho da amostra lida.",
+    "3. Motivo (c) — ambiguo ou errado — so' e' contado no que foi lido a' mao.",
+    "   Nao extrapolo a taxa da amostra para a categoria inteira sem dizer que e'",
+    "   extrapolacao.",
+    "4. Nao altero nenhum predicado depois de ver as contagens. Se P3 estiver mal",
+    "   desenhado, isso vira uma linha de 'o que aprendi' neste mesmo resultado, e",
+    "   uma segunda versao so' pode ser medida em outra rodada, com previsao nova.",
+    "5. CONFUNDIMENTO DECLARADO: P4 e P5 vem de UM braco — k=5, orcamento 600,",
+    "   gemini-3-flash-preview, resultados_benchmark_completo.json. Nao e' a melhor",
+    "   configuracao por categoria (multi-session hoje esta' em k=10/2000 e",
+    "   temporal com extrator datado). Serve para medir DESACORDO DE REGUA, nunca",
+    "   teto de sistema. Nenhum numero de acerto deste arquivo deve ser comparado",
+    "   com os do ESTADO."
+  ],
+
+  "o_que_esta_auditoria_NAO_responde": [
+    "Nao mede o furo inverso do corretor (a regra anti-espingarda que chaveia na",
+    "forma do GABARITO — aceita seis itens contra gabarito longo, recusa contagem",
+    "certa contra gabarito que enumera). Isso e' outra auditoria.",
+    "Nao propoe regua nova nem toca em substring_match_relaxed: todo numero",
+    "publicado tem que continuar reproduzivel."
+  ]
+}
