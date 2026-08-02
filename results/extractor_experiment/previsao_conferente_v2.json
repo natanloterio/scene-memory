@@ -1,0 +1,28 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "A segunda passada morreu por -62, mas o detector acertou 23 de 24 perguntas de abstencao (96% de recall) e levou aquela populacao de 14 para 23. O que matou foi especificidade: disparo em 20% das 361 que ja' estavam certas. E a causa esta escrita na saida do proprio mecanismo — o campo `falta` dos falsos positivos nomeia a RESPOSTA, nao a entidade: 'the price per coffee mug', 'the user's age', 'the total amount raised'. Resposta de agregacao nunca esta escrita em lugar nenhum, ela e' calculada.",
+
+  "a_correcao": "O conferente v1 perguntava se 'alguma coisa que a pergunta nomeia' esta ausente, e separava 'nunca mencionado' de 'mencionado sem resolver'. Faltava o terceiro caso: valor DERIVADO. O v2 muda duas coisas e so' duas: (1) obriga a ENUMERAR primeiro os substantivos concretos que a pergunta nomeia — pessoa, lugar, objeto, evento, compra — e so' depois julgar cada um; (2) proibe explicitamente que quantidade, total, contagem, media, diferenca de datas ou qualquer valor a calcular conte como ausente.",
+
+  "o_teste_e_barato_de_proposito": "NAO rodo as 422 de novo. Rodo o v2 so' nas 115 perguntas em que o v1 disparou — 23 de abstencao e 92 normais. Se o v2 nao conseguir limpar os falsos positivos que o v1 ja' produziu, ele esta morto e nao ha' o que medir nas outras 307. Custa 115 chamadas em vez de 422, e mata o braco pelo lado barato.",
+
+  "o_que_o_teste_NAO_prova": "o v2 pode disparar em perguntas onde o v1 nao disparou, e essas nao estao nesta amostra. Entao um resultado BOM aqui nao e' o resultado do braco — e' licenca para rodar as 422 e medir de verdade. Um resultado RUIM aqui mata sem apelacao. Assimetria declarada antes.",
+
+  "previsao": {
+    "mantem_das_23_de_abstencao": {"ponto": 20, "faixa": [16, 23]},
+    "mantem_dos_72_falsos_em_ja_certas": {"ponto": 22, "faixa": [8, 45]},
+    "calibracao": "Espero que a proibicao de valor derivado limpe a maior parte dos falsos da rota de contagem (32 disparos) e boa parte dos 38 de temporal, onde 'quantos dias entre X e Y' tambem e' valor calculado. Nao espero que limpe os falsos em que a entidade existe e o conferente simplesmente nao a achou num texto de 35 mil palavras — esses sao erro de leitura, nao de definicao."
+  },
+
+  "barra_para_continuar": {
+    "passa_se": "manter >= 20 dos 23 disparos de abstencao E cair para <= 10 dos 72 em perguntas ja' certas. So' com essa especificidade o liquido nas 422 pode ser positivo: o ganho maximo do mecanismo e' +10 e a perda tem de caber abaixo disso.",
+    "morre_se": "qualquer uma das duas falhar. E ai' fecha a familia: quatro mecanismos, dois formatos (instrucao no prompt e verificacao em segunda passada), e o proximo lugar de olhar deixa de ser o sistema e passa a ser o contrato de pontuacao — gatilho de abstencao por rota, que ja' esta registrado como mudanca de contrato em RELATORIO_ARQUITETURAS."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "as duas populacoes separadas, sempre",
+    "os 72 falsos em perguntas JA CERTAS sao o denominador do dano, nao os 92 disparos em normais — perder pergunta que ja' estava errada nao custa nada",
+    "23 disparos de abstencao: um vale 4 pontos naquela populacao"
+  ]
+}
