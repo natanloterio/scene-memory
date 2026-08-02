@@ -1,0 +1,22 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "o_que_isto_e_e_o_que_NAO_e": "NAO e a adocao de uma regua nova e NAO substitui nada. E uma TERCEIRA COLUNA, medida e rotulada, ao lado do corretor V3 e do substring_match_relaxed. Serve para dizer o que a decisao de contrato de pontuacao compraria, ANTES de alguem toma-la.",
+  "de_onde_vem": "as 30 perguntas de preferencia tem por gabarito uma REGUA de 58 palavras em mediana — 'The user would prefer suggestions that incorporate their homegrown cherry tomatoes...'. O corretor atual compara a resposta com o gabarito como se o gabarito fosse uma resposta. Nao e. Tres redacoes do mesmo juiz dao 12%, 34% e 31% com o sistema parado, e o matcher diz 10%: a instabilidade vem de comparar com algo que nao e comparavel.",
+  "o_criterio_medido": "um juiz que recebe a PERGUNTA, a REGUA e a RESPOSTA, e responde uma coisa so: a resposta satisfaz a regua? Sem comparar textos. Duas checagens de sanidade objetivas entram junto: a propria regua parafraseada como resposta tem de passar, e uma recusa tem de falhar.",
+  "populacoes": "as respostas do TRONCO de julho (k=5/600 de linha de fato) e as do sistema de hoje (texto cru top-5 + raciocinio). A diferenca entre as duas sob a rubrica e o que o SISTEMA fez na categoria, sem o ruido de comparar com uma regua.",
+  "previsao": {
+    "rubrica no tronco de julho": {"ponto": 8, "faixa": [3, 15]},
+    "rubrica no sistema de hoje": {"ponto": 17, "faixa": [8, 26]},
+    "teto de oraculo sob a rubrica": {"ponto": 24, "faixa": [15, 30]},
+    "calibracao": "sob a rubrica espero o sistema BEM acima dos 47% que o V3 da, porque as respostas de hoje sao longas e contextuais e a regua pede exatamente isso. Se a rubrica der um numero parecido com o do V3, ela nao acrescenta informacao e nao vale a mudanca de contrato."
+  },
+  "falsificacao": {
+    "morre_se": "as duas sanidades falharem, OU se a rubrica nao separar o sistema de hoje do tronco de julho em pelo menos 5 perguntas. No segundo caso a rubrica mede a mesma coisa que o V3 com outro nome, e a mudanca de contrato nao compra nada.",
+    "o_que_um_resultado_positivo_NAO_autoriza": "trocar a regua do repositorio. Isso continua sendo decisao de quem toca o projeto, porque reescreve a comparabilidade de todo numero publicado."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "a coluna nova entra SEMPRE ao lado das outras duas, nunca no lugar",
+    "as duas sanidades sao reportadas antes do resultado",
+    "30 perguntas: uma pergunta e 3,3 pontos; nada abaixo de 2 vira conclusao"
+  ]
+}
