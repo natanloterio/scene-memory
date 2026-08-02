@@ -1,0 +1,49 @@
+{
+  "nome": "seletor_llm",
+  "escrito_em": "2026-08-02",
+  "o_que_e": "Uma pergunta ao modelo por SESSAO — 'esta sessao pode conter instancias de X?' — em vez de BM25. ~49 chamadas por pergunta. E' o limite superior de qualquer recuperador: le tudo, com o modelo, sem atalho lexico.",
+  "mede": "COBERTURA SO'. Zero chamada de leitor. Coberta = TODAS as sessoes de ouro da pergunta dentro do top-k do ranking do seletor.",
+
+  "de_onde_vem": {
+    "decomposicao_113": "sistema 70% contra teto 82%; os 12 pontos que faltam sao INTEIRAMENTE cobertura de busca, depois de onze intervencoes em representacao darem zero ou negativo.",
+    "split_medido_antes": "top-10 do BM25 cobre 89 das 113 (79%); as 24 restantes sao o alvo. Nelas o sistema acerta 17% e o teto e' 67%.",
+    "estrutura_das_24_medida_antes_de_qualquer_chamada": "mediana de 49 sessoes por pergunta, 2 a 5 sessoes de ouro, 1175 unidades no total, mediana de 10428 caracteres por sessao. O rank BM25 da sessao de ouro mais funda tem mediana 27 e vai a 42. BM25 top-20 cobre 10 das 24 (= 99/113 = 88% global, bate com a tabela) e top-30 cobre 19 das 24.",
+    "ja_falsificado_nesta_bancada": "localizador de sessao POR FATOS deu 31% de cobertura contra 51% do BM25. Este braco difere no mecanismo: le o TEXTO CRU da sessao, nao os fatos extraidos dela, e a perda da extracao foi o suspeito daquele fracasso."
+  },
+
+  "hipotese": "Ler cada sessao inteira com o modelo encontra a evidencia que o casamento lexico do BM25 nao encontra — sobretudo as ~5 perguntas cujo ouro esta abaixo do rank 30, onde o BM25 nao chega nem lendo tres vezes mais.",
+
+  "risco_declarado": [
+    "SOBRE-INCLUSAO. Numa pergunta de contagem, dezenas de sessoes tocam o tema e poucas contem uma instancia. Se o modelo der score alto a 25 sessoes, o top-10 enche de falso positivo e o ouro sutil fica de fora — e o ranking dentro do empate passa a ser o BM25 de novo, ou seja, nada muda.",
+    "SCORE GROSSO. 0-100 sai em degraus (0, 10, 90, 95). Empate e' o caso comum, nao a excecao. Por isso o desempate esta declarado ANTES: rank do BM25 crescente.",
+    "TRUNCAGEM em 24000 caracteres — a mesma do extrator, para nao medir janela e recuperador de uma vez. A sessao mais longa das 24 tem 42885 caracteres.",
+    "O ORCAMENTO DE SAIDA e' variavel: 128 tokens, think=False. Respostas sem a linha SCORE sao CONTADAS e reportadas."
+  ],
+
+  "previsao": {
+    "nas_24_top10": {"ponto": 12, "de": 24, "faixa": [7, 17]},
+    "nas_24_top20": {"ponto": 17, "de": 24, "faixa": [12, 21]},
+    "nas_24_top5": {"ponto": 8, "de": 24, "faixa": [4, 13]},
+    "sessoes_com_score_maior_ou_igual_50_por_pergunta": {"ponto": 9, "faixa": [4, 20]},
+    "palavras_cruas_no_top10": {"ponto": 19000, "faixa": [14000, 24000], "de_onde": "top-10 do BM25 nas 113 da 18724; as sessoes das 24 tem tamanho parecido"},
+    "sem_a_linha_SCORE": {"ponto": 0, "faixa": [0, 20], "de": 1175}
+  },
+
+  "falsificacao": {
+    "porta_para_estender_as_113": "top-10 nas 24 cobre >= 6 de 24 (25%). Abaixo disso o seletor nao paga onde o efeito pode existir, e gastar 4426 chamadas nas 89 que o BM25 ja' cobre seria pagar para confirmar o conhecido.",
+    "vale_a_pena": "cobertura NAS 113 >= 79% no top-10 OU >= 88% no top-20 — exatamente o que o BM25 entrega de graca. Empatar com o BM25 nao basta para um recuperador que custa 49 chamadas por pergunta, mas a barra e' o empate, e ela foi fixada antes.",
+    "se_nao_passar_a_porta": "as 113 NAO sao rodadas e os campos de cobertura sao reportados como LIMITE SUPERIOR (89 + x)/113 — a conta que assume, sem medir, que o seletor preserva as 89 que o BM25 ja' cobre. Reportado como limite, nunca como medida.",
+    "consequencia_de_falhar": "se nem o seletor sessao a sessao melhora a cobertura, a busca esta resolvida e os 12 pontos entre 70% e 82% nao sao alcancaveis por recuperacao. Isso e' resultado publicavel, nao braco perdido."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "ordenacao: score decrescente, empate desfeito pelo rank do BM25 crescente.",
+    "coberta em k: TODAS as sessoes de ouro dentro do top-k. Cobertura parcial NAO conta — a pergunta e' de contagem e faltar uma sessao e' errar o numero.",
+    "sessao de ouro ausente do acervo nunca conta como coberta.",
+    "resposta sem a linha SCORE: score -1 (abaixo de tudo), desempate pelo BM25, CONTADA e reportada.",
+    "prompt bloqueado pelo filtro: idem, contado a' parte.",
+    "finish_reason != STOP invalida o braco ate' se descobrir o que cortou. Nao se relaxa a guarda para destravar.",
+    "zero chamada de leitor nesta etapa. Cobertura nao e' acerto, e nao sera' apresentada como se fosse.",
+    "o BM25 medido lado a lado nos MESMOS k, no MESMO subconjunto, como controle."
+  ]
+}
