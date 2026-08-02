@@ -37,7 +37,7 @@ from sonda_enumerar import extrair_resposta  # noqa: E402
 from scene_memory.retrieve.base import make as make_retriever  # noqa: E402
 
 CHARS_MAX = 700000        # cobre a maior base sem morder; guarda reportada
-CONTROLE = {"tronco": 120, "contagem": 115}
+CONTROLE = {"tronco": 120, "contagem": 115, "recomendacao": 26}
 
 
 def memoria_acervo(rota: str, exemplo, denso) -> tuple[str, bool]:
@@ -66,7 +66,9 @@ def main() -> None:
     juiz = S.cliente(256, False)
     saida = {}
 
-    for rota in ("tronco", "contagem"):
+    pedidas = [a.split("=", 1)[1] for a in sys.argv[1:]
+               if a.startswith("--rota=")]
+    for rota in (pedidas or ["tronco", "contagem"]):
         alvos = sorted(q for q, r in pub["rotas"].items() if r == rota)
         system, tokens, pensar = S.LEITOR[rota]
         cli = S.cliente(tokens, pensar)
@@ -125,9 +127,15 @@ def main() -> None:
                        "certo": certo, "respostas": respostas,
                        "por_categoria": {c: [ca[c], cd[c], n[c]] for c in n}}
 
+    # FUNDE em vez de sobrescrever. Rodar --rota=recomendacao sozinho apagou as
+    # celulas de tronco e contagem que ja' estavam no arquivo, e o consolidado
+    # saiu errado ate' eu recuperar do commit. Um resultado que some porque a
+    # rodada seguinte foi menor e' o mesmo defeito do cache com chave incompleta.
     destino = HERE / "resultados_acervo_rotas.json"
-    destino.write_text(json.dumps(saida, indent=2, ensure_ascii=False),
-                       encoding="utf-8")
+    anterior = (json.loads(destino.read_text(encoding="utf-8"))
+                if destino.exists() else {})
+    destino.write_text(json.dumps({**anterior, **saida}, indent=2,
+                                  ensure_ascii=False), encoding="utf-8")
     print(f"\nescrito em {destino.name}")
 
 
