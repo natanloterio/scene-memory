@@ -1,0 +1,23 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "auditoria das 56 erradas da rodada ponta a ponta. 17 delas (30%) sao a MESMA coisa vista dos dois lados: 9 perguntas de gabarito de abstencao em rotas SEM licenca, onde o leitor inventa um valor; e 8 onde o leitor respondeu 'not mentioned' e o gabarito TEM valor. Ligar/desligar a licenca por rota e a granularidade errada.",
+  "hipotese": "a licenca atual convida a desistir cedo: 'If the facts above do not contain what the question asks for'. Uma licenca que exige BUSCA ANTES da recusa — recusar so depois de nao achar nada sobre o assunto, e responder com o parcial quando houver parcial — conserta os dois lados de uma vez e pode ir em TODAS as rotas.",
+  "desenho": "as 422, na configuracao ponta a ponta de hoje mais a rota de recomendacao. UMA variavel: a licenca v2 no leitor das TRES rotas de valor (contagem, temporal, tronco). A rota de recomendacao fica de fora — pedido de conselho nao tem gabarito de abstencao.",
+  "a_licenca_v2": "Only reply 'not mentioned' if NO session above says anything about what the question asks. If some session mentions it partially, answer with what is there. Never invent a value that no session states.",
+  "previsao": {
+    "classe 1 (9 abstencoes sem licenca)": {"ponto": 6},
+    "classe 2 (8 falsas abstencoes)": {"ponto": 5, "nota": "recuperadas = param de dizer not mentioned"},
+    "dano nas outras 405": {"ponto": "-4 a -8"},
+    "total_422": {"controle": 366, "ponto": 372, "faixa": [358, 382]},
+    "calibracao": "a licenca v1 custou -3 e -6 nas normais das duas rotas onde foi testada. A v2 pede busca antes de recusar, o que deveria reduzir isso — mas ampliar para o tronco expoe 158 perguntas que nunca viram licenca nenhuma, e o tronco carrega as duas categorias em 90% e 100%."
+  },
+  "falsificacao": {
+    "morre_se": "total < 366, ou se single-session-assistant sair de 56/56. A segunda condicao e' dura de proposito: e' a unica categoria em 100% e uma licenca larga demais e exatamente o que a derrubaria.",
+    "confirma_se": ">= 372"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "as tres classes da auditoria contadas SEPARADAS, antes do total",
+    "regua V3, matcher ao lado",
+    "por categoria e por rota, nunca so o total"
+  ]
+}
