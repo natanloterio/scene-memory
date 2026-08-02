@@ -1,0 +1,19 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "o agente de acerto_embeddings mediu, como braco SECUNDARIO que ele proprio declarou antes como nao-decisor, qwen3/trecho top-20 = 89/113 na regua V2 contra 82/113 do controle BM25 top-20 da MESMA rodada. Ele se recusou a promover o numero depois de ve-lo e escreveu que precisa de rodada propria com previsao propria. Esta e a rodada.",
+  "porque_isto_importa": "sao +7 perguntas dentro da mesma rodada, e a contagem esta a 16 do teto. Nenhum outro lever da bancada tem esse tamanho parado.",
+  "porque_eu_desconfio": "o braco PRIMARIO daquele agente falhou (+1) e a razao medida foi que as perguntas que o BM25 perde convertem a 46% contra 83%. Um secundario que da +7 depois de um primario que da +1 e exatamente a forma de um achado que nao replica.",
+  "desenho": "as 113 de contagem. Duas celulas na MESMA rodada e na regua V3: BM25 top-20 texto cru (o controle, a rota de hoje) e qwen3/trecho top-20 texto cru. Mesmo leitor enumerar v2, mesmos 2048 tokens, think=False — a configuracao que esta em producao hoje. So muda o ranqueador.",
+  "previsao": {"controle_BM25": 81, "denso": {"ponto": 86, "faixa": [78, 92]}, "teto": 97,
+    "calibracao": "desconto do +7 medido na V2 porque secundario nao replicado costuma encolher, e porque a V3 e mais estrita que a V2 justamente nas perguntas de contagem que enumeram."},
+  "falsificacao": {
+    "morre_se": "<= +3 sobre o controle da mesma rodada. Ai o +7 da V2 era da regua ou do sorteio, e o localizador denso — que ja custou infraestrutura nova — nao entra em producao.",
+    "confirma_forte_se": ">= +6, o que fecharia quase metade das 16 que faltam ate o teto"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "os dois lados na MESMA rodada e na MESMA regua; nao comparo com nenhum numero publicado antes",
+    "regua V3, matcher ao lado",
+    "respostas sem a linha ANSWER contadas",
+    "diferenca de 1 ou 2 perguntas nao vira conclusao"
+  ]
+}
