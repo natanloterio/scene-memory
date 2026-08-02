@@ -45,7 +45,16 @@ from scene_memory.scene.answer import SYSTEM as SYSTEM_PROJETO  # noqa: E402
 
 ROTA = "temporal"
 TOKENS = 8192
-KS = (5, 10, 20)
+KS = tuple(int(a.split('=', 1)[1]) for a in sys.argv[1:]
+           if a.startswith("--k=")) or (5, 10, 20)
+
+# O teto de contexto DESTA sonda, e nao o de sistema.py. Na primeira rodada de
+# k alto o corte de 400 mil caracteres mordeu 126 das 129 memorias em k=40 e as
+# 129 em acervo inteiro — as duas celulas colapsaram na MESMA memoria truncada
+# (64 070 e 64 141 palavras) e deram o mesmo numero. A celula "acervo inteiro"
+# nao mediu acervo inteiro. 700 mil caracteres cobrem as ~79 mil palavras da
+# maior base sem cortar, e continuam muito abaixo do contexto do modelo.
+CHARS_MAX = 700000
 CONTROLE = 114
 
 
@@ -55,13 +64,16 @@ def memoria_k(exemplo, cru_item, k: int) -> str | None:
     if len(datas) != len(exemplo.units):
         return None
     por_id = {u.id: u for u in exemplo.units}
+    # k=0 significa o ACERVO INTEIRO, na ordem do BM25. O min() ja' faria isso
+    # com um k grande, mas nomear o caso deixa a celula explicita no resultado.
+    quantas = len(exemplo.units) if k == 0 else min(k, len(exemplo.units))
     top = [por_id[r.unit_id] for r in make_retriever("bm25").retrieve(
-        exemplo.units, exemplo.query, min(k, len(exemplo.units)))]
+        exemplo.units, exemplo.query, quantas)]
     hoje = str(cru_item.get("question_date", "")).split(" (")[0]
     texto = "\n\n".join(
         [f"Today: {hoje}"]
         + [f"[{datas[u.ts].split(' (')[0]}]\n{u.text}" for u in top])
-    return texto[:S.CHARS_MAX]
+    return texto[:CHARS_MAX], len(texto) > CHARS_MAX
 
 
 def main() -> None:
@@ -74,8 +86,10 @@ def main() -> None:
     juiz = S.cliente(256, False)
     saida = {}
     for k in KS:
-        memorias = {q: m for q in alvos
+        montadas = {q: m for q in alvos
                     if (m := memoria_k(exemplos[q], cru[q], k)) is not None}
+        memorias = {q: m[0] for q, m in montadas.items()}
+        cortadas = sum(1 for m in montadas.values() if m[1])
         qids = sorted(memorias)
         with ThreadPoolExecutor(12) as pool:
             respostas = dict(zip(qids, pool.map(
@@ -90,11 +104,15 @@ def main() -> None:
         for q in alvos:
             certo.setdefault(q, False)
         acerto = sum(certo.values())
+        vazias = sum(1 for r in respostas.values() if not r)
         pal = statistics.mean(len(memorias[q].split()) for q in qids)
-        print(f"  k={k:<3}{acerto:>5}/{len(alvos)}  {acerto/len(alvos):>4.0%}"
-              f"   {acerto-CONTROLE:+d} vs controle   {pal:>7.0f} palavras")
+        rotulo = "acervo" if k == 0 else str(k)
+        print(f"  k={rotulo:<7}{acerto:>5}/{len(alvos)}  {acerto/len(alvos):>4.0%}"
+              f"   {acerto-CONTROLE:+d} vs controle   {pal:>7.0f} palavras"
+              f"   cortadas {cortadas}, vazias {vazias}")
         saida[f"k{k}"] = {"acerto": acerto, "n": len(alvos),
-                          "palavras": round(pal), "certo": certo,
+                          "palavras": round(pal), "cortadas": cortadas,
+                          "vazias": vazias, "certo": certo,
                           "respostas": respostas}
 
     melhor = max(KS, key=lambda k: saida[f"k{k}"]["acerto"])
