@@ -1,0 +1,29 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "o corte por cobertura (6a4abf2): com a evidencia presente, texto cru faz 84% e linha de fato faz 71%; sem ela os dois fazem ~17%. A compressao paga 13 pontos de LEITURA para comprar 18 de COBERTURA, e os dois quase se cancelam — 59% contra 58%. A pergunta que sobra e se da para comprar a cobertura SEM pagar a leitura.",
+  "o_que_ja_morreu_antes_de_rodar": {
+    "localizador por fatos": "a ideia era usar os fatos para achar ONDE ler — pontuar cada sessao pelas suas linhas de fato e ler as melhores em texto cru. Cinco esquemas de pontuacao medidos, todos perdem para o BM25 de sessao: max 31%, soma-das-5-melhores 28%, soma 20%, media dos positivos 14%, quantas-linhas-casam 13% — contra 51% do BM25 de sessao no top-3. Zero chamada gasta.",
+    "a_leitura_disso": "a representacao em fatos e pior que o texto cru para LER (71 contra 84) e pior tambem para LOCALIZAR (31 contra 51). A unica coisa em que ela ganha e caber."
+  },
+  "hipotese": "se localizar melhor nao da, sobra localizar MAIS: o texto cru do top-10, a mesma cobertura de 79% que o pipeline de fatos ja tem, sem a perda de leitura da compressao.",
+  "custo_declarado": "20149 palavras por pergunta — 10x o orcamento atual e 3x o do teto. Isto NAO e uma proposta de producao; e a medicao do que a cobertura vale quando ela nao e paga com compressao.",
+  "aritmetica_da_previsao": "cobertura 79% x leitura crua 84% + 21% x 17% de credito parcial = 70%, ou 79 de 113. Desconto para degradacao do leitor em 20 mil palavras, que e o unico regime nunca testado aqui.",
+  "previsao": {
+    "sistema (linha de fato, 2000 pal.)": 67,
+    "texto cru top-5 (10423 pal.)": 66,
+    "teto (texto cru do OURO)": 91,
+    "texto cru top-10": {"ponto": 74, "faixa": [60, 85]}
+  },
+  "falsificacao": {
+    "a_afirmacao_testada": "da para comprar cobertura com texto cru sem pagar a leitura",
+    "morre_se": "<= 67, o sistema. Ai 20 mil palavras de contexto nao entregam nem o que 2000 palavras de fato entregam, o leitor se perde no meio, e a compressao deixa de ser uma troca para virar a unica opcao",
+    "confirma_forte_se": ">= 78, o que bateria o sistema em mais de 10 e tornaria a compressao um custo e nao uma troca"
+  },
+  "diagnostico_que_roda_junto": "o mesmo corte por cobertura. Se nas perguntas COM o ouro completo o acerto ficar abaixo dos 84% que o top-5 deu, a queda e degradacao por comprimento — o leitor se perdendo em 20 mil palavras — e nao falta de evidencia. Isso vale qualquer que seja o total, e e a primeira medicao de 'lost in the middle' desta bancada.",
+  "regras_de_leitura_declaradas_antes": [
+    "diferenca de 1 ou 2 perguntas nao e legivel",
+    "as respostas sem a linha ANSWER sao contadas e reportadas",
+    "o mesmo leitor v2 e os mesmos 2048 tokens das outras celulas de texto cru",
+    "os dois criterios lado a lado"
+  ]
+}
