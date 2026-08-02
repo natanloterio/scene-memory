@@ -1,0 +1,22 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "a rubrica (5c9590e) mostrou que preferencia nao esta em 45% por defeito de regua — dois criterios independentes concordam. O defeito e do SISTEMA, e o meu proprio diagnostico do mapa por categoria ja o nomeou: o gabarito descreve o que o usuario preferiria, e o leitor devolve um valor solto ('Suica card' para 'dicas de Toquio').",
+  "porque_agora_da_para_consertar": "abstencao nao tinha gatilho por forma — pergunta de abstencao e' indistinguivel de pergunta normal. PEDIDO DE CONSELHO tem: 'Can you suggest', 'Any tips', 'Do you have any recommendations', 'What should I'. E' uma forma, e o roteador desta bancada e' por forma.",
+  "desenho": "uma quarta rota. Gatilho por regex de pedido de conselho, em codigo. Memoria: a mesma do tronco de hoje (texto cru top-5 + raciocinio), sem mudanca. So muda o PROMPT DO LEITOR: em vez de 'answer with ONLY the value', responder como recomendacao ancorada nos detalhes previos do usuario.",
+  "o_que_o_leitor_novo_pede": "uma recomendacao concreta que USE o que o usuario ja disse — o objeto, o ingrediente, o aparelho, o plano que ele mencionou antes — e que evite o que ele indicou nao querer. Continua curto. Nao e' licenca para escrever ensaio: a regra anti-espingarda do corretor continua valendo e ja' foi medida rejeitando despejo de nove itens.",
+  "duas_populacoes_medidas_separadas": "as 30 de preferencia e as OUTRAS que o gatilho capturar. A segunda e' o risco: se o regex pegar perguntas de sessao unica que hoje estao em 90% e 100%, o dano aparece la e nao na media.",
+  "previsao": {
+    "preferencia": {"controle_V3": 14, "ponto": 17, "faixa": [10, 22], "teto": 17},
+    "capturadas_fora_da_preferencia": {"ponto": "perda de 0 a 2"},
+    "calibracao": "o ponto E o teto de oraculo. E deliberado: se o defeito e' de FORMA e a evidencia ja' esta la (a rubrica confirma que o sistema de hoje ja' entrega 13/30), o conserto de forma deveria chegar perto do teto. Se nao chegar, o defeito nao era so' forma."
+  },
+  "falsificacao": {
+    "morre_se": "preferencia <= 16 no V3, ou qualquer categoria capturada perder mais de 2. No primeiro caso o diagnostico de forma estava incompleto; no segundo o gatilho e' largo demais e a rota nao vale o dano.",
+    "confirma_se": ">= 17, que e' bater o teto de oraculo da categoria"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "V3 e rubrica e matcher, os TRES lado a lado — esta e' a categoria onde eles discordam e esconder isso seria escolher o numero",
+    "as duas populacoes separadas, sempre",
+    "30 perguntas: nada abaixo de 2 vira conclusao"
+  ]
+}
