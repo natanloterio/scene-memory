@@ -1,0 +1,48 @@
+{
+  "nome": "cobertura_embeddings",
+  "data": "2026-08-02",
+  "de_onde_vem": [
+    "A decomposicao fixa o alvo: texto cru do top-20 acerta 70% e o teto com as sessoes de ouro e' 82%. Os 12 pontos entre os dois sao INTEIRAMENTE cobertura de busca — o unico fator que sobrou depois de onze intervencoes em representacao, todas somando ~zero.",
+    "scene_memory/retrieve/vector.py e' um HashingEmbedder: soma de tokens projetados por md5 num vetor de 512. Isso e' lexico com outro nome — dois sinonimos caem em posicoes independentes. Ele NAO pode atacar casamento de vocabulario, entao o fato de o 'vector' nunca ter ganho do bm25 neste repositorio nao e' evidencia contra embedding de verdade.",
+    "A hipotese do vocabulario e' concreta e verificavel no dado: a pergunta diz 'doctor's appointments' e a sessao de ouro fala de 'consulta', 'clinica', 'check-up', 'Dr. X'. BM25 so' pega se a palavra literal aparecer.",
+    "Do proprio VERTEX.md, secao do corpus completo: 'o que a memoria precisa e' granularidade abaixo do documento'. A sessao media tem 1.593 palavras e a evidencia de contagem e' UMA frase — um vetor por sessao dilui o sinal por ~1%."
+  ],
+  "hipotese": "Um modelo de embedding real sobre o texto cru das sessoes cobre o ouro em mais das 113 perguntas de contagem do que o BM25, e o ganho vem da granularidade de trecho (max sobre janelas), nao do documento inteiro.",
+  "arms_pre_registrados": {
+    "modelos": ["Qwen/Qwen3-Embedding-0.6B (primario)", "BAAI/bge-m3 (robustez)"],
+    "granularidades": [
+      "sessao: o documento inteiro num vetor, truncado no teto do modelo (4096 tokens no qwen3, 8192 no bge-m3)",
+      "trecho: janelas de 200 palavras com passo 150; a sessao pontua pelo MELHOR trecho"
+    ],
+    "pooling": "ultimo token no qwen3 (padding a esquerda), CLS no bge-m3; L2 nos dois, similaridade por cosseno",
+    "consulta": "qwen3 recebe o template oficial de instrucao; bge-m3 recebe a pergunta crua",
+    "desempate": "indice da unidade, estavel",
+    "exploratorio_declarado_antes": "fusao RRF (k=60) do BM25 com cada config de embedding. REPORTADO, mas NAO decide a barra — o pedido e' sobre embedding, e citar um hibrido como se fosse o arm pedido seria trocar o alvo depois de ver o numero."
+  },
+  "alvo": "as 113 perguntas de contagem de multi-session (categoria multi-session + regex AGREGACAO, a MESMA definicao de alvos_acervo.py). Nenhuma chamada de leitor, nenhuma chamada de modelo gerador: so' cobertura.",
+  "metrica": "fracao das 113 em que TODAS as answer_session_ids estao no top-k, para k em {3,5,10,20}. Mais palavras cruas medias no top-10.",
+  "linha_de_base_bm25": {"3": 0.51, "5": 0.61, "10": 0.79, "20": 0.88, "palavras_top10": 20149},
+  "previsao": {
+    "qwen3/trecho top-10": {"ponto": 0.76, "faixa": [0.62, 0.88]},
+    "qwen3/trecho top-20": {"ponto": 0.87, "faixa": [0.75, 0.95]},
+    "qwen3/sessao top-10": {"ponto": 0.60, "faixa": [0.45, 0.75]},
+    "bge-m3/trecho top-10": {"ponto": 0.74, "faixa": [0.60, 0.86]},
+    "ordem_prevista": "trecho > sessao nos dois modelos, com folga (>= 8 pontos)",
+    "prob_de_bater_a_barra": 0.4,
+    "palavras_top10": "~20 mil, igual ao bm25 — sao as mesmas sessoes cruas, so' outra escolha de quais"
+  },
+  "falsificacao": "A barra, fixada agora: vale_a_pena=true SOMENTE se a melhor config de embedding PURA (sem fusao) atingir cobertura >= 0.79 no top-10 OU >= 0.88 no top-20. Abaixo dos dois, o braco esta falsificado e vale_a_pena=false — embedding real nao compra a cobertura que o BM25 ja' da' de graca.",
+  "risco_declarado": [
+    "MULTIPLICIDADE: quatro configs puras pre-registradas, e a barra le' o MAXIMO das quatro. Isso enviesa para cima. Com n=113 o erro binomial em p=0.79 e' 3,8 pontos; um maximo de quatro sorteios do mesmo processo sobe ~4 pontos so' de sorte. Uma passagem por 1 ou 2 pontos NAO e' passagem — sera' relatada como empate.",
+    "Um resultado negativo fala destes modelos, destas janelas e destas 113 perguntas. Nao fala de 'busca densa' em geral. Janela e passo sao hiperparametros que nao foram sintonizados: 200/150 e' o primeiro valor, escolhido antes de qualquer numero.",
+    "Truncagem no qwen3: sessoes acima de ~4096 tokens perdem a cauda na granularidade 'sessao'. Isso e' parte do porque eu preveja 'sessao' pior — nao um defeito descoberto depois.",
+    "A pergunta de contagem precisa de 2 a 5 sessoes ao mesmo tempo (66 pedem 2, 25 pedem 3, 16 pedem 4, 6 pedem 5). Cobertura COMPLETA e' uma barra dura e nao-linear: qualquer ranqueador que otimize similaridade item a item pode devolver k sessoes redundantes. O bakeoff lexico ja' mostrou isso, e nada nesta medicao conserta."
+  ],
+  "regras_de_leitura_declaradas_antes": [
+    "Sem chamada de leitor nesta etapa. Cobertura nao e' acerto — pelo corte ja' medido (81% quando coberta, 12% quando nao), cada ponto de cobertura vale ~0,7 ponto de acerto, e isso e' extrapolacao, nao medicao.",
+    "O piso de ruido deste banco e' 1 pergunta em 122; aqui n=113, logo 1 pergunta = 0,9 ponto. Diferenca de 1 ou 2 perguntas contra o BM25 sera' relatada como empate, nao como ganho, mesmo que o sinal seja positivo.",
+    "O BM25 e' recalculado DENTRO deste script, no mesmo laco e com o mesmo criterio de cobertura, e tem de reproduzir 51/61/79/88. Se nao reproduzir, o arnes esta errado e nenhum numero da rodada vale.",
+    "A fusao RRF e' reportada mas nao decide nada. Se ela passar a barra e o embedding puro nao, o veredito continua false e o fato de a fusao passar vai no resumo em texto.",
+    "Comparo palavras cruas no top-10 lado a lado: se a cobertura subir mas as sessoes escolhidas forem muito mais longas, parte do ganho e' orcamento, nao busca."
+  ]
+}
