@@ -1,0 +1,20 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "a auditoria completa das 56 erradas nao achou classe acima do piso de ruido: 17 com impossibilidade demonstrada nesta arquitetura, 12 instrumentais, 27 idiossincraticos sem causa comum apos quatro cortes. Eu escrevi na conclusao que fechar os 27 'exigiria um modelo melhor ou um metodo que eu nao tenho' — e depois descartei isso como fora de escopo. NAO E: trocar o leitor por um modelo maior e MEDICAO, e o repositorio ja usou gemini-2.5-pro antes.",
+  "hipotese": "o residuo e' limitado pelo MODELO e nao pela arquitetura. Se for, um leitor maior sobre a MESMA memoria fecha parte dos 27; se nao for, o residuo e' da tarefa ou do gabarito e nenhum modelo o move.",
+  "porque_isto_importa_mais_que_o_numero": "muda a recomendacao do projeto inteiro. Se o teto for do modelo, investir em arquitetura tem retorno decrescente e a alavanca e trocar o leitor. Se o teto for da tarefa, trocar o leitor nao adianta e o projeto esta no fim do que este benchmark mede.",
+  "desenho": "a rota de contagem, 135 perguntas, memoria IDENTICA (denso top-20 + licenca + enumerar v2). UMA variavel: o leitor passa de gemini-3-flash-preview para gemini-2.5-pro. O corretor continua sendo o flash com a V3, para que a regua nao mude junto.",
+  "previsao": {"controle_flash": 115, "ponto": 120, "faixa": [110, 128], "teto_do_oraculo": 97,
+    "nota_sobre_o_teto": "o teto de 97/113 foi medido nas 113 de contagem e este braco roda nas 135 da ROTA; nao sao o mesmo denominador e nao comparo os dois.",
+    "calibracao": "+5 e' o ponto. Um modelo maior sobre a mesma evidencia tipicamente rende pouco quando o gargalo e' evidencia — e aqui a evidencia ja e' texto cru com cobertura de 90%."},
+  "falsificacao": {
+    "morre_se": "<= +4. Ai o residuo NAO e do modelo, e a conclusao do projeto passa a ser que este benchmark chegou ao fim do que mede com esta familia de arquitetura.",
+    "confirma_se": ">= +8, o que tornaria 'trocar o leitor' a alavanca dominante e reordenaria toda a lista de proximos passos"
+  },
+  "custo_declarado": "135 chamadas a um modelo pro com 36 mil palavras de entrada cada. E o braco mais caro por chamada da sessao inteira.",
+  "regras_de_leitura_declaradas_antes": [
+    "o CORRETOR nao muda — continua flash com a V3. Trocar leitor e regua juntos foi o confound que esta bancada pagou caro varias vezes",
+    "respostas sem a linha ANSWER contadas e reportadas",
+    "diferenca de 1 ou 2 perguntas nao vira conclusao"
+  ]
+}
