@@ -8,7 +8,13 @@
   "previsao": {
     "D1 (linha de fato datada + raciocinio)": 100,
     "teto do oraculo (texto cru do ouro + raciocinio)": 124,
-    "texto cru datado + raciocinio": {"ponto": 110, "faixa": [96, 120]},
+    "texto cru datado + raciocinio": {
+      "ponto": 110,
+      "faixa": [
+        96,
+        120
+      ]
+    },
     "calibracao": "errei para MAIS duas vezes seguidas em temporal (previ +12 e veio +30 nas datas; previ +15 e veio +6 no raciocinio). O ponto aqui e' a media geometrica do que os dois mecanismos ja' pagaram, e a faixa inclui o cenario de NAO pagar nada, que e' o que acontece se o ganho do texto cru na contagem for especifico de contar."
   },
   "falsificacao": {
@@ -22,5 +28,19 @@
     "diferenca de 1 ou 2 perguntas nao vira conclusao",
     "o corte de caracteres e contado e, se morder sessao de ouro, entra na leitura"
   ],
-  "o_que_isto_nao_e": "nao e uma proposta de trocar a memoria de fatos pelo texto cru em todo lugar. E a rota temporal do roteador recebendo o mesmo tratamento que a rota de contagem ja recebeu, pela mesma razao medida."
+  "o_que_isto_nao_e": "nao e uma proposta de trocar a memoria de fatos pelo texto cru em todo lugar. E a rota temporal do roteador recebendo o mesmo tratamento que a rota de contagem ja recebeu, pela mesma razao medida.",
+  "adendo_k20": {
+    "escrito_em": "2026-08-02, ANTES de rodar o k=20 e DEPOIS de ver o k=10",
+    "porque_e_legitimo": "a previsao original ja autorizava: 'um segundo braco em k=20 so roda se o k=10 pagar'. O que ela NAO declarou foi a barra dele, e por isso a barra vem agora, antes da chamada, e o adendo diz explicitamente que ja vi o k=10.",
+    "controle": "k=10 cru datado + raciocinio = 114/133, 20610 palavras",
+    "previsao": {
+      "ponto": 117,
+      "faixa": [
+        110,
+        122
+      ]
+    },
+    "morre_se": "<= 116. Dobrar o texto para ~40 mil palavras precisa render mais que o piso de ruido; +2 ou menos deixa o k=10 como ponto de operacao.",
+    "risco_declarado": "a curva de degradacao por comprimento desta bancada custa 3 pontos em 39 mil palavras, medida em perguntas de CONTAGEM. Em temporal ela nunca foi medida, e este braco tambem a mede."
+  }
 }
