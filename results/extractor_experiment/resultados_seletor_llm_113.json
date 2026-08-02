@@ -1,0 +1,3169 @@
+{
+  "alvo": "113",
+  "n": 113,
+  "modelo": "vertex:gemini-3-flash-preview",
+  "defeitos": {
+    "sem_linha_score": 407,
+    "numero_sem_rotulo": 400,
+    "ilegivel": 7,
+    "bloqueadas": 0,
+    "finish_reason_nao_stop": 0,
+    "sem_cache": 0,
+    "chamadas": 5601
+  },
+  "cobertura_llm_estrito": {
+    "5": 0.7610619469026548,
+    "10": 0.7964601769911505,
+    "20": 0.8141592920353983,
+    "30": 0.831858407079646
+  },
+  "cobertura_llm_tolerante": {
+    "5": 0.8672566371681416,
+    "10": 0.8938053097345132,
+    "20": 0.9203539823008849,
+    "30": 0.9380530973451328
+  },
+  "cobertura_bm25": {
+    "5": 0.6106194690265486,
+    "10": 0.7876106194690266,
+    "20": 0.8761061946902655,
+    "30": 0.9557522123893806
+  },
+  "palavras": {
+    "top10_estrito": 19987.805309734515,
+    "top10_tolerante": 20291.66371681416,
+    "top20_estrito": 38265.46017699115,
+    "top20_tolerante": 38888.71681415929
+  },
+  "ouro_pontuado_zero": [
+    48,
+    301
+  ],
+  "por_pergunta": {
+    "00ca467f": {
+      "n_sessoes": 49,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        6
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 22989,
+      "palavras_top20_estrito": 38758,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 22989,
+      "palavras_top20_tolerante": 40196,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "0100672e": {
+      "n_sessoes": 50,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        44
+      ],
+      "palavras_top10_estrito": 18444,
+      "palavras_top20_estrito": 37866,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20678,
+      "palavras_top20_tolerante": 40684,
+      "scores_do_ouro": [
+        0,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "078150f1": {
+      "n_sessoes": 47,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        42
+      ],
+      "palavras_top10_estrito": 20711,
+      "palavras_top20_estrito": 38934,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        3
+      ],
+      "palavras_top10_tolerante": 20896,
+      "palavras_top20_tolerante": 41918,
+      "scores_do_ouro": [
+        0,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "09ba9854": {
+      "n_sessoes": 46,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 21037,
+      "palavras_top20_estrito": 40546,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21103,
+      "palavras_top20_tolerante": 41612,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "09ba9854_abs": {
+      "n_sessoes": 52,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        50
+      ],
+      "palavras_top10_estrito": 18729,
+      "palavras_top20_estrito": 36156,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 18431,
+      "palavras_top20_tolerante": 36014,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "0a995998": {
+      "n_sessoes": 45,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 19970,
+      "palavras_top20_estrito": 39838,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 22636,
+      "palavras_top20_tolerante": 41680,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "0ea62687": {
+      "n_sessoes": 47,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20668,
+      "palavras_top20_estrito": 39708,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 22653,
+      "palavras_top20_tolerante": 41046,
+      "scores_do_ouro": [
+        0,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "10d9b85a": {
+      "n_sessoes": 46,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        3,
+        19
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 24407,
+      "palavras_top20_estrito": 44714,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 24407,
+      "palavras_top20_tolerante": 46776,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "1192316e": {
+      "n_sessoes": 43,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20340,
+      "palavras_top20_estrito": 43672,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20340,
+      "palavras_top20_tolerante": 43204,
+      "scores_do_ouro": [
+        50,
+        50
+      ],
+      "acima_de_50": 2
+    },
+    "129d1232": {
+      "n_sessoes": 50,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        4,
+        7
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 17218,
+      "palavras_top20_estrito": 34142,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 17951,
+      "palavras_top20_tolerante": 33394,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "157a136e": {
+      "n_sessoes": 50,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        2,
+        28
+      ],
+      "rank_llm_do_ouro_estrito": [
+        2,
+        26
+      ],
+      "palavras_top10_estrito": 18007,
+      "palavras_top20_estrito": 36279,
+      "rank_llm_do_ouro_tolerante": [
+        2,
+        28
+      ],
+      "palavras_top10_tolerante": 18007,
+      "palavras_top20_tolerante": 37561,
+      "scores_do_ouro": [
+        0,
+        0
+      ],
+      "acima_de_50": 0
+    },
+    "1a8a66a6": {
+      "n_sessoes": 51,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        5,
+        17
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 16689,
+      "palavras_top20_estrito": 35142,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 16689,
+      "palavras_top20_tolerante": 35142,
+      "scores_do_ouro": [
+        50,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "1c549ce4": {
+      "n_sessoes": 48,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        45
+      ],
+      "palavras_top10_estrito": 19595,
+      "palavras_top20_estrito": 35066,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21711,
+      "palavras_top20_tolerante": 38948,
+      "scores_do_ouro": [
+        50,
+        50
+      ],
+      "acima_de_50": 2
+    },
+    "21d02d0d": {
+      "n_sessoes": 49,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20117,
+      "palavras_top20_estrito": 36728,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20117,
+      "palavras_top20_tolerante": 37152,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "2311e44b": {
+      "n_sessoes": 53,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 16848,
+      "palavras_top20_estrito": 35149,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 16848,
+      "palavras_top20_tolerante": 36601,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "2311e44b_abs": {
+      "n_sessoes": 53,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 14934,
+      "palavras_top20_estrito": 32911,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 16177,
+      "palavras_top20_tolerante": 32728,
+      "scores_do_ouro": [
+        0,
+        0
+      ],
+      "acima_de_50": 0
+    },
+    "2318644b": {
+      "n_sessoes": 44,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        6
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20017,
+      "palavras_top20_estrito": 40005,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21644,
+      "palavras_top20_tolerante": 39766,
+      "scores_do_ouro": [
+        50,
+        50
+      ],
+      "acima_de_50": 2
+    },
+    "2788b940": {
+      "n_sessoes": 49,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 23358,
+      "palavras_top20_estrito": 38050,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 23358,
+      "palavras_top20_tolerante": 38646,
+      "scores_do_ouro": [
+        50,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "28dc39ac": {
+      "n_sessoes": 39,
+      "n_ouro": 5,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palavras_top10_estrito": 25779,
+      "palavras_top20_estrito": 43522,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palavras_top10_tolerante": 25779,
+      "palavras_top20_tolerante": 43522,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 5
+    },
+    "2b8f3739": {
+      "n_sessoes": 48,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        3,
+        4,
+        7
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 23384,
+      "palavras_top20_estrito": 44057,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 23384,
+      "palavras_top20_tolerante": 43438,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "2ce6a0f2": {
+      "n_sessoes": 52,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        3,
+        4,
+        10
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 20770,
+      "palavras_top20_estrito": 37089,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 20770,
+      "palavras_top20_tolerante": 36481,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 5
+    },
+    "2e6d26dc": {
+      "n_sessoes": 57,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        4,
+        5,
+        12
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 22458,
+      "palavras_top20_estrito": 37709,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 22403,
+      "palavras_top20_tolerante": 37222,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "36b9f61e": {
+      "n_sessoes": 49,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 22115,
+      "palavras_top20_estrito": 43784,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 22115,
+      "palavras_top20_tolerante": 42299,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "3a704032": {
+      "n_sessoes": 51,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 17732,
+      "palavras_top20_estrito": 37662,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 17732,
+      "palavras_top20_tolerante": 34515,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "3c1045c8": {
+      "n_sessoes": 52,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        19
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        16
+      ],
+      "palavras_top10_estrito": 14908,
+      "palavras_top20_estrito": 34201,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        19
+      ],
+      "palavras_top10_tolerante": 16193,
+      "palavras_top20_tolerante": 34329,
+      "scores_do_ouro": [
+        0,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "3fdac837": {
+      "n_sessoes": 48,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        4
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        3
+      ],
+      "palavras_top10_estrito": 18653,
+      "palavras_top20_estrito": 41957,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        3
+      ],
+      "palavras_top10_tolerante": 20044,
+      "palavras_top20_tolerante": 42300,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "3fe836c9": {
+      "n_sessoes": 46,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 21300,
+      "palavras_top20_estrito": 39067,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20722,
+      "palavras_top20_tolerante": 40474,
+      "scores_do_ouro": [
+        0,
+        100
+      ],
+      "acima_de_50": 1
+    },
+    "46a3abf7": {
+      "n_sessoes": 55,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        6,
+        9
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 21258,
+      "palavras_top20_estrito": 41137,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 21258,
+      "palavras_top20_tolerante": 41655,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "4adc0475": {
+      "n_sessoes": 47,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 22524,
+      "palavras_top20_estrito": 38468,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 24785,
+      "palavras_top20_tolerante": 38578,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "4bc144e2": {
+      "n_sessoes": 49,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 18999,
+      "palavras_top20_estrito": 40031,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 18999,
+      "palavras_top20_tolerante": 40031,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "4f54b7c9": {
+      "n_sessoes": 49,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 19448,
+      "palavras_top20_estrito": 36700,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20221,
+      "palavras_top20_tolerante": 39302,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "55241a1f": {
+      "n_sessoes": 49,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 22876,
+      "palavras_top20_estrito": 41032,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 22876,
+      "palavras_top20_tolerante": 42907,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "5a7937c8": {
+      "n_sessoes": 43,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        4
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 20429,
+      "palavras_top20_estrito": 38763,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 21406,
+      "palavras_top20_tolerante": 37530,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "60036106": {
+      "n_sessoes": 46,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 21028,
+      "palavras_top20_estrito": 37553,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21028,
+      "palavras_top20_tolerante": 37553,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "60159905": {
+      "n_sessoes": 48,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        48
+      ],
+      "palavras_top10_estrito": 23573,
+      "palavras_top20_estrito": 42353,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 23544,
+      "palavras_top20_tolerante": 42266,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "60472f9c": {
+      "n_sessoes": 49,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        4
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 22824,
+      "palavras_top20_estrito": 38694,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 22824,
+      "palavras_top20_tolerante": 38694,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 8
+    },
+    "60bf93ed": {
+      "n_sessoes": 51,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 19187,
+      "palavras_top20_estrito": 36522,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20437,
+      "palavras_top20_tolerante": 42342,
+      "scores_do_ouro": [
+        50,
+        50
+      ],
+      "acima_de_50": 2
+    },
+    "60bf93ed_abs": {
+      "n_sessoes": 56,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        5,
+        11
+      ],
+      "rank_llm_do_ouro_estrito": [
+        4,
+        9
+      ],
+      "palavras_top10_estrito": 19761,
+      "palavras_top20_estrito": 36119,
+      "rank_llm_do_ouro_tolerante": [
+        5,
+        11
+      ],
+      "palavras_top10_tolerante": 21506,
+      "palavras_top20_tolerante": 37228,
+      "scores_do_ouro": [
+        0,
+        0
+      ],
+      "acima_de_50": 0
+    },
+    "61f8c8f8": {
+      "n_sessoes": 50,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 21307,
+      "palavras_top20_estrito": 36740,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21436,
+      "palavras_top20_tolerante": 38283,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "6456829e": {
+      "n_sessoes": 50,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 17171,
+      "palavras_top20_estrito": 34110,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 17171,
+      "palavras_top20_tolerante": 35797,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "6456829e_abs": {
+      "n_sessoes": 55,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        7
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        6
+      ],
+      "palavras_top10_estrito": 17461,
+      "palavras_top20_estrito": 30065,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        7
+      ],
+      "palavras_top10_tolerante": 18691,
+      "palavras_top20_tolerante": 32664,
+      "scores_do_ouro": [
+        0,
+        100
+      ],
+      "acima_de_50": 1
+    },
+    "67e0d0f2": {
+      "n_sessoes": 53,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 18682,
+      "palavras_top20_estrito": 38817,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19298,
+      "palavras_top20_tolerante": 37491,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "681a1674": {
+      "n_sessoes": 52,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 21617,
+      "palavras_top20_estrito": 44588,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 23412,
+      "palavras_top20_tolerante": 44738,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "6c49646a": {
+      "n_sessoes": 47,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        46
+      ],
+      "palavras_top10_estrito": 22959,
+      "palavras_top20_estrito": 44674,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 22035,
+      "palavras_top20_tolerante": 45094,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "6cb6f249": {
+      "n_sessoes": 43,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 21167,
+      "palavras_top20_estrito": 40505,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21167,
+      "palavras_top20_tolerante": 40505,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "6d550036": {
+      "n_sessoes": 53,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        5,
+        10,
+        15,
+        39
+      ],
+      "rank_llm_do_ouro_estrito": [
+        5,
+        10,
+        48,
+        51
+      ],
+      "palavras_top10_estrito": 22401,
+      "palavras_top20_estrito": 38241,
+      "rank_llm_do_ouro_tolerante": [
+        5,
+        8,
+        13,
+        53
+      ],
+      "palavras_top10_tolerante": 22764,
+      "palavras_top20_tolerante": 40854,
+      "scores_do_ouro": [
+        -1,
+        0,
+        100,
+        100
+      ],
+      "acima_de_50": 8
+    },
+    "7024f17c": {
+      "n_sessoes": 50,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 22832,
+      "palavras_top20_estrito": 40840,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 22738,
+      "palavras_top20_tolerante": 40320,
+      "scores_do_ouro": [
+        0,
+        0,
+        100
+      ],
+      "acima_de_50": 1
+    },
+    "720133ac": {
+      "n_sessoes": 50,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 19044,
+      "palavras_top20_estrito": 37114,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19044,
+      "palavras_top20_tolerante": 36529,
+      "scores_do_ouro": [
+        50,
+        50
+      ],
+      "acima_de_50": 2
+    },
+    "77eafa52": {
+      "n_sessoes": 54,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 17472,
+      "palavras_top20_estrito": 30184,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 16834,
+      "palavras_top20_tolerante": 30409,
+      "scores_do_ouro": [
+        0,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "80ec1f4f": {
+      "n_sessoes": 48,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 18083,
+      "palavras_top20_estrito": 41608,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 18083,
+      "palavras_top20_tolerante": 41608,
+      "scores_do_ouro": [
+        0,
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "80ec1f4f_abs": {
+      "n_sessoes": 46,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 16353,
+      "palavras_top20_estrito": 35942,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 16353,
+      "palavras_top20_tolerante": 35942,
+      "scores_do_ouro": [
+        0,
+        0,
+        0
+      ],
+      "acima_de_50": 0
+    },
+    "81507db6": {
+      "n_sessoes": 50,
+      "n_ouro": 5,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3,
+        5,
+        33
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4,
+        31
+      ],
+      "palavras_top10_estrito": 21884,
+      "palavras_top20_estrito": 40431,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4,
+        33
+      ],
+      "palavras_top10_tolerante": 21884,
+      "palavras_top20_tolerante": 40431,
+      "scores_do_ouro": [
+        0,
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "85fa3a3f": {
+      "n_sessoes": 50,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20788,
+      "palavras_top20_estrito": 40078,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20927,
+      "palavras_top20_tolerante": 41462,
+      "scores_do_ouro": [
+        50,
+        50
+      ],
+      "acima_de_50": 2
+    },
+    "87f22b4a": {
+      "n_sessoes": 49,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        2,
+        4
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20740,
+      "palavras_top20_estrito": 39914,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20740,
+      "palavras_top20_tolerante": 41135,
+      "scores_do_ouro": [
+        50,
+        50
+      ],
+      "acima_de_50": 2
+    },
+    "88432d0a": {
+      "n_sessoes": 46,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        6,
+        13,
+        24,
+        29
+      ],
+      "rank_llm_do_ouro_estrito": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "palavras_top10_estrito": 17930,
+      "palavras_top20_estrito": 37272,
+      "rank_llm_do_ouro_tolerante": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "palavras_top10_tolerante": 18558,
+      "palavras_top20_tolerante": 36479,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 6
+    },
+    "88432d0a_abs": {
+      "n_sessoes": 47,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        2,
+        4,
+        15,
+        18
+      ],
+      "rank_llm_do_ouro_estrito": [
+        2,
+        4,
+        11,
+        14
+      ],
+      "palavras_top10_estrito": 22044,
+      "palavras_top20_estrito": 39614,
+      "rank_llm_do_ouro_tolerante": [
+        2,
+        4,
+        15,
+        18
+      ],
+      "palavras_top10_tolerante": 23025,
+      "palavras_top20_tolerante": 41617,
+      "scores_do_ouro": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "acima_de_50": 0
+    },
+    "8979f9ec": {
+      "n_sessoes": 45,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20755,
+      "palavras_top20_estrito": 41553,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19746,
+      "palavras_top20_tolerante": 44267,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "8cf4d046": {
+      "n_sessoes": 47,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 19110,
+      "palavras_top20_estrito": 35921,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19110,
+      "palavras_top20_tolerante": 34394,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "8e91e7d9": {
+      "n_sessoes": 50,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        12,
+        30
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        49
+      ],
+      "palavras_top10_estrito": 20770,
+      "palavras_top20_estrito": 41702,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20672,
+      "palavras_top20_tolerante": 40565,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "9aaed6a3": {
+      "n_sessoes": 54,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        3
+      ],
+      "palavras_top10_estrito": 20536,
+      "palavras_top20_estrito": 36257,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        3
+      ],
+      "palavras_top10_tolerante": 20153,
+      "palavras_top20_tolerante": 36059,
+      "scores_do_ouro": [
+        0,
+        0
+      ],
+      "acima_de_50": 0
+    },
+    "9d25d4e0": {
+      "n_sessoes": 47,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        3,
+        4
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 22749,
+      "palavras_top20_estrito": 43203,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 22749,
+      "palavras_top20_tolerante": 43203,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 5
+    },
+    "9ee3ecd6": {
+      "n_sessoes": 54,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 19299,
+      "palavras_top20_estrito": 39150,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19299,
+      "palavras_top20_tolerante": 39150,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "a08a253f": {
+      "n_sessoes": 54,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        4
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        47
+      ],
+      "palavras_top10_estrito": 16503,
+      "palavras_top20_estrito": 34426,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 18630,
+      "palavras_top20_tolerante": 37069,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "a3332713": {
+      "n_sessoes": 45,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 16296,
+      "palavras_top20_estrito": 42818,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 17629,
+      "palavras_top20_tolerante": 42895,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "a346bb18": {
+      "n_sessoes": 51,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 15984,
+      "palavras_top20_estrito": 32939,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        3
+      ],
+      "palavras_top10_tolerante": 18572,
+      "palavras_top20_tolerante": 35196,
+      "scores_do_ouro": [
+        0,
+        0
+      ],
+      "acima_de_50": 0
+    },
+    "a4996e51": {
+      "n_sessoes": 48,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 19167,
+      "palavras_top20_estrito": 39419,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19167,
+      "palavras_top20_tolerante": 41644,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "a9f6b44c": {
+      "n_sessoes": 46,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        2,
+        3,
+        22
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 18475,
+      "palavras_top20_estrito": 37981,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 18475,
+      "palavras_top20_tolerante": 37981,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "aae3761f": {
+      "n_sessoes": 51,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        8
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 19048,
+      "palavras_top20_estrito": 38812,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 19048,
+      "palavras_top20_tolerante": 38812,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "b3c15d39": {
+      "n_sessoes": 53,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        48
+      ],
+      "palavras_top10_estrito": 17043,
+      "palavras_top20_estrito": 35171,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        53
+      ],
+      "palavras_top10_tolerante": 18193,
+      "palavras_top20_tolerante": 35971,
+      "scores_do_ouro": [
+        -1,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "b5ef892d": {
+      "n_sessoes": 56,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        4,
+        9
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 17556,
+      "palavras_top20_estrito": 35473,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 17556,
+      "palavras_top20_tolerante": 35473,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "ba358f49": {
+      "n_sessoes": 42,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        20
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 24506,
+      "palavras_top20_estrito": 45526,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 24506,
+      "palavras_top20_tolerante": 45297,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "bb7c3b45": {
+      "n_sessoes": 47,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 16281,
+      "palavras_top20_estrito": 32112,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 17972,
+      "palavras_top20_tolerante": 35475,
+      "scores_do_ouro": [
+        0,
+        0
+      ],
+      "acima_de_50": 0
+    },
+    "bc149d6b": {
+      "n_sessoes": 50,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        8
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 19073,
+      "palavras_top20_estrito": 39655,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19073,
+      "palavras_top20_tolerante": 39655,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "bf659f65": {
+      "n_sessoes": 56,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        4,
+        5
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 18827,
+      "palavras_top20_estrito": 36249,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 19118,
+      "palavras_top20_tolerante": 36374,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "c18a7dc8": {
+      "n_sessoes": 50,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        8,
+        30
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        30
+      ],
+      "palavras_top10_estrito": 18564,
+      "palavras_top20_estrito": 36139,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        30
+      ],
+      "palavras_top10_tolerante": 18564,
+      "palavras_top20_tolerante": 36139,
+      "scores_do_ouro": [
+        0,
+        100
+      ],
+      "acima_de_50": 1
+    },
+    "c2ac3c61": {
+      "n_sessoes": 54,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        51
+      ],
+      "palavras_top10_estrito": 19473,
+      "palavras_top20_estrito": 36862,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21838,
+      "palavras_top20_tolerante": 39540,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "c4a1ceb8": {
+      "n_sessoes": 53,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 19609,
+      "palavras_top20_estrito": 36967,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 19609,
+      "palavras_top20_tolerante": 37416,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "cc06de0d": {
+      "n_sessoes": 44,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 18755,
+      "palavras_top20_estrito": 42153,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 22266,
+      "palavras_top20_tolerante": 43645,
+      "scores_do_ouro": [
+        0,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "d23cf73b": {
+      "n_sessoes": 55,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 20644,
+      "palavras_top20_estrito": 38149,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 20644,
+      "palavras_top20_tolerante": 38149,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "d3ab962e": {
+      "n_sessoes": 53,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        7,
+        9
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        49
+      ],
+      "palavras_top10_estrito": 15773,
+      "palavras_top20_estrito": 34114,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        53
+      ],
+      "palavras_top10_tolerante": 15773,
+      "palavras_top20_tolerante": 34114,
+      "scores_do_ouro": [
+        -1,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "d6062bb9": {
+      "n_sessoes": 52,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 22193,
+      "palavras_top20_estrito": 38409,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21784,
+      "palavras_top20_tolerante": 40138,
+      "scores_do_ouro": [
+        50,
+        50
+      ],
+      "acima_de_50": 2
+    },
+    "d682f1a2": {
+      "n_sessoes": 52,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        3,
+        10
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 19969,
+      "palavras_top20_estrito": 37439,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 19969,
+      "palavras_top20_tolerante": 38205,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "d851d5ba": {
+      "n_sessoes": 49,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 20701,
+      "palavras_top20_estrito": 35988,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 19315,
+      "palavras_top20_tolerante": 38909,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 5
+    },
+    "e25c3b8d": {
+      "n_sessoes": 51,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 17277,
+      "palavras_top20_estrito": 33331,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 17277,
+      "palavras_top20_tolerante": 34208,
+      "scores_do_ouro": [
+        0,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "e3038f8c": {
+      "n_sessoes": 48,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 20799,
+      "palavras_top20_estrito": 34637,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 20799,
+      "palavras_top20_tolerante": 35238,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "e56a43b9": {
+      "n_sessoes": 46,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20481,
+      "palavras_top20_estrito": 44235,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20440,
+      "palavras_top20_tolerante": 43531,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "e5ba910e_abs": {
+      "n_sessoes": 52,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20083,
+      "palavras_top20_estrito": 41160,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19673,
+      "palavras_top20_tolerante": 41622,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "e831120c": {
+      "n_sessoes": 52,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20943,
+      "palavras_top20_estrito": 38675,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20943,
+      "palavras_top20_tolerante": 39847,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "edced276": {
+      "n_sessoes": 49,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 18990,
+      "palavras_top20_estrito": 37172,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 18306,
+      "palavras_top20_tolerante": 36519,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "edced276_abs": {
+      "n_sessoes": 52,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 19009,
+      "palavras_top20_estrito": 34812,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19009,
+      "palavras_top20_tolerante": 34812,
+      "scores_do_ouro": [
+        0,
+        100
+      ],
+      "acima_de_50": 1
+    },
+    "eeda8a6d": {
+      "n_sessoes": 51,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20775,
+      "palavras_top20_estrito": 39808,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 19931,
+      "palavras_top20_tolerante": 37873,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "eeda8a6d_abs": {
+      "n_sessoes": 51,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        50
+      ],
+      "palavras_top10_estrito": 20934,
+      "palavras_top20_estrito": 36647,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21111,
+      "palavras_top20_tolerante": 38478,
+      "scores_do_ouro": [
+        0,
+        0
+      ],
+      "acima_de_50": 0
+    },
+    "ef66a6e5": {
+      "n_sessoes": 49,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        2,
+        6
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 20996,
+      "palavras_top20_estrito": 40015,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 20402,
+      "palavras_top20_tolerante": 39583,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "ef9cf60a": {
+      "n_sessoes": 58,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 15302,
+      "palavras_top20_estrito": 33491,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 15302,
+      "palavras_top20_tolerante": 33491,
+      "scores_do_ouro": [
+        100,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "efc3f7c2": {
+      "n_sessoes": 49,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 16898,
+      "palavras_top20_estrito": 38983,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 16898,
+      "palavras_top20_tolerante": 38559,
+      "scores_do_ouro": [
+        0,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "f0e564bc": {
+      "n_sessoes": 53,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2
+      ],
+      "palavras_top10_estrito": 21208,
+      "palavras_top20_estrito": 35829,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2
+      ],
+      "palavras_top10_tolerante": 21060,
+      "palavras_top20_tolerante": 36732,
+      "scores_do_ouro": [
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "f35224e0": {
+      "n_sessoes": 56,
+      "n_ouro": 2,
+      "rank_bm25_do_ouro": [
+        1,
+        2
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        46
+      ],
+      "palavras_top10_estrito": 18386,
+      "palavras_top20_estrito": 35704,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        56
+      ],
+      "palavras_top10_tolerante": 18351,
+      "palavras_top20_tolerante": 36784,
+      "scores_do_ouro": [
+        -1,
+        50
+      ],
+      "acima_de_50": 1
+    },
+    "gpt4_15e38248": {
+      "n_sessoes": 48,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        2,
+        3,
+        17,
+        42
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 18637,
+      "palavras_top20_estrito": 36422,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 18637,
+      "palavras_top20_tolerante": 36422,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "gpt4_194be4b3": {
+      "n_sessoes": 49,
+      "n_ouro": 5,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        11,
+        25,
+        26
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palavras_top10_estrito": 15794,
+      "palavras_top20_estrito": 36354,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palavras_top10_tolerante": 15794,
+      "palavras_top20_tolerante": 36211,
+      "scores_do_ouro": [
+        50,
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 5
+    },
+    "gpt4_2f8be40d": {
+      "n_sessoes": 49,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        3,
+        4,
+        10
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        4
+      ],
+      "palavras_top10_estrito": 23132,
+      "palavras_top20_estrito": 38822,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        4
+      ],
+      "palavras_top10_tolerante": 23132,
+      "palavras_top20_tolerante": 40581,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 6
+    },
+    "gpt4_2f91af09": {
+      "n_sessoes": 58,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 22059,
+      "palavras_top20_estrito": 36040,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 22447,
+      "palavras_top20_tolerante": 39688,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "gpt4_31ff4165": {
+      "n_sessoes": 42,
+      "n_ouro": 5,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        5,
+        6,
+        11
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4,
+        38
+      ],
+      "palavras_top10_estrito": 22402,
+      "palavras_top20_estrito": 40716,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palavras_top10_tolerante": 22274,
+      "palavras_top20_tolerante": 40900,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 5
+    },
+    "gpt4_372c3eed": {
+      "n_sessoes": 46,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        28
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_estrito": 19750,
+      "palavras_top20_estrito": 39242,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3
+      ],
+      "palavras_top10_tolerante": 19750,
+      "palavras_top20_tolerante": 39242,
+      "scores_do_ouro": [
+        50,
+        50,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "gpt4_372c3eed_abs": {
+      "n_sessoes": 46,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        2,
+        5,
+        33
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        32
+      ],
+      "palavras_top10_estrito": 25219,
+      "palavras_top20_estrito": 42204,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        33
+      ],
+      "palavras_top10_tolerante": 25219,
+      "palavras_top20_tolerante": 40977,
+      "scores_do_ouro": [
+        0,
+        50,
+        50
+      ],
+      "acima_de_50": 2
+    },
+    "gpt4_59c863d7": {
+      "n_sessoes": 48,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        16,
+        17
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 23618,
+      "palavras_top20_estrito": 36021,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 22815,
+      "palavras_top20_tolerante": 37491,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "gpt4_731e37d7": {
+      "n_sessoes": 53,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3,
+        27
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 20755,
+      "palavras_top20_estrito": 39427,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 20755,
+      "palavras_top20_tolerante": 39903,
+      "scores_do_ouro": [
+        0,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "gpt4_7fce9456": {
+      "n_sessoes": 46,
+      "n_ouro": 5,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "palavras_top10_estrito": 21142,
+      "palavras_top20_estrito": 39673,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "palavras_top10_tolerante": 21515,
+      "palavras_top20_tolerante": 40809,
+      "scores_do_ouro": [
+        0,
+        0,
+        0,
+        50,
+        100
+      ],
+      "acima_de_50": 2
+    },
+    "gpt4_a56e767c": {
+      "n_sessoes": 52,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        1,
+        3,
+        30
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        4
+      ],
+      "palavras_top10_estrito": 21608,
+      "palavras_top20_estrito": 37465,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        4
+      ],
+      "palavras_top10_tolerante": 21608,
+      "palavras_top20_tolerante": 37465,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "gpt4_ab202e7f": {
+      "n_sessoes": 46,
+      "n_ouro": 5,
+      "rank_bm25_do_ouro": [
+        1,
+        4,
+        5,
+        15,
+        16
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        40,
+        41
+      ],
+      "palavras_top10_estrito": 18951,
+      "palavras_top20_estrito": 36162,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "palavras_top10_tolerante": 18601,
+      "palavras_top20_tolerante": 40423,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 6
+    },
+    "gpt4_d12ceb0e": {
+      "n_sessoes": 47,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        2,
+        6,
+        7
+      ],
+      "rank_llm_do_ouro_estrito": [
+        2,
+        3,
+        46
+      ],
+      "palavras_top10_estrito": 20588,
+      "palavras_top20_estrito": 38094,
+      "rank_llm_do_ouro_tolerante": [
+        2,
+        3,
+        47
+      ],
+      "palavras_top10_tolerante": 20588,
+      "palavras_top20_tolerante": 38094,
+      "scores_do_ouro": [
+        -1,
+        50,
+        100
+      ],
+      "acima_de_50": 3
+    },
+    "gpt4_d84a3211": {
+      "n_sessoes": 51,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 20659,
+      "palavras_top20_estrito": 40306,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 20659,
+      "palavras_top20_tolerante": 40306,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "gpt4_e05b82a6": {
+      "n_sessoes": 47,
+      "n_ouro": 4,
+      "rank_bm25_do_ouro": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "rank_llm_do_ouro_estrito": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 20601,
+      "palavras_top20_estrito": 38036,
+      "rank_llm_do_ouro_tolerante": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 20463,
+      "palavras_top20_tolerante": 36703,
+      "scores_do_ouro": [
+        100,
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    },
+    "gpt4_f2262a51": {
+      "n_sessoes": 49,
+      "n_ouro": 3,
+      "rank_bm25_do_ouro": [
+        35,
+        38,
+        39
+      ],
+      "rank_llm_do_ouro_estrito": [
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_estrito": 20948,
+      "palavras_top20_estrito": 39106,
+      "rank_llm_do_ouro_tolerante": [
+        2,
+        3,
+        4
+      ],
+      "palavras_top10_tolerante": 20948,
+      "palavras_top20_tolerante": 39106,
+      "scores_do_ouro": [
+        100,
+        100,
+        100
+      ],
+      "acima_de_50": 4
+    }
+  }
+}

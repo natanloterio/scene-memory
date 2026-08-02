@@ -1,0 +1,25 @@
+{
+  "aviso": "terceiro parser escrito DEPOIS de ver o resultado. E' uma sensibilidade a um vies de direcao conhecida, nao a medida declarada. A medida esta em resultados_seletor_llm_113.json.",
+  "cobertura": {
+    "113": {
+      "5": 0.9026548672566371,
+      "10": 0.9292035398230089,
+      "20": 0.9646017699115044,
+      "30": 0.9823008849557522
+    },
+    "as_24": {
+      "5": 0.625,
+      "10": 0.6666666666666666,
+      "20": 0.8333333333333334,
+      "30": 0.9166666666666666
+    },
+    "as_89": {
+      "5": 0.9775280898876404,
+      "10": 1.0,
+      "20": 1.0,
+      "30": 1.0
+    },
+    "palavras_top10": 20318.008849557522,
+    "palavras_top20": 38900.20353982301
+  }
+}
