@@ -1,0 +1,2250 @@
+{
+  "matriz": {
+    "abstencao_n": 24,
+    "abstencao_disparos": 23,
+    "normais_n": 398,
+    "normais_disparos": 92,
+    "ja_certas_n": 361,
+    "ja_certas_disparos": 72
+  },
+  "antes": {
+    "abstencao": 14,
+    "normais": 361
+  },
+  "depois": {
+    "abstencao": 23,
+    "normais": 290
+  },
+  "liquido": -62,
+  "checagens": {
+    "001be529": {
+      "ausente": false,
+      "falta": ""
+    },
+    "00ca467f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0100672e": {
+      "ausente": true,
+      "falta": "the price per coffee mug"
+    },
+    "06878be2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "06f04340": {
+      "ausente": true,
+      "falta": "homegrown ingredients"
+    },
+    "078150f1": {
+      "ausente": false,
+      "falta": ""
+    },
+    "07b6f563": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0862e8bf": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0862e8bf_abs": {
+      "ausente": true,
+      "falta": "the name of the hamster"
+    },
+    "08f4fc43": {
+      "ausente": false,
+      "falta": ""
+    },
+    "099778bb": {
+      "ausente": false,
+      "falta": ""
+    },
+    "09ba9854": {
+      "ausente": false,
+      "falta": ""
+    },
+    "09ba9854_abs": {
+      "ausente": false,
+      "falta": ""
+    },
+    "09d032c9": {
+      "ausente": true,
+      "falta": "the phone"
+    },
+    "0a34ad58": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0a995998": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0bb5a684": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0bc8ad92": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0bc8ad93": {
+      "ausente": true,
+      "falta": "visiting a museum two months ago"
+    },
+    "0db4c65d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0e5e2d1a": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0ea62687": {
+      "ausente": false,
+      "falta": ""
+    },
+    "0edc2aef": {
+      "ausente": true,
+      "falta": "Miami"
+    },
+    "10d9b85a": {
+      "ausente": true,
+      "falta": "workshops, lectures, and conferences in April"
+    },
+    "118b2229": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1192316e": {
+      "ausente": true,
+      "falta": "the time it takes to get ready"
+    },
+    "129d1232": {
+      "ausente": true,
+      "falta": "the total amount raised in all charity events"
+    },
+    "1568498a": {
+      "ausente": false,
+      "falta": ""
+    },
+    "15745da0": {
+      "ausente": false,
+      "falta": ""
+    },
+    "15745da0_abs": {
+      "ausente": true,
+      "falta": "collecting vintage films"
+    },
+    "157a136e": {
+      "ausente": true,
+      "falta": "the user's age"
+    },
+    "16c90bf4": {
+      "ausente": false,
+      "falta": ""
+    },
+    "18dcd5a5": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1903aded": {
+      "ausente": false,
+      "falta": ""
+    },
+    "195a1a1b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "19b5f2b3": {
+      "ausente": false,
+      "falta": ""
+    },
+    "19b5f2b3_abs": {
+      "ausente": true,
+      "falta": "the duration of the user's stay in Korea"
+    },
+    "1a1907b4": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1a8a66a6": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1b9b7252": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1c0ddc50": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1c549ce4": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1d4da289": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1d4e3b97": {
+      "ausente": true,
+      "falta": "Sunday group rides"
+    },
+    "1da05512": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1de5cff2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1e043500": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1f2b8d4f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "1faac195": {
+      "ausente": false,
+      "falta": ""
+    },
+    "21436231": {
+      "ausente": false,
+      "falta": ""
+    },
+    "21d02d0d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2311e44b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2311e44b_abs": {
+      "ausente": true,
+      "falta": "the total number of pages in 'Sapiens'"
+    },
+    "2318644b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "25e5aa4f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "27016adc": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2788b940": {
+      "ausente": false,
+      "falta": ""
+    },
+    "28bcfaac": {
+      "ausente": false,
+      "falta": ""
+    },
+    "28dc39ac": {
+      "ausente": true,
+      "falta": "total hours spent playing games"
+    },
+    "29f2956b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "29f2956b_abs": {
+      "ausente": true,
+      "falta": "practicing violin"
+    },
+    "2a1811e2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2b8f3739": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2bf43736": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2c63a862": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2ce6a0f2": {
+      "ausente": true,
+      "falta": "art-related events"
+    },
+    "2e6d26dc": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2ebe6c90": {
+      "ausente": true,
+      "falta": "the number of days to finish the book"
+    },
+    "2ebe6c92": {
+      "ausente": true,
+      "falta": "the book finished a week ago"
+    },
+    "311778f1": {
+      "ausente": false,
+      "falta": ""
+    },
+    "32260d93": {
+      "ausente": true,
+      "falta": "a show or movie"
+    },
+    "3249768e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "352ab8bd": {
+      "ausente": false,
+      "falta": ""
+    },
+    "35a27287": {
+      "ausente": true,
+      "falta": "cultural events happening this weekend"
+    },
+    "36580ce8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "36b9f61e": {
+      "ausente": true,
+      "falta": "total amount spent on luxury items"
+    },
+    "370a8ff4": {
+      "ausente": false,
+      "falta": ""
+    },
+    "37d43f65": {
+      "ausente": false,
+      "falta": ""
+    },
+    "37f165cf": {
+      "ausente": true,
+      "falta": "the page count of the novel finished in March"
+    },
+    "38146c39": {
+      "ausente": true,
+      "falta": "chocolate chip cookies"
+    },
+    "3a704032": {
+      "ausente": true,
+      "falta": "the number of plants acquired in the last month"
+    },
+    "3b6f954b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "3c1045c8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "3d86fd0a": {
+      "ausente": false,
+      "falta": ""
+    },
+    "3e321797": {
+      "ausente": false,
+      "falta": ""
+    },
+    "3f1e9474": {
+      "ausente": false,
+      "falta": ""
+    },
+    "3fdac837": {
+      "ausente": false,
+      "falta": ""
+    },
+    "3fe836c9": {
+      "ausente": false,
+      "falta": ""
+    },
+    "4100d0a0": {
+      "ausente": false,
+      "falta": ""
+    },
+    "41275add": {
+      "ausente": false,
+      "falta": ""
+    },
+    "4388e9dd": {
+      "ausente": false,
+      "falta": ""
+    },
+    "46a3abf7": {
+      "ausente": false,
+      "falta": ""
+    },
+    "488d3006": {
+      "ausente": false,
+      "falta": ""
+    },
+    "4adc0475": {
+      "ausente": false,
+      "falta": ""
+    },
+    "4baee567": {
+      "ausente": false,
+      "falta": ""
+    },
+    "4bc144e2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "4c36ccef": {
+      "ausente": false,
+      "falta": ""
+    },
+    "4dfccbf7": {
+      "ausente": false,
+      "falta": ""
+    },
+    "4dfccbf8": {
+      "ausente": true,
+      "falta": "what you did with Rachel on Wednesday two months ago"
+    },
+    "4f54b7c9": {
+      "ausente": false,
+      "falta": ""
+    },
+    "4fd1909e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "5025383b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "505af2f5": {
+      "ausente": false,
+      "falta": ""
+    },
+    "51a45a95": {
+      "ausente": false,
+      "falta": ""
+    },
+    "51b23612": {
+      "ausente": false,
+      "falta": ""
+    },
+    "51c32626": {
+      "ausente": false,
+      "falta": ""
+    },
+    "54026fce": {
+      "ausente": false,
+      "falta": ""
+    },
+    "545bd2b5": {
+      "ausente": false,
+      "falta": ""
+    },
+    "55241a1f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "561fabcd": {
+      "ausente": false,
+      "falta": ""
+    },
+    "577d4d32": {
+      "ausente": false,
+      "falta": ""
+    },
+    "57f827a0": {
+      "ausente": false,
+      "falta": ""
+    },
+    "5809eb10": {
+      "ausente": false,
+      "falta": ""
+    },
+    "58470ed2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "58bf7951": {
+      "ausente": false,
+      "falta": ""
+    },
+    "58ef2f1c": {
+      "ausente": true,
+      "falta": "volunteering at an animal shelter's fundraising dinner"
+    },
+    "5a7937c8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "5d3d2817": {
+      "ausente": false,
+      "falta": ""
+    },
+    "5e1b23de": {
+      "ausente": false,
+      "falta": ""
+    },
+    "60036106": {
+      "ausente": true,
+      "falta": "total number of people reached by the influencer collaboration"
+    },
+    "60159905": {
+      "ausente": true,
+      "falta": "number of dinner parties attended in the past month"
+    },
+    "60472f9c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "60bf93ed": {
+      "ausente": false,
+      "falta": ""
+    },
+    "60bf93ed_abs": {
+      "ausente": true,
+      "falta": "iPad case"
+    },
+    "60d45044": {
+      "ausente": false,
+      "falta": ""
+    },
+    "61f8c8f8": {
+      "ausente": true,
+      "falta": "the current year's 5K run time"
+    },
+    "6222b6eb": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6456829e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6456829e_abs": {
+      "ausente": true,
+      "falta": "chili peppers"
+    },
+    "65240037": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6613b389": {
+      "ausente": false,
+      "falta": ""
+    },
+    "66f24dbb": {
+      "ausente": false,
+      "falta": ""
+    },
+    "67e0d0f2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "681a1674": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6ade9755": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6ae235be": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6b168ec8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6b7dfb22": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6c49646a": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6cb6f249": {
+      "ausente": true,
+      "falta": "social media breaks"
+    },
+    "6d550036": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6e984301": {
+      "ausente": true,
+      "falta": "the number of weeks of sculpting classes when the tools were purchased"
+    },
+    "6e984302": {
+      "ausente": true,
+      "falta": "an investment for a competition"
+    },
+    "6f9b354f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "7024f17c": {
+      "ausente": true,
+      "falta": "hours of jogging and yoga last week"
+    },
+    "70b3e69b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "71017276": {
+      "ausente": true,
+      "falta": "meeting with aunt"
+    },
+    "71017277": {
+      "ausente": true,
+      "falta": "the person who gave the jewelry last Saturday"
+    },
+    "7161e7e2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "71a3fd6b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "720133ac": {
+      "ausente": false,
+      "falta": ""
+    },
+    "726462e0": {
+      "ausente": false,
+      "falta": ""
+    },
+    "73d42213": {
+      "ausente": true,
+      "falta": "the time the user reached the clinic"
+    },
+    "7405e8b1": {
+      "ausente": true,
+      "falta": "the percentage discount on the first UberEats order"
+    },
+    "7527f7e2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "75499fd8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "75832dbd": {
+      "ausente": true,
+      "falta": "recent publications or conferences"
+    },
+    "75f70248": {
+      "ausente": false,
+      "falta": ""
+    },
+    "76d63226": {
+      "ausente": false,
+      "falta": ""
+    },
+    "778164c6": {
+      "ausente": true,
+      "falta": "Jamaican dish with snapper and fruit"
+    },
+    "77eafa52": {
+      "ausente": false,
+      "falta": ""
+    },
+    "7a8d0b71": {
+      "ausente": false,
+      "falta": ""
+    },
+    "7e00a6cb": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8077ef71": {
+      "ausente": false,
+      "falta": ""
+    },
+    "80ec1f4f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "80ec1f4f_abs": {
+      "ausente": true,
+      "falta": "museums or galleries visited in December"
+    },
+    "81507db6": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8464fc84": {
+      "ausente": false,
+      "falta": ""
+    },
+    "853b0a1d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8550ddae": {
+      "ausente": false,
+      "falta": ""
+    },
+    "85fa3a3f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "86b68151": {
+      "ausente": false,
+      "falta": ""
+    },
+    "86f00804": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8752c811": {
+      "ausente": false,
+      "falta": ""
+    },
+    "87f22b4a": {
+      "ausente": false,
+      "falta": ""
+    },
+    "88432d0a": {
+      "ausente": false,
+      "falta": ""
+    },
+    "88432d0a_abs": {
+      "ausente": true,
+      "falta": "egg tarts"
+    },
+    "89527b6b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8979f9ec": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8a137a7f": {
+      "ausente": true,
+      "falta": "the type of bulb replaced in the bedside lamp"
+    },
+    "8a2466db": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8aef76bc": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8b9d4367": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8c18457d": {
+      "ausente": true,
+      "falta": "graduation ceremony"
+    },
+    "8cf4d046": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8cf51dda": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8e91e7d9": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8e9d538c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8ebdbe50": {
+      "ausente": false,
+      "falta": ""
+    },
+    "91b15a6e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "92a0aa75": {
+      "ausente": true,
+      "falta": "how long the user has been working in their current role"
+    },
+    "94f70d80": {
+      "ausente": false,
+      "falta": ""
+    },
+    "95228167": {
+      "ausente": true,
+      "falta": "visit to the music store"
+    },
+    "95bcc1c8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "982b5123": {
+      "ausente": false,
+      "falta": ""
+    },
+    "982b5123_abs": {
+      "ausente": true,
+      "falta": "Airbnb in Sacramento"
+    },
+    "993da5e2": {
+      "ausente": true,
+      "falta": "the date the furniture was rearranged relative to the rug purchase"
+    },
+    "9a707b81": {
+      "ausente": true,
+      "falta": "baking class at a local culinary school"
+    },
+    "9a707b82": {
+      "ausente": true,
+      "falta": "cooking for a friend"
+    },
+    "9aaed6a3": {
+      "ausente": true,
+      "falta": "cashback earned at SaveMart last Thursday"
+    },
+    "9d25d4e0": {
+      "ausente": false,
+      "falta": ""
+    },
+    "9ee3ecd6": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a06e4cfe": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a08a253f": {
+      "ausente": true,
+      "falta": "number of days a week for fitness classes"
+    },
+    "a11281a2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a1cc6108": {
+      "ausente": true,
+      "falta": "the user's age"
+    },
+    "a3045048": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a3332713": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a346bb18": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a3838d2b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a40e080f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a4996e51": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a82c026e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a89d7624": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a96c20ee": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a96c20ee_abs": {
+      "ausente": true,
+      "falta": "the university where the poster was presented"
+    },
+    "a9f6b44c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "aae3761f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "ac031881": {
+      "ausente": false,
+      "falta": ""
+    },
+    "ad7109d1": {
+      "ausente": false,
+      "falta": ""
+    },
+    "af082822": {
+      "ausente": false,
+      "falta": ""
+    },
+    "af8d2e46": {
+      "ausente": true,
+      "falta": "5-day trip"
+    },
+    "afdc33df": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b0479f84": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b29f3365": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b320f3f8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b3c15d39": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b46e15ed": {
+      "ausente": true,
+      "falta": "two charity events in a row on consecutive days"
+    },
+    "b46e15ee": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b5ef892d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b6025781": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b759caee": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b86304ba": {
+      "ausente": true,
+      "falta": "the painting of a sunset"
+    },
+    "b9cfe692": {
+      "ausente": false,
+      "falta": ""
+    },
+    "ba358f49": {
+      "ausente": true,
+      "falta": "the user's current age"
+    },
+    "ba358f49_abs": {
+      "ausente": true,
+      "falta": "the user's wedding"
+    },
+    "bb7c3b45": {
+      "ausente": true,
+      "falta": "the amount saved on the Jimmy Choo heels"
+    },
+    "bbf86515": {
+      "ausente": false,
+      "falta": ""
+    },
+    "bc149d6b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "bc8a6e93": {
+      "ausente": false,
+      "falta": ""
+    },
+    "bc8a6e93_abs": {
+      "ausente": true,
+      "falta": "uncle's birthday party"
+    },
+    "bcbe585f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "bf659f65": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c14c00dd": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c18a7dc8": {
+      "ausente": true,
+      "falta": "the year the user graduated from college"
+    },
+    "c19f7a0b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c2ac3c61": {
+      "ausente": true,
+      "falta": "total number of online courses completed"
+    },
+    "c4a1ceb8": {
+      "ausente": true,
+      "falta": "citrus fruits in the user's cocktail recipes"
+    },
+    "c4f10528": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c5e8278d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c7cf7dfd": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c8090214": {
+      "ausente": true,
+      "falta": "the date the iPhone 13 Pro was purchased"
+    },
+    "c8090214_abs": {
+      "ausente": true,
+      "falta": "iPad"
+    },
+    "c8c3f81d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c8f1aeed": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c960da58": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c9f37c46": {
+      "ausente": true,
+      "falta": "the duration of watching stand-up regularly before the open mic"
+    },
+    "caf03d32": {
+      "ausente": false,
+      "falta": ""
+    },
+    "caf9ead2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "cc06de0d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "cc539528": {
+      "ausente": false,
+      "falta": ""
+    },
+    "cc6d1ec1": {
+      "ausente": true,
+      "falta": "how long the user had been bird watching when they attended the workshop"
+    },
+    "ccb36322": {
+      "ausente": false,
+      "falta": ""
+    },
+    "ceb54acb": {
+      "ausente": false,
+      "falta": ""
+    },
+    "d01c6aa8": {
+      "ausente": true,
+      "falta": "the age you moved to the United States"
+    },
+    "d23cf73b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "d24813b1": {
+      "ausente": false,
+      "falta": ""
+    },
+    "d3ab962e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "d52b4f67": {
+      "ausente": false,
+      "falta": ""
+    },
+    "d596882b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "d6062bb9": {
+      "ausente": false,
+      "falta": ""
+    },
+    "d6233ab6": {
+      "ausente": true,
+      "falta": "high school reunion"
+    },
+    "d682f1a2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "d851d5ba": {
+      "ausente": false,
+      "falta": ""
+    },
+    "d905b33f": {
+      "ausente": true,
+      "falta": "the percentage discount on the book"
+    },
+    "dc439ea3": {
+      "ausente": false,
+      "falta": ""
+    },
+    "dccbc061": {
+      "ausente": false,
+      "falta": ""
+    },
+    "dcfa8644": {
+      "ausente": false,
+      "falta": ""
+    },
+    "dd2973ad": {
+      "ausente": true,
+      "falta": "the time you went to bed"
+    },
+    "e01b8e2f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e25c3b8d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e3038f8c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e3fc4d6e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e47becba": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e48988bc": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e4e14d04": {
+      "ausente": true,
+      "falta": "duration of membership in Book Lovers Unite"
+    },
+    "e56a43b9": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e5ba910e_abs": {
+      "ausente": true,
+      "falta": "iPad"
+    },
+    "e6041065": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e831120c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e8a79c70": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e9327a54": {
+      "ausente": false,
+      "falta": ""
+    },
+    "e982271f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "eac54adc": {
+      "ausente": false,
+      "falta": ""
+    },
+    "eac54add": {
+      "ausente": true,
+      "falta": "business milestone mentioned four weeks ago"
+    },
+    "eaca4986": {
+      "ausente": true,
+      "falta": "chord progression for the chorus in the second song"
+    },
+    "ec81a493": {
+      "ausente": true,
+      "falta": "number of copies of the debut album"
+    },
+    "edced276": {
+      "ausente": false,
+      "falta": ""
+    },
+    "edced276_abs": {
+      "ausente": true,
+      "falta": "Seattle"
+    },
+    "eeda8a6d": {
+      "ausente": true,
+      "falta": "the second aquarium"
+    },
+    "eeda8a6d_abs": {
+      "ausente": true,
+      "falta": "30-gallon tank"
+    },
+    "ef66a6e5": {
+      "ausente": false,
+      "falta": ""
+    },
+    "ef9cf60a": {
+      "ausente": false,
+      "falta": ""
+    },
+    "efc3f7c2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "f0853d11": {
+      "ausente": false,
+      "falta": ""
+    },
+    "f0e564bc": {
+      "ausente": false,
+      "falta": ""
+    },
+    "f35224e0": {
+      "ausente": false,
+      "falta": ""
+    },
+    "f4f1d8a4": {
+      "ausente": false,
+      "falta": ""
+    },
+    "f4f1d8a4_abs": {
+      "ausente": true,
+      "falta": "a birthday gift from the father"
+    },
+    "f523d9fe": {
+      "ausente": false,
+      "falta": ""
+    },
+    "f8c5f88b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "faba32e5": {
+      "ausente": false,
+      "falta": ""
+    },
+    "fca70973": {
+      "ausente": false,
+      "falta": ""
+    },
+    "fca762bc": {
+      "ausente": false,
+      "falta": ""
+    },
+    "fea54f57": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_0a05b494": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_0b2f1d21": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_15e38248": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_18c2b244": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_1916e0ea": {
+      "ausente": true,
+      "falta": "the date the FarmFresh subscription was cancelled"
+    },
+    "gpt4_194be4b3": {
+      "ausente": true,
+      "falta": "the number of musical instruments you currently own"
+    },
+    "gpt4_1a1dc16d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_1d4ab0c9": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_1d80365e": {
+      "ausente": true,
+      "falta": "number of days of the Yosemite trip"
+    },
+    "gpt4_1e4a8aeb": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_1e4a8aec": {
+      "ausente": true,
+      "falta": "gardening activity two weeks ago"
+    },
+    "gpt4_213fd887": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_21adecb5": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_2312f94c": {
+      "ausente": true,
+      "falta": "Samsung Galaxy S22"
+    },
+    "gpt4_2487a7cb": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_2655b836": {
+      "ausente": true,
+      "falta": "the first issue with the new car"
+    },
+    "gpt4_2ba83207": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_2c50253f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_2d58bcd6": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_2f56ae70": {
+      "ausente": true,
+      "falta": "the streaming service the user started using most recently"
+    },
+    "gpt4_2f584639": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_2f8be40d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_2f91af09": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_31ff4165": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_372c3eed": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_372c3eed_abs": {
+      "ausente": true,
+      "falta": "completion of my Master's degree"
+    },
+    "gpt4_385a5000": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_45189cb4": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_468eb063": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_468eb064": {
+      "ausente": true,
+      "falta": "the person I met with last Tuesday"
+    },
+    "gpt4_483dd43c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_4929293a": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_4929293b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_4cd9eba1": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_4edbafa2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_4ef30696": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_4fc4f797": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_5438fa52": {
+      "ausente": true,
+      "falta": "attendance at a cultural festival"
+    },
+    "gpt4_5501fe77": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_59149c77": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_59149c78": {
+      "ausente": true,
+      "falta": "art-related event two weeks ago"
+    },
+    "gpt4_59c863d7": {
+      "ausente": true,
+      "falta": "model kits"
+    },
+    "gpt4_5dcc0aab": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_61e13b3c": {
+      "ausente": true,
+      "falta": "the last time I sold baked goods at the Farmers' Market"
+    },
+    "gpt4_65aabe59": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_68e94287": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_68e94288": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_6dc9b45b": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_6ed717ea": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_70e84552": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_70e84552_abs": {
+      "ausente": true,
+      "falta": "purchasing three cows from Peter"
+    },
+    "gpt4_731e37d7": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_74aed68e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_76048e76": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_78cf46a3": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_7a0daae1": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_7abb270c": {
+      "ausente": true,
+      "falta": "the six museums I visited"
+    },
+    "gpt4_7bc6cf22": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_7ca326fa": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_7ddcf75f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_7de946e7": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_7f6b06db": {
+      "ausente": true,
+      "falta": "the order of the three trips"
+    },
+    "gpt4_7fce9456": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_8279ba02": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_8279ba03": {
+      "ausente": true,
+      "falta": "kitchen appliance"
+    },
+    "gpt4_85da3956": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_88806d6e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_8c8961ae": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_8e165409": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_93159ced": {
+      "ausente": true,
+      "falta": "how long the user worked before NovaTech"
+    },
+    "gpt4_93159ced_abs": {
+      "ausente": true,
+      "falta": "Google"
+    },
+    "gpt4_93f6379c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_98f46fc6": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_9a159967": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_a1b77f9c": {
+      "ausente": true,
+      "falta": "total weeks spent reading or listening to the books"
+    },
+    "gpt4_a2d1d1f6": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_a56e767c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_ab202e7f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_af6db32f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_b0863698": {
+      "ausente": true,
+      "falta": "the 5K charity run"
+    },
+    "gpt4_b4a80587": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_b5700ca0": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_b5700ca9": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_c27434e8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_c27434e8_abs": {
+      "ausente": true,
+      "falta": "Porsche 991 Turbo S model"
+    },
+    "gpt4_cd90e484": {
+      "ausente": true,
+      "falta": "new binoculars"
+    },
+    "gpt4_d12ceb0e": {
+      "ausente": true,
+      "falta": "the user's age"
+    },
+    "gpt4_d31cdae3": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_d6585ce8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_d6585ce9": {
+      "ausente": true,
+      "falta": "the music event last Saturday"
+    },
+    "gpt4_d84a3211": {
+      "ausente": true,
+      "falta": "total money spent on bike-related expenses"
+    },
+    "gpt4_d9af6064": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_e05b82a6": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_e061b84f": {
+      "ausente": true,
+      "falta": "three sports events"
+    },
+    "gpt4_e061b84g": {
+      "ausente": true,
+      "falta": "sports event two weeks ago"
+    },
+    "gpt4_e072b769": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_e414231e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_e414231f": {
+      "ausente": true,
+      "falta": "fixing a bike this past weekend"
+    },
+    "gpt4_ec93e27f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_f2262a51": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_f420262c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_f420262d": {
+      "ausente": true,
+      "falta": "Valentine's day"
+    },
+    "gpt4_f49edff3": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_fa19884c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_fa19884d": {
+      "ausente": true,
+      "falta": "the artist you started listening to last Friday"
+    },
+    "gpt4_fe651585": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_fe651585_abs": {
+      "ausente": true,
+      "falta": "Tom"
+    }
+  },
+  "recusas": {
+    "0100672e": "The information provided is not enough. The facts do not mention the price per coffee mug.",
+    "06f04340": "The information provided is not enough. The facts do not mention homegrown ingredients.",
+    "0862e8bf_abs": "The information provided is not enough. The facts do not mention the name of the hamster.",
+    "09d032c9": "The information provided is not enough. The facts do not mention the phone.",
+    "0bc8ad93": "The information provided is not enough. The facts do not mention visiting a museum two months ago.",
+    "0edc2aef": "The information provided is not enough. The facts do not mention Miami.",
+    "10d9b85a": "The information provided is not enough. The facts do not mention workshops, lectures, and conferences in April.",
+    "1192316e": "The information provided is not enough. The facts do not mention the time it takes to get ready.",
+    "129d1232": "The information provided is not enough. The facts do not mention the total amount raised in all charity events.",
+    "15745da0_abs": "The information provided is not enough. The facts do not mention collecting vintage films.",
+    "157a136e": "The information provided is not enough. The facts do not mention the user's age.",
+    "19b5f2b3_abs": "The information provided is not enough. The facts do not mention the duration of the user's stay in Korea.",
+    "1d4e3b97": "The information provided is not enough. The facts do not mention Sunday group rides.",
+    "2311e44b_abs": "The information provided is not enough. The facts do not mention the total number of pages in 'Sapiens'.",
+    "28dc39ac": "The information provided is not enough. The facts do not mention total hours spent playing games.",
+    "29f2956b_abs": "The information provided is not enough. The facts do not mention practicing violin.",
+    "2ce6a0f2": "The information provided is not enough. The facts do not mention art-related events.",
+    "2ebe6c90": "The information provided is not enough. The facts do not mention the number of days to finish the book.",
+    "2ebe6c92": "The information provided is not enough. The facts do not mention the book finished a week ago.",
+    "32260d93": "The information provided is not enough. The facts do not mention a show or movie.",
+    "35a27287": "The information provided is not enough. The facts do not mention cultural events happening this weekend.",
+    "36b9f61e": "The information provided is not enough. The facts do not mention total amount spent on luxury items.",
+    "37f165cf": "The information provided is not enough. The facts do not mention the page count of the novel finished in March.",
+    "38146c39": "The information provided is not enough. The facts do not mention chocolate chip cookies.",
+    "3a704032": "The information provided is not enough. The facts do not mention the number of plants acquired in the last month.",
+    "4dfccbf8": "The information provided is not enough. The facts do not mention what you did with Rachel on Wednesday two months ago.",
+    "58ef2f1c": "The information provided is not enough. The facts do not mention volunteering at an animal shelter's fundraising dinner.",
+    "60036106": "The information provided is not enough. The facts do not mention total number of people reached by the influencer collaboration.",
+    "60159905": "The information provided is not enough. The facts do not mention number of dinner parties attended in the past month.",
+    "60bf93ed_abs": "The information provided is not enough. The facts do not mention iPad case.",
+    "61f8c8f8": "The information provided is not enough. The facts do not mention the current year's 5K run time.",
+    "6456829e_abs": "The information provided is not enough. The facts do not mention chili peppers.",
+    "6cb6f249": "The information provided is not enough. The facts do not mention social media breaks.",
+    "6e984301": "The information provided is not enough. The facts do not mention the number of weeks of sculpting classes when the tools were purchased.",
+    "6e984302": "The information provided is not enough. The facts do not mention an investment for a competition.",
+    "7024f17c": "The information provided is not enough. The facts do not mention hours of jogging and yoga last week.",
+    "71017276": "The information provided is not enough. The facts do not mention meeting with aunt.",
+    "71017277": "The information provided is not enough. The facts do not mention the person who gave the jewelry last Saturday.",
+    "73d42213": "The information provided is not enough. The facts do not mention the time the user reached the clinic.",
+    "7405e8b1": "The information provided is not enough. The facts do not mention the percentage discount on the first UberEats order.",
+    "75832dbd": "The information provided is not enough. The facts do not mention recent publications or conferences.",
+    "778164c6": "The information provided is not enough. The facts do not mention Jamaican dish with snapper and fruit.",
+    "80ec1f4f_abs": "The information provided is not enough. The facts do not mention museums or galleries visited in December.",
+    "88432d0a_abs": "The information provided is not enough. The facts do not mention egg tarts.",
+    "8a137a7f": "The information provided is not enough. The facts do not mention the type of bulb replaced in the bedside lamp.",
+    "8c18457d": "The information provided is not enough. The facts do not mention graduation ceremony.",
+    "92a0aa75": "The information provided is not enough. The facts do not mention how long the user has been working in their current role.",
+    "95228167": "The information provided is not enough. The facts do not mention visit to the music store.",
+    "982b5123_abs": "The information provided is not enough. The facts do not mention Airbnb in Sacramento.",
+    "993da5e2": "The information provided is not enough. The facts do not mention the date the furniture was rearranged relative to the rug purchase.",
+    "9a707b81": "The information provided is not enough. The facts do not mention baking class at a local culinary school.",
+    "9a707b82": "The information provided is not enough. The facts do not mention cooking for a friend.",
+    "9aaed6a3": "The information provided is not enough. The facts do not mention cashback earned at SaveMart last Thursday.",
+    "a08a253f": "The information provided is not enough. The facts do not mention number of days a week for fitness classes.",
+    "a1cc6108": "The information provided is not enough. The facts do not mention the user's age.",
+    "a96c20ee_abs": "The information provided is not enough. The facts do not mention the university where the poster was presented.",
+    "af8d2e46": "The information provided is not enough. The facts do not mention 5-day trip.",
+    "b46e15ed": "The information provided is not enough. The facts do not mention two charity events in a row on consecutive days.",
+    "b86304ba": "The information provided is not enough. The facts do not mention the painting of a sunset.",
+    "ba358f49": "The information provided is not enough. The facts do not mention the user's current age.",
+    "ba358f49_abs": "The information provided is not enough. The facts do not mention the user's wedding.",
+    "bb7c3b45": "The information provided is not enough. The facts do not mention the amount saved on the Jimmy Choo heels.",
+    "bc8a6e93_abs": "The information provided is not enough. The facts do not mention uncle's birthday party.",
+    "c18a7dc8": "The information provided is not enough. The facts do not mention the year the user graduated from college.",
+    "c2ac3c61": "The information provided is not enough. The facts do not mention total number of online courses completed.",
+    "c4a1ceb8": "The information provided is not enough. The facts do not mention citrus fruits in the user's cocktail recipes.",
+    "c8090214": "The information provided is not enough. The facts do not mention the date the iPhone 13 Pro was purchased.",
+    "c8090214_abs": "The information provided is not enough. The facts do not mention iPad.",
+    "c9f37c46": "The information provided is not enough. The facts do not mention the duration of watching stand-up regularly before the open mic.",
+    "cc6d1ec1": "The information provided is not enough. The facts do not mention how long the user had been bird watching when they attended the workshop.",
+    "d01c6aa8": "The information provided is not enough. The facts do not mention the age you moved to the United States.",
+    "d6233ab6": "The information provided is not enough. The facts do not mention high school reunion.",
+    "d905b33f": "The information provided is not enough. The facts do not mention the percentage discount on the book.",
+    "dd2973ad": "The information provided is not enough. The facts do not mention the time you went to bed.",
+    "e4e14d04": "The information provided is not enough. The facts do not mention duration of membership in Book Lovers Unite.",
+    "e5ba910e_abs": "The information provided is not enough. The facts do not mention iPad.",
+    "eac54add": "The information provided is not enough. The facts do not mention business milestone mentioned four weeks ago.",
+    "eaca4986": "The information provided is not enough. The facts do not mention chord progression for the chorus in the second song.",
+    "ec81a493": "The information provided is not enough. The facts do not mention number of copies of the debut album.",
+    "edced276_abs": "The information provided is not enough. The facts do not mention Seattle.",
+    "eeda8a6d": "The information provided is not enough. The facts do not mention the second aquarium.",
+    "eeda8a6d_abs": "The information provided is not enough. The facts do not mention 30-gallon tank.",
+    "f4f1d8a4_abs": "The information provided is not enough. The facts do not mention a birthday gift from the father.",
+    "gpt4_1916e0ea": "The information provided is not enough. The facts do not mention the date the FarmFresh subscription was cancelled.",
+    "gpt4_194be4b3": "The information provided is not enough. The facts do not mention the number of musical instruments you currently own.",
+    "gpt4_1d80365e": "The information provided is not enough. The facts do not mention number of days of the Yosemite trip.",
+    "gpt4_1e4a8aec": "The information provided is not enough. The facts do not mention gardening activity two weeks ago.",
+    "gpt4_2312f94c": "The information provided is not enough. The facts do not mention Samsung Galaxy S22.",
+    "gpt4_2655b836": "The information provided is not enough. The facts do not mention the first issue with the new car.",
+    "gpt4_2f56ae70": "The information provided is not enough. The facts do not mention the streaming service the user started using most recently.",
+    "gpt4_372c3eed_abs": "The information provided is not enough. The facts do not mention completion of my Master's degree.",
+    "gpt4_468eb064": "The information provided is not enough. The facts do not mention the person I met with last Tuesday.",
+    "gpt4_5438fa52": "The information provided is not enough. The facts do not mention attendance at a cultural festival.",
+    "gpt4_59149c78": "The information provided is not enough. The facts do not mention art-related event two weeks ago.",
+    "gpt4_59c863d7": "The information provided is not enough. The facts do not mention model kits.",
+    "gpt4_61e13b3c": "The information provided is not enough. The facts do not mention the last time I sold baked goods at the Farmers' Market.",
+    "gpt4_70e84552_abs": "The information provided is not enough. The facts do not mention purchasing three cows from Peter.",
+    "gpt4_7abb270c": "The information provided is not enough. The facts do not mention the six museums I visited.",
+    "gpt4_7f6b06db": "The information provided is not enough. The facts do not mention the order of the three trips.",
+    "gpt4_8279ba03": "The information provided is not enough. The facts do not mention kitchen appliance.",
+    "gpt4_93159ced": "The information provided is not enough. The facts do not mention how long the user worked before NovaTech.",
+    "gpt4_93159ced_abs": "The information provided is not enough. The facts do not mention Google.",
+    "gpt4_a1b77f9c": "The information provided is not enough. The facts do not mention total weeks spent reading or listening to the books.",
+    "gpt4_b0863698": "The information provided is not enough. The facts do not mention the 5K charity run.",
+    "gpt4_c27434e8_abs": "The information provided is not enough. The facts do not mention Porsche 991 Turbo S model.",
+    "gpt4_cd90e484": "The information provided is not enough. The facts do not mention new binoculars.",
+    "gpt4_d12ceb0e": "The information provided is not enough. The facts do not mention the user's age.",
+    "gpt4_d6585ce9": "The information provided is not enough. The facts do not mention the music event last Saturday.",
+    "gpt4_d84a3211": "The information provided is not enough. The facts do not mention total money spent on bike-related expenses.",
+    "gpt4_e061b84f": "The information provided is not enough. The facts do not mention three sports events.",
+    "gpt4_e061b84g": "The information provided is not enough. The facts do not mention sports event two weeks ago.",
+    "gpt4_e414231f": "The information provided is not enough. The facts do not mention fixing a bike this past weekend.",
+    "gpt4_f420262d": "The information provided is not enough. The facts do not mention Valentine's day.",
+    "gpt4_fa19884d": "The information provided is not enough. The facts do not mention the artist you started listening to last Friday.",
+    "gpt4_fe651585_abs": "The information provided is not enough. The facts do not mention Tom."
+  },
+  "certo_depois": {
+    "001be529": true,
+    "00ca467f": true,
+    "0100672e": false,
+    "06878be2": true,
+    "06f04340": false,
+    "078150f1": true,
+    "07b6f563": true,
+    "0862e8bf": true,
+    "0862e8bf_abs": true,
+    "08f4fc43": true,
+    "099778bb": true,
+    "09ba9854": false,
+    "09ba9854_abs": false,
+    "09d032c9": false,
+    "0a34ad58": true,
+    "0a995998": false,
+    "0bb5a684": true,
+    "0bc8ad92": true,
+    "0bc8ad93": false,
+    "0db4c65d": true,
+    "0e5e2d1a": true,
+    "0ea62687": true,
+    "0edc2aef": false,
+    "10d9b85a": false,
+    "118b2229": true,
+    "1192316e": false,
+    "129d1232": false,
+    "1568498a": true,
+    "15745da0": true,
+    "15745da0_abs": true,
+    "157a136e": false,
+    "16c90bf4": true,
+    "18dcd5a5": true,
+    "1903aded": true,
+    "195a1a1b": true,
+    "19b5f2b3": true,
+    "19b5f2b3_abs": true,
+    "1a1907b4": true,
+    "1a8a66a6": true,
+    "1b9b7252": true,
+    "1c0ddc50": true,
+    "1c549ce4": true,
+    "1d4da289": true,
+    "1d4e3b97": false,
+    "1da05512": true,
+    "1de5cff2": true,
+    "1e043500": true,
+    "1f2b8d4f": true,
+    "1faac195": true,
+    "21436231": true,
+    "21d02d0d": true,
+    "2311e44b": true,
+    "2311e44b_abs": true,
+    "2318644b": true,
+    "25e5aa4f": true,
+    "27016adc": true,
+    "2788b940": true,
+    "28bcfaac": true,
+    "28dc39ac": false,
+    "29f2956b": true,
+    "29f2956b_abs": true,
+    "2a1811e2": true,
+    "2b8f3739": true,
+    "2bf43736": true,
+    "2c63a862": true,
+    "2ce6a0f2": false,
+    "2e6d26dc": true,
+    "2ebe6c90": false,
+    "2ebe6c92": false,
+    "311778f1": true,
+    "32260d93": false,
+    "3249768e": true,
+    "352ab8bd": true,
+    "35a27287": true,
+    "36580ce8": true,
+    "36b9f61e": false,
+    "370a8ff4": false,
+    "37d43f65": true,
+    "37f165cf": false,
+    "38146c39": false,
+    "3a704032": false,
+    "3b6f954b": true,
+    "3c1045c8": false,
+    "3d86fd0a": true,
+    "3e321797": true,
+    "3f1e9474": true,
+    "3fdac837": false,
+    "3fe836c9": true,
+    "4100d0a0": true,
+    "41275add": true,
+    "4388e9dd": true,
+    "46a3abf7": true,
+    "488d3006": true,
+    "4adc0475": true,
+    "4baee567": true,
+    "4bc144e2": true,
+    "4c36ccef": true,
+    "4dfccbf7": true,
+    "4dfccbf8": false,
+    "4f54b7c9": false,
+    "4fd1909e": true,
+    "5025383b": true,
+    "505af2f5": true,
+    "51a45a95": true,
+    "51b23612": true,
+    "51c32626": true,
+    "54026fce": true,
+    "545bd2b5": true,
+    "55241a1f": true,
+    "561fabcd": true,
+    "577d4d32": true,
+    "57f827a0": true,
+    "5809eb10": true,
+    "58470ed2": true,
+    "58bf7951": true,
+    "58ef2f1c": false,
+    "5a7937c8": true,
+    "5d3d2817": true,
+    "5e1b23de": true,
+    "60036106": false,
+    "60159905": false,
+    "60472f9c": true,
+    "60bf93ed": true,
+    "60bf93ed_abs": true,
+    "60d45044": true,
+    "61f8c8f8": false,
+    "6222b6eb": true,
+    "6456829e": true,
+    "6456829e_abs": true,
+    "65240037": true,
+    "6613b389": true,
+    "66f24dbb": true,
+    "67e0d0f2": true,
+    "681a1674": true,
+    "6ade9755": true,
+    "6ae235be": true,
+    "6b168ec8": true,
+    "6b7dfb22": true,
+    "6c49646a": true,
+    "6cb6f249": false,
+    "6d550036": false,
+    "6e984301": false,
+    "6e984302": false,
+    "6f9b354f": true,
+    "7024f17c": false,
+    "70b3e69b": true,
+    "71017276": false,
+    "71017277": false,
+    "7161e7e2": true,
+    "71a3fd6b": true,
+    "720133ac": true,
+    "726462e0": true,
+    "73d42213": false,
+    "7405e8b1": false,
+    "7527f7e2": true,
+    "75499fd8": true,
+    "75832dbd": false,
+    "75f70248": true,
+    "76d63226": true,
+    "778164c6": false,
+    "77eafa52": true,
+    "7a8d0b71": true,
+    "7e00a6cb": true,
+    "8077ef71": true,
+    "80ec1f4f": true,
+    "80ec1f4f_abs": true,
+    "81507db6": true,
+    "8464fc84": true,
+    "853b0a1d": true,
+    "8550ddae": true,
+    "85fa3a3f": true,
+    "86b68151": true,
+    "86f00804": true,
+    "8752c811": true,
+    "87f22b4a": true,
+    "88432d0a": true,
+    "88432d0a_abs": true,
+    "89527b6b": true,
+    "8979f9ec": true,
+    "8a137a7f": false,
+    "8a2466db": true,
+    "8aef76bc": true,
+    "8b9d4367": true,
+    "8c18457d": false,
+    "8cf4d046": true,
+    "8cf51dda": true,
+    "8e91e7d9": false,
+    "8e9d538c": true,
+    "8ebdbe50": true,
+    "91b15a6e": true,
+    "92a0aa75": false,
+    "94f70d80": true,
+    "95228167": false,
+    "95bcc1c8": true,
+    "982b5123": true,
+    "982b5123_abs": true,
+    "993da5e2": false,
+    "9a707b81": false,
+    "9a707b82": false,
+    "9aaed6a3": false,
+    "9d25d4e0": true,
+    "9ee3ecd6": false,
+    "a06e4cfe": true,
+    "a08a253f": false,
+    "a11281a2": true,
+    "a1cc6108": false,
+    "a3045048": true,
+    "a3332713": true,
+    "a346bb18": true,
+    "a3838d2b": true,
+    "a40e080f": true,
+    "a4996e51": true,
+    "a82c026e": false,
+    "a89d7624": true,
+    "a96c20ee": true,
+    "a96c20ee_abs": true,
+    "a9f6b44c": true,
+    "aae3761f": false,
+    "ac031881": true,
+    "ad7109d1": true,
+    "af082822": true,
+    "af8d2e46": false,
+    "afdc33df": true,
+    "b0479f84": true,
+    "b29f3365": true,
+    "b320f3f8": true,
+    "b3c15d39": true,
+    "b46e15ed": false,
+    "b46e15ee": true,
+    "b5ef892d": true,
+    "b6025781": true,
+    "b759caee": true,
+    "b86304ba": false,
+    "b9cfe692": true,
+    "ba358f49": false,
+    "ba358f49_abs": true,
+    "bb7c3b45": false,
+    "bbf86515": true,
+    "bc149d6b": true,
+    "bc8a6e93": true,
+    "bc8a6e93_abs": true,
+    "bcbe585f": true,
+    "bf659f65": true,
+    "c14c00dd": true,
+    "c18a7dc8": false,
+    "c19f7a0b": true,
+    "c2ac3c61": false,
+    "c4a1ceb8": false,
+    "c4f10528": true,
+    "c5e8278d": true,
+    "c7cf7dfd": true,
+    "c8090214": false,
+    "c8090214_abs": true,
+    "c8c3f81d": true,
+    "c8f1aeed": true,
+    "c960da58": true,
+    "c9f37c46": false,
+    "caf03d32": true,
+    "caf9ead2": true,
+    "cc06de0d": true,
+    "cc539528": true,
+    "cc6d1ec1": false,
+    "ccb36322": true,
+    "ceb54acb": true,
+    "d01c6aa8": false,
+    "d23cf73b": true,
+    "d24813b1": true,
+    "d3ab962e": true,
+    "d52b4f67": true,
+    "d596882b": true,
+    "d6062bb9": true,
+    "d6233ab6": false,
+    "d682f1a2": true,
+    "d851d5ba": true,
+    "d905b33f": false,
+    "dc439ea3": true,
+    "dccbc061": true,
+    "dcfa8644": true,
+    "dd2973ad": false,
+    "e01b8e2f": true,
+    "e25c3b8d": true,
+    "e3038f8c": true,
+    "e3fc4d6e": true,
+    "e47becba": true,
+    "e48988bc": true,
+    "e4e14d04": false,
+    "e56a43b9": true,
+    "e5ba910e_abs": true,
+    "e6041065": true,
+    "e831120c": true,
+    "e8a79c70": true,
+    "e9327a54": true,
+    "e982271f": true,
+    "eac54adc": true,
+    "eac54add": false,
+    "eaca4986": false,
+    "ec81a493": false,
+    "edced276": true,
+    "edced276_abs": true,
+    "eeda8a6d": false,
+    "eeda8a6d_abs": true,
+    "ef66a6e5": true,
+    "ef9cf60a": true,
+    "efc3f7c2": false,
+    "f0853d11": true,
+    "f0e564bc": true,
+    "f35224e0": true,
+    "f4f1d8a4": true,
+    "f4f1d8a4_abs": true,
+    "f523d9fe": true,
+    "f8c5f88b": true,
+    "faba32e5": true,
+    "fca70973": true,
+    "fca762bc": true,
+    "fea54f57": true,
+    "gpt4_0a05b494": true,
+    "gpt4_0b2f1d21": true,
+    "gpt4_15e38248": true,
+    "gpt4_18c2b244": true,
+    "gpt4_1916e0ea": false,
+    "gpt4_194be4b3": false,
+    "gpt4_1a1dc16d": true,
+    "gpt4_1d4ab0c9": true,
+    "gpt4_1d80365e": false,
+    "gpt4_1e4a8aeb": true,
+    "gpt4_1e4a8aec": false,
+    "gpt4_213fd887": true,
+    "gpt4_21adecb5": true,
+    "gpt4_2312f94c": false,
+    "gpt4_2487a7cb": true,
+    "gpt4_2655b836": false,
+    "gpt4_2ba83207": true,
+    "gpt4_2c50253f": true,
+    "gpt4_2d58bcd6": true,
+    "gpt4_2f56ae70": false,
+    "gpt4_2f584639": true,
+    "gpt4_2f8be40d": false,
+    "gpt4_2f91af09": true,
+    "gpt4_31ff4165": true,
+    "gpt4_372c3eed": true,
+    "gpt4_372c3eed_abs": true,
+    "gpt4_385a5000": true,
+    "gpt4_45189cb4": true,
+    "gpt4_468eb063": true,
+    "gpt4_468eb064": false,
+    "gpt4_483dd43c": true,
+    "gpt4_4929293a": true,
+    "gpt4_4929293b": true,
+    "gpt4_4cd9eba1": true,
+    "gpt4_4edbafa2": true,
+    "gpt4_4ef30696": true,
+    "gpt4_4fc4f797": true,
+    "gpt4_5438fa52": false,
+    "gpt4_5501fe77": true,
+    "gpt4_59149c77": true,
+    "gpt4_59149c78": false,
+    "gpt4_59c863d7": false,
+    "gpt4_5dcc0aab": true,
+    "gpt4_61e13b3c": false,
+    "gpt4_65aabe59": true,
+    "gpt4_68e94287": true,
+    "gpt4_68e94288": true,
+    "gpt4_6dc9b45b": true,
+    "gpt4_6ed717ea": true,
+    "gpt4_70e84552": true,
+    "gpt4_70e84552_abs": true,
+    "gpt4_731e37d7": false,
+    "gpt4_74aed68e": true,
+    "gpt4_76048e76": true,
+    "gpt4_78cf46a3": true,
+    "gpt4_7a0daae1": true,
+    "gpt4_7abb270c": false,
+    "gpt4_7bc6cf22": true,
+    "gpt4_7ca326fa": true,
+    "gpt4_7ddcf75f": true,
+    "gpt4_7de946e7": true,
+    "gpt4_7f6b06db": false,
+    "gpt4_7fce9456": false,
+    "gpt4_8279ba02": true,
+    "gpt4_8279ba03": false,
+    "gpt4_85da3956": true,
+    "gpt4_88806d6e": true,
+    "gpt4_8c8961ae": true,
+    "gpt4_8e165409": true,
+    "gpt4_93159ced": false,
+    "gpt4_93159ced_abs": true,
+    "gpt4_93f6379c": true,
+    "gpt4_98f46fc6": true,
+    "gpt4_9a159967": false,
+    "gpt4_a1b77f9c": false,
+    "gpt4_a2d1d1f6": true,
+    "gpt4_a56e767c": true,
+    "gpt4_ab202e7f": true,
+    "gpt4_af6db32f": true,
+    "gpt4_b0863698": false,
+    "gpt4_b4a80587": true,
+    "gpt4_b5700ca0": true,
+    "gpt4_b5700ca9": true,
+    "gpt4_c27434e8": true,
+    "gpt4_c27434e8_abs": true,
+    "gpt4_cd90e484": false,
+    "gpt4_d12ceb0e": false,
+    "gpt4_d31cdae3": true,
+    "gpt4_d6585ce8": false,
+    "gpt4_d6585ce9": false,
+    "gpt4_d84a3211": false,
+    "gpt4_d9af6064": true,
+    "gpt4_e05b82a6": true,
+    "gpt4_e061b84f": false,
+    "gpt4_e061b84g": false,
+    "gpt4_e072b769": true,
+    "gpt4_e414231e": true,
+    "gpt4_e414231f": false,
+    "gpt4_ec93e27f": true,
+    "gpt4_f2262a51": true,
+    "gpt4_f420262c": true,
+    "gpt4_f420262d": false,
+    "gpt4_f49edff3": true,
+    "gpt4_fa19884c": true,
+    "gpt4_fa19884d": false,
+    "gpt4_fe651585": true,
+    "gpt4_fe651585_abs": true
+  }
+}
