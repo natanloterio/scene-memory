@@ -41,6 +41,19 @@ TEMPORAL = ("I will give you a question, a correct answer, and a response from a
     "response is still correct. \n\nQuestion: {}\n\nCorrect Answer: {}\n\nModel "
     "Response: {}\n\nIs the model response correct? Answer yes or no only.")
 
+# Faltava no primeiro commit deste arquivo: eu escrevi na docstring que sao
+# CINCO templates e transcrevi QUATRO. O despacho estourou NotImplementedError
+# na primeira pergunta de knowledge-update. A guarda que pegou foi o proprio
+# `raise` do codigo deles, que eu copiei junto — se eu tivesse posto um fallback
+# para o DEFAULT, as 78 teriam sido corrigidas pelo template errado em silencio.
+KNOWLEDGE_UPDATE = ("I will give you a question, a correct answer, and a "
+    "response from a model. Please answer yes if the response contains the "
+    "correct answer. Otherwise, answer no. If the response contains some "
+    "previous information along with an updated answer, the response should be "
+    "considered as correct as long as the updated answer is the required "
+    "answer.\n\nQuestion: {}\n\nCorrect Answer: {}\n\nModel Response: {}\n\nIs "
+    "the model response correct? Answer yes or no only.")
+
 PREFERENCE = ("I will give you a question, a rubric for desired personalized "
     "response, and a response from a model. Please answer yes if the response "
     "satisfies the desired response. Otherwise, answer no. The model does not "
@@ -67,6 +80,8 @@ def prompt_oficial(task: str, question: str, answer: str, response: str,
         return ABSTENTION.format(question, answer, response)
     if task in ("single-session-user", "single-session-assistant", "multi-session"):
         return DEFAULT.format(question, answer, response)
+    if task == "knowledge-update":
+        return KNOWLEDGE_UPDATE.format(question, answer, response)
     if task == "temporal-reasoning":
         return TEMPORAL.format(question, answer, response)
     if task == "single-session-preference":
