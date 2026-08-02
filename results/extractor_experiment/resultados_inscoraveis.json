@@ -1,0 +1,14 @@
+{
+  "criterio": "gabarito com >= 2 frases e >= 8 palavras, fora preferencia",
+  "n": 66,
+  "por_categoria": {
+    "single-session-user": 6,
+    "temporal-reasoning": 42,
+    "multi-session": 18
+  },
+  "corretor_V3_aceita": 49,
+  "matcher_aceita": 1,
+  "abstencao_n": 24,
+  "abstencao_corretor_aceita": 14,
+  "retratacao": "eu afirmei repetidamente que 36 perguntas de gabarito multi-frase eram inscoraveis por construcao. Sao 66 pelo criterio textual, e o corretor V3 aceita 49 delas — 74%. So o matcher lexical falha (2%). Elas nunca foram inscoraveis; eu citei o instrumento errado como se fosse o vinculante."
+}
