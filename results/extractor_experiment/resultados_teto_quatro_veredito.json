@@ -30,6 +30,20 @@
     }
   },
 
+  "CONFUNDIMENTO_DESCOBERTO_DEPOIS_o_corretor_mudou_durante_a_rodada": {
+    "o_que_aconteceu": "Uma sessao paralela trocou SYSTEM_CORRETOR em leitor.py (commit a352b24, 12:56:16) — a minha sonda comecou 12:55:06 e escreveu o resultado 13:05. Verificado por impressao digital, nao por suposicao: recalculei a chave de cache de um grading meu com o texto V1 e com o texto V2, e SO' a chave V2 existe em cache-corretor. AS MINHAS QUATRO MEDIDAS DE TETO FORAM CORRIGIDAS PELO CORRETOR V2.",
+    "por_que_e_grave": "Os acertos de HOJE que eu declarei na previsao foram medidos com o V1. Teto no V2 contra sistema no V1 e' exatamente a comparacao que esta bancada proibe: regua diferente nos dois lados. E o V2 nao e' neutro — a propria sessao que o fez mediu +13,7% de saldo em single-session-preference, +3,0% em user, +2,2% em assistant, +0,2% em temporal.",
+    "como_foi_resolvido": "Sem gastar chamada nova: a sessao paralela recorrigiu os bracos antigos com o V2 e publicou nota por pergunta em resultados_corretor_pergunta.json. Dali saem os acertos de hoje NA MESMA REGUA do meu teto.",
+    "tabela_MESMA_REGUA_V2": {
+      "temporal-reasoning": {"hoje": "96/133 = 72%", "teto": "124/133 = 93%", "folga": "+21 pontos"},
+      "single-session-user": {"hoje": "63/70 = 90%", "teto": "65/70 = 93%", "folga": "+3 pontos"},
+      "single-session-assistant": {"hoje": "52/56 = 93%", "teto": "55/56 = 98%", "folga": "+5 pontos"},
+      "single-session-preference": {"hoje": "9/30 = 30%", "teto": "17/30 = 57%", "folga": "+27 pontos"}
+    },
+    "o_que_muda_nas_conclusoes": "Nenhum veredito declarado vira, mas TRES magnitudes encolhem e a tabela de cima (regua misturada) NAO deve ser citada sozinha: user +7 -> +3, assistant +9 -> +5, preference +40 -> +27. Temporal +22 -> +21, praticamente intacto, porque o V2 mexeu em 1 pergunta de 133 la'.",
+    "ruido_de_recorrecao": "A recorrecao do V2 sobre os MEUS bracos moveu 0 a 1 pergunta por braco (user 65->64, preference 17 com uma subindo e uma descendo). Bate com o piso de ruido de 1 em 122 da casa. Nenhuma conclusao aqui pode se apoiar em 1 pergunta."
+  },
+
   "guardas": {
     "respostas_vazias": "0 em todos os oito bracos",
     "corretor_sem_nota": "0 em todos os oito bracos",
