@@ -1,0 +1,24 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "texto cru + raciocinio pagou nas QUATRO categorias onde foi medido: contagem +13, temporal +18, user +2, assistant +4. Preferencia nunca recebeu nada — nenhuma rota do roteador a toca, ela cai no tronco k=5/600 de linha de fato, a configuracao de julho.",
+  "a_folga": "30% hoje contra teto de oraculo de 57% (17/30). Sao 8 perguntas, mais que as 6 que faltam em temporal.",
+  "o_problema_da_regua_e_como_eu_contorno": "o corretor da 12%, 34% ou 31% nesta categoria conforme a redacao, com o sistema PARADO, e por isso ela esta em quarentena. Mas o substring_match_relaxed e INVARIANTE a redacao do juiz e hoje diz 8,1%. Entao a leitura primaria deste braco e o MATCHER, nao o corretor: se o matcher subir, o ganho e real independentemente de qual das tres reguas se use. O corretor vai junto, nas tres versoes, para mostrar o espalhamento.",
+  "hipotese": "o diagnostico ja esta na mesa desde o mapa por categoria: o gabarito e uma regua de 58 palavras descrevendo o que o usuario preferiria, e o leitor responde um valor solto ('Suica card' para 'dicas de Toquio'). Duas causas possiveis e este braco separa uma delas: se for FALTA DE EVIDENCIA, texto cru resolve; se for FORMA DA RESPOSTA, texto cru nao move nada e o conserto e outro — um leitor com forma de recomendacao, que seria o braco seguinte.",
+  "desenho": "as 30 perguntas. Texto CRU do top-5 do BM25, sem data, leitor do projeto, think=True, 8192 tokens — identico ao braco das de sessao unica, que sao as mais parecidas em estrutura (1 sessao de ouro). Controle: as respostas do tronco ja publicadas, corrigidas pelas TRES reguas e pelo matcher.",
+  "previsao": {
+    "matcher": {"controle": 0.081, "ponto": 0.13, "faixa": [0.05, 0.25]},
+    "corretor_V3": {"controle": 9, "ponto": 11, "faixa": [7, 16]},
+    "teto": 17,
+    "calibracao": "ponto baixo de proposito. A minha leitura e que o defeito e de FORMA e nao de evidencia, e nesse caso este braco nao paga. Registro isso antes: espero que ele falhe, e o valor dele e separar as duas causas."
+  },
+  "falsificacao": {
+    "morre_se": "o matcher nao subir pelo menos 3 pontos percentuais (de 8,1% para 11,1%, ou seja 1 pergunta em 30). Nesse caso a evidencia nao e o gargalo da preferencia, e o proximo braco e o leitor com forma de recomendacao.",
+    "e_o_que_isso_decide": "e a unica coisa que separa 'a memoria nao entrega' de 'o leitor responde no genero errado' nesta categoria, e as duas exigem consertos opostos"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "PRIMARIA e o matcher, porque e invariante a redacao do juiz; o corretor entra nas tres versoes so para mostrar o espalhamento",
+    "30 perguntas: uma pergunta e 3,3 pontos percentuais. Nada abaixo de 2 perguntas vira conclusao",
+    "respostas vazias e MAX_TOKENS contados",
+    "este braco NAO tira a preferencia da quarentena — a instabilidade da regua continua e continua reportada"
+  ]
+}
