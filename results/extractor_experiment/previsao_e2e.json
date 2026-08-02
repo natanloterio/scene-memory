@@ -1,0 +1,27 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "este projeto nunca teve UMA rodada ponta a ponta. Todo numero publicado e por braco, e o 'estado do sistema' sempre foi um envelope — o melhor braco de cada categoria somado a mao, com o rotulo do benchmark na mesa. O relatorio do workflow ja tinha apontado isso: 298/422 de envelope contra 311/422 do roteador medido.",
+  "o_que_muda_hoje": "as rotas ganharam configuracao nova e nenhuma delas foi medida junto com as outras nas 422. Este braco monta o sistema inteiro e mede uma vez.",
+  "configuracao_por_rota_declarada_antes": {
+    "temporal": "texto cru DATADO do top-20 BM25 + raciocinio, SEM licenca de abstencao (a licenca custou -1 nesta rota)",
+    "contagem": "texto cru do top-20 DENSO qwen3/trecho + enumerar v2 + raciocinio + licenca de abstencao (+3 nesta rota)",
+    "tronco": "texto cru do top-5 BM25 + raciocinio, sem licenca"
+  },
+  "confundimento_declarado_com_todas_as_letras": "a escolha de licenca por rota e de ranqueador por rota veio DEPOIS de ver qual vencia em cada uma. Este braco NAO e confirmatorio dessas escolhas — ele mede o sistema montado com o melhor conhecido, que e outra pergunta. O numero que sai e' o estado do projeto, nao a prova de que cada peca e otima.",
+  "previsao": {
+    "total_422": {"ponto": 300, "faixa": [285, 315]},
+    "por_categoria": {"multi-session": 100, "temporal-reasoning": 116, "single-session-user": 64, "single-session-assistant": 55, "single-session-preference": 12},
+    "calibracao": "o roteador manda perguntas para rotas fora da categoria de casa e isso ja custou pouco antes (+2 liquido). Ponto abaixo da soma ingenua dos bracos por causa disso."
+  },
+  "falsificacao": {
+    "morre_se": "< 285, que seria abaixo da soma dos bracos menos o que o roteamento cruzado ja custou historicamente. Ai a montagem perde algo que as pecas tinham, e a diferenca precisa de explicacao antes de qualquer numero ser publicado.",
+    "o_que_isto_nao_prova": "nao prova que o roteador e otimo nem que cada peca e a melhor. Prova o que o sistema faz hoje, de ponta a ponta, numa regua so."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "regua V3 e matcher lado a lado, sempre",
+    "por categoria E por rota, nunca so o total",
+    "preferencia entra na tabela mas NAO no total, e a razao vai junto: tres redacoes do juiz dao 12%, 34% e 31% com o sistema parado",
+    "respostas sem a linha ANSWER contadas na rota de contagem",
+    "as perguntas que o gatilho arranca da categoria de casa sao contadas separadas"
+  ]
+}
