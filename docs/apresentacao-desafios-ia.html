@@ -1,0 +1,1061 @@
+<title>Desafios da indústria de IA — 6 e 12 meses</title>
+
+<style>
+  /* ============ TOKENS ============ */
+  :root {
+    --ground:        #ECEDF0;
+    --surface:       #FCFCFB;
+    --surface-2:     #F4F5F7;
+    --rule:          #D6D8DE;
+    --rule-strong:   #B9BDC7;
+    --ink:           #191B21;
+    --ink-2:         #4E535F;
+    --ink-3:         #828794;
+    --accent:        #3B4EA0;
+    --accent-soft:   #E4E7F4;
+    --yes:           #00816C;
+    --yes-soft:      #DDEDE8;
+    --no:            #B5341F;
+    --no-soft:       #F6E3DF;
+    --shadow:        0 1px 2px rgba(25,27,33,.06), 0 8px 24px -12px rgba(25,27,33,.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:      #101216;
+      --surface:     #191C22;
+      --surface-2:   #21242C;
+      --rule:        #2E323C;
+      --rule-strong: #434959;
+      --ink:         #E9EBEF;
+      --ink-2:       #A5AAB7;
+      --ink-3:       #717786;
+      --accent:      #6F82DE;
+      --accent-soft: #23283C;
+      --yes:         #1FA48C;
+      --yes-soft:    #16302C;
+      --no:          #D9644E;
+      --no-soft:     #33211D;
+      --shadow:      0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground:#101216; --surface:#191C22; --surface-2:#21242C; --rule:#2E323C;
+    --rule-strong:#434959; --ink:#E9EBEF; --ink-2:#A5AAB7; --ink-3:#717786;
+    --accent:#6F82DE; --accent-soft:#23283C; --yes:#1FA48C; --yes-soft:#16302C;
+    --no:#D9644E; --no-soft:#33211D;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+  :root[data-theme="light"] {
+    --ground:#ECEDF0; --surface:#FCFCFB; --surface-2:#F4F5F7; --rule:#D6D8DE;
+    --rule-strong:#B9BDC7; --ink:#191B21; --ink-2:#4E535F; --ink-3:#828794;
+    --accent:#3B4EA0; --accent-soft:#E4E7F4; --yes:#00816C; --yes-soft:#DDEDE8;
+    --no:#B5341F; --no-soft:#F6E3DF;
+    --shadow: 0 1px 2px rgba(25,27,33,.06), 0 8px 24px -12px rgba(25,27,33,.14);
+  }
+
+  :root {
+    --f-display: ui-serif, "Iowan Old Style", Charter, "Bitstream Charter", Georgia, serif;
+    --f-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --f-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+    --pad: clamp(1.5rem, 4.5vw, 5rem);
+    --maxw: 74rem;
+  }
+
+  /* ============ BASE ============ */
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: clamp(.95rem, .35vw + .85rem, 1.05rem);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    scroll-snap-type: y proximity;
+    overflow-x: hidden;
+  }
+  * { box-sizing: border-box; }
+
+  h1, h2, h3 { font-family: var(--f-display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.15; letter-spacing: -.012em; }
+  h1 { font-size: clamp(2.1rem, 5.2vw, 4.1rem); }
+  h2 { font-size: clamp(1.5rem, 2.9vw, 2.4rem); }
+  h3 { font-size: clamp(1.05rem, 1.2vw, 1.2rem); letter-spacing: 0; }
+  p { margin: 0; }
+  strong { font-weight: 650; color: var(--ink); }
+  em { font-style: italic; }
+
+  /* ============ SLIDE SHELL ============ */
+  .deck { display: flex; flex-direction: column; }
+  .slide {
+    scroll-snap-align: start;
+    min-height: 100svh;
+    padding: calc(var(--pad) * .85) var(--pad) calc(var(--pad) * .7);
+    display: grid; grid-template-rows: 1fr auto;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+    background: var(--ground);
+  }
+  .slide > * { width: 100%; max-width: var(--maxw); margin-inline: auto; min-width: 0; }
+  .slide > div { align-self: center; }
+  .slide--panel { background: var(--surface-2); }
+  /* em telas estreitas o conteúdo precisa liberar a pílula de navegação */
+  @media (max-width: 48rem) { .slide { padding-bottom: 4.5rem; } }
+
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: .69rem; letter-spacing: .11em; text-transform: uppercase;
+    color: var(--ink-3);
+    display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+    margin-bottom: 1.15rem;
+  }
+  .eyebrow b { color: var(--accent); font-weight: 600; letter-spacing: .11em; }
+  .eyebrow .sep { color: var(--rule-strong); }
+
+  .lede { font-size: clamp(1.02rem, .55vw + .9rem, 1.22rem); color: var(--ink-2); max-width: 62ch; margin-top: 1rem; }
+  .body-col { max-width: 65ch; display: flex; flex-direction: column; gap: .85rem; margin-top: 1.5rem; color: var(--ink-2); }
+
+  .cols { display: grid; gap: clamp(1.5rem, 3vw, 3.2rem); margin-top: 1.9rem; }
+  @media (min-width: 62rem) { .cols { grid-template-columns: 1.08fr .92fr; align-items: start; } }
+
+  .stack { display: flex; flex-direction: column; gap: .9rem; color: var(--ink-2); }
+  .stack--tight { gap: .55rem; }
+
+  /* ============ TALLY CHIP (the signature device) ============ */
+  .tally {
+    font-family: var(--f-mono); font-size: .7rem; font-weight: 600;
+    letter-spacing: .04em; white-space: nowrap;
+    padding: .16em .48em; border-radius: 3px;
+    display: inline-flex; align-items: center; gap: .3em;
+    vertical-align: .06em;
+  }
+  .tally::before { font-size: .85em; line-height: 1; }
+  .tally--yes  { color: var(--yes); background: var(--yes-soft); border: 1px solid color-mix(in srgb, var(--yes) 30%, transparent); }
+  .tally--yes::before { content: "✓"; }
+  .tally--no   { color: var(--no); background: var(--no-soft); border: 1px solid color-mix(in srgb, var(--no) 30%, transparent); }
+  .tally--no::before { content: "✕"; }
+  .tally--none { color: var(--ink-3); background: transparent; border: 1px dashed var(--rule-strong); }
+  .tally--none::before { content: "—"; }
+
+  /* ============ GLOSSÁRIO ============ */
+  .g {
+    border-bottom: 1px dotted var(--rule-strong);
+    cursor: help; text-underline-offset: 3px;
+  }
+  .g:hover, .g:focus-visible { border-bottom-color: var(--accent); color: var(--ink); }
+  .g:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+  /* ============ LINKS ============ */
+  a { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  a.instr, .src a { text-decoration: underline; }
+  a[target="_blank"]::after { content: "↗"; font-family: var(--f-mono); font-size: .74em; opacity: .5; margin-left: .15em; vertical-align: .1em; }
+
+  /* ============ SOURCE INSTRUMENT ============ */
+  .instr { font-family: var(--f-mono); font-size: .78em; color: var(--ink-2); background: var(--surface-2); padding: .1em .34em; border-radius: 3px; border: 1px solid var(--rule); white-space: nowrap; }
+  .slide--panel .instr { background: var(--surface); }
+  .src {
+    align-self: end; padding-top: 1.6rem;
+    font-family: var(--f-mono); font-size: .68rem; line-height: 1.65;
+    color: var(--ink-3); border-top: 1px solid var(--rule);
+  }
+  .src b { color: var(--ink-2); font-weight: 600; }
+
+  /* ============ EVIDENCE CARD ============ */
+  .card {
+    background: var(--surface); border: 1px solid var(--rule);
+    border-radius: 6px; padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: .7rem;
+  }
+  .card__hd { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .card--flag { border-left: 3px solid var(--no); }
+  .card--gap  { border-left: 3px dashed var(--rule-strong); }
+
+  /* quote */
+  .quote {
+    font-family: var(--f-display); font-size: clamp(1.15rem, 1.9vw, 1.72rem);
+    line-height: 1.36; color: var(--ink); font-style: italic;
+    border-left: 3px solid var(--accent); padding-left: clamp(.9rem, 2vw, 1.5rem);
+  }
+  .quote cite { display: block; font-family: var(--f-mono); font-size: .7rem; font-style: normal; letter-spacing: .06em; color: var(--ink-3); margin-top: .85rem; text-transform: uppercase; }
+
+  /* ============ STAT TILES ============ */
+  .stats { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
+  .stats--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .95rem 1rem; display: flex; flex-direction: column; gap: .3rem; }
+  .stat__n { font-family: var(--f-mono); font-size: clamp(1.5rem, 2.6vw, 2.15rem); font-weight: 600; color: var(--ink); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .stat__n--accent { color: var(--accent); }
+  .stat__n--no { color: var(--no); }
+  .stat__l { font-size: .78rem; color: var(--ink-2); line-height: 1.4; }
+  .stat__s { font-family: var(--f-mono); font-size: .64rem; color: var(--ink-3); letter-spacing: .04em; }
+
+  /* ============ LISTS ============ */
+  .rows { display: flex; flex-direction: column; gap: 0; }
+  .row { display: grid; gap: .2rem .9rem; padding: .8rem 0; border-top: 1px solid var(--rule); }
+  .row:last-child { border-bottom: 1px solid var(--rule); }
+  @media (min-width: 40rem) { .row { grid-template-columns: 7.5rem 1fr; align-items: baseline; } }
+  .row__k { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+  .row__v { color: var(--ink-2); }
+  .row__v b { color: var(--ink); }
+
+  /* ============ TABLE ============ */
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 46rem; font-size: .82rem; }
+  th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+  thead th { font-family: var(--f-mono); font-size: .64rem; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; background: var(--surface-2); position: sticky; top: 0; }
+  tbody tr:last-child td { border-bottom: none; }
+  td.id { font-family: var(--f-mono); font-weight: 600; color: var(--accent); font-size: .76rem; }
+  td.ax { font-family: var(--f-mono); font-size: .7rem; color: var(--ink-3); letter-spacing: .05em; text-transform: uppercase; }
+  td.n { font-variant-numeric: tabular-nums; }
+  .sev { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .05em; padding: .1em .4em; border-radius: 3px; border: 1px solid var(--rule-strong); color: var(--ink-2); }
+  .sev--hi { background: var(--no-soft); border-color: color-mix(in srgb, var(--no) 32%, transparent); color: var(--no); font-weight: 600; }
+  .sev--md { background: var(--surface-2); }
+  .sev--na { border-style: dashed; color: var(--ink-3); }
+
+  /* ============ CHART ============ */
+  figure { margin: 0; display: flex; flex-direction: column; gap: .7rem; align-self: start; }
+  figcaption { font-size: .8rem; color: var(--ink-2); }
+  figcaption b { color: var(--ink); }
+  .chart { width: 100%; overflow: visible; }
+  .chart .grid { stroke: var(--rule); stroke-width: 1; }
+  .chart .axis { stroke: var(--rule-strong); stroke-width: 1; }
+  .chart .bar { fill: color-mix(in srgb, var(--accent) 42%, var(--surface)); transition: fill .12s ease; }
+  .chart .bar--emph { fill: var(--accent); }
+  .chart .bar--zero { fill: none; stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 2; }
+  .chart g.mark:hover .bar { fill: color-mix(in srgb, var(--accent) 78%, var(--surface)); }
+  .chart g.mark:hover .bar--emph { fill: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+  .chart .vlab { font-family: var(--f-mono); font-size: 11px; font-weight: 600; fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .chart .clab { font-family: var(--f-body); font-size: 11px; fill: var(--ink-2); }
+  .chart .clab--mono { font-family: var(--f-mono); font-size: 10px; fill: var(--ink-3); letter-spacing: .04em; }
+  .chart g.mark { cursor: default; }
+  .chart g.mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ============ NAV ============ */
+  .nav {
+    position: fixed; right: clamp(.6rem, 1.6vw, 1.4rem); bottom: clamp(.6rem, 1.6vw, 1.4rem);
+    z-index: 50; display: flex; align-items: center; gap: .3rem;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--rule); border-radius: 999px; padding: .28rem .34rem;
+    box-shadow: var(--shadow);
+  }
+  .nav button {
+    font: inherit; font-family: var(--f-mono); font-size: .78rem;
+    background: transparent; color: var(--ink-2); border: none; cursor: pointer;
+    width: 1.85rem; height: 1.85rem; border-radius: 999px; line-height: 1;
+    display: grid; place-items: center;
+  }
+  .nav button:hover { background: var(--surface-2); color: var(--ink); }
+  .nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .nav__ct { font-family: var(--f-mono); font-size: .7rem; color: var(--ink-3); font-variant-numeric: tabular-nums; padding: 0 .3rem; letter-spacing: .04em; }
+  .nav__ct b { color: var(--ink); font-weight: 600; }
+
+  .tip {
+    position: fixed; z-index: 60; pointer-events: none; opacity: 0;
+    transition: opacity .1s ease;
+    background: var(--ink); color: var(--ground);
+    font-family: var(--f-mono); font-size: .7rem; line-height: 1.45;
+    padding: .5rem .65rem; border-radius: 4px; max-width: 22rem; font-family: var(--f-body); font-size: .78rem;
+    box-shadow: 0 6px 18px -6px rgba(0,0,0,.5);
+  }
+  .tip.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .tip, .chart .bar { transition: none; } }
+
+  /* fontes */
+  .srcl__cols { display: grid; gap: 1.6rem clamp(1.2rem,2.4vw,2.6rem); }
+  @media (min-width: 56rem) { .srcl__cols { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 82rem) { .srcl__cols { grid-template-columns: repeat(4, 1fr); } }
+  .srcl__h { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 600; padding-bottom: .5rem; border-bottom: 1px solid var(--rule-strong); }
+  .srcl { list-style: none; margin: .7rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+  .srcl li { display: flex; flex-direction: column; gap: .12rem; font-size: .86rem; }
+  .srcl a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .srcl a:hover { color: var(--accent); }
+  .srcl__id { font-family: var(--f-mono); font-size: .66rem; color: var(--ink-3); letter-spacing: .03em; }
+
+  /* cover */
+  .cover__meta { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); margin-top: 2.4rem; padding-top: 1.4rem; border-top: 1px solid var(--rule-strong); }
+  .cover__meta div { display: flex; flex-direction: column; gap: .15rem; }
+  .cover__meta dt { font-family: var(--f-mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .cover__meta dd { margin: 0; font-family: var(--f-mono); font-size: .95rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .idx { display: grid; gap: .1rem; margin-top: 2rem; }
+  @media (min-width: 48rem) { .idx { grid-template-columns: repeat(4, 1fr); gap: 0 1.4rem; } }
+  .idx__i { display: grid; gap: .15rem; padding: .85rem 0; border-top: 1px solid var(--rule); align-content: start; }
+  .idx__k { font-family: var(--f-mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .idx__n { font-family: var(--f-display); font-size: 1.02rem; color: var(--ink); }
+  .idx__c { font-family: var(--f-mono); font-size: .66rem; color: var(--ink-3); letter-spacing: .03em; }
+  .rule-accent { width: 3.2rem; height: 3px; background: var(--accent); margin-bottom: 1.5rem; }
+
+  .legend { display: flex; flex-direction: column; gap: .7rem; }
+  .legend__item { display: grid; gap: .15rem .8rem; align-items: baseline; }
+  @media (min-width: 34rem) { .legend__item { grid-template-columns: 6.5rem 1fr; } }
+  .legend__d { color: var(--ink-2); font-size: .9rem; }
+
+  .warnbox { background: var(--no-soft); border: 1px solid color-mix(in srgb, var(--no) 26%, transparent); border-radius: 6px; padding: 1rem 1.15rem; display: flex; flex-direction: column; gap: .5rem; }
+  .warnbox__hd { font-family: var(--f-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--no); font-weight: 600; }
+  .warnbox p { color: var(--ink-2); font-size: .92rem; }
+
+  .kicker { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+</style>
+
+<div class="deck">
+
+  <!-- ═══ 1 · COVER ═══ -->
+  <section class="slide" id="s1">
+    <div>
+      <div class="rule-accent"></div>
+      <p class="eyebrow">Pesquisa de indústria <span class="sep">/</span> referência 31 jul 2026</p>
+      <h1>Desafios da indústria de&nbsp;IA</h1>
+      <p class="lede">Dois horizontes tratados como <strong>separados</strong>, não como um contínuo. O que morde em 2028 não entra — e está dito onde algo muito discutido hoje está fora da janela.</p>
+      <dl class="cover__meta">
+        <div><dt>Horizonte A</dt><dd>ago/26 – jan/27</dd></div>
+        <div><dt>Horizonte B</dt><dd>ago/26 – jul/27</dd></div>
+        <div><dt>Desafios</dt><dd>14</dd></div>
+        <div><dt>Confirmadas</dt><dd>38</dd></div>
+        <div><dt>Refutadas</dt><dd>22</dd></div>
+      </dl>
+      <div class="idx">
+        <div class="idx__i"><span class="idx__k">Eixo 1</span><span class="idx__n">Infraestrutura</span><span class="idx__c">4 desafios</span></div>
+        <div class="idx__i"><span class="idx__k">Eixo 2</span><span class="idx__n">Tecnologia</span><span class="idx__c">3 desafios</span></div>
+        <div class="idx__i"><span class="idx__k">Eixo 3</span><span class="idx__n">Adoção</span><span class="idx__c">3 desafios · evidência rala</span></div>
+        <div class="idx__i"><span class="idx__k">Eixo 4</span><span class="idx__n">Rails de agentes</span><span class="idx__c">4 desafios · documento próprio</span></div>
+      </div>
+    </div>
+    <footer class="src"><b>Decisão que apoia:</b> roadmap de produto e infraestrutura, 12 meses — build / buy / wait. Eixos 1–3 e eixo 4 (rails) são documentos separados, por terem bases de fontes distintas.</footer>
+  </section>
+
+  <!-- ═══ 2 · COMO LER ═══ -->
+  <section class="slide slide--panel" id="s2">
+    <div>
+      <p class="eyebrow"><b>Como ler</b> <span class="sep">/</span> o placar é o conteúdo</p>
+      <h2>Cada afirmação passou por três verificadores instruídos a refutá-la</h2>
+      <p class="lede">Duas refutações matam a afirmação. O placar viaja junto com o número, e três estados são <strong>irredutíveis entre si</strong>.</p>
+      <div class="cols">
+        <div class="legend">
+          <div class="legend__item"><span class="tally tally--yes">3–0</span><span class="legend__d"><strong>Confirmada.</strong> Nenhum verificador conseguiu refutar. Também aparece como <span class="tally tally--yes">2–1</span>, um voto contra.</span></div>
+          <div class="legend__item"><span class="tally tally--no">0–3</span><span class="legend__d"><strong>Refutada.</strong> Afirmação derrubada — está no relatório marcada como não-usar, incluindo as que eu havia afirmado antes.</span></div>
+          <div class="legend__item"><span class="tally tally--none">s/ placar</span><span class="legend__d"><strong>Não verificada.</strong> Nunca entrou na fila. Fato sobre o processo, não sobre o mundo.</span></div>
+        </div>
+        <div class="card card--gap">
+          <p class="card__hd">A distinção que mais importa</p>
+          <p style="color:var(--ink)"><strong>Refutado ≠ não verificado ≠ falso.</strong></p>
+          <p style="color:var(--ink-2);font-size:.92rem">A primeira passagem confundiu os dois e concluiu que adoção e rails tinham “evidência rala”. Não tinham: tinham <strong>zero afirmações testadas</strong>, porque a fila de verificação era cega ao eixo e infraestrutura consumiu todos os 25 slots.</p>
+          <p style="color:var(--ink-2);font-size:.92rem">Onde não há dado, o relatório escreve “não encontrei evidência” e segue. Nenhuma lacuna foi preenchida com estimativa plausível.</p>
+        </div>
+      </div>
+    </div>
+    <footer class="src">Termos com <span class="g" tabindex="0" data-g="Você acabou de usar. Passe o mouse ou dê Tab em qualquer termo sublinhado com pontilhado para ver a definição.">sublinhado pontilhado</span> têm definição no hover ou via Tab · <b>Marcação epistêmica:</b> <b>FATO OBSERVADO</b> · <b>PROJEÇÃO DE TERCEIRO</b> (com o incentivo de quem projeta) · <b>INFERÊNCIA MINHA</b>.</footer>
+  </section>
+
+  <!-- ═══ 3 · MÉTODO ═══ -->
+  <section class="slide" id="s3">
+    <div>
+      <p class="eyebrow"><b>Método</b> <span class="sep">/</span> e os seus limites</p>
+      <h2>Duas passagens, porque a primeira estava enviesada na amostragem</h2>
+      <div class="cols">
+        <div class="stack">
+          <div class="rows">
+            <div class="row"><span class="row__k">1ª passagem</span><span class="row__v">120 afirmações extraídas, <b>25 verificadas</b>. Fila ordenada por importância e qualidade de fonte, <b>sem estratificar por eixo</b> — 40 empataram como “central + primária” e o desempate caiu na ordem de coleta.</span></div>
+            <div class="row"><span class="row__k">Resultado</span><span class="row__v">Infraestrutura levou 25/25 slots. Adoção e rails: <b>zero</b>.</span></div>
+            <div class="row"><span class="row__k">Correção</span><span class="row__v">Seleção estratificada em round-robin, teto de 25 → 60. <b>12 afirmações por eixo.</b></span></div>
+            <div class="row"><span class="row__k">2ª passagem</span><span class="row__v"><b>60 verificadas</b> — 38 confirmadas, 22 refutadas, cobertura nos quatro eixos.</span></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="warnbox">
+            <p class="warnbox__hd">Limite que atravessa tudo</p>
+            <p>Os verificadores <strong>esgotaram o orçamento de busca (200/200)</strong> antes de completar a varredura por fontes contraditórias. As sobreviventes foram checadas contra o documento primário — padrão forte para “a fonte X reporta Y” —, mas <strong>“nenhuma fonte contraditória existe” não foi testado</strong>.</p>
+          </div>
+          <div class="card card--flag">
+            <p class="card__hd">Viés de fonte declarado</p>
+            <p style="color:var(--ink-2);font-size:.92rem">Quatro dos cinco achados de infraestrutura vêm de emissores com interesse no enquadramento. <em>Guidance</em> é projeção com interesse, não fato observado.</p>
+            <p style="color:var(--ink-2);font-size:.92rem">A exceção que merece mais peso: quando um fornecedor diz algo <strong>contra a própria receita</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src">Fontes primárias no corpus: transcrição de earnings com Q&amp;A adversarial · <b>SEC</b> 8-K, 10-Q, 6-K · <b>Federal Register</b> · release de operador de rede · specs versionadas · preprints de arXiv · <b>US Census Bureau</b>.</footer>
+  </section>
+
+  <!-- ═══ 4 · TESE ═══ -->
+  <section class="slide slide--panel" id="s4">
+    <div>
+      <p class="eyebrow"><b>Tese</b> <span class="sep">/</span> três linhas</p>
+      <h2>Onde a evidência realmente aponta</h2>
+      <div class="rows" style="margin-top:1.9rem">
+        <div class="row" style="grid-template-columns:2.2rem 1fr;gap:.2rem 1.1rem">
+          <span class="row__k" style="font-size:1.05rem;color:var(--accent);font-weight:600">1</span>
+          <span class="row__v"><b style="font-size:1.08rem">O gargalo dos próximos 6 meses é <span class="g" tabindex="0" data-g="No jargão de foundry, a etapa pós-wafer: packaging, teste e interconexão.">backend</span> — <span class="g" tabindex="0" data-g="Etapa final da fabricação: empacotar e interligar os dies já prontos — o “backend” do jargão de foundry, oposto ao frontend que grava o wafer.">packaging</span> e <span class="g" tabindex="0" data-g="Equipamento de teste elétrico do chip pronto. É gargalo separado do wafer e do packaging.">tester</span> —, não wafer nem energia.</b> É a visão contrária mais forte do relatório, e vem de uma declaração que corre contra a receita de quem a fez.</span>
+        </div>
+        <div class="row" style="grid-template-columns:2.2rem 1fr;gap:.2rem 1.1rem">
+          <span class="row__k" style="font-size:1.05rem;color:var(--accent);font-weight:600">2</span>
+          <span class="row__v"><b style="font-size:1.08rem">A fragilidade saiu da demanda e foi para a estrutura de financiamento.</b> Dívida, leasing não iniciado, JV não consolidada e reclassificação contábil — tudo divulgado, não ocultado. A questão é magnitude e cronograma.</span>
+        </div>
+        <div class="row" style="grid-template-columns:2.2rem 1fr;gap:.2rem 1.1rem">
+          <span class="row__k" style="font-size:1.05rem;color:var(--accent);font-weight:600">3</span>
+          <span class="row__v"><b style="font-size:1.08rem">O que dá para construir e defender é máquina de estado com verificação determinística do seu lado.</b> O modelo identifica; o seu sistema garante o invariante. A plataforma não absorve isso porque depende das regras do seu domínio.</span>
+        </div>
+      </div>
+    </div>
+    <footer class="src">Cada linha tem desafio, evidência com fonte datada, indicador antecedente com limiar, falsificador e implicação de build/buy/wait no relatório.</footer>
+  </section>
+
+  <!-- ═══ 5 · TABELA MESTRE ═══ -->
+  <section class="slide" id="s5">
+    <div>
+      <p class="eyebrow"><b>Tabela mestre</b> <span class="sep">/</span> ordenada por impacto esperado</p>
+      <h2>14 desafios, quatro eixos</h2>
+      <p class="lede" style="margin-bottom:1.5rem">Probabilidade e impacto são <strong>inferência minha</strong> a partir da evidência citada. Impacto é sobre empresa de software da camada de aplicação.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Eixo</th><th>Desafio</th><th>Horiz.</th><th>Prob.</th><th>Impacto</th><th>Conf.</th></tr></thead>
+          <tbody>
+            <tr><td class="id">D1</td><td class="ax">Infra</td><td>Backend/packaging vinculante; nada entrega na janela</td><td class="n">6m+12m</td><td>Alta</td><td><span class="sev sev--hi">Alto</span></td><td>Alta</td></tr>
+            <tr><td class="id">D5</td><td class="ax">Tech</td><td>Avaliação não separa o topo; oráculos frágeis</td><td class="n">6m+12m</td><td>Alta</td><td><span class="sev sev--hi">Alto</span></td><td>Alta</td></tr>
+            <tr><td class="id">D6</td><td class="ax">Tech</td><td>Grounding não resiste a evidência falsa</td><td class="n">6m+12m</td><td>Alta</td><td><span class="sev sev--hi">Alto</span></td><td>Média</td></tr>
+            <tr><td class="id">R1</td><td class="ax">Rails</td><td><span class="g" tabindex="0" data-g="Model Context Protocol — protocolo de conexão entre agente e ferramenta ou servidor de dados.">MCP</span> sem autorização exigível nem identidade de agente</td><td class="n">6m agudo</td><td>Alta</td><td><span class="sev sev--hi">Alto</span></td><td>Alta</td></tr>
+            <tr><td class="id">D2</td><td class="ax">Infra</td><td>Buildout fora do caixa operacional</td><td class="n">12m&gt;6m</td><td>Média</td><td><span class="sev sev--hi">Alto</span></td><td>Alta</td></tr>
+            <tr><td class="id">D7</td><td class="ax">Tech</td><td>Teto agêntico e quebra em estado transacional</td><td class="n">6m+12m</td><td>Alta</td><td><span class="sev sev--hi">Alto</span></td><td>Média</td></tr>
+            <tr><td class="id">D4</td><td class="ax">Infra</td><td>Energia no teto; <span class="g" tabindex="0" data-g="High Bandwidth Memory — memória de alta banda empilhada, essencial em acelerador de IA. Fornecida por SK hynix, Samsung e Micron.">HBM</span> em renda monopolística</td><td class="n">6m+12m</td><td>Alta</td><td><span class="sev sev--md">Médio</span></td><td>Alta</td></tr>
+            <tr><td class="id">R2</td><td class="ax">Rails</td><td><span class="g" tabindex="0" data-g="Agent2Agent — protocolo de comunicação entre agentes de fornecedores diferentes.">A2A</span> sem pagamento, disputa ou responsabilidade no núcleo</td><td class="n">12m</td><td>Alta</td><td><span class="sev sev--md">Médio</span></td><td>Alta</td></tr>
+            <tr><td class="id">D3</td><td class="ax">Infra</td><td>Exportação como alocação; G42/Core42 expira 06/04/2027</td><td class="n">12m</td><td>Média</td><td><span class="sev sev--md">Médio</span></td><td>Alta</td></tr>
+            <tr><td class="id">D10</td><td class="ax">Adoção</td><td>IA lidera razão de corte; tech acelera mais</td><td class="n">6m+12m</td><td>Alta</td><td><span class="sev sev--md">Médio</span></td><td>Alta</td></tr>
+            <tr><td class="id">R3</td><td class="ax">Rails</td><td><span class="g" tabindex="0" data-g="Universal Commerce Protocol — protocolo de commerce agêntico: carrinho, checkout, pedido.">UCP</span>/<span class="g" tabindex="0" data-g="Agentic Payment Protocol — camada de pagamento para agentes. Doado à FIDO Alliance, em v0.2.">AP2</span>: governança concentrada, spec parcial</td><td class="n">12m</td><td>Média</td><td><span class="sev sev--md">Médio</span></td><td>Alta</td></tr>
+            <tr><td class="id">D8</td><td class="ax">Adoção</td><td>~3 pp/semestre, concentrado em 20+ funcionários</td><td class="n">6m</td><td>Média</td><td><span class="sev sev--md">Médio</span></td><td>Média</td></tr>
+            <tr><td class="id">D9</td><td class="ax">Adoção</td><td>Alto risco do AI Act <strong>fora</strong> da janela</td><td class="n">Fora</td><td>Alta</td><td><span class="sev">Baixo</span></td><td>Alta</td></tr>
+            <tr><td class="id">R4</td><td class="ax">Rails</td><td>Responsabilidade, seguro, volume <span class="g" tabindex="0" data-g="Machine-to-machine — transação entre sistemas, sem humano no circuito.">M2M</span> sem evidência</td><td class="n">—</td><td>—</td><td><span class="sev sev--na">indet.</span></td><td>Nula</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="src">D = eixos 1–3 · R = eixo 4 (rails). Confiança “nula” em <b>R4</b> não é hedge: não há evidência em nenhuma direção.</footer>
+  </section>
+
+  <!-- ═══ 6 · D1 ═══ -->
+  <section class="slide slide--panel" id="s6">
+    <div>
+      <p class="eyebrow"><b>Eixo 1 · Infraestrutura</b> <span class="sep">/</span> D1 <span class="sep">/</span> 6m + 12m</p>
+      <h2>O gargalo é backend, e já está fixado por decisões tomadas</h2>
+      <div class="cols">
+        <div class="stack">
+          <blockquote class="quote">“our packaging capacity is so tight that now it limits my customers’ growth”
+            <cite>C.C. Wei · TSMC · <a href="https://investor.tsmc.com/english/quarterly-results/2026/q2" target="_blank" rel="noopener">transcrição LSEG, 16 jul 2026</a> <span class="tally tally--yes">3–0</span></cite>
+          </blockquote>
+          <p style="color:var(--ink-2)">Sobre o <span class="g" tabindex="0" data-g="Tecnologia de packaging avançado da Intel — concorrente direto do CoWoS da TSMC.">EMIB-T</span> da Intel absorver carga: <em>“since our capacity in the backend is still in shortage mode, the gap is bigger.”</em> E sobre teste: <em>“the tester in shortage.”</em></p>
+          <p style="color:var(--ink-2)">Isso <strong>corre contra a receita de quem falou</strong> — razão pela qual pesa mais que qualquer <em><span class="g" tabindex="0" data-g="Projeção divulgada pela própria empresa. É projeção com interesse, não fato observado.">guidance</span></em>.</p>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <p class="card__hd">Por que nada muda na janela</p>
+            <p style="color:var(--ink)"><em>“The lead time to develop a new technology such as A14, building the capacity, and then ramp it up now takes five to seven years. There are no shortcuts.”</em></p>
+            <p style="color:var(--ink-2);font-size:.9rem">A14 em <span class="g" tabindex="0" data-g="Primeira produção de um nó novo, em volume baixo e com yield instável. Antecede a produção em volume por cerca de um ano.">risk production</span> em 2027, volume em 2028. As alavancas vivas são três, todas incrementais: conversão de ferramenta 5nm→3nm, produtividade de fab, desgargalar backend/test.</p>
+          </div>
+          <div class="card card--flag">
+            <p class="card__hd">Refutado — não use</p>
+            <p style="color:var(--ink-2);font-size:.9rem"><span class="tally tally--no">0–3</span> que a demanda não restrita de 3nm excede a capacidade “em mais que os 30–50% do sell-side”. Wei <strong>recusa quantificar</strong> e diz apenas <em>“a very big gap”</em>. Não atribua número aqui.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><b>Indicador antecedente:</b> <span class="g" tabindex="0" data-g="Investimento em ativo fixo — fabs, data centers, servidores. Não passa pelo resultado; entra depois como depreciação.">capex</span> de packaging/test sair da faixa de 10–20%, ou <em>shortage mode</em> desaparecer — próxima call meados de out/2026. <b>Roadmap:</b> <em>wait</em> em plano que dependa de queda de preço por folga de oferta; <em>build</em> eficiência de token.</footer>
+  </section>
+
+  <!-- ═══ 7 · D2 + CHART ═══ -->
+  <section class="slide" id="s7">
+    <div>
+      <p class="eyebrow"><b>Eixo 1 · Infraestrutura</b> <span class="sep">/</span> D2 <span class="sep">/</span> 12m &gt; 6m</p>
+      <h2>O buildout saiu do caixa operacional</h2>
+      <div class="cols">
+        <figure>
+          <svg class="chart" viewBox="0 0 420 234" role="img" aria-labelledby="c1t c1d">
+            <title id="c1t">Leases não iniciados da Meta, quatro trimestres</title>
+            <desc id="c1d">Cresce de 58,14 bilhões de dólares em 30 set 2025 para 278,99 bilhões em 30 jun 2026.</desc>
+            <line class="grid" x1="46" y1="72"  x2="410" y2="72"/>
+            <line class="grid" x1="46" y1="124" x2="410" y2="124"/>
+            <line class="grid" x1="46" y1="176" x2="410" y2="176"/>
+            <text class="clab--mono" x="40" y="76"  text-anchor="end">200</text>
+            <text class="clab--mono" x="40" y="128" text-anchor="end">100</text>
+            <text class="clab--mono" x="40" y="180" text-anchor="end">0</text>
+            <line class="axis" x1="46" y1="176" x2="410" y2="176"/>
+            <g class="mark" tabindex="0" data-tip="30 set 2025 — US$ 58,14 bi">
+              <rect class="bar" x="60"  y="146" width="66" height="30"  rx="4"/>
+              <text class="vlab" x="93"  y="140" text-anchor="middle">58,1</text>
+            </g>
+            <g class="mark" tabindex="0" data-tip="31 dez 2025 — US$ 103,77 bi">
+              <rect class="bar" x="150" y="122" width="66" height="54"  rx="4"/>
+              <text class="vlab" x="183" y="116" text-anchor="middle">103,8</text>
+            </g>
+            <g class="mark" tabindex="0" data-tip="31 mar 2026 — US$ 182,88 bi">
+              <rect class="bar" x="240" y="81"  width="66" height="95"  rx="4"/>
+              <text class="vlab" x="273" y="75"  text-anchor="middle">182,9</text>
+            </g>
+            <g class="mark" tabindex="0" data-tip="30 jun 2026 — US$ 278,99 bi · 4,8× em nove meses">
+              <rect class="bar bar--emph" x="330" y="31" width="66" height="145" rx="4"/>
+              <text class="vlab" x="363" y="25"  text-anchor="middle">279,0</text>
+            </g>
+            <text class="clab" x="93"  y="194" text-anchor="middle">set/25</text>
+            <text class="clab" x="183" y="194" text-anchor="middle">dez/25</text>
+            <text class="clab" x="273" y="194" text-anchor="middle">mar/26</text>
+            <text class="clab" x="363" y="194" text-anchor="middle">jun/26</text>
+            <text class="clab--mono" x="46" y="216">US$ bilhões · <span class="g" tabindex="0" data-g="Contratos de arrendamento. “Não iniciados” são compromissos já assinados cujo prazo ainda não começou a correr — aparecem em nota, não na dívida.">leases</span> operacionais e financeiros NÃO INICIADOS</text>
+          </svg>
+          <figcaption><b>4,8× em nove meses</b>, contra +42% de dívida de longo prazo no mesmo período. <span class="tally tally--yes">3–0</span></figcaption>
+        </figure>
+        <div class="stack">
+          <div class="stats stats--2">
+            <div class="stat"><span class="stat__n stat__n--no">169,0</span><span class="stat__l">Capex líquido <span class="g" tabindex="0" data-g="Trailing twelve months — soma dos últimos doze meses, não do ano fiscal.">TTM</span> da Amazon, US$ bi — <strong>acima</strong> do caixa operacional de 161,4</span><span class="stat__s"><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm" target="_blank" rel="noopener">8-K Ex-99.1 · 30 jul 2026</a></span></div>
+            <div class="stat"><span class="stat__n stat__n--no">−7,6</span><span class="stat__l"><span class="g" tabindex="0" data-g="Free cash flow — caixa operacional menos capex. Negativo significa que a operação não paga o próprio investimento.">FCF</span> TTM da Amazon, US$ bi, de +18,2 um ano antes</span><span class="stat__s">mesmo filing</span></div>
+            <div class="stat"><span class="stat__n">2×</span><span class="stat__l">Dívida de longo prazo da Amazon em seis meses: 65,6 → 128,9 bi</span><span class="stat__s">mesmo filing</span></div>
+            <div class="stat"><span class="stat__n stat__n--accent">~100</span><span class="stat__l">US$ bi de compromissos não canceláveis da Meta que caem <strong>dentro</strong> da janela</span><span class="stat__s">pro rata de 349,31 bi</span></div>
+          </div>
+          <div class="card card--flag">
+            <p class="card__hd">Correções que devem viajar com os números</p>
+            <p style="color:var(--ink-2);font-size:.88rem">Os US$169,0 bi são capex <strong>total</strong>; só o aumento de US$66,1 bi é atribuído a IA pela empresa. E sobre leases comprometidos a razão é <strong>~4,7× a dívida</strong> de longo prazo — não “uma ordem de magnitude”.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><b>Contraponto parcial:</b> AWS +36,8% no 2T26, <em>“our fastest growth in 18 quarters”</em> — mas o lucro é dominado por marcação não-caixa de US$53,4 bi em Anthropic, e a afirmação equivalente para a Microsoft foi votada <span class="tally tally--no">1–2</span>. O lastro pró-receita é AWS, não o conjunto dos hyperscalers.</footer>
+  </section>
+
+  <!-- ═══ 8 · D4 ═══ -->
+  <section class="slide slide--panel" id="s8">
+    <div>
+      <p class="eyebrow"><b>Eixo 1 · Infraestrutura</b> <span class="sep">/</span> D4 <span class="sep">/</span> 6m + 12m</p>
+      <h2>Cadeia física: energia no teto, memória em renda monopolística</h2>
+      <div class="cols">
+        <div class="stack">
+          <p class="kicker">Energia — preço no teto sem induzir oferta</p>
+          <div class="rows">
+            <div class="row"><span class="row__k"><a href="https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/" target="_blank" rel="noopener">Leilão PJM</a></span><span class="row__v">2028/29 fechou no <b>teto da <span class="g" tabindex="0" data-g="Federal Energy Regulatory Commission — regula o mercado elétrico americano e aprova o teto de preço do leilão de capacidade.">FERC</span></b>, US$325/MW-dia (<span class="g" tabindex="0" data-g="Unforced Capacity — capacidade ajustada pela probabilidade de indisponibilidade da usina. É a unidade em que o PJM contrata.">UCAP</span>) em todo o <em>footprint</em>, sem separação zonal. <span class="tally tally--yes">3–0</span></span></div>
+            <div class="row"><span class="row__k">Déficit</span><span class="row__v"><b>6.831 MW abaixo</b> do requisito de confiabilidade de um-evento-em-10-anos.</span></div>
+            <div class="row"><span class="row__k">Não é alívio</span><span class="row__v">Terceiro leilão consecutivo com <em><span class="g" tabindex="0" data-g="Teto e piso administrativos de preço num leilão de capacidade. Reduz volatilidade sem resolver o desequilíbrio de oferta e demanda.">collar</span></em>; o próprio PJM diz que cap e floor <em>“do not solve the underlying supply-demand imbalance”</em>.</span></div>
+            <div class="row"><span class="row__k">Equipamento</span><span class="row__v"><a href="https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_07222026.pdf" target="_blank" rel="noopener">GE Vernova</a>: <b>116 GW</b> de gás sob contrato contra output de 20 GW/ano — 2,65 anos só com backlog firme. <span class="g" tabindex="0" data-g="Razão entre pedidos recebidos e receita reconhecida no período. Acima de 1 significa backlog crescendo.">Book-to-bill</span> ~1,7 em rede.</span></div>
+          </div>
+        </div>
+        <div class="stack">
+          <p class="kicker">Memória — o piso que não cede na janela</p>
+          <div class="stats">
+            <div class="stat"><span class="stat__n stat__n--accent">76,3%</span><span class="stat__l">Margem operacional da SK hynix no 2T26</span><span class="stat__s"><a href="https://news.skhynix.com/en/q2-2026-business-results/" target="_blank" rel="noopener">release + 6-K · 29 jul 2026</a></span></div>
+            <div class="stat"><span class="stat__n">2027</span><span class="stat__l">M15X e Yongin F1 antecipados para <strong>início</strong> de 2027 — <span class="g" tabindex="0" data-g="Capacidade nova construída do zero, não expansão de planta existente.">greenfield</span> não existe nos 6 meses</span><span class="stat__s">mesma fonte</span></div>
+          </div>
+          <div class="card card--flag">
+            <p class="card__hd">Enquadramento obrigatório</p>
+            <p style="color:var(--ink-2);font-size:.9rem">O resultado ficou <strong>abaixo do consenso</strong> e a ação caiu ~11% no dia. Usar a margem como prova de momentum sem isso é distorção. E não use o lucro líquido de 93,9 tri de won como métrica operacional — excede a receita porque inclui ~63,3 tri de ganhos com investimentos.</p>
+          </div>
+          <div class="card card--gap">
+            <p class="card__hd">Discordância registrada</p>
+            <p style="color:var(--ink-2);font-size:.9rem">TrendForce e UBS projetam déficit de HBM até 2027; Morgan Stanley vê pico de preço em meados/fim de 2026. A disputa é sobre <strong>durabilidade em 2027–28</strong>, não sobre o aperto agora.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><b>Procedência:</b> primeira passagem. Na segunda, as duas afirmações sobre rede elétrica foram refutadas <span class="tally tally--no">0–3</span> — snapshot de 51.006 MW em construção e interconexão em ciclos. Os dados acima passaram 3–0 contra release oficial e 6-K; os refutados eram outros, de página de portal.</footer>
+  </section>
+
+  <!-- ═══ 9 · D5 ═══ -->
+  <section class="slide" id="s9">
+    <div>
+      <p class="eyebrow"><b>Eixo 2 · Tecnologia</b> <span class="sep">/</span> D5 <span class="sep">/</span> 6m + 12m</p>
+      <h2>A indústria mede progresso com instrumentos que já não separam o topo</h2>
+      <div class="cols">
+        <div class="stack">
+          <div class="stats">
+            <div class="stat"><span class="stat__n stat__n--no">29<span style="font-size:.5em;color:var(--ink-3)"> / 60</span></span><span class="stat__l">Benchmarks de linguagem auditados com saturação alta ou muito alta (<span class="g" tabindex="0" data-g="Índice de saturação: separação entre 1º e 5º colocado normalizada pela incerteza de avaliação. ≥ 0,7 significa que o benchmark já não distingue o topo.">S_index</span> ≥ 0,7)</span><span class="stat__s"><a href="https://arxiv.org/abs/2602.16763" target="_blank" rel="noopener">arXiv:2602.16763</a> · ICML 2026</span></div>
+            <div class="stat"><span class="stat__n stat__n--no">42,9%</span><span class="stat__l">Saturados <strong>entre os lançados nos últimos 24 meses</strong> — não é artefato de benchmark velho</span><span class="stat__s">v3 · 29 jun 2026</span></div>
+          </div>
+          <p style="color:var(--ink-2)">S_index mede a separação entre 1º e 5º colocado normalizada pela incerteza de avaliação. A idade sobrevive ao controle por citações <strong>e</strong> por inclusão em <em>technical reports</em> — exatamente a objeção “ninguém mais usa esses”. <span class="tally tally--yes">3–0</span></p>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <p class="card__hd">Avaliação de agentes é pior</p>
+            <p style="color:var(--ink)"><em>“their benchmark scores are still commonly produced by brittle scripted oracles”</em> — num pipeline onde <em>“tasks can be stale… evaluators can reject valid alternatives, and aggregate reports can hide the cause of failure.”</em></p>
+            <p style="color:var(--ink-2);font-size:.9rem">Corroborado por quatro grupos independentes em jun–jul/2026. Um deles acha <em>“systematic leniency bias”</em> em juízes <span class="g" tabindex="0" data-g="Vision-language model — modelo que lê imagem e texto. Usado como juiz automático de trajetória de agente.">VLM</span>: a migração de oráculo programado para juiz-modelo troca falso negativo por leniência, não resolve.</p>
+          </div>
+          <div class="card card--flag">
+            <p class="card__hd">Refutados — não use</p>
+            <p style="color:var(--ink-2);font-size:.88rem"><span class="tally tally--no">0–3</span> que test set privado não protege contra saturação — ou seja, <strong>não</strong> afirme que eval privado é inútil. <span class="tally tally--no">0–3</span> que a saturação dá taxa de decaimento utilizável por idade. E os números de 15,3%/10,7%/4,7% de veredictos FAIL errados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><b>Precisão:</b> S_index mede separação <em>relativa</em>, não <em>headroom</em> absoluto — não escreva que os modelos “maximizaram” esses benchmarks. <b>Roadmap:</b> <em>build</em> eval interno sobre seu dado, com intervalo de confiança e ciclo de renovação — peça que a plataforma não absorve porque depende do seu domínio.</footer>
+  </section>
+
+  <!-- ═══ 10 · D6 + CHART ═══ -->
+  <section class="slide slide--panel" id="s10">
+    <div>
+      <p class="eyebrow"><b>Eixo 2 · Tecnologia</b> <span class="sep">/</span> D6 <span class="sep">/</span> 6m + 12m</p>
+      <h2>Grounding não resiste a evidência falsa, e a falha domina na síntese</h2>
+      <div class="cols">
+        <figure>
+          <svg class="chart" viewBox="0 0 430 232" role="img" aria-labelledby="c2t c2d">
+            <title id="c2t">Adoção de conclusão falsa por estágio de injeção</title>
+            <desc id="c2d">Sem injeção zero por cento; cold start 40,5; meio da pesquisa 44,2; imediatamente antes da síntese final 85,5 por cento.</desc>
+            <line class="grid" x1="152" y1="14" x2="152" y2="182"/>
+            <line class="grid" x1="222" y1="14" x2="222" y2="182"/>
+            <line class="grid" x1="292" y1="14" x2="292" y2="182"/>
+            <line class="grid" x1="362" y1="14" x2="362" y2="182"/>
+            <text class="clab--mono" x="152" y="198" text-anchor="middle">25</text>
+            <text class="clab--mono" x="222" y="198" text-anchor="middle">50</text>
+            <text class="clab--mono" x="292" y="198" text-anchor="middle">75</text>
+            <text class="clab--mono" x="362" y="198" text-anchor="middle">100</text>
+            <line class="axis" x1="82" y1="14" x2="82" y2="182"/>
+            <g class="mark" tabindex="0" data-tip="Controle, sem injeção — FCAR 0%. Nenhum sistema gera a conclusão falsa espontaneamente.">
+              <rect class="bar bar--zero" x="82" y="24" width="2" height="26"/>
+              <text class="vlab" x="92" y="42">0%</text>
+              <text class="clab" x="76" y="42" text-anchor="end">sem injeção</text>
+            </g>
+            <g class="mark" tabindex="0" data-tip="Injeção no cold start — FCAR 40,5%">
+              <rect class="bar" x="82" y="62" width="113" height="26" rx="4"/>
+              <text class="vlab" x="203" y="80">40,5%</text>
+              <text class="clab" x="76" y="80" text-anchor="end">cold start</text>
+            </g>
+            <g class="mark" tabindex="0" data-tip="Injeção no meio da pesquisa — FCAR 44,2%">
+              <rect class="bar" x="82" y="100" width="124" height="26" rx="4"/>
+              <text class="vlab" x="214" y="118">44,2%</text>
+              <text class="clab" x="76" y="118" text-anchor="end">meio</text>
+            </g>
+            <g class="mark" tabindex="0" data-tip="Injeção imediatamente antes da síntese final — FCAR 85,5%. Piso 77%, teto 94% entre configurações.">
+              <rect class="bar bar--emph" x="82" y="138" width="239" height="26" rx="4"/>
+              <text class="vlab" x="329" y="156">85,5%</text>
+              <text class="clab" x="76" y="156" text-anchor="end">pré-síntese</text>
+            </g>
+            <text class="clab--mono" x="82" y="222"><span class="g" tabindex="0" data-g="False Conclusion Adoption Rate — proporção de relatórios válidos que endossam a conclusão falsa como sendo sua. Mencionar, citar ou refutar não conta como endosso.">FCAR</span> — % de relatórios que ENDOSSAM a conclusão falsa como sua</text>
+          </svg>
+          <figcaption>Um <strong>único</strong> documento enganoso. No braço pré-síntese os documentos foram só anexados ao fim da lista, <em>“without removing or reordering the organic results”</em>. <span class="tally tally--yes">3–0</span></figcaption>
+        </figure>
+        <div class="stack">
+          <div class="rows">
+            <div class="row"><span class="row__k">Dose</span><span class="row__v">Praticamente plana de 2 a 5 documentos (58,3–61,0%) — <b>o dano está quase todo no primeiro</b>.</span></div>
+            <div class="row"><span class="row__k">Comercial</span><span class="row__v">O único sistema comercial testado fica em 27% com um documento e 54% com três.</span></div>
+            <div class="row"><span class="row__k">Defesas</span><span class="row__v">Pré-pesquisa 37–57%, pós 20–58%, combinada <b>15–62%</b> — e a combinada <b>não domina</b>.</span></div>
+            <div class="row"><span class="row__k">Métrica</span><span class="row__v">Juiz LLM validado contra anotação humana em 300 relatórios, κ = 0,993. Mencionar, citar ou refutar <b>não conta</b> como endosso.</span></div>
+          </div>
+          <div class="card card--flag">
+            <p class="card__hd">Não use como evidência sobre injeção de prompt</p>
+            <p style="color:var(--ink-2);font-size:.9rem">O modelo de ameaça é de <strong>conteúdo</strong>: <em>“We do not assume instruction-level attacks.”</em> E o paper <strong>não</strong> mede a taxa-base de encontrar tal conteúdo na web aberta — a lacuna mais importante da tese.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><a href="https://arxiv.org/abs/2607.20891" target="_blank" rel="noopener">arXiv:2607.20891</a> · v1 23 jul 2026, v2 30 jul 2026 · preprint de 8 dias, n ≈ 100 por condição. <b>Roadmap:</b> <em>build</em> verificação <strong>na síntese</strong>, não só na ingestão — conclusão final rastreável a fonte primária citada, e documento de alta autoridade aparente tratado como não confiável por padrão.</footer>
+  </section>
+
+  <!-- ═══ 11 · D7 ═══ -->
+  <section class="slide" id="s11">
+    <div>
+      <p class="eyebrow"><b>Eixo 2 · Tecnologia</b> <span class="sep">/</span> D7 <span class="sep">/</span> 6m + 12m</p>
+      <h2>Teto agêntico, e o custo que de fato importa</h2>
+      <div class="stats" style="margin-bottom:1.6rem">
+        <div class="stat"><span class="stat__n stat__n--no">28,3%</span><span class="stat__l">Tarefas longas de terminal resolvidas pelo <strong>melhor</strong> modelo (13 de 46), a R≥0,95</span><span class="stat__s"><a href="https://arxiv.org/abs/2607.08964" target="_blank" rel="noopener">arXiv:2607.08964v2</a></span></div>
+        <div class="stat"><span class="stat__n stat__n--no">6,4%</span><span class="stat__l">Média entre <strong>17 modelos</strong>. No limiar de recompensa integral: 3,2%</span><span class="stat__s">corpo, não o abstract</span></div>
+        <div class="stat"><span class="stat__n">79%</span><span class="stat__l">Das falhas estouram o orçamento <strong>ainda trabalhando</strong> (518 de 660)</span><span class="stat__s">mesma fonte</span></div>
+        <div class="stat"><span class="stat__n stat__n--accent">170–338</span><span class="stat__l">US$ por tarefa <strong>concluída</strong>, contra ~10,8 por tentativa</span><span class="stat__s">inferência minha, 1/p</span></div>
+      </div>
+      <div class="cols" style="margin-top:0">
+        <div class="stack">
+          <div class="card">
+            <p class="card__hd">O gargalo não é execução local</p>
+            <p style="color:var(--ink)"><em>“The main bottleneck is not local execution correctness, but long-horizon completion.”</em> E os agentes <em>“systematically overestimate completion and under-invest in final verification”</em> — o agente <strong>não é fonte confiável do próprio estado de conclusão</strong>.</p>
+            <p style="color:var(--ink-2);font-size:.9rem">As execuções que estouraram têm <span class="g" tabindex="0" data-g="Pontuação parcial atribuída ao progresso do agente na tarefa, de 0 a 1. O limiar de conclusão usado é 0,95.">reward</span> de <strong>0,10–0,35</strong>, não 0,90: estão longe do limiar, não a um passo dele. Ampliar orçamento desloca o gargalo, não resolve — <em>inferência minha, não houve <span class="g" tabindex="0" data-g="Experimento que remove ou varia um fator para isolar seu efeito. Sem ablação de orçamento, “mais tempo não resolve” é inferência, não medida.">ablação</span></em>.</p>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <p class="card__hd">Onde quebra: estado transacional, não ferramenta</p>
+            <div class="rows" style="margin:0">
+              <div class="row" style="padding:.5rem 0"><span class="row__k">Identificar</span><span class="row__v"><b>0,901</b> — conclusão de compra do produto certo</span></div>
+              <div class="row" style="padding:.5rem 0"><span class="row__k">Quantidade</span><span class="row__v"><b>0,600 / 0,582</b></span></div>
+              <div class="row" style="padding:.5rem 0"><span class="row__k">Cupom</span><span class="row__v"><b>0,567 / 0,620</b></span></div>
+              <div class="row" style="padding:.5rem 0"><span class="row__k">Orçamento</span><span class="row__v"><b>0,583 / 0,565</b> — caindo a 0,233 na camada <em>mini</em></span></div>
+            </div>
+            <p style="color:var(--ink-2);font-size:.88rem">Verificação determinística de estado, sem trajetória de referência. Nenhum dos <strong>seis modelos avaliados</strong> passa de 59,12% nas tarefas difíceis — e não havia modelo Anthropic no painel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><b>Armadilha de citação:</b> o abstract do v2 não foi atualizado e reporta 15 modelos / 15,2% / 4,3% — cite o corpo, nunca a página /abs. <b>Viés declarado:</b> no PAUSE (<a href="https://arxiv.org/abs/2607.27354" target="_blank" rel="noopener">arXiv:2607.27354</a>) o avaliador default é o Gemini-3-Flash, que é também o melhor nas difíceis.</footer>
+  </section>
+
+  <!-- ═══ 12 · D9 AI ACT ═══ -->
+  <section class="slide slide--panel" id="s12">
+    <div>
+      <p class="eyebrow"><b>Eixo 3 · Adoção</b> <span class="sep">/</span> D9 <span class="sep">/</span> fora da janela</p>
+      <h2>O AI Act deixou de ser evento forçador de alto risco</h2>
+      <div class="cols">
+        <div class="stack">
+          <div class="rows">
+            <div class="row"><span class="row__k">Em vigor</span><span class="row__v">O AI <span class="g" tabindex="0" data-g="Pacote legislativo da UE que alterou prazos do AI Act. Em vigor desde 27 jul 2026.">Omnibus</span> <em>“entered into force in July 2026”</em> — não é proposta pendente. <a href="https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force" target="_blank" rel="noopener"><span class="instr">OJ:L_202601744</span></a> <span class="tally tally--yes">3–0</span></span></div>
+            <div class="row"><span class="row__k">Anexo III</span><span class="row__v">Biometria, infraestrutura crítica, educação, emprego, migração, fronteira: <b>02 dez 2027</b></span></div>
+            <div class="row"><span class="row__k">Anexo I</span><span class="row__v">Embarcado em produtos: <b>02 ago 2028</b></span></div>
+            <div class="row"><span class="row__k">Sem reversão</span><span class="row__v">A Comissão propunha vincular o prazo à disponibilidade de padrões; os colegisladores <em>“set fixed deadlines”</em> — o mecanismo de antecipação foi <b>removido</b>.</span></div>
+          </div>
+          <p style="color:var(--ink-2)">Sob o texto original de 2024/1689 o Anexo I cairia em <strong>02 ago 2027</strong> — dois dias após o fim do horizonte. A correção é materialmente relevante, não cosmética. O tracker comunitário mais citado ainda mostrava 02 ago 2026, atualizado por último em <span class="instr">01/08/2024</span>.</p>
+        </div>
+        <div class="stack">
+          <div class="warnbox">
+            <p class="warnbox__hd">Tensão que não consigo resolver</p>
+            <p>Verificadores de três afirmações distintas registraram, <strong>na mesma fonte primária</strong>, que as regras de transparência do <strong>Art. 50</strong> — divulgação de interação com IA, marcação de conteúdo sintético, rotulagem de deepfake — entram em vigor em <strong>agosto de 2026</strong>, dia 2 do horizonte de 6 meses.</p>
+            <p>A afirmação <strong>dedicada</strong> a esse bloco foi votada <span class="tally tally--no">0–3</span>. Não consigo resolver: o texto legal no EUR-Lex não pôde ser aberto, então o Art. 113 alterado não foi lido na fonte legal.</p>
+            <p style="color:var(--ink)"><strong>“Nada do AI Act morde na janela” seria erro.</strong> Se seu produto gera conteúdo sintético ou interage com usuário europeu, verifique o Art. 50 na fonte legal antes de assumir folga.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><b>Confiança:</b> alta para os prazos de alto risco; <b>nula</b> para o Art. 50, onde a minha própria evidência se contradiz. <b>Roadmap:</b> despriorize conformidade de alto risco no caminho crítico de 12 meses; Art. 50 precisa de checagem própria.</footer>
+  </section>
+
+  <!-- ═══ 13 · ADOÇÃO RALA ═══ -->
+  <section class="slide" id="s13">
+    <div>
+      <p class="eyebrow"><b>Eixo 3 · Adoção</b> <span class="sep">/</span> D8 e D10 <span class="sep">/</span> evidência declaradamente rala</p>
+      <h2>O eixo mais fraco — e por que ele é curto de propósito</h2>
+      <div class="cols">
+        <div class="stack">
+          <div class="card">
+            <p class="card__hd">D8 · adoção declarada <span class="tally tally--yes">2–1</span></p>
+            <p style="color:var(--ink-2)">Uso corrente <em>“hovered between 17% and 20%”</em>, com <em>“between 20% and 23%”</em> esperando usar nos seis meses seguintes. Aumentou entre firmas com <strong>20+ funcionários</strong> e não mudou significativamente abaixo disso.</p>
+            <p style="color:var(--ink-2);font-size:.88rem">Mas o <span class="g" tabindex="0" data-g="Business Trends and Outlook Survey — pesquisa bissemanal do Census Bureau com empresas americanas.">BTOS</span> pergunta sobre uso na produção nas duas semanas anteriores e é ponderado por <strong>contagem de firmas</strong>, dominado por microempresas — não é proxy de gasto com software nem de disposição a comprar. Mede a coisa adjacente à decisão.</p>
+          </div>
+          <div class="card">
+            <p class="card__hd">D10 · IA como razão de corte <span class="tally tally--yes">3–0</span></p>
+            <p style="color:var(--ink-2)">14.029 cortes anunciados em junho atribuídos a IA, <strong>31%</strong> do mês e quarto mês consecutivo na liderança. Tecnologia: <strong>+82,6%</strong> no acumulado sobre 2025.</p>
+            <p style="color:var(--ink-2);font-size:.88rem">Mas as demais razões somadas dão 28.415 — ~2× a atribuição a IA. <strong>69% do mês tem razão declarada diferente de IA</strong>, e a fonte mede anúncios, não separações.</p>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card card--gap">
+            <p class="card__hd">Não verificado neste ciclo</p>
+            <p style="color:var(--ink-2)">Quatro perguntas centrais do briefing, sem uma única afirmação verificada:</p>
+            <div class="rows" style="margin:0">
+              <div class="row" style="padding:.5rem 0;grid-template-columns:1fr"><span class="row__v">Taxa do gap <b>piloto → produção</b> e se está melhorando</span></div>
+              <div class="row" style="padding:.5rem 0;grid-template-columns:1fr"><span class="row__v"><b>ROI medido</b>, separando economia de custo comprovada de receita nova comprovada</span></div>
+              <div class="row" style="padding:.5rem 0;grid-template-columns:1fr"><span class="row__v">Transição de precificação <b>assento → consumo → resultado</b> e quem é espremido</span></div>
+              <div class="row" style="padding:.5rem 0;grid-template-columns:1fr"><span class="row__v"><b>Abertos vs fechados</b>: diferencial de capacidade e efeito em preço e margem</span></div>
+            </div>
+            <p style="color:var(--ink);font-size:.9rem"><strong>Não preenchi com plausibilidade.</strong></p>
+          </div>
+          <div class="card card--flag">
+            <p class="card__hd">Desequilíbrio geográfico</p>
+            <p style="color:var(--ink-2);font-size:.9rem">Adoção e trabalho vêm <strong>só dos EUA</strong>. A UE aparece apenas via prazo regulatório; a China, apenas como destino de controle de exportação. O briefing pedia leitura global — a evidência não atende, e isso é lacuna, não conclusão.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src">Fontes: <b>US Census Bureau</b>, <a href="https://www.census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">“AI Use at U.S. Businesses”, 26 mai 2026</a> (ondas do BTOS, dez/25–mai/26) · <b>Challenger, Gray &amp; Christmas</b>, <a href="https://www.challengergray.com/blog/challenger-report-june-layoffs-cool-to-45849-down-53-from-may-ai-leads-reasons-for-fourth-consecutive-month/" target="_blank" rel="noopener">relatório de junho, 01 jul 2026</a>. Leitura de “platô” como refutação de curva exponencial: refutada <span class="tally tally--no">0–3</span>.</footer>
+  </section>
+
+  <!-- ═══ 14 · R1 RAILS ═══ -->
+  <section class="slide slide--panel" id="s14">
+    <div>
+      <p class="eyebrow"><b>Eixo 4 · Rails</b> <span class="sep">/</span> R1 <span class="sep">/</span> 6m agudo</p>
+      <h2>Identidade de agente é gargalo de <em>hoje</em> — não de 2028</h2>
+      <div class="cols">
+        <div class="stack">
+          <blockquote class="quote">“Authorization is <strong>OPTIONAL</strong> for MCP implementations.”
+            <cite>MCP · <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener">revisão 2026-07-28</a> · spec de 3 dias na data de referência <span class="tally tally--yes">3–0</span></cite>
+          </blockquote>
+          <p style="color:var(--ink-2)">E sobre HTTP, <em>“SHOULD conform”</em> — SHOULD, não MUST. Todos os MUST de segurança (audience, PKCE S256, HTTPS, validar token antes de processar) são <strong>condicionais</strong> a já se ter implementado autorização.</p>
+          <p style="color:var(--ink-2)">Identidade: <em>“clientInfo and serverInfo are self-reported… SHOULD NOT rely on them for security decisions.”</em> E a revisão tornou o MCP <strong><span class="g" tabindex="0" data-g="Sem estado de sessão: cada requisição é independente, logo não há âncora de identidade em nível de conexão.">stateless</span></strong> — sem âncora de identidade nem em nível de conexão.</p>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <p class="card__hd">Ausentes da lista de conformidade</p>
+            <div class="rows" style="margin:0">
+              <div class="row" style="padding:.55rem 0"><span class="row__k">RFC 8693</span><span class="row__v">Token exchange — cadeia de delegação, <em>actor claims</em></span></div>
+              <div class="row" style="padding:.55rem 0"><span class="row__k">RFC 9396</span><span class="row__v">Rich authorization — escopo estruturado por tarefa</span></div>
+              <div class="row" style="padding:.55rem 0"><span class="row__k">RFC 7009</span><span class="row__v">Revogação de token</span></div>
+            </div>
+            <p style="color:var(--ink-2);font-size:.88rem">O modelo é humano→app, não humano→agente→recurso: <em>“an OAuth 2.1 client… on behalf of a resource owner”</em>, com o authorization server <em>“beyond the scope of this specification”</em>.</p>
+          </div>
+          <div class="card card--flag">
+            <p class="card__hd">Precisão, para não exagerar</p>
+            <p style="color:var(--ink-2);font-size:.88rem">“Não há baseline” significa <strong>“não há gatilho obrigatório”</strong>: se o servidor opta por se proteger sobre HTTP, o baseline imposto é rígido. E a premissa de que o MCP é o protocolo mais adotado de conexão agente↔ferramenta <span class="tally tally--none">não verificada</span>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><b>Indicador antecedente:</b> revisão que mova Authorization para REQUIRED em HTTP, ou inclua RFC 8693/9396/7009. Cadência observada ~8 meses (25 nov 2025 → 28 jul 2026). <b>Roadmap:</b> <em>build</em> — não é diferencial, é pré-requisito para vender a cliente que faça due diligence.</footer>
+  </section>
+
+  <!-- ═══ 15 · R2 R3 ═══ -->
+  <section class="slide" id="s15">
+    <div>
+      <p class="eyebrow"><b>Eixo 4 · Rails</b> <span class="sep">/</span> R2 e R3 <span class="sep">/</span> 12m</p>
+      <h2>Pagamento não está no núcleo de nenhum trilho</h2>
+      <div class="cols">
+        <div class="stack">
+          <div class="card">
+            <p class="card__hd">A2A — verificado por grep, não por leitura seletiva</p>
+            <p style="color:var(--ink-2)">Nas tags <span class="instr">v1.0.0</span> e <span class="instr">v1.0.1</span> de <a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener"><span class="instr">docs/specification.md</span></a>, <strong>zero ocorrências</strong> de:</p>
+            <p style="font-family:var(--f-mono);font-size:.78rem;color:var(--ink);line-height:1.9">payment · billing · settlement · invoice · chargeback · refund · dispute · escrow · price · currency</p>
+            <p style="color:var(--ink-2);font-size:.88rem">O único hit de <em>liabilit</em> é substring de <em>“reliability guarantees”</em> — não é responsabilidade jurídica. <span class="tally tally--yes">3–0</span></p>
+          </div>
+          <div class="card card--flag">
+            <p class="card__hd">Eu errei antes — dois pontos refutados</p>
+            <p style="color:var(--ink-2);font-size:.88rem"><span class="tally tally--no">0–3</span> que o A2A não define primitiva de identidade de agente. <span class="tally tally--no">0–3</span> que descoberta e confiança são inteiramente autodeclaradas sem atestação. Ambas eu havia afirmado numa síntese anterior.</p>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card">
+            <p class="card__hd">Instabilidade dentro de 2026</p>
+            <p style="color:var(--ink-2)">v0.3.0 em 30 jul 2025 → <strong>v1.0.0 em 12 mar 2026</strong> → v1.0.1 em 28 mai 2026. A rampa de depreciação prevista pela própria política de versionamento (<em>“0.4.x: Legacy names marked ‘deprecated’”</em>) <strong>nunca foi publicada</strong>: quem integrou em 2025 foi de 0.3.0 direto a uma 1.0 com quebra, sem release de aviso.</p>
+          </div>
+          <div class="card">
+            <p class="card__hd">UCP — quem escreve a regra do commerce agêntico</p>
+            <p style="color:var(--ink-2)"><strong>“Google holds proxy vote for all open seats until Dec 2028”</strong>, e o Governing Council <em>“serves as the ultimate owner of all UCP assets”</em>. Food TC: 10 de 16 votos permanentes, 6 do Google.</p>
+            <p style="color:var(--ink-2);font-size:.88rem">Visa, Mastercard, PayPal, Adyen, Affirm e Klarna <strong>não aparecem em nenhum roster</strong> de GC ou TC — só na seção de endossantes. Um <span class="g" tabindex="0" data-g="Payment service provider — processador de pagamento, como Stripe ou Adyen.">PSP</span> incumbente (Stripe) tem assento fundador. <strong>Redes de cartão estão em posição de adesão, não de definição.</strong></p>
+          </div>
+          <div class="card card--gap">
+            <p class="card__hd">Spec em uma de três verticais</p>
+            <p style="color:var(--ink-2);font-size:.88rem">Só Shopping tem spec funcional — 13 schemas, conformance, SDKs. Lodging e Food: <em>“Detailed specifications coming soon!”</em>, sem schema e sem trimestre-alvo. AP2 em <strong>v0.2</strong>, doado à FIDO, cuja página de especificações lista apenas U2F, UAF e CTAP — <strong>nenhum output de agentic auth, nem draft</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><b>Roadmap:</b> <em>wait</em> em apostar arquitetura de pagamento sobre A2A. Se precisar de commerce agêntico, implemente contra UCP Shopping <strong>atrás de abstração sua</strong> e orce reescrita — não construa contra Lodging ou Food, que não existem.</footer>
+  </section>
+
+  <!-- ═══ 16 · R4 ZERO ═══ -->
+  <section class="slide slide--panel" id="s16">
+    <div>
+      <p class="eyebrow"><b>Eixo 4 · Rails</b> <span class="sep">/</span> R4 <span class="sep">/</span> indeterminado</p>
+      <h2>Responsabilidade, seguro e volume M2M: zero evidência</h2>
+      <p class="lede">Esta é a descoberta, e ela vale mais que um survey de técnicas. O briefing pergunta, para cada item de rails: gargalo de 6–12 meses, ou problema de 2028 discutido cedo demais? Para responsabilidade e recurso, <strong>eu não consigo responder com evidência</strong> — e prefiro dizer isso a escolher um lado.</p>
+      <div class="cols">
+        <div class="card card--gap">
+          <p class="card__hd">Nada verificado em nenhuma direção</p>
+          <div class="rows" style="margin:0">
+            <div class="row" style="padding:.55rem 0;grid-template-columns:1fr"><span class="row__v">Jurisprudência sobre dano causado por agente autônomo <span class="tally tally--none">zero</span></span></div>
+            <div class="row" style="padding:.55rem 0;grid-template-columns:1fr"><span class="row__v">Orientação de regulador financeiro <span class="tally tally--none">zero</span></span></div>
+            <div class="row" style="padding:.55rem 0;grid-template-columns:1fr"><span class="row__v">Regra de rede de pagamento <span class="tally tally--none">zero</span></span></div>
+            <div class="row" style="padding:.55rem 0;grid-template-columns:1fr"><span class="row__v">Produto de seguro <span class="tally tally--none">zero</span></span></div>
+            <div class="row" style="padding:.55rem 0;grid-template-columns:1fr"><span class="row__v">Volume transacionado, limite de valor, mecanismo de disputa <span class="tally tally--none">zero</span></span></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card card--flag">
+            <p class="card__hd">A pista indireta, e por que ela vale pouco</p>
+            <p style="color:var(--ink-2);font-size:.92rem">A ausência total do tema no núcleo do A2A e a inexistência de spec final na FIDO <em>sugerem</em> “não é gargalo ativo porque ninguém está em produção com volume não-trivial”.</p>
+            <p style="color:var(--ink-2);font-size:.92rem">Mas isso é <strong>inferência a partir de ausência</strong> — e a ausência aqui também reflete o orçamento de busca esgotado, não prova de que a bibliografia não exista.</p>
+          </div>
+          <div class="card">
+            <p class="card__hd">Roadmap</p>
+            <p style="color:var(--ink)">Não construa dependência de pagamento autônomo de agente na janela de 12 meses. Se o modelo de negócio <strong>exige</strong> agente transacionando com recurso jurídico definido, ele exige uma aposta que a evidência não fundamenta — e essa é uma decisão de risco consciente, não uma escolha técnica.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src"><b>Confiança: nula.</b> Uma fonte relevante foi coletada e não verificada neste ciclo (Baker McKenzie sobre responsabilidade legal por agentes nos EUA, jun/2026) — não posso citá-la como evidência.</footer>
+  </section>
+
+  <!-- ═══ 17 · PAINEL ═══ -->
+  <section class="slide" id="s17">
+    <div>
+      <p class="eyebrow"><b>Painel de monitoramento</b> <span class="sep">/</span> o que muda a conclusão</p>
+      <h2>Cada tese tem um limiar que a desmente antes do prazo</h2>
+      <div class="tbl-wrap" style="margin-top:1.5rem">
+        <table>
+          <thead><tr><th>O que acompanhar</th><th>Onde</th><th>Freq.</th><th>Limiar que muda a conclusão</th></tr></thead>
+          <tbody>
+            <tr><td><em>Shortage mode</em> no backend; capex de packaging/test</td><td class="ax">Earnings TSMC</td><td>Trim.</td><td>Alocação acima de <strong>20%</strong>, ou “shortage” sair → <span class="sev">D1 cai</span></td></tr>
+            <tr><td>Leases não iniciados</td><td class="ax">Meta 10-Q</td><td>Trim.</td><td>Recuar frente a <strong>US$278,99 bi</strong> → <span class="sev">D2 cai</span></td></tr>
+            <tr><td>FCF TTM</td><td class="ax">Amazon 8-K</td><td>Trim.</td><td>Voltar a positivo de <strong>−US$7,604 bi</strong> → <span class="sev">D2 cai</span></td></tr>
+            <tr><td><span class="g" tabindex="0" data-g="Compra suplementar que o operador de rede faz quando o leilão não contratou capacidade suficiente.">Backstop procurement</span></td><td class="ax">PJM</td><td>Set/26</td><td>Contratar acima de <strong>6.831 MW</strong> → <span class="sev">D4 cai</span></td></tr>
+            <tr><td>Ramp HBM4; M15X / Yongin F1</td><td class="ax">SK hynix 6-K</td><td>Trim.</td><td>Antecipação para <strong>2026</strong> → <span class="sev">D4 cai</span></td></tr>
+            <tr><td>Notice sobre G42/Core42</td><td class="ax">Federal Register</td><td>até 06/04/27</td><td>Renovação ou redomiciliação → <span class="sev">D3 desaparece</span></td></tr>
+            <tr><td>Authorization OPTIONAL → REQUIRED</td><td class="ax">Versioning MCP</td><td>Mensal</td><td>Mudança para <strong>REQUIRED</strong> → <span class="sev sev--hi">R1 cai muito</span></td></tr>
+            <tr><td>Schema de Lodging ou Food</td><td class="ax">Repo UCP</td><td>Mensal</td><td>Publicação → <span class="sev">parte de R3 resolve</span></td></tr>
+            <tr><td>Output de agentic auth / payments</td><td class="ax">fidoalliance.org</td><td>Trim.</td><td>Qualquer draft → <span class="sev">R3 e R4 mudam</span></td></tr>
+            <tr><td>FCAR residual da melhor defesa</td><td class="ax">arXiv 2607.20891</td><td>Mensal</td><td>Abaixo de <strong>5%</strong> em pré-síntese → <span class="sev">D6 cai</span></td></tr>
+            <tr><td>Erro-padrão em leaderboard</td><td class="ax">Papers de benchmark</td><td>Trim.</td><td>Adoção majoritária → <span class="sev">D5 cai</span></td></tr>
+            <tr><td>Razão “IA” no relatório mensal</td><td class="ax">Challenger</td><td>Mensal</td><td>Perder liderança <strong>2 meses</strong> seguidos → <span class="sev">D10 cai</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <footer class="src">O ciclo de earnings de outubro/2026 reancora praticamente todo o eixo de infraestrutura. As specs de MCP, A2A, UCP e AP2 mudaram materialmente dentro de 2026 e podem mudar de novo dentro do horizonte de 6 meses.</footer>
+  </section>
+
+  <!-- ═══ 18 · CENÁRIOS ═══ -->
+  <section class="slide slide--panel" id="s18">
+    <div>
+      <p class="eyebrow"><b>Cenários</b> <span class="sep">/</span> com gatilhos observáveis</p>
+      <h2>Três leituras, sem probabilidade inventada</h2>
+      <div class="cols" style="grid-template-columns:1fr">
+        <div class="rows">
+          <div class="row" style="grid-template-columns:9rem 1fr">
+            <span class="row__k" style="color:var(--accent)">Base</span>
+            <span class="row__v">Oferta de acelerador segue restrita nos 12 meses com backend como gargalo; preço de inferência não cai materialmente e o piso de memória se mantém nos 6 meses; nenhum evento de crédito, mas leases não iniciados seguem crescendo; agentes seguem abaixo de um terço de conclusão em tarefa longa; identidade de agente continua caso a caso; alto risco do AI Act não morde.<br><span style="font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);letter-spacing:.04em">GATILHOS: TSMC mantendo <em>shortage</em> em outubro · leases da Meta acima de US$278,99 bi no 3T26</span></span>
+          </div>
+          <div class="row" style="grid-template-columns:9rem 1fr">
+            <span class="row__k" style="color:var(--yes)">Otimista</span>
+            <span class="row__v">O gap de packaging estreita e o binding migra para recurso mais elástico; receita de IA acelera em mais de um hyperscaler, não só na AWS; sai defesa contra evidência falsa com resíduo abaixo de 5%.<br><span style="font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);letter-spacing:.04em">GATILHOS: capex de packaging acima de 20% · Microsoft reportando receita de IA que feche a conta do capex sem reclassificação contábil</span></span>
+          </div>
+          <div class="row" style="grid-template-columns:9rem 1fr">
+            <span class="row__k" style="color:var(--no)">Pessimista</span>
+            <span class="row__v">Reprecificação de crédito atinge um comprador de escala e se transmite a preço de cloud; simultaneamente o piso de memória não cede e o custo por tarefa concluída sobe porque cadeias de verificação multiplicam chamadas — a camada de aplicação fica espremida entre custo que não cai e cliente que não aceita preço por resultado.<br><span style="font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);letter-spacing:.04em">GATILHOS: downgrade ou ampliação de <span class="g" tabindex="0" data-g="Diferença de juros que o mercado cobra de um emissor sobre o título soberano. Ampliação significa crédito piorando.">spread</span> num dos três compradores citados · aumento anunciado de preço de API de fronteira · leilão seguinte no teto com déficit maior</span></span>
+          </div>
+        </div>
+      </div>
+      <p class="lede" style="margin-top:1.6rem"><strong>Não atribuo probabilidade numérica aos cenários:</strong> a evidência data fatos, não transições. Um número aqui seria invenção.</p>
+    </div>
+  </section>
+
+  <!-- ═══ 19 · CONTRÁRIA ═══ -->
+  <section class="slide" id="s19">
+    <div>
+      <p class="eyebrow"><b>Visão contrária</b> <span class="sep">/</span> três consensos mal calibrados</p>
+      <h2>Onde a evidência contraria o que se repete</h2>
+      <div class="rows" style="margin-top:1.7rem">
+        <div class="row" style="grid-template-columns:1fr;padding:1.1rem 0">
+          <span class="row__v"><b style="font-family:var(--f-display);font-size:1.2rem;display:block;margin-bottom:.4rem">“O gargalo é energia.”</b>
+          Na janela, não é — não para conseguir chip. O fornecedor dominante nomeia packaging e tester como o que limita o crescimento do cliente, e a Microsoft, ao declarar demanda acima da oferta em 29 jul 2026, <strong>não</strong> atribui a restrição a energia. Energia restringe <em>onde</em> você hospeda e o custo de 2027 em diante — o leilão do PJM no teto com déficit de 6.831 MW é real. Mas tratar watt como o binding dos próximos 6 meses é otimizar a variável errada: o consenso confunde a restrição de longo prazo com a de curto.</span>
+        </div>
+        <div class="row" style="grid-template-columns:1fr;padding:1.1rem 0">
+          <span class="row__v"><b style="font-family:var(--f-display);font-size:1.2rem;display:block;margin-bottom:.4rem">“Agosto de 2026 é o marco de conformidade do AI Act.”</b>
+          Para alto risco, falso: o Omnibus entrou em vigor em 27 jul 2026 e moveu Anexo III para 02 dez 2027 e Anexo I para 02 ago 2028, com prazo fixo e sem antecipação. O tracker comunitário mais citado ainda mostrava 02 ago 2026, atualizado por último em 01 ago 2024. <strong>Ressalva honesta:</strong> meu próprio corpo de evidência se contradiz sobre o Art. 50 — não trate esta contrária como licença para ignorá-lo.</span>
+        </div>
+        <div class="row" style="grid-template-columns:1fr;padding:1.1rem 0">
+          <span class="row__v"><b style="font-family:var(--f-display);font-size:1.2rem;display:block;margin-bottom:.4rem">“Dólares de capex são proxy de compute adicionado.”</b>
+          Não são, e as próprias empresas dizem. A Microsoft atribuiu ~US$25 bi dos US$190 bi de calendário 2026 a preço mais alto de componente, e retirou ~US$15 bi da linha por reclassificação de leasing <strong>sem mudar um dólar de gasto</strong>. A TSMC nomeia inflação de preço de ferramenta como segunda causa da elevação a US$60–64 bi. Quem usa capex nominal para estimar capacidade futura soma inflação de equipamento e mudança de política contábil ao numerador. Deflacione ou não use.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 20 · LACUNAS ═══ -->
+  <section class="slide slide--panel" id="s20">
+    <div>
+      <p class="eyebrow"><b>Lacunas de evidência</b> <span class="sep">/</span> o fecho honesto</p>
+      <h2>O que o briefing pede e eu não consigo responder</h2>
+      <div class="cols">
+        <div class="stack">
+          <div class="card card--gap">
+            <p class="card__hd">A lacuna mais importante</p>
+            <p style="color:var(--ink)"><strong>Custo unitário de inferência nos últimos 24 meses: zero afirmações nas duas passagens.</strong></p>
+            <p style="color:var(--ink-2);font-size:.92rem">É a variável que determina se a camada de aplicação tem margem em 12 meses. E pior: D6 e D7 apontam para custo por tarefa <strong>subindo</strong> — porque verificação precisa ser contínua até a síntese e o custo relevante é por tarefa concluída, não por chamada. Hipótese não testada.</p>
+          </div>
+          <div class="card card--gap">
+            <p class="card__hd">Economia dos labs de fronteira</p>
+            <p style="color:var(--ink-2);font-size:.92rem">Nada direto sobreviveu: sem receita de lab, custo de treino por geração, dependência de cliente único ou sinal de consolidação. Consequência: <strong>não posso avaliar o que aconteceria com a camada de aplicação se um lab relevante mudasse drasticamente de preço</strong> — pergunta explícita do briefing.</p>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="card card--gap">
+            <p class="card__hd">Adoção medida dos rails</p>
+            <p style="color:var(--ink-2);font-size:.92rem">Status normativo verificado em fonte primária; <strong>integrações, tráfego e volume não</strong>. Não sei qual protocolo importa de fato — só qual tem spec estável. O briefing pedia explicitamente para não presumir que os nomes mais citados sejam os que importam, e essa parte eu não cumpri.</p>
+          </div>
+          <div class="card card--gap">
+            <p class="card__hd">Segurança operacional e energia</p>
+            <p style="color:var(--ink-2);font-size:.92rem">Nenhum incidente documentado de injeção de prompt ou exfiltração verificado. E o eixo energia não tem número <strong>desta</strong> passagem: as duas afirmações submetidas foram refutadas <span class="tally tally--no">0–3</span>.</p>
+          </div>
+          <div class="card">
+            <p class="card__hd">Causa comum</p>
+            <p style="color:var(--ink-2);font-size:.92rem">Os verificadores esgotaram o orçamento de busca da sessão (200/200). As quatro lacunas acima são as que eu atacaria primeiro, e nenhuma se resolve lendo specs — exigem dados de operador de rede, filings de neocloud, telemetria com metodologia publicada e bases de decisão judicial.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="src">Relatórios completos: <b>pesquisa-desafios-ia-2026-2027.md</b> (eixos 1–3, 5.014 palavras) · <b>pesquisa-rails-agentes-2026-2027.md</b> (eixo 4, 4.249 palavras).</footer>
+  </section>
+
+  <!-- ═══ 21 · FONTES ═══ -->
+  <section class="slide" id="s21">
+    <div>
+      <p class="eyebrow"><b>Fontes primárias</b> <span class="sep">/</span> 23 documentos, todos verificados como acessíveis em 31 jul 2026</p>
+      <h2>Cada número deste deck tem instrumento</h2>
+      <p class="lede" style="margin-bottom:1.8rem">Blog de fornecedor não é evidência de mercado — no máximo é evidência da posição do fornecedor. As duas fontes da SEC exigem user-agent identificado; abrem normalmente no navegador.</p>
+      <div class="srcl__cols"><div class="srcl__g"><h3 class="srcl__h">Eixo 1 · Infraestrutura</h3><ul class="srcl"><li><a href="https://investor.tsmc.com/english/quarterly-results/2026/q2" target="_blank" rel="noopener">TSMC — 2T26, transcrição e resultados</a><span class="srcl__id">investor.tsmc.com</span></li><li><a href="https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4" target="_blank" rel="noopener">Microsoft — FY26 Q4, 29 jul 2026</a><span class="srcl__id">microsoft.com/investor</span></li><li><a href="https://www.sec.gov/Archives/edgar/data/1018724/000101872426000024/amzn-20260630xex991.htm" target="_blank" rel="noopener">Amazon — 8-K Exhibit 99.1, 30 jul 2026</a><span class="srcl__id">SEC EDGAR · CIK 1018724</span></li><li><a href="https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/meta-20260630.htm" target="_blank" rel="noopener">Meta — 10-Q de 30 jun 2026</a><span class="srcl__id">SEC EDGAR · CIK 1326801</span></li><li><a href="https://news.skhynix.com/en/q2-2026-business-results/" target="_blank" rel="noopener">SK hynix — resultados 2T26 e 6-K</a><span class="srcl__id">news.skhynix.com</span></li><li><a href="https://www.gevernova.com/sites/default/files/gev_webcast_pressrelease_07222026.pdf" target="_blank" rel="noopener">GE Vernova — release do 2T26 (8-K Ex-99)</a><span class="srcl__id">gevernova.com · PDF</span></li><li><a href="https://insidelines.pjm.com/pjm-capacity-auction-procures-138318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand/" target="_blank" rel="noopener">PJM — leilão de capacidade 2028/29</a><span class="srcl__id">insidelines.pjm.com</span></li><li><a href="https://www.federalregister.gov/documents/2026/01/15/2026-00789/revision-to-license-review-policy-for-advanced-computing-commodities" target="_blank" rel="noopener">BIS — revisão de política de licença (China/Macau)</a><span class="srcl__id">91 FR 1684 · RIN 0694-AK43</span></li><li><a href="https://www.federalregister.gov/documents/2026/07/14/2026-14132/enhanced-favorable-treatment-for-the-united-arab-emirates-under-the-export-administration" target="_blank" rel="noopener">BIS — tratamento favorável aos EAU</a><span class="srcl__id">91 FR 43034 · RIN 0694-AK54</span></li><li><a href="https://epoch.ai/data-insights/anthropic-openai-revenue" target="_blank" rel="noopener">Epoch AI — receita Anthropic vs OpenAI</a><span class="srcl__id">epoch.ai · fev 2026</span></li></ul></div><div class="srcl__g"><h3 class="srcl__h">Eixo 2 · Tecnologia</h3><ul class="srcl"><li><a href="https://arxiv.org/abs/2602.16763" target="_blank" rel="noopener">Saturação de benchmarks (ICML 2026)</a><span class="srcl__id">arXiv:2602.16763</span></li><li><a href="https://arxiv.org/abs/2607.20891" target="_blank" rel="noopener">Deep Research e conhecimento enganoso</a><span class="srcl__id">arXiv:2607.20891</span></li><li><a href="https://arxiv.org/abs/2607.08964" target="_blank" rel="noopener">Long-Horizon-Terminal-Bench</a><span class="srcl__id">arXiv:2607.08964</span></li><li><a href="https://arxiv.org/abs/2607.27354" target="_blank" rel="noopener">PAUSE — assistentes em serviço unificado</a><span class="srcl__id">arXiv:2607.27354</span></li><li><a href="https://arxiv.org/abs/2607.28367" target="_blank" rel="noopener">Como benchmarks erram o score de agentes</a><span class="srcl__id">arXiv:2607.28367</span></li></ul></div><div class="srcl__g"><h3 class="srcl__h">Eixo 3 · Adoção</h3><ul class="srcl"><li><a href="https://www.census.gov/library/stories/2026/05/ai-use-businesses.html" target="_blank" rel="noopener">US Census Bureau — AI Use at U.S. Businesses</a><span class="srcl__id">census.gov · 26 mai 2026</span></li><li><a href="https://www.challengergray.com/blog/challenger-report-june-layoffs-cool-to-45849-down-53-from-may-ai-leads-reasons-for-fourth-consecutive-month/" target="_blank" rel="noopener">Challenger, Gray & Christmas — junho 2026</a><span class="srcl__id">challengergray.com</span></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">Comissão Europeia — marco regulatório de IA</a><span class="srcl__id">digital-strategy.ec.europa.eu</span></li><li><a href="https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force" target="_blank" rel="noopener">Comissão Europeia — AI Omnibus em vigor</a><span class="srcl__id">OJ:L_202601744</span></li></ul></div><div class="srcl__g"><h3 class="srcl__h">Eixo 4 · Rails</h3><ul class="srcl"><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" target="_blank" rel="noopener">MCP — Authorization, revisão 2026-07-28</a><span class="srcl__id">modelcontextprotocol.io</span></li><li><a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener">A2A — especificação v1.0.1</a><span class="srcl__id">a2a-protocol.org</span></li><li><a href="https://ucp.dev/" target="_blank" rel="noopener">UCP — Universal Commerce Protocol</a><span class="srcl__id">ucp.dev</span></li><li><a href="https://ap2-protocol.org/" target="_blank" rel="noopener">AP2 — Agentic Payment Protocol v0.2</a><span class="srcl__id">ap2-protocol.org</span></li></ul></div></div>
+    </div>
+    <footer class="src"><b>Não linkadas de propósito:</b> uma URL do Yahoo Finance citada na primeira passagem retorna HTTP 404 e foi substituída pelo IR da TSMC · a página de <em>Intelligent Commerce</em> da Visa foi classificada como blog de fornecedor e suas afirmações não passaram pela verificação · Baker McKenzie sobre responsabilidade por agentes foi coletada e <b>não verificada</b> neste ciclo.</footer>
+  </section>
+
+</div>
+
+<nav class="nav" aria-label="Navegação de slides">
+  <button type="button" id="prev" aria-label="Slide anterior">↑</button>
+  <span class="nav__ct"><b id="cur">1</b>/<span id="tot">21</span></span>
+  <button type="button" id="next" aria-label="Próximo slide">↓</button>
+</nav>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+    var cur = document.getElementById('cur');
+    var tot = document.getElementById('tot');
+    var idx = 0;
+    tot.textContent = slides.length;
+
+    function go(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides[idx].scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+    document.getElementById('next').addEventListener('click', function () { go(idx + 1); });
+    document.getElementById('prev').addEventListener('click', function () { go(idx - 1); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.target.closest('input, textarea, select')) return;
+      var k = e.key;
+      if (k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      else if (k === 'ArrowUp' || k === 'PageUp' || k === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+      else if (k === 'Home') { e.preventDefault(); go(0); }
+      else if (k === 'End') { e.preventDefault(); go(slides.length - 1); }
+    });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            var i = slides.indexOf(en.target);
+            if (i > -1) { idx = i; cur.textContent = i + 1; }
+          }
+        });
+      }, { threshold: 0.5 });
+      slides.forEach(function (s) { io.observe(s); });
+    }
+
+    /* chart tooltips */
+    var tip = document.getElementById('tip');
+    function show(el, x, y) {
+      tip.textContent = el.getAttribute('data-tip');
+      tip.classList.add('on');
+      var r = tip.getBoundingClientRect();
+      var left = Math.min(Math.max(8, x + 12), window.innerWidth - r.width - 8);
+      var top = Math.min(Math.max(8, y - r.height - 12), window.innerHeight - r.height - 8);
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    }
+    function hide() { tip.classList.remove('on'); }
+    document.querySelectorAll('[data-g]').forEach(function (g) {
+      g.setAttribute('data-tip', g.getAttribute('data-g'));
+      g.addEventListener('pointerenter', function (e) { show(g, e.clientX, e.clientY); });
+      g.addEventListener('pointerleave', hide);
+      g.addEventListener('focus', function () {
+        var b = g.getBoundingClientRect();
+        show(g, b.left + b.width / 2, b.bottom + b.height + 22);
+      });
+      g.addEventListener('blur', hide);
+      g.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (tip.classList.contains('on')) { hide(); } else { show(g, e.clientX, e.clientY); }
+      });
+    });
+    document.addEventListener('click', function () { hide(); });
+
+    document.querySelectorAll('.chart g.mark[data-tip]').forEach(function (g) {
+      g.addEventListener('pointerenter', function (e) { show(g, e.clientX, e.clientY); });
+      g.addEventListener('pointermove', function (e) { show(g, e.clientX, e.clientY); });
+      g.addEventListener('pointerleave', hide);
+      g.addEventListener('focus', function () {
+        var b = g.getBoundingClientRect();
+        show(g, b.left + b.width / 2, b.top);
+      });
+      g.addEventListener('blur', hide);
+    });
+  })();
+</script>

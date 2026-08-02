@@ -1,0 +1,584 @@
+<title>scene-memory — como a biblioteca funciona</title>
+<style>
+  :root{
+    /* mesmo sistema de docs/journey.html: grafite frio com viés quente no acento */
+    --paper:#eceef0; --paper-2:#e3e6e9; --card:#f6f7f8;
+    --ink:#1a1f24; --ink-soft:#454d55; --ink-faint:#727b84;
+    --line:#d3d8dd; --line-soft:#dfe3e7;
+    /* quente = escrita / valor atual / nosso ; frio = leitura / superado / baseline */
+    --warm:#c8632f; --warm-soft:#e08a52; --warm-bg:#f3ddcf;
+    --cool:#2f7386; --cool-soft:#5b98a8; --cool-bg:#d5e3e7;
+    --danger:#a8352f;
+    --track:#dde1e5;
+    --shadow:0 1px 2px rgba(20,25,30,.06),0 8px 26px -14px rgba(20,25,30,.28);
+    --f-disp:"Helvetica Neue",-apple-system,"Segoe UI",system-ui,sans-serif;
+    --f-body:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --f-mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,monospace;
+    --maxw:46rem;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0f1418; --paper-2:#0b0f12; --card:#171d22;
+      --ink:#e7ebee; --ink-soft:#b0b8bf; --ink-faint:#7d868e;
+      --line:#28313a; --line-soft:#1e262d;
+      --warm:#e8894f; --warm-soft:#c76f38; --warm-bg:#2a1c12;
+      --cool:#5aa7bd; --cool-soft:#3d7f92; --cool-bg:#12242a;
+      --danger:#e06b62; --track:#222b33;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 34px -18px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#eceef0; --paper-2:#e3e6e9; --card:#f6f7f8;
+    --ink:#1a1f24; --ink-soft:#454d55; --ink-faint:#727b84;
+    --line:#d3d8dd; --line-soft:#dfe3e7;
+    --warm:#c8632f; --warm-soft:#e08a52; --warm-bg:#f3ddcf;
+    --cool:#2f7386; --cool-soft:#5b98a8; --cool-bg:#d5e3e7;
+    --danger:#a8352f; --track:#dde1e5;
+    --shadow:0 1px 2px rgba(20,25,30,.06),0 8px 26px -14px rgba(20,25,30,.28);
+  }
+  :root[data-theme="dark"]{
+    --paper:#0f1418; --paper-2:#0b0f12; --card:#171d22;
+    --ink:#e7ebee; --ink-soft:#b0b8bf; --ink-faint:#7d868e;
+    --line:#28313a; --line-soft:#1e262d;
+    --warm:#e8894f; --warm-soft:#c76f38; --warm-bg:#2a1c12;
+    --cool:#5aa7bd; --cool-soft:#3d7f92; --cool-bg:#12242a;
+    --danger:#e06b62; --track:#222b33;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 34px -18px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--f-body);font-size:18px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 1.25rem}
+
+  /* ---- hero ---- */
+  header.hero{
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(120% 80% at 82% -10%, var(--warm-bg) 0%, transparent 55%),
+      radial-gradient(90% 70% at 8% 0%, var(--cool-bg) 0%, transparent 50%);
+  }
+  .hero .wrap{padding:clamp(2.6rem,7vw,4.6rem) 1.25rem clamp(1.8rem,4vw,2.6rem)}
+  .eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--warm);margin:0 0 1.1rem}
+  h1{
+    font-family:var(--f-disp);font-weight:800;letter-spacing:-.028em;line-height:1.02;
+    font-size:clamp(2.2rem,7.4vw,3.9rem);margin:0;text-wrap:balance;color:var(--ink);
+  }
+  h1 .thin{font-weight:300;color:var(--ink-soft);display:block;font-size:.42em;letter-spacing:-.01em;margin-top:.6rem;line-height:1.25}
+  .lede{font-size:clamp(1.04rem,2.4vw,1.22rem);color:var(--ink-soft);max-width:34rem;margin:1.5rem 0 0;text-wrap:pretty}
+
+  /* ---- a API em três linhas ---- */
+  .api{background:var(--paper-2);border-bottom:1px solid var(--line)}
+  .api .wrap{padding:1.5rem 1.25rem}
+  .api pre{
+    margin:0;font-family:var(--f-mono);font-size:.82rem;line-height:1.85;color:var(--ink-soft);
+    overflow-x:auto;white-space:pre
+  }
+  .api pre b{color:var(--warm);font-weight:600}
+  .api pre i{color:var(--ink-faint);font-style:normal}
+  .api pre u{color:var(--cool);text-decoration:none}
+
+  /* ---- nav ---- */
+  nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:.2rem;overflow-x:auto;padding:.5rem 1.25rem;scrollbar-width:none}
+  nav.toc .wrap::-webkit-scrollbar{display:none}
+  nav.toc a{font-family:var(--f-mono);font-size:.7rem;color:var(--ink-faint);text-decoration:none;
+    white-space:nowrap;padding:.35rem .6rem;border-radius:6px}
+  nav.toc a:hover,nav.toc a:focus-visible{color:var(--warm);background:var(--card);outline:none}
+
+  /* ---- seções ---- */
+  main .wrap{padding:0 1.25rem}
+  section{padding:clamp(2.2rem,5.5vw,3.4rem) 0;border-bottom:1px solid var(--line-soft)}
+  .tag{
+    display:inline-flex;align-items:center;gap:.6rem;font-family:var(--f-mono);
+    font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .9rem
+  }
+  .tag .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--warm)}
+  .tag.cool .dot{background:var(--cool)}
+  .tag .num{color:var(--warm);font-weight:700}
+  .tag.cool .num{color:var(--cool)}
+  h2{font-family:var(--f-disp);font-weight:750;letter-spacing:-.02em;font-size:clamp(1.45rem,4vw,1.95rem);line-height:1.1;margin:.2rem 0 1rem;text-wrap:balance}
+  h3{font-family:var(--f-disp);font-weight:700;font-size:1.1rem;letter-spacing:-.01em;margin:2rem 0 .6rem}
+  p{margin:0 0 1.05rem;max-width:38rem}
+  code{font-family:var(--f-mono);font-size:.86em;background:var(--card);border:1px solid var(--line-soft);
+    border-radius:4px;padding:.05em .3em}
+  strong{font-weight:700;color:var(--ink)}
+  a{color:var(--warm);text-decoration-thickness:1px;text-underline-offset:2px}
+  .callout{
+    border-left:3px solid var(--warm);background:var(--card);padding:1rem 1.15rem;border-radius:0 8px 8px 0;
+    margin:1.4rem 0;box-shadow:var(--shadow);font-size:.97rem
+  }
+  .callout.cool{border-left-color:var(--cool)}
+  .callout.warnline{border-left-color:var(--danger)}
+  .callout .h{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 .35rem}
+  .callout p:last-child{margin-bottom:0}
+
+  /* ---- o pipeline vertical ---- */
+  .flow{list-style:none;margin:1.6rem 0;padding:0;display:flex;flex-direction:column;gap:0}
+  .flow li{display:grid;grid-template-columns:1.6rem 1fr;gap:.9rem;position:relative;padding-bottom:1.15rem}
+  .flow li:last-child{padding-bottom:0}
+  .flow .rail{position:relative;display:flex;justify-content:center}
+  .flow .rail::before{content:"";position:absolute;top:1.15rem;bottom:-1.15rem;width:2px;background:var(--line)}
+  .flow li:last-child .rail::before{display:none}
+  .flow .pin{
+    position:relative;z-index:2;width:1.6rem;height:1.6rem;border-radius:50%;
+    background:var(--card);border:2px solid var(--warm);color:var(--warm);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--f-mono);font-size:.7rem;font-weight:700;line-height:1
+  }
+  .flow.read .pin{border-color:var(--cool);color:var(--cool)}
+  .flow.read .rail::before{background:var(--line)}
+  .flow .step{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:.85rem 1rem;box-shadow:var(--shadow);min-width:0
+  }
+  .flow .step h4{
+    margin:0;font-family:var(--f-mono);font-size:.9rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)
+  }
+  .flow .step .mod{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.05em;color:var(--ink-faint);margin:.25rem 0 0}
+  .flow .step .what{margin:.5rem 0 0;font-size:.93rem;color:var(--ink-soft);max-width:none}
+  .flow .step .why{
+    margin:.6rem 0 0;font-size:.85rem;color:var(--ink-faint);max-width:none;
+    border-top:1px solid var(--line-soft);padding-top:.5rem
+  }
+  .flow .step .why b{color:var(--warm);font-weight:600}
+  .flow.read .step .why b{color:var(--cool)}
+  .flow .opt{border-style:dashed}
+
+  /* ---- exemplo inline dentro do passo ---- */
+  .ex{
+    font-family:var(--f-mono);font-size:.74rem;line-height:1.65;color:var(--ink-soft);
+    background:var(--paper-2);border-radius:6px;padding:.5rem .6rem;margin:.6rem 0 0;
+    overflow-x:auto;white-space:pre
+  }
+  .ex .w{color:var(--warm)}
+  .ex .c{color:var(--cool)}
+  .ex .f{color:var(--ink-faint)}
+
+  /* ---- anatomia do slot ---- */
+  figure.viz{margin:1.7rem 0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:1.15rem 1.15rem 1rem;box-shadow:var(--shadow)}
+  figure.viz figcaption{font-family:var(--f-disp);font-weight:700;font-size:1rem;margin-bottom:.15rem;letter-spacing:-.01em}
+  .viz .sub{font-size:.83rem;color:var(--ink-faint);margin:0 0 1.05rem;max-width:none}
+  .slot{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper-2)}
+  .slot + .slot{margin-top:.9rem}
+  .slot .key{
+    display:flex;align-items:baseline;gap:.55rem;flex-wrap:wrap;
+    padding:.55rem .75rem;background:var(--card);border-bottom:1px solid var(--line);
+    font-family:var(--f-mono);font-size:.78rem
+  }
+  .slot .key .lbl{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+  .slot .key .k{color:var(--warm);font-weight:700}
+  .vals{display:flex;flex-direction:column}
+  .val{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.6rem;align-items:center;
+    padding:.5rem .75rem;font-family:var(--f-mono);font-size:.78rem}
+  .val + .val{border-top:1px solid var(--line-soft)}
+  .val .ts{color:var(--ink-faint);font-size:.7rem;font-variant-numeric:tabular-nums}
+  .val .obj{color:var(--ink-soft);min-width:0;overflow-wrap:anywhere}
+  .val .badge{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .4rem;border-radius:999px;white-space:nowrap}
+  .val.now{background:var(--warm-bg)}
+  .val.now .obj{color:var(--ink);font-weight:700}
+  .val.now .badge{background:var(--warm);color:#fff}
+  .val.old .badge{border:1px solid var(--line);color:var(--ink-faint)}
+  .val.old .obj{text-decoration:line-through;text-decoration-color:var(--ink-faint);opacity:.75}
+
+  /* ---- funil de canonização ---- */
+  .funnel{display:flex;flex-direction:column;gap:.35rem;font-family:var(--f-mono);font-size:.76rem}
+  .funnel .lvl{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;color:var(--ink-soft)}
+  .funnel .arrow{color:var(--ink-faint)}
+  .funnel .op{color:var(--cool)}
+  .funnel .out{color:var(--warm);font-weight:700}
+  .funnel .f{color:var(--ink-faint)}
+  .funnel b{color:var(--warm);font-weight:700}
+
+  /* ---- comparação de leitores ---- */
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.9rem;margin:1.5rem 0}
+  .mode{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:.4rem}
+  .mode .n{font-family:var(--f-mono);font-size:.78rem;font-weight:700;color:var(--ink)}
+  .mode .cost{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+  .mode p{margin:0;font-size:.88rem;color:var(--ink-soft);max-width:none}
+  .mode .score{font-family:var(--f-disp);font-weight:800;font-size:1.35rem;color:var(--warm);letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;line-height:1}
+  .mode.b .score{color:var(--cool)}
+  .mode.c .score{color:var(--ink-faint)}
+
+  /* ---- mapa de módulos ---- */
+  .layer{margin:1.3rem 0}
+  .layer .lname{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-faint);margin:0 0 .5rem;display:flex;align-items:center;gap:.5rem}
+  .layer .lname::after{content:"";flex:1;height:1px;background:var(--line)}
+  .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));gap:.5rem}
+  .mods .mod{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem}
+  .mods .mod .f{font-family:var(--f-mono);font-size:.72rem;color:var(--warm);font-weight:600;overflow-wrap:anywhere}
+  .layer.cool .mods .mod .f{color:var(--cool)}
+  .layer.grey .mods .mod .f{color:var(--ink-faint)}
+  .mods .mod .d{font-size:.78rem;color:var(--ink-soft);margin:.15rem 0 0;line-height:1.4}
+
+  /* ---- limites ---- */
+  .limits{list-style:none;margin:1.3rem 0;padding:0;display:flex;flex-direction:column;gap:.75rem}
+  .limits li{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start;font-size:.94rem;color:var(--ink-soft)}
+  .limits .x{font-family:var(--f-mono);color:var(--danger);font-weight:700;line-height:1.6}
+  .limits b{color:var(--ink)}
+
+  .tw{overflow-x:auto;margin:1.3rem 0}
+  footer{padding:2.2rem 0 3.5rem;color:var(--ink-faint);font-family:var(--f-mono);font-size:.72rem}
+  footer .wrap{max-width:var(--maxw)}
+  footer a{color:var(--ink-soft)}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">scene-memory · arquitetura</p>
+    <h1>Como a biblioteca funciona<span class="thin">entra texto de conversa, sai um grafo de slots que sabe qual versão de cada fato ainda vale</span></h1>
+    <p class="lede">Dois caminhos, um objeto. A <strong>escrita</strong> transforma um turno em fatos e reescreve a cena; a <strong>leitura</strong> indexa dentro da cena e devolve o valor corrente — sem reler a conversa.</p>
+  </div>
+</header>
+
+<div class="api">
+  <div class="wrap">
+<pre><i># o ciclo inteiro da API pública</i>
+memoria = <b>SceneMemory</b>(cache_dir=..., client=cliente_ollama)
+memoria.<b>remember</b>(<u>"me mudei para o Porto"</u>)   <i># → Turn   (escrita)</i>
+memoria.<b>ask</b>(<u>"onde eu moro?"</u>)                <i># → Recollection (leitura)</i>
+memoria.<b>scene</b>                                <i># → Scene  (inspeção)</i></pre>
+  </div>
+</div>
+
+<nav class="toc" aria-label="seções">
+  <div class="wrap">
+    <a href="#cena">a cena</a>
+    <a href="#escrita">escrita</a>
+    <a href="#leitura">leitura</a>
+    <a href="#valor">obj vs core</a>
+    <a href="#leitores">3 leitores</a>
+    <a href="#mapa">módulos</a>
+    <a href="#limites">limites</a>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <section id="cena">
+    <p class="tag"><span class="dot"></span><span class="num">O objeto</span> · o que a biblioteca é</p>
+    <h2>Tudo converge para um lugar: a cena</h2>
+    <p>A <code>Scene</code> não é uma lista de mensagens nem um índice de trechos. É um dicionário de <strong>slots</strong>, cada um com uma chave canônica <code>sujeito|relação</code> e a lista dos valores que aquele slot já teve. O mais novo por <code>ts</code> é o <strong>atual</strong>; os anteriores ficam <strong>superados</strong> — invalidados, não apagados, então uma pergunta sobre o passado ainda tem o que responder.</p>
+
+    <figure class="viz">
+      <figcaption>Anatomia de um slot</figcaption>
+      <p class="sub">Duas afirmações em turnos diferentes sobre o mesmo atributo caem na mesma chave — e a segunda supera a primeira.</p>
+
+      <div class="slot">
+        <p class="key"><span class="lbl">chave</span><span class="k">user|live</span></p>
+        <div class="vals">
+          <div class="val old"><span class="ts">t1</span><span class="obj">lisboa</span><span class="badge">superado</span></div>
+          <div class="val now"><span class="ts">t7</span><span class="obj">porto</span><span class="badge">atual</span></div>
+        </div>
+      </div>
+
+      <div class="slot">
+        <p class="key"><span class="lbl">chave</span><span class="k">user|engineer+work</span></p>
+        <div class="vals">
+          <div class="val now"><span class="ts">t1</span><span class="obj">engenheiro</span><span class="badge">atual</span></div>
+        </div>
+      </div>
+    </figure>
+
+    <h3>A chave é canônica, não literal</h3>
+    <p>O extrator escreve a mesma relação de dez formas. <code>scene/canon.py</code> reduz cada uma ao seu conjunto de tokens de conteúdo, então as variantes de paráfrase caem no mesmo slot sem precisar de embeddings.</p>
+
+    <figure class="viz">
+      <figcaption>Como <code>slot_key</code> nasce</figcaption>
+      <p class="sub">Duas triplas diferentes, uma chave só.</p>
+      <div class="funnel">
+        <p class="lvl"><span>("I", "live in", "Lisboa")</span></p>
+        <p class="lvl"><span class="arrow">└─</span><span class="op">canon_subject</span><span>"I" → primeira pessoa → <b>user</b></span></p>
+        <p class="lvl"><span class="arrow">&nbsp;&nbsp;&nbsp;└─</span><span class="op">canon_relation</span><span>"live in" − stopwords → {live}</span></p>
+        <p class="lvl"><span class="arrow">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─</span><span class="out">user|live</span></p>
+        <p class="lvl" style="margin-top:.5rem"><span>("me", "is living in", "Porto")</span> <span class="arrow">→</span> <span class="out">user|live</span> <span class="f">← mesma chave</span></p>
+      </div>
+    </figure>
+
+    <div class="callout">
+      <p class="h">o detalhe que custou 46 slots</p>
+      <p>Quando a relação inteira é palavra-função (<code>"name"</code>, <code>"current"</code>), a redução apaga a identidade do slot e fatos sem relação nenhuma entre si colidem na chave <code>sujeito|</code>, cada um superando o anterior. <code>slot_key</code> cai para os tokens crus nesse caso. Medido nas 422 perguntas: 46 chaves vazias, 4 delas engolindo valores.</p>
+    </div>
+  </section>
+
+  <section id="escrita">
+    <p class="tag"><span class="dot"></span><span class="num">Caminho 1</span> · escrita</p>
+    <h2><code>remember(texto)</code> — de um turno a uma cena nova</h2>
+    <p>Cinco passos. Cada um existe porque a sua ausência foi medida como falha, não porque a arquitetura pedia uma camada.</p>
+
+    <ol class="flow">
+      <li>
+        <div class="rail"><span class="pin">1</span></div>
+        <div class="step">
+          <h4>split_utterance</h4>
+          <p class="mod">scene/utterance.py</p>
+          <p class="what">Separa o que o turno <strong>afirma</strong> do que ele <strong>pergunta</strong>. Só a parte assertiva segue; um turno que seja só pergunta nem chama o modelo.</p>
+          <div class="ex"><span class="f">"me mudei para porto, onde eu moro?"</span>
+  afirma  → <span class="w">"me mudei para porto"</span>
+  pergunta → <span class="c">"onde eu moro?"</span></div>
+          <p class="why"><b>por quê</b> — ingerir a pergunta é destrutivo: <code>"e como que se chama meu nome?"</code> produziu a tripla <code>(user, name, "não informado")</code>, que virou o valor corrente do slot e empurrou o nome verdadeiro para o histórico.</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="rail"><span class="pin">2</span></div>
+        <div class="step">
+          <h4>MemoryUnit</h4>
+          <p class="mod">types.py</p>
+          <p class="what">O texto assertivo vira a unidade atômica: <code>id=t{n}</code>, <code>ts=n</code> (tempo lógico), <code>speaker</code>. É o <code>ts</code> que define depois quem supera quem.</p>
+          <p class="why"><b>por quê</b> — a unidade guarda o texto <em>assertivo</em>, não o turno cru: é dele que o reparo de valor (passo 4) puxa os modificadores da oração de origem.</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="rail"><span class="pin">3</span></div>
+        <div class="step">
+          <h4>extract_session_facts</h4>
+          <p class="mod">scene/session_facts.py · única chamada de LLM da escrita</p>
+          <p class="what">Extrai as triplas <code>(sujeito, relação, objeto)</code> de <strong>todos</strong> os turnos, com o prompt <code>v4</code>: exaustivo, com o objeto copiado literalmente, e <em>guiado</em> por um menu dos rótulos já vistos na conversa.</p>
+          <div class="ex"><span class="f">Known attributes (reuse exact wording):</span>
+  user | live
+  user | work
+<span class="f">→</span> {"s":"user","r":"live","o":"porto"}  <span class="w">← reusou o rótulo</span></div>
+          <p class="why"><b>por quê</b> — sem o menu, <code>"nome"</code> vira um slot separado de <code>"name"</code> e a atualização nunca supera nada. Isso é o que força <strong>uma chave de cache por conversa</strong>, não uma por turno: a extração precisa reler o menu antes de extrair os novos.</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="rail"><span class="pin">4</span></div>
+        <div class="step">
+          <h4>repair_triples</h4>
+          <p class="mod">scene/value_repair.py · determinístico, sem LLM</p>
+          <p class="what">O extrator guarda o núcleo do complemento e joga fora os modificadores que estavam na mesma oração. Três reparos devolvem isso ao valor: a <strong>janela de oração</strong>, o <strong>complemento que ficou no rótulo</strong> e o <strong>corpo do item de enumeração</strong>.</p>
+          <div class="ex"><span class="f">extraído</span>  (user, class day, <span class="c">"quinta"</span>)
+<span class="f">texto</span>     "a aula de coquetel é quinta, no bar do centro"
+<span class="f">reparado</span>  (user, class day, <span class="w">"quinta; a aula de coquetel é quinta"</span>)</div>
+          <p class="why"><b>por quê</b> — a fronteira é a da <em>oração</em>, não a da frase: anexar a frase inteira mede o mesmo ganho com o triplo do pedágio de tokens. Sujeito e relação passam intactos, então o cache de extração não é tocado.</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="rail"><span class="pin">5</span></div>
+        <div class="step">
+          <h4>build_scene</h4>
+          <p class="mod">scene/assembly.py → scene/scene.py</p>
+          <p class="what">Cada tripla vira um <code>SlotValue</code> no slot da sua chave canônica, amarrado à unidade que o afirmou. <code>denominalize</code> desfaz as extrações que engoliram o predicado no sujeito.</p>
+          <div class="ex">("the head coach of san francisco giants", "is")
+        <span class="w">→</span> ("san francisco giants", "head coach")</div>
+          <p class="why"><b>por quê</b> — <code>Scene.from_multi</code> continua existindo como construtor <em>cru</em>, sem reparo, porque o caminho multi-hop tem cena pré-registrada. Quem quer o pipeline que a pesquisa mediu chama <code>build_scene</code>; a escolha é explícita.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="callout cool">
+      <p class="h">estado</p>
+      <p>Nada é mutado. Cada turno produz coleções novas e uma cena nova, e só então o objeto troca as referências — um erro no meio de um turno não deixa a memória num estado parcial.</p>
+    </div>
+  </section>
+
+  <section id="leitura">
+    <p class="tag cool"><span class="dot"></span><span class="num">Caminho 2</span> · leitura</p>
+    <h2><code>ask(pergunta)</code> — indexar dentro da cena</h2>
+    <p>A leitura não relê a conversa e não faz busca por similaridade no texto. Ela mapeia a pergunta num slot e resolve a validade ali dentro.</p>
+
+    <ol class="flow read">
+      <li>
+        <div class="rail"><span class="pin">1</span></div>
+        <div class="step opt">
+          <h4>portão do assistente <span style="font-family:var(--f-mono);font-size:.62rem;color:var(--ink-faint);letter-spacing:.08em">CONDICIONAL</span></h4>
+          <p class="mod">scene/answer.py · wants_assistant_facts</p>
+          <p class="what">Se a pergunta se dirige ao assistente (<code>you / your / assistant</code>), uma segunda extração — o prompt <code>a1</code>, só de fatos do assistente — é unida à primeira <strong>em tempo de leitura</strong>.</p>
+          <p class="why"><b>por quê</b> — renderizar fatos do assistente em toda cena triplicou o texto e diluiu as perguntas sobre o usuário (0,641 → 0,590 medido). E um prompt único para os dois falantes fazia o extrator perder ~25% dos fatos do usuário. Daí dois extratores e uma união condicional.</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="rail"><span class="pin">2</span></div>
+        <div class="step">
+          <h4>select_slot_llm</h4>
+          <p class="mod">scene/query.py · a única chamada de LLM da leitura</p>
+          <p class="what">O modelo recebe um <strong>menu numerado</strong> de <code>sujeito | relação</code> e responde só o número — ou <code>-1</code> para "nenhum serve".</p>
+          <div class="ex"><span class="f">Question:</span> onde eu moro?
+  0: user | live
+  1: user | work
+  2: user | bikes owned
+<span class="f">Number:</span> <span class="c">0</span></div>
+          <p class="why"><b>por quê</b> — o <code>-1</code> é uma <em>abstenção calibrada</em>, distinta de uma falha de parse. Com <code>strict</code>, ela é honrada; sem ele, cai no resolvedor heurístico (overlap de tokens da relação, com stemming leve) — o modelo só pode ajudar, nunca regredir para abstenção.</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="rail"><span class="pin">3</span></div>
+        <div class="step">
+          <h4>merged_pool</h4>
+          <p class="mod">scene/query.py · sem LLM</p>
+          <p class="what">O slot vencedor não é lido sozinho. Os slots <strong>irmãos</strong> — mesmo sujeito canônico, Jaccard de relação ≥ <code>merge_sim</code> — entram num pool cronológico, e três regras decidem o que é <em>atualização</em> e o que é <em>enumeração</em>:</p>
+          <div class="ex"><span class="c">co-temporal</span>   mesmo ts        → junta ("a; b")
+<span class="c">disjunção</span>     frases longas sem léxico comum → junta
+<span class="c">medidas</span>       "25 km na trilha" vs "10 km na pista" → coexistem
+<span class="w">supersessão</span>   "três" → "quatro"  → o novo vence</div>
+          <p class="why"><b>por quê</b> — o extrator exaustivo dá vários nomes ao mesmo atributo, e a atualização caía num slot irmão enquanto o vencedor segurava o valor velho. O merge é escopado à <em>pergunta</em>: fundir slots globalmente destruiria a estrutura de conflito.</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="rail"><span class="pin">4</span></div>
+        <div class="step">
+          <h4>pick_from_pool</h4>
+          <p class="mod">scene/query.py</p>
+          <p class="what">O mais novo do pool. Se a pergunta pede o estado anterior (<code>previous</code>, <code>used to</code>, <code>before</code>…), devolve o valor <strong>superado</strong> mais recente que difere do atual.</p>
+          <p class="why"><b>por quê</b> — o eixo "consciente do esquecimento" sai de graça de guardar o histórico em vez de sobrescrever.</p>
+        </div>
+      </li>
+
+      <li>
+        <div class="rail"><span class="pin">5</span></div>
+        <div class="step">
+          <h4>Recollection</h4>
+          <p class="mod">memory.py</p>
+          <p class="what">O retorno diz de onde a resposta veio e o que ficou de fora: <code>value</code>, <code>slot</code>, <code>turn</code>, mais dois sinais de honestidade.</p>
+          <div class="ex"><span class="c">.abstained</span>       a cena não tinha slot — ≠ "não sei"
+<span class="c">.may_be_partial</span>  outros slots casavam a pergunta</div>
+          <p class="why"><b>por quê</b> — a leitura devolve <strong>um slot só</strong>. "qual é meu nome completo?" casa <code>user|name</code> e <code>user|sobrenome</code> e responde um deles; o mínimo honesto é dizer isso em vez de entregar uma resposta parcial com cara de completa.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="valor">
+    <p class="tag"><span class="dot"></span><span class="num">Detalhe</span> · dois valores por fato</p>
+    <h2><code>obj</code> é para o avaliador; <code>display</code> é para gente</h2>
+    <p>O reparo do passo 4 da escrita arrasta a oração de origem para dentro do objeto. Isso faz o valor casar com o matcher lexical do benchmark — e o torna impróprio para mostrar a alguém. Cada <code>SlotValue</code> por isso carrega os dois.</p>
+
+    <figure class="viz">
+      <figcaption>O mesmo fato, duas leituras</figcaption>
+      <p class="sub">O consumidor mostra <code>display</code>; o matcher continua vendo <code>obj</code>.</p>
+      <div class="slot">
+        <p class="key"><span class="lbl">slot</span><span class="k">user|live</span></p>
+        <div class="vals">
+          <div class="val"><span class="ts">obj</span><span class="obj">lisboa; eu moro em lisboa e trabalho como engenheiro</span><span class="badge" style="border:1px solid var(--line);color:var(--ink-faint)">matcher</span></div>
+          <div class="val now"><span class="ts">core</span><span class="obj">lisboa</span><span class="badge">display</span></div>
+        </div>
+      </div>
+    </figure>
+    <p>O pareamento entre o valor reparado e o núcleo original é <strong>posicional</strong>, não por recorte do separador: 0,56% dos objetos já saem da extração com <code>"; "</code> dentro, e cortar ali truncaria um valor legítimo.</p>
+  </section>
+
+  <section id="leitores">
+    <p class="tag cool"><span class="dot"></span><span class="num">Variantes</span> · a mesma cena, três leituras</p>
+    <h2>Três formas de tirar resposta da cena</h2>
+    <p>A cena é a estrutura; quem responde é uma escolha à parte, com custos diferentes de inferência.</p>
+
+    <div class="modes">
+      <div class="mode c">
+        <p class="cost">zero LLM na resposta</p>
+        <p class="n">resolução estrutural</p>
+        <p class="score">0,513</p>
+        <p>Devolve <code>slot.current</code> direto. É o caminho do <code>ask()</code>. Teto conhecido: o valor de um slot não consegue ser "Sim" nem uma frase.</p>
+      </div>
+      <div class="mode">
+        <p class="cost">1 chamada · ~550 palavras</p>
+        <p class="n">scene-reader</p>
+        <p class="score">0,615</p>
+        <p>Renderiza a cena inteira em ordem cronológica e deixa um LLM pequeno responder. A cena como <strong>compressão</strong>: ~16× menos entrada que ler as sessões cruas.</p>
+      </div>
+      <div class="mode b">
+        <p class="cost">0–1 chamadas por pergunta</p>
+        <p class="n">travessia multi-hop</p>
+        <p class="score">chain</p>
+        <p>Âncora determinística + travessia pelo índice <code>by_subject</code>, resolvendo validade <em>a cada hop</em>. O LLM só desempata menus restritos à entidade corrente.</p>
+      </div>
+    </div>
+    <div class="callout cool">
+      <p class="h">de onde vêm esses números</p>
+      <p>LongMemEval-S, conversa real, métricas sem juiz-LLM — a tabela consolidada do <code>README.md</code> (Estágio 2h). São <em>resultados de pesquisa com ressalvas registradas</em>, não uma promessa de desempenho: a auditoria de 2026-07-30 mostrou que parte do erro medido era do denominador, e o teto auditado foi retratado de 0,943 para 0,863.</p>
+    </div>
+  </section>
+
+  <section id="mapa">
+    <p class="tag"><span class="dot"></span><span class="num">Mapa</span> · onde cada coisa mora</p>
+    <h2>Os módulos, por camada</h2>
+
+    <div class="layer">
+      <p class="lname">porta de entrada</p>
+      <div class="mods">
+        <div class="mod"><p class="f">memory.py</p><p class="d">SceneMemory, Turn, Recollection — o ciclo inteiro</p></div>
+        <div class="mod"><p class="f">client.py</p><p class="d">o contrato de LLM (duck-typed, verificado na entrada)</p></div>
+        <div class="mod"><p class="f">reader/clients.py</p><p class="d">Ollama por urllib, sem SDK; OpenAI opt-in</p></div>
+        <div class="mod"><p class="f">cli.py · commands/</p><p class="d">os subcomandos de eval e ingestão</p></div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <p class="lname">escrita — texto vira cena</p>
+      <div class="mods">
+        <div class="mod"><p class="f">scene/utterance.py</p><p class="d">afirmação vs pergunta</p></div>
+        <div class="mod"><p class="f">scene/session_facts.py</p><p class="d">extração v1–v4 e a1, com cache em disco</p></div>
+        <div class="mod"><p class="f">scene/value_repair.py</p><p class="d">os três reparos de valor</p></div>
+        <div class="mod"><p class="f">scene/assembly.py</p><p class="d">build_scene: o pipeline medido</p></div>
+        <div class="mod"><p class="f">scene/canon.py</p><p class="d">slot_key, denominalize</p></div>
+        <div class="mod"><p class="f">scene/scene.py</p><p class="d">Scene, Slot, SlotValue</p></div>
+      </div>
+    </div>
+
+    <div class="layer cool">
+      <p class="lname">leitura — cena vira resposta</p>
+      <div class="mods">
+        <div class="mod"><p class="f">scene/query.py</p><p class="d">seleção de slot, merge, coalescências</p></div>
+        <div class="mod"><p class="f">scene/answer.py</p><p class="d">render_scene + scene-reader</p></div>
+        <div class="mod"><p class="f">scene/chain.py</p><p class="d">travessia multi-hop guiada</p></div>
+        <div class="mod"><p class="f">scene/walk.py</p><p class="d">baseline zero-LLM de caminhos</p></div>
+        <div class="mod"><p class="f">scene/salvage.py</p><p class="d">recuperação com portão</p></div>
+      </div>
+    </div>
+
+    <div class="layer grey">
+      <p class="lname">avaliação — a régua</p>
+      <div class="mods">
+        <div class="mod"><p class="f">harness.py</p><p class="d">recall@k e MRR, offline, sem juiz</p></div>
+        <div class="mod"><p class="f">retrieve/</p><p class="d">bm25, grep, vector — os baselines</p></div>
+        <div class="mod"><p class="f">datasets/</p><p class="d">LongMemEval, MemoryAgentBench, templates MH</p></div>
+        <div class="mod"><p class="f">eval/</p><p class="d">os pipelines de experimento</p></div>
+      </div>
+    </div>
+
+    <div class="layer grey">
+      <p class="lname">construído, ainda sem consumidor</p>
+      <div class="mods">
+        <div class="mod"><p class="f">facts/</p><p class="d">fact store com proveniência: cada fato cita o trecho e é rejeitado na escrita se o valor não for recuperável dali; <code>recall(query, budget)</code> é a alavanca de tokens</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limites">
+    <p class="tag"><span class="dot"></span><span class="num">Honestidade</span> · o que ela não faz</p>
+    <h2>Limites declarados</h2>
+    <p>Estão no código como docstring, não como issue — cada um foi medido.</p>
+    <ul class="limits">
+      <li><span class="x">✕</span><span><b>Uma pergunta, um slot.</b> Nenhuma pergunta cuja resposta atravesse dois fatos é respondida por inteiro no <code>ask()</code>. Quando outros slots casam, <code>may_be_partial</code> avisa. Compor entre slots é o caminho multi-hop, experimento à parte.</span></li>
+      <li><span class="x">✕</span><span><b>O portão do assistente é um regex em inglês.</b> Portado literalmente da pesquisa e medido lá (0 ativações fora da classe alvo em 336). Numa conversa em português ele nunca dispara — passe <code>assistant_gate</code>. Mudar o default mudaria a medição congelada.</span></li>
+      <li><span class="x">✕</span><span><b><code>Scene.from_multi</code> não aplica o reparo.</b> Quem segue o construtor cru recebe o pipeline de antes da pesquisa, sem aviso. É deliberado — o multi-hop precisa da cena pré-registrada — mas é uma armadilha para quem chega pela API.</span></li>
+      <li><span class="x">✕</span><span><b><code>facts/</code> não tem usuário.</b> Nada consome o fact store além dos próprios testes. Mudá-lo passa em toda a suíte e ninguém reclama, porque não há ninguém.</span></li>
+      <li><span class="x">✕</span><span><b>Os defaults são protocolo congelado.</b> <code>v4</code>, <code>passes=2</code>, <code>merge_sim=0.5</code>, <code>a1</code> vêm do pré-registro. Mudar qualquer um torna a medição incomparável — por isso mudar é decisão explícita de quem chama.</span></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    scene-memory · gerado a partir do código em <code>scene_memory/</code> · companheiro de <a href="journey.html">journey.html</a> (a jornada de pesquisa) e do <code>README.md</code> (os resultados).
+  </div>
+</footer>
