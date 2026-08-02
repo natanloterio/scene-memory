@@ -1,0 +1,27 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "a decomposicao por cobertura, medida hoje nas 113 de contagem: onde o top-10 contem TODAS as sessoes de ouro (89 perguntas) o sistema faz 71% contra teto de 87%; onde nao contem (24) faz 17% contra teto de 67%. Sao 12 das 26 perguntas perdidas concentradas em 21% do conjunto, e nenhuma das nove intervencoes da sessao tocou a busca.",
+  "hipotese": "a busca por SESSAO e o gargalo, e a arquitetura que o proprio projeto declara — extrair tudo offline e recuperar SOBRE os fatos — resolve isso por construcao. Sem top-k de sessao nao existe cobertura de sessao: o seletor de linha escolhe de qualquer lugar do acervo.",
+  "alvo": "as 24 perguntas de contagem de multi-sessao cujas sessoes de ouro NAO estao todas no top-10. E onde o efeito pode existir; medir nas 89 seria pagar 5x para medir onde a busca ja acerta.",
+  "desenho": "extrair TODAS as sessoes dessas 24 (~1200 unidades, ~240 ja em cache), montar as linhas do acervo inteiro, mesmo seletor BM25 de linha, mesmo orcamento de 2000 palavras, leitor enumerar v2 com 1024 tokens — identico a celula tripla|enumerar_v2 do 2x2, que e o controle.",
+  "risco_declarado": "e exatamente o regime em que k=20 falhou: mais material disputando as mesmas 2000 palavras. Sao ~1400 linhas de fato em vez de ~285, e o seletor tem de achar a evidencia no meio de cinco vezes mais ruido. Se a diluicao dominar, o acerto cai ABAIXO do controle de 4.",
+  "previsao": {
+    "controle (top-10 + v2)": 4,
+    "teto medido nas mesmas 24 (texto cru do ouro + raciocinio)": 16,
+    "acervo inteiro + v2": {"ponto": 9, "faixa": [4, 14]},
+    "cobertura da SELECAO": "em ~55% das 24, pelo menos uma linha escolhida vem de cada sessao de ouro",
+    "calibracao": "errei para cima quatro vezes em multi-sessao e para baixo uma. Ponto conservador: metade do caminho ate o teto."
+  },
+  "falsificacao": {
+    "a_afirmacao_testada": "a busca por sessao e o gargalo, e recuperar sobre os fatos a remove",
+    "morre_se": "<= 6/24. Com a evidencia toda EXTRAIDA e disponivel, nao achar mais que duas perguntas a mais que o controle significa que o defeito nao e a busca por sessao — e o SELETOR DE LINHA, que nao encontra a evidencia nem quando ela esta presente. A proxima medicao seria outra: selecao por entidade da pergunta em vez de BM25 de linha.",
+    "diagnostico_que_roda_junto": "a cobertura da selecao — quantas sessoes de ouro contribuem com pelo menos uma linha escolhida. Isso separa 'a evidencia nao chegou ao leitor' de 'chegou e ele errou mesmo assim', e vale qualquer que seja o total."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "diferenca de 1 ou 2 perguntas nao e legivel; em 24 perguntas isso e 8 pontos percentuais, e nenhuma conclusao sai de menos que 3",
+    "o alvo sao as 24 definidas pela cobertura ANTES de rodar, listadas no resultado — nao mudo o conjunto depois de ver o numero",
+    "o guardiao de truncagem continua ligado: unidade cortada invalida o braco ate eu descobrir o que cortou",
+    "os dois criterios lado a lado"
+  ],
+  "o_que_isto_nao_e": "nao e uma proposta de producao. Extrair 50 sessoes por pergunta e caro; a versao barata, SE isto pagar, e busca de duas etapas com recall na primeira. Este braco mede se vale a pena construir aquilo."
+}
