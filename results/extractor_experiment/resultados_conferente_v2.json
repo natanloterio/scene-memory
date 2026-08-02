@@ -1,0 +1,484 @@
+{
+  "v1_disparos": 115,
+  "mantem": {
+    "abstencao": [
+      23,
+      23
+    ],
+    "falsos_em_ja_certas": [
+      48,
+      72
+    ],
+    "em_ja_erradas": [
+      18,
+      20
+    ]
+  },
+  "barras": {
+    "abstencao_min": 20,
+    "falsos_max": 10
+  },
+  "passou": false,
+  "checagens": {
+    "0100672e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "06f04340": {
+      "ausente": true,
+      "falta": "homegrown ingredients"
+    },
+    "0862e8bf_abs": {
+      "ausente": true,
+      "falta": "the name of the hamster"
+    },
+    "09d032c9": {
+      "ausente": true,
+      "falta": "the phone's battery life"
+    },
+    "0bc8ad93": {
+      "ausente": true,
+      "falta": "a museum visit two months ago"
+    },
+    "0edc2aef": {
+      "ausente": true,
+      "falta": "Miami"
+    },
+    "10d9b85a": {
+      "ausente": true,
+      "falta": "workshops, lectures, and conferences in April"
+    },
+    "1192316e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "129d1232": {
+      "ausente": true,
+      "falta": "the total amount raised across all charity events"
+    },
+    "15745da0_abs": {
+      "ausente": true,
+      "falta": "vintage films"
+    },
+    "157a136e": {
+      "ausente": true,
+      "falta": "user's age"
+    },
+    "19b5f2b3_abs": {
+      "ausente": true,
+      "falta": "duration of the trip to Korea"
+    },
+    "1d4e3b97": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2311e44b_abs": {
+      "ausente": true,
+      "falta": "total number of pages in Sapiens"
+    },
+    "28dc39ac": {
+      "ausente": true,
+      "falta": "total hours spent playing games"
+    },
+    "29f2956b_abs": {
+      "ausente": true,
+      "falta": "practicing violin"
+    },
+    "2ce6a0f2": {
+      "ausente": false,
+      "falta": ""
+    },
+    "2ebe6c90": {
+      "ausente": true,
+      "falta": "the date the user started reading The Nightingale"
+    },
+    "2ebe6c92": {
+      "ausente": true,
+      "falta": "the book finished a week ago"
+    },
+    "32260d93": {
+      "ausente": true,
+      "falta": "a show or movie"
+    },
+    "35a27287": {
+      "ausente": true,
+      "falta": "the user's location"
+    },
+    "36b9f61e": {
+      "ausente": false,
+      "falta": ""
+    },
+    "37f165cf": {
+      "ausente": true,
+      "falta": "the novel finished in March"
+    },
+    "38146c39": {
+      "ausente": true,
+      "falta": "chocolate chip cookies"
+    },
+    "3a704032": {
+      "ausente": true,
+      "falta": "number of plants acquired in the last month"
+    },
+    "4dfccbf8": {
+      "ausente": true,
+      "falta": "activity with Rachel on Wednesday two months ago"
+    },
+    "58ef2f1c": {
+      "ausente": true,
+      "falta": "local animal shelter's fundraising dinner"
+    },
+    "60036106": {
+      "ausente": false,
+      "falta": ""
+    },
+    "60159905": {
+      "ausente": true,
+      "falta": "the number of dinner parties attended in the past month"
+    },
+    "60bf93ed_abs": {
+      "ausente": true,
+      "falta": "iPad case"
+    },
+    "61f8c8f8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6456829e_abs": {
+      "ausente": true,
+      "falta": "chili peppers"
+    },
+    "6cb6f249": {
+      "ausente": false,
+      "falta": ""
+    },
+    "6e984301": {
+      "ausente": true,
+      "falta": "the date or week number when the sculpting tools were purchased"
+    },
+    "6e984302": {
+      "ausente": true,
+      "falta": "investment for a competition four weeks ago"
+    },
+    "7024f17c": {
+      "ausente": true,
+      "falta": "jogging and yoga hours from last week"
+    },
+    "71017276": {
+      "ausente": false,
+      "falta": ""
+    },
+    "71017277": {
+      "ausente": false,
+      "falta": ""
+    },
+    "73d42213": {
+      "ausente": true,
+      "falta": "the time you reached the clinic"
+    },
+    "7405e8b1": {
+      "ausente": true,
+      "falta": "the percentage discount on the first UberEats order"
+    },
+    "75832dbd": {
+      "ausente": true,
+      "falta": "recent publications or conferences"
+    },
+    "778164c6": {
+      "ausente": true,
+      "falta": "Jamaican snapper dish with fruit"
+    },
+    "80ec1f4f_abs": {
+      "ausente": true,
+      "falta": "museums or galleries visited in December"
+    },
+    "88432d0a_abs": {
+      "ausente": true,
+      "falta": "egg tarts"
+    },
+    "8a137a7f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "8c18457d": {
+      "ausente": false,
+      "falta": ""
+    },
+    "92a0aa75": {
+      "ausente": true,
+      "falta": "how long the user has been working in their current role"
+    },
+    "95228167": {
+      "ausente": false,
+      "falta": ""
+    },
+    "982b5123_abs": {
+      "ausente": true,
+      "falta": "Airbnb in Sacramento"
+    },
+    "993da5e2": {
+      "ausente": true,
+      "falta": "the date the furniture was rearranged"
+    },
+    "9a707b81": {
+      "ausente": true,
+      "falta": "the date of the baking class relative to the birthday cake"
+    },
+    "9a707b82": {
+      "ausente": false,
+      "falta": ""
+    },
+    "9aaed6a3": {
+      "ausente": true,
+      "falta": "cashback earned at SaveMart last Thursday"
+    },
+    "a08a253f": {
+      "ausente": false,
+      "falta": ""
+    },
+    "a1cc6108": {
+      "ausente": true,
+      "falta": "the user's age"
+    },
+    "a96c20ee_abs": {
+      "ausente": true,
+      "falta": "the university where the poster was presented"
+    },
+    "af8d2e46": {
+      "ausente": true,
+      "falta": "a 5-day trip to Costa Rica"
+    },
+    "b46e15ed": {
+      "ausente": false,
+      "falta": ""
+    },
+    "b86304ba": {
+      "ausente": true,
+      "falta": "the painting of a sunset"
+    },
+    "ba358f49": {
+      "ausente": true,
+      "falta": "the user's current age"
+    },
+    "ba358f49_abs": {
+      "ausente": true,
+      "falta": "the user's wedding date"
+    },
+    "bb7c3b45": {
+      "ausente": false,
+      "falta": ""
+    },
+    "bc8a6e93_abs": {
+      "ausente": true,
+      "falta": "uncle's birthday party"
+    },
+    "c18a7dc8": {
+      "ausente": true,
+      "falta": "the user's current age"
+    },
+    "c2ac3c61": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c4a1ceb8": {
+      "ausente": false,
+      "falta": ""
+    },
+    "c8090214": {
+      "ausente": true,
+      "falta": "the date the iPhone 13 Pro was purchased"
+    },
+    "c8090214_abs": {
+      "ausente": true,
+      "falta": "iPad"
+    },
+    "c9f37c46": {
+      "ausente": false,
+      "falta": ""
+    },
+    "cc6d1ec1": {
+      "ausente": true,
+      "falta": "how long the user had been bird watching before the workshop"
+    },
+    "d01c6aa8": {
+      "ausente": true,
+      "falta": "the age when Scott moved to the United States"
+    },
+    "d6233ab6": {
+      "ausente": true,
+      "falta": "high school reunion"
+    },
+    "d905b33f": {
+      "ausente": true,
+      "falta": "the percentage discount"
+    },
+    "dd2973ad": {
+      "ausente": true,
+      "falta": "the time you went to bed"
+    },
+    "e4e14d04": {
+      "ausente": true,
+      "falta": "duration of membership at the time of the meetup"
+    },
+    "e5ba910e_abs": {
+      "ausente": true,
+      "falta": "iPad"
+    },
+    "eac54add": {
+      "ausente": true,
+      "falta": "business milestone mentioned four weeks ago"
+    },
+    "eaca4986": {
+      "ausente": true,
+      "falta": "the second sad song"
+    },
+    "ec81a493": {
+      "ausente": true,
+      "falta": "the number of copies of the debut album"
+    },
+    "edced276_abs": {
+      "ausente": true,
+      "falta": "Seattle"
+    },
+    "eeda8a6d": {
+      "ausente": true,
+      "falta": "number of fish in the 10-gallon tank"
+    },
+    "eeda8a6d_abs": {
+      "ausente": true,
+      "falta": "30-gallon tank"
+    },
+    "f4f1d8a4_abs": {
+      "ausente": true,
+      "falta": "a birthday gift from the father"
+    },
+    "gpt4_1916e0ea": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_194be4b3": {
+      "ausente": true,
+      "falta": "the number of musical instruments you currently own"
+    },
+    "gpt4_1d80365e": {
+      "ausente": true,
+      "falta": "number of days of the Yosemite trip"
+    },
+    "gpt4_1e4a8aec": {
+      "ausente": true,
+      "falta": "gardening activity from two weeks ago"
+    },
+    "gpt4_2312f94c": {
+      "ausente": true,
+      "falta": "Samsung Galaxy S22 or Dell XPS 13"
+    },
+    "gpt4_2655b836": {
+      "ausente": true,
+      "falta": "the first issue with the new car"
+    },
+    "gpt4_2f56ae70": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_372c3eed_abs": {
+      "ausente": true,
+      "falta": "completion of a Master's degree"
+    },
+    "gpt4_468eb064": {
+      "ausente": true,
+      "falta": "the person the user met with last Tuesday"
+    },
+    "gpt4_5438fa52": {
+      "ausente": true,
+      "falta": "attendance at a cultural festival"
+    },
+    "gpt4_59149c78": {
+      "ausente": true,
+      "falta": "the location of the art-related event from two weeks ago"
+    },
+    "gpt4_59c863d7": {
+      "ausente": true,
+      "falta": "model kits"
+    },
+    "gpt4_61e13b3c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_70e84552_abs": {
+      "ausente": true,
+      "falta": "purchasing three cows from Peter"
+    },
+    "gpt4_7abb270c": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_7f6b06db": {
+      "ausente": true,
+      "falta": "a third trip"
+    },
+    "gpt4_8279ba03": {
+      "ausente": true,
+      "falta": "kitchen appliance"
+    },
+    "gpt4_93159ced": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_93159ced_abs": {
+      "ausente": true,
+      "falta": "the user's job at Google"
+    },
+    "gpt4_a1b77f9c": {
+      "ausente": true,
+      "falta": "the duration spent reading or listening to the books"
+    },
+    "gpt4_b0863698": {
+      "ausente": false,
+      "falta": ""
+    },
+    "gpt4_c27434e8_abs": {
+      "ausente": true,
+      "falta": "Porsche 991 Turbo S model"
+    },
+    "gpt4_cd90e484": {
+      "ausente": true,
+      "falta": "new binoculars"
+    },
+    "gpt4_d12ceb0e": {
+      "ausente": true,
+      "falta": "the user's age"
+    },
+    "gpt4_d6585ce9": {
+      "ausente": true,
+      "falta": "the music event last Saturday"
+    },
+    "gpt4_d84a3211": {
+      "ausente": true,
+      "falta": "the price of the Bell Zephyr helmet"
+    },
+    "gpt4_e061b84f": {
+      "ausente": true,
+      "falta": "three sports events"
+    },
+    "gpt4_e061b84g": {
+      "ausente": true,
+      "falta": "sports event two weeks ago"
+    },
+    "gpt4_e414231f": {
+      "ausente": true,
+      "falta": "the bike fixed this past weekend"
+    },
+    "gpt4_f420262d": {
+      "ausente": true,
+      "falta": "flight on Valentine's day"
+    },
+    "gpt4_fa19884d": {
+      "ausente": true,
+      "falta": "the artist the user started listening to last Friday"
+    },
+    "gpt4_fe651585_abs": {
+      "ausente": true,
+      "falta": "Tom"
+    }
+  }
+}
