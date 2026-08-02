@@ -1,0 +1,40 @@
+{
+  "rodado_em": "2026-08-02",
+  "arquivos": {
+    "previsao": "previsao_teto_oficial.json (commitada em e9d1855, ANTES)",
+    "sonda": "teto_oficial.py",
+    "dados": "resultados_teto_oficial.json"
+  },
+
+  "tabela": {
+    "temporal-reasoning": {"n": 133, "hoje": 114, "teto_V2": 124, "TETO_OFICIAL": 124, "delta_regua": 0, "alvo_mastra": 128, "folga_evidencia": "+10"},
+    "single-session-user": {"n": 70, "hoje": 64, "teto_V2": 65, "TETO_OFICIAL": 65, "delta_regua": 0, "alvo_mastra": 68, "folga_evidencia": "+1"},
+    "single-session-assistant": {"n": 56, "hoje": 56, "teto_V2": 55, "TETO_OFICIAL": 56, "delta_regua": 1, "alvo_mastra": 53, "folga_evidencia": "0"},
+    "single-session-preference": {"n": 30, "hoje": 26, "teto_V2": 17, "TETO_OFICIAL": 15, "delta_regua": -2, "alvo_mastra": 30, "folga_evidencia": "-11 (INVALIDO)"},
+    "multi-session (as 113 da rota de contagem)": {"n": 113, "hoje": 98, "teto_V2": 93, "TETO_OFICIAL": 97, "delta_regua": 4, "alvo_mastra": "117 nas 133", "folga_evidencia": "-1 (INVALIDO)"}
+  },
+
+  "guardas": {
+    "parse_do_juiz": "0 saidas ambiguas em 804 chamadas. Barra era 2%. PASSOU.",
+    "validade_teto_maior_ou_igual_ao_sistema": "ROMPIDA EM DUAS CATEGORIAS: preferencia (teto 15 contra sistema 26) e multi-session (teto 97 contra sistema 98, nas MESMAS 113 perguntas). A barra estava declarada antes e disparou."
+  },
+
+  "previsao_contra_resultado": {
+    "temporal-reasoning": "previ 126, intervalo 124-129. Deu 124 — na borda de baixo. A clausula oficial de off-by-one em dias NAO comprou nenhuma pergunta no teto. Ponto errado, intervalo acertado.",
+    "single-session-user": "previ 65. Deu 65. ACERTOU.",
+    "single-session-assistant": "previ 55, intervalo 54-56. Deu 56. ACERTOU.",
+    "single-session-preference": "previ 25, intervalo 21-29. Deu 15. FALSIFICADO, e por fora do intervalo inteiro. A aposta era que o gabarito-regua so' parecia inscoravel por causa do corretor da casa; o corretor oficial, que e' explicitamente mais leniente, deu DOIS A MENOS que a V2.",
+    "multi-session": "previ 94, intervalo 91-97. Deu 97. ACERTOU na borda de cima."
+  },
+
+  "O_RESULTADO_QUE_IMPORTA": "Nao e' nenhum dos numeros da tabela: e' que o INSTRUMENTO nao mede o que diz medir. Um teto de oraculo entrega EVIDENCIA PERFEITA — as sessoes que contem a resposta, sem extracao, sem busca, sem corte de orcamento. Se o sistema, com evidencia imperfeita, passa por cima dele, entao o numero nunca foi um teto da tarefa. Foi o teto de UM LEITOR com evidencia perfeita. E aconteceu em duas categorias de cinco.",
+
+  "por_que_aconteceu": "A sonda das quatro usou o SYSTEM do projeto em todas elas (desvio D1, declarado antes e correto na epoca). Mas o sistema de HOJE nao usa o mesmo leitor em toda rota: preferencia usa o prompt v2 de recomendacao (+5, medido) e a contagem usa enumerar v2 com licenca de abstencao (+6 e +3, medidos). O teto ficou congelado no leitor de ontem enquanto o sistema trocou de leitor. Evidencia perfeita com leitor pior PERDE de evidencia imperfeita com leitor melhor — e' isso que a tabela mostra, duas vezes.",
+
+  "o_que_isto_MANDA_reescrever": {
+    "no_RELATORIO_ARQUITETURAS": "A frase 'nenhuma arquitetura acerta uma regua', e as 30 perguntas de preferencia contadas como 'sem criterio de acerto satisfazivel', estao FALSIFICADAS pelo proprio sistema: ele faz 26/30 nelas. O bloco 'O teto, e por que 100% nao existe aqui' precisa de correcao publica.",
+    "no_HANDOFF": "O item 1 dizia 'o alvo da Mastra (127/133) esta ACIMA do teto de oraculo medido (124), entao o proximo passo e investigacao de medicao'. A investigacao rodou e o veredito e' mais forte do que 'o teto esta subestimado': o teto mede o leitor, nao a tarefa. Nenhum 'acima do teto' deste repositorio pode ser lido como 'inalcancavel'."
+  },
+
+  "o_que_isto_diz_sobre_a_META": "Com evidencia PERFEITA e o leitor de hoje, sobra folga de +10 em temporal, +1 em user, 0 em assistant, e folga NEGATIVA em preferencia e multi-session. A meta pede +31. Entao a busca e a memoria nao tem de onde tirar mais de 11 das 31 perguntas que faltam, e as outras 20 tem que vir do LEITOR. O gargalo mudou de lado e agora esta medido, nao suposto — o que tambem explica o unico numero da concorrencia que a lei 5 nao explicava: a Mastra ganha 10,5 pontos trocando gpt-4o por gpt-5-mini sem mexer na arquitetura."
+}
