@@ -1,0 +1,95 @@
+{
+  "nome": "roteador_confusao",
+  "data": "2026-08-02",
+  "passo_do_fluxo": "2.2 — o erro do proprio roteador, cortado por rota",
+  "custo": "ZERO chamadas. Recorte do cache ja pago: nenhum braco novo roda.",
+
+  "de_onde_vem": [
+    "A licao 2 da bancada: toda mudanca GLOBAL e' soma zero. Datar ajuda temporal +30 e fere multi-sessao -9; citar ajuda contagem e fere temporal -6. As duas categorias fracas querem representacoes OPOSTAS. O que sobra e' despacho por FORMA DE PERGUNTA (passo 2.1 do fluxo).",
+    "Um roteador so' vale o que a regra dele acerta. Se a regra dispara na pergunta errada, ela leva o dano da representacao oposta para uma categoria que ia bem — e isso NAO aparece na media, so' no corte por rota. Esse e' o modo de falha novo que o passo 2.2 mede.",
+    "Os bracos que dao as duas rotas ja rodaram nas MESMAS perguntas, de forma GLOBAL (aplicados a categoria inteira, nao ao subconjunto que uma regra escolheria). Por isso da' para simular o roteador a custo zero: para cada pergunta eu tenho o resultado da rota que ela teria tomado E o da rota que ela nao tomou.",
+    "resultados_enumerar_v2.json (multi-session 133, k=10/2000, base1024 vs enumerar v2)",
+    "resultados_enumerar_outras_v2.json (as 156 single-session, k=5/600, base1024 vs enumerar v2)",
+    "resultados_sonda_datas_multi-session.json e _temporal-reasoning.json (datar cada linha + 'Today:', k=10/2000)",
+    "resultados_varredura_k.json (controle k=10|2000 e k=5|600 por pergunta, multi-session e temporal)"
+  ],
+
+  "as_regras_do_roteador_congeladas_aqui": {
+    "R_contagem": {
+      "regex": "\\b(how many|how much|total|in all|combined|altogether|average)\\b",
+      "flags": "IGNORECASE",
+      "origem": "AGREGACAO em sonda_enumerar.py, sem uma virgula de mudanca — e' a regra que ja definiu o subconjunto das 113",
+      "rota_alvo": "leitor enumerar v2",
+      "rota_base": "leitor do projeto (base1024)"
+    },
+    "R_temporal": {
+      "regex": "\\b(when|how long|since|ago|before|after|earliest|latest|most recent|recently|prior to|first time|last time)\\b",
+      "flags": "IGNORECASE",
+      "origem": "declarada AQUI, antes de qualquer numero. E' a regra ingenua que um roteador escreveria para achar pergunta temporal.",
+      "rota_alvo": "render datado (prefixo [AAAA/MM/DD] por linha + 'Today:')",
+      "rota_base": "celula k=10|2000 de resultados_varredura_k.json"
+    },
+    "R_amplo": {
+      "regex": "identica a R_contagem",
+      "rota_alvo": "k=10 / 2000 palavras",
+      "rota_base": "k=5 / 600 palavras",
+      "observacao": "o roteador de 2.1 despacha representacao + leitor + ORCAMENTO; esta e' a perna do orcamento"
+    }
+  },
+
+  "rotulo_de_verdade_para_a_confusao": {
+    "criterio": "calculado por CODIGO a partir do OURO, nao por julgamento meu, e congelado aqui",
+    "OURO_CONTAGEM": "o gabarito e' uma contagem nua: fullmatch de ^\\d+([.,]\\d+)?( ?(times?|x))?$ depois de tirar ponto final",
+    "OURO_TEMPORAL": "o gabarito e' data ou duracao: contem (19|20)\\d\\d, ou nome de mes, ou d/d, ou \\d+ ?(day|week|month|year|hour|minute)s?",
+    "por_que_e_grosseiro": "e' proxy. Sera' reportado ao lado do corte que NAO precisa de rotulo nenhum (disparou x categoria x acerto nas duas rotas), e o corte sem rotulo e' o primario."
+  },
+
+  "hipotese": "O roteador erra por conta propria, e o erro e' material: as regras de forma vazam para fora da categoria que elas foram desenhadas para servir, e nas perguntas capturadas por engano a rota errada custa perguntas que a media da categoria esconde. Especificamente: R_temporal dispara dentro de multi-sessao e leva para la' o dano de datar que ja esta medido em -3 e -9; R_contagem dispara fora de multi-sessao e leva o leitor enumerar para categorias onde ele nao foi validado.",
+
+  "risco_declarado": [
+    "As regex podem ser precisas demais para vazar, e ai nao existe erro para medir — isso e' a barra B1 e mata a hipotese.",
+    "Duas celulas sao IMPOSSIVEIS com o cache atual e vao ficar vazias, nao zeradas: enumerar nunca rodou em temporal-reasoning, e datar nunca rodou nas tres single-session. O roteador so' pode ser auditado onde as duas rotas existem.",
+    "CONFUNDIMENTO declarado: base1024 (do arquivo do enumerar) e a celula k=10|2000 (da varredura) sao dois controles diferentes do mesmo ponto de operacao — tokens de saida diferentes. Cada regra sera' comparada CONTRA O SEU PROPRIO controle, e os dois controles nunca serao comparados entre si.",
+    "As 156 single-session rodaram em k=5/600 e as 133 multi-sessao em k=10/2000. Delta de enumerar nunca sera' somado entre esses dois conjuntos sem dizer isso.",
+    "Piso de ruido: 1 pergunta em 122. Nada com |delta| <= 1 vira conclusao."
+  ],
+
+  "previsao": {
+    "P1_capturas_de_R_contagem_nas_422": {"ponto": 175, "faixa": [140, 215],
+      "por_categoria": {"multi-session": {"ponto": 113, "nota": "ja conhecido — e' o subconjunto das 113"},
+                        "temporal-reasoning": {"ponto": 25, "faixa": [10, 45]},
+                        "single-session-user": {"ponto": 18, "faixa": [6, 35]},
+                        "single-session-assistant": {"ponto": 12, "faixa": [3, 28]},
+                        "single-session-preference": {"ponto": 5, "faixa": [0, 15]}}},
+    "P2_capturas_de_R_temporal_nas_422": {"ponto": 210, "faixa": [160, 260],
+      "por_categoria": {"temporal-reasoning": {"ponto": 105, "faixa": [85, 125]},
+                        "multi-session": {"ponto": 55, "faixa": [30, 80]},
+                        "as_156_single": {"ponto": 50, "faixa": [25, 80]}}},
+    "P3_capturadas_pelas_DUAS_regras": {"ponto": 60, "faixa": [30, 100],
+      "por_que_importa": "o roteador de 2.1 nao tem precedencia definida. Toda pergunta nesta celula e' um despacho indefinido."},
+    "P4_enumerar_nas_capturas_por_engano": {"ponto": -3, "faixa": [-8, 1],
+      "definicao": "capturas de R_contagem fora de multi-session cujo ouro NAO e' contagem nua; delta = enumerar - base1024, em perguntas"},
+    "P5_datar_nas_capturas_de_R_temporal_dentro_de_multi_session": {"ponto": -4, "faixa": [-9, 0],
+      "definicao": "delta = datado - controle k=10|2000, so' nas multi-sessao que R_temporal captura"},
+    "P6_roteador_completo_contra_o_melhor_global_por_categoria": {"ponto": 2, "faixa": [-6, 8],
+      "definicao": "nas perguntas onde as duas rotas existem; despacho = alvo se a regra disparou, base se nao"}
+  },
+
+  "falsificacao": {
+    "BARRA_PRIMARIA": "somando as duas regras, as capturas POR ENGANO custam <= 2 perguntas (delta >= -2) no conjunto medivel. Se custar tao pouco, o erro do roteador e' imaterial, o despacho pode ser burro, e a hipotese desta tarefa esta FALSIFICADA.",
+    "B1_vazamento": "R_contagem captura < 20 perguntas fora de multi-session E R_temporal captura < 20 dentro de multi-session — as regras nao vazam e nao ha' confusao para tabelar.",
+    "B3_precedencia": "as duas regras se sobrepoem em < 10 perguntas — a indefinicao de precedencia nao e' um problema real."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "Criterio primario: corretor LLM (o campo `certo`/`por_pergunta` de cada braco). Segundo criterio: substring_match_relaxed RECALCULADO das respostas guardadas, reportado lado a lado sempre que as respostas existirem no arquivo.",
+    "resultados_varredura_k.json NAO guarda respostas por pergunta: nessas celulas so' existe o corretor, e a tabela vai dizer isso na propria linha em vez de omitir.",
+    "Cada regra e' comparada contra o SEU controle: enumerar vs base1024 do mesmo arquivo; datado vs celula k=10|2000 da varredura; orcamento k=10/2000 vs k=5/600 da mesma varredura.",
+    "Ids com sufixo _abs contam como perguntas separadas, como em todos os bracos anteriores desta bancada.",
+    "Pergunta ausente de qualquer arquivo do par sai da conta e o numero de excluidas e' reportado.",
+    "Celula sem braco medido e' reportada como NAO MEDIVEL, nunca como zero.",
+    "Nenhuma conclusao a partir de |delta| <= 1.",
+    "sem_linha_answer de cada braco vai no relatorio (licao 6).",
+    "As regex acima ficam congeladas. Se eu quiser outra regra depois de ver os numeros, ela vira outro braco com outra previsao, nao uma correcao desta."
+  ]
+}
