@@ -1,0 +1,18 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "duas medicoes de hoje que nunca foram cruzadas. (1) O denso bate o BM25 na contagem: 89/113 contra 82/113, replicado em duas reguas. (2) O raciocinio rende conforme a QUALIDADE da evidencia: em temporal valeu +6 sobre linha de fato e +23 sobre texto cru, mesmas perguntas.",
+  "hipotese": "o +2 que o raciocinio deu na contagem foi medido sobre a evidencia do BM25 top-20, que agora sabemos ser 7 perguntas pior que a densa. Se a interacao evidencia-raciocinio valer aqui como valeu em temporal, o raciocinio sobre a evidencia densa rende mais que os +2 medidos sobre a pior.",
+  "o_que_puxa_contra": "a replicacao do braco 03adff1: sobre evidencia PERFEITA o raciocinio ja valia so +2 em contagem, e sobre evidencia recuperada tambem +2. Duas evidencias muito diferentes deram o mesmo numero, o que sugere limite da OPERACAO e nao da evidencia. Se isso mandar, este braco da ~+2 e nao mais.",
+  "desenho": "as 113 de contagem. Memoria densa qwen3/trecho top-20 — a mesma de 7a2e20b, byte a byte. Enumerar v2. So muda think=False -> True e 2048 -> 8192 tokens, com a mesma condicao acoplada e declarada de sempre: com 2048 e think=True esta bancada ja produziu 49 de 113 respostas sem a linha ANSWER.",
+  "previsao": {"controle_denso_sem_racio": 89, "ponto": 92, "faixa": [85, 97], "teto": 97,
+    "calibracao": "ponto entre as duas forcas. Se a interacao mandar, 95; se o limite for a operacao, 91."},
+  "falsificacao": {
+    "morre_se": "<= +2 sobre 89. Ai a interacao evidencia-raciocinio NAO e geral: ela existe em deducao temporal e nao em varredura, e o limite de contar e da operacao — o que ja teria sido medido tres vezes com o mesmo numero.",
+    "confirma_forte_se": ">= +5, o que deixaria a contagem a 3 perguntas do teto"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "regua V3, matcher ao lado; o controle e o 89/113 da MESMA memoria medido hoje",
+    "respostas sem a linha ANSWER contadas e reportadas",
+    "diferenca de 1 ou 2 perguntas nao vira conclusao"
+  ]
+}
