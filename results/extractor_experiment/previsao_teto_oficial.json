@@ -1,0 +1,55 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+
+  "a_meta_nova": "Superar TODOS os indicadores da Mastra com gpt-5-mini. Traduzida em perguntas, com o n de cada categoria do LongMemEval-S (500):",
+  "alvo_por_categoria": {
+    "multi-session": "Mastra 87,2% = 116/133. Superar exige 117. Hoje 115. Falta +2.",
+    "single-session-assistant": "Mastra 94,6% = 53/56. Hoje 56/56 — JA' SUPERADO, e nao ha' o que ganhar.",
+    "single-session-preference": "Mastra 100% = 30/30. Superar e' IMPOSSIVEL; o maximo e' empatar em 30. Hoje 26. Falta +4.",
+    "single-session-user": "Mastra 95,7% = 67/70. Superar exige 68. Hoje 64. Falta +4.",
+    "temporal-reasoning": "Mastra 95,5% = 127/133. Superar exige 128. Hoje 114. Falta +14.",
+    "knowledge-update": "Mastra 96,2% = 75/78. Superar exige 76. Hoje 69. Falta +7.",
+    "TOTAL": "475/500 = 95,0% contra 444/500 = 88,8% de hoje. Falta +31 perguntas."
+  },
+
+  "por_que_ESTA_medicao_vem_primeiro": "Os tetos de oraculo que este repositorio tem foram corrigidos pelo CORRETOR V2 (confundimento ja' registrado em resultados_teto_quatro_veredito.json), e os alvos acima estao no criterio OFICIAL do LongMemEval. Comparar alvo oficial contra teto V2 e' regua diferente nos dois lados — exatamente o que esta bancada proibe. Sob o teto V2, tres dos seis alvos sao inalcancaveis por construcao (temporal 128 > 124, user 68 > 65, preference 30 > 17). Antes de gastar uma chamada de leitor perseguindo qualquer um deles, a pergunta e' se esses tetos sobrevivem a regua oficial. E' o item 1 do handoff — 'investigacao de medicao, nao mais um prompt' — generalizado as quatro categorias.",
+
+  "desenho": "Zero chamada de leitor. As respostas do oraculo ja' estao gravadas em resultados_teto_quatro.json (bracos 'cru' e 'cru_pensando') e em resultados_teto_contagem.json (113 de multi-session). Re-corrigir com corretor_oficial.py e' so' o custo do juiz: ~600 chamadas curtas.",
+
+  "configuracao_do_juiz_recuperada_por_impressao_digital": "system='', user=prompt_oficial, vertex:gemini-3-flash-preview, 256 tokens, think=False. NAO foi suposto: testei 30 combinacoes de (tokens, think, split system/user) contra cache-corretor e SO' esta bate — 4 de 6 gradings de amostra ja' existem no cache com esta chave. E' a mesma configuracao que produziu resultados_corretor_oficial.json, entao teto e sistema ficam na MESMA regua.",
+
+  "template_por_categoria": "O oficial escolhe o template pela CATEGORIA (rotulo do benchmark) e nao pela forma da pergunta — declarado em corretor_oficial.py. TEMPORAL para temporal-reasoning (perdoa erro de um dia), PREFERENCE para preferencia (explicitamente 'does not need to reflect all the points in the rubric'), DEFAULT para user/assistant/multi-session, ABSTENTION para todo qid terminado em _abs.",
+
+  "previsao_ponto_e_intervalo": {
+    "temporal-reasoning": {
+      "teto_V2": 124,
+      "previsto_oficial": 126,
+      "intervalo": "124 a 129",
+      "razao": "O template oficial de temporal perdoa erro de um dia, coisa que a V2 nunca implementou. Das 9 fora de alcance, aposto que 2 sao off-by-one em contagem de dias. Nao aposto mais que isso porque o oraculo respondeu com numero seco ('30', '21', '14') e um numero seco errado por 5 continua errado."
+    },
+    "single-session-user": {"teto_V2": 65, "previsto_oficial": 65, "intervalo": "63 a 67", "razao": "DEFAULT oficial e V3 concordaram dentro de 1 ponto nesta categoria no sistema; a V2 e' um pouco mais frouxa que a V3. Espero movimento de ruido."},
+    "single-session-assistant": {"teto_V2": 55, "previsto_oficial": 55, "intervalo": "54 a 56", "razao": "Mesma razao. E ja' e' irrelevante para a meta: a categoria esta em 56/56."},
+    "single-session-preference": {
+      "teto_V2": 17,
+      "previsto_oficial": 25,
+      "intervalo": "21 a 29",
+      "razao": "Aqui esta' a aposta grande. No SISTEMA, trocar V3 por oficial em preferencia deu +7 (63% -> 70%) — e o oraculo tem a evidencia perfeita, entao o gabarito-regua ('a resposta deveria considerar que o usuario e' vegano') tem muito mais chance de ser satisfeito. As 13 'fora de alcance' de preferencia foram declaradas como gabarito-regua inscoravel; se o oficial aceitar a maioria delas, aquela conclusao era da regua e nao da tarefa."
+    },
+    "multi-session (as 113 da contagem)": {"teto_V2": 93, "previsto_oficial": 94, "intervalo": "91 a 97", "razao": "DEFAULT oficial, sem clausula especial. Ruido."}
+  },
+
+  "o_que_cada_resultado_MANDA_fazer": {
+    "se_o_teto_oficial_de_temporal_ficar_abaixo_de_128": "O alvo da Mastra em temporal esta ACIMA da evidencia perfeita medida. Nao se persegue mais prompt em temporal: ou o teto e' artefato (e ai' a proxima medicao e' a auditoria pergunta a pergunta das que o oraculo erra), ou a comparacao com a Mastra em temporal nao e' de sistema — e' de conjunto de perguntas ou de contrato de pontuacao, e isso vira ressalva publicada.",
+    "se_o_teto_oficial_de_temporal_ficar_em_128_ou_mais": "O alvo e' alcancavel e a folga sistema->teto e' de 14 ou mais. A proxima medicao passa a ser onde a folga esta: busca, leitura ou orcamento.",
+    "se_preferencia_saltar_para_25_ou_mais": "As '30 perguntas com gabarito-regua inscoravel' publicadas no RELATORIO_ARQUITETURAS eram artefato do corretor da casa. A afirmacao 'nenhuma arquitetura acerta uma regua' cai, e preferencia vira alcancavel. Isso obriga uma correcao publica no relatorio, com o mesmo destaque.",
+    "se_user_ficar_abaixo_de_68": "O alvo de user tambem esta acima do teto, e as duas maiores lacunas da meta (temporal +14, user +4) passam a ser problema de medicao antes de ser problema de sistema."
+  },
+
+  "guardas_que_falham_alto": {
+    "validade": "Teto tem que ficar >= o sistema de hoje NA MESMA REGUA (temporal 114, user 64, assistant 56, preference 26, multi-session 115). Teto abaixo do sistema nao e' teto, e' braco quebrado — e o assistant ja' rompeu essa barra no V2 (teto 55 contra sistema 56).",
+    "parse_do_juiz": "nota_oficial le prefixo 'yes' e trata TODO o resto como nao. Uma saida malformada vira erro em silencio. Conto e reporto a fracao de saidas que nao comecam com yes nem com no; acima de 2% o braco nao vale.",
+    "cobertura": "Toda pergunta gravada tem que receber nota. Se algum qid do arquivo de teto nao estiver no benchmark_completo (de onde sai a categoria), o script LEVANTA em vez de escolher um template padrao — foi exatamente o `raise` copiado do codigo deles que pegou o template de KU faltando."
+  },
+
+  "o_que_esta_medicao_NAO_faz": "Nao mede teto de knowledge-update, que nunca teve um — as 78 nao entraram na sonda das quatro. KU e' a categoria com a segunda maior lacuna da meta (+7) e vai precisar de sonda propria, com chamada de leitor de verdade. Fica como o passo seguinte, nao como parte deste braco."
+}
