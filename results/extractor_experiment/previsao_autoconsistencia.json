@@ -1,0 +1,53 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "nome": "autoconsistencia_contagem",
+  "de_onde_vem": "onze intervencoes em REPRESENTACAO ja foram falsificadas nas 113 de contagem, e a decomposicao por cobertura diz que os 12 pontos que faltam ate o teto sao busca. Este braco nao mexe em nada do que o leitor VE: mexe em quantas vezes ele le. Duas leituras do acervo ja medidas dao o unico sinal a favor: top-20 e top-todas acertam 79 CADA, com uniao 87 e intersecao 71 — ou seja, 16 perguntas viram quando so' o contexto muda, o que diz que uma parte do erro nao e' o leitor ser incapaz, e' ele ser instavel. E a direcao do erro no top-20 esta dividida (8 abaixo, 14 acima, 10 sem numero), que e' cara de ruido, nao de vies sistematico de subcontagem.",
+  "controle_medido_ANTES_de_rodar": {
+    "config": "texto cru do top-20 BM25 (38834 palavras), leitor enumerar_v2, 2048 tokens, think=False, temperatura 0.0, semente 42",
+    "corretor_V1_publicado": "79/113 = 70%",
+    "corretor_V2_atual": "82/113 = 73%",
+    "substring_match_relaxed": "60/113 = 53%",
+    "por_que_isto_esta_aqui": "o 70% publicado foi corrigido pelo corretor V1, que morreu as 12:56 de hoje (a352b24) justamente por RECUSAR contagem certa contra gabarito que enumera — o furo que mais bate nesta categoria. Medir o tratamento com o V2 contra um controle do V1 seria mudar o corretor E medir um tratamento na mesma rodada, que e' proibido. Entao o controle foi REGRADUADO com o V2 nas MESMAS respostas (custo zero, 113/113 ja em cache) antes de qualquer chamada nova. A barra deste braco e' 82, nao 79."
+  },
+  "hipotese": "parte do erro de contagem e variancia de amostragem do leitor, nao incapacidade. Se for, tres leituras independentes do MESMO contexto erram em lugares diferentes, a resposta certa e a moda, e o voto recupera perguntas que uma leitura sozinha perde.",
+  "desenho": {
+    "o_que_muda": "UMA variavel: quantas vezes o leitor le e o voto. Memoria, prompt, orcamento de saida, modelo e corretor sao os do controle, palavra por palavra.",
+    "sorteios": "tres, temperatura 0.7, sementes 101 / 202 / 303",
+    "como_o_cache_varia": "NAO por diretorio. temperatura e semente entram no corpo do pedido, e request_fingerprint deriva a chave do pedido REAL — entao cada sorteio tem chave propria no MESMO cache-leitor, sem nenhuma string montada em segundo lugar. Diretorio separado seria mais fragil, nao menos: dois diretorios com a mesma chave sao exatamente como se le o cache errado em silencio.",
+    "verificacao_de_que_a_memoria_e_a_mesma": "antes dos sorteios o script pergunta ao cache se o pedido GULOSO (T=0, semente 42) do controle ja existe. Se os 113 baterem, o texto do top-20 que montei e byte a byte o do controle. Se nao baterem, o braco para: estaria medindo outra memoria.",
+    "regra_de_voto_declarada_antes": "a chave de voto de uma resposta e o PRIMEIRO numero que ela contem (sem $ e sem separador de milhar); se nao houver numero, a chave e a resposta normalizada (minuscula, sem pontuacao nas pontas). Moda das tres chaves. Empate 1-1-1 (tres chaves distintas) resolve pelo sorteio A. O texto levado ao corretor e o do primeiro sorteio cuja chave venceu.",
+    "verificacao_da_amostragem": "fumaca ja rodada: T=0.7 com sementes 101/202/303 devolveu tres saidas DIFERENTES no mesmo prompt, T=0 devolveu a quarta. A amostragem funciona neste modelo."
+  },
+  "risco_declarado": {
+    "confundimento_1": "os sorteios rodam a T=0.7 e o controle a T=0.0. Amostrar costuma custar alguns pontos por sorteio. Por isso a barra PRIMARIA compara o voto com a MEDIA dos tres sorteios (mesma temperatura, isola o voto) e a barra de adocao compara com o controle guloso (relevante para producao, confundido pela temperatura). As duas sao reportadas.",
+    "confundimento_2": "nenhuma outra. O corretor e o V2 nos quatro numeros.",
+    "custo": "339 chamadas de leitura a ~52 mil tokens de entrada cada, ~17,6 milhoes de tokens. Tres vezes o custo de producao da configuracao atual — se o voto nao pagar >= 3 perguntas, nao se adota."
+  },
+  "previsao": {
+    "sorteio_individual_cada": {"ponto": 79, "faixa": [72, 85]},
+    "media_dos_tres": {"ponto": 79, "faixa": [73, 84]},
+    "VOTO": {"ponto": 83, "faixa": [76, 90]},
+    "uniao (ao menos um sorteio certo)": {"ponto": 93, "faixa": [85, 101]},
+    "intersecao (os tres certos)": {"ponto": 70, "faixa": [60, 78]},
+    "calibracao": "se os erros fossem independentes a p=0.73, o voto de 3 daria 0.79 — +7 perguntas. Eles nao sao independentes: o mesmo contexto de 39 mil palavras produz os mesmos pontos cegos. Desconto a metade disso. A uniao e o numero que decide se sobrou alguma coisa para o voto pegar: se a uniao vier em 84 (o controle + 2), nao ha diversidade nenhuma e nenhuma regra de voto salva."
+  },
+  "falsificacao": {
+    "a_afirmacao_testada": "parte do erro de contagem e variancia, e o voto de tres leituras a recupera",
+    "barra_PRIMARIA_morre_se": "voto <= media_dos_tres + 2. Ai o voto nao entrega nada alem de uma amostra so' na mesma temperatura, e a hipotese de variancia recuperavel esta morta.",
+    "barra_de_ADOCAO_morre_se": "voto <= 84 (o controle guloso 82 + 2). Ai o triplo do custo nao compra nada em producao, mesmo que o voto tenha efeito interno.",
+    "confirma_forte_se": "voto >= 88 (controle + 6, do tamanho do unico conserto que ja pagou nesta categoria). Ai a instabilidade do leitor e um fator do tamanho da cobertura de busca, e nao havia sido medida.",
+    "VOID_nao_falsificado_se": [
+      "os tres sorteios derem a MESMA chave em >= 95% das 113 (>=108): nao houve amostragem, o braco nao testou nada",
+      "algum sorteio tiver > 5 respostas sem a linha ANSWER com finish_reason MAX_TOKENS: o orcamento de saida cortou, e o braco nao vale"
+    ]
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "diferenca de 1 ou 2 perguntas nao e legivel — o piso de ruido e 1 em 122",
+    "os dois criterios lado a lado: corretor LLM (V2) e substring_match_relaxed, nos quatro numeros",
+    "respostas sem a linha ANSWER contadas e reportadas por sorteio, e o finish_reason das chamadas NOVAS tambem",
+    "a barra e contra o controle REGRADUADO (82), nunca contra o 79 publicado",
+    "a regra de voto e a de cima, decidida antes; nao ha segunda regra de voto depois de ver o numero",
+    "abstencao do corretor (JSON ilegivel) nunca conta como erro — conta como abstencao e e reportada"
+  ],
+  "o_que_isto_nao_e": "nao e uma proposta de producao a 3x o custo antes de a barra de adocao passar, e nao diz nada sobre as outras quatro categorias: so' as 113 de contagem foram tocadas."
+}
