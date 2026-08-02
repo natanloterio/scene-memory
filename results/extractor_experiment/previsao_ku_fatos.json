@@ -1,0 +1,19 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "KU deu 53% com texto cru, contra 86-100% nas outras cinco. E a unica categoria que exige saber qual versao de um fato e a ATUAL, e a unica para a qual o scene_memory foi construido — slot com historico, deconflito por recencia. A arquitetura de hoje nao tem nada disso.",
+  "o_que_este_braco_e": "a PRIMEIRA vez no dia em que o projeto e testado contra si mesmo em vez de contra um baseline. Todos os 23 bracos anteriores compararam variacoes da mesma familia; este compara as DUAS familias na categoria em que a diferenca deveria aparecer.",
+  "hipotese": "a memoria de fatos DATADA vence o texto cru em KU, pelo mecanismo oposto ao que a fez perder nas outras: onde o trabalho e' escolher entre duas versoes do mesmo fato, uma lista deconflitada por tempo e' melhor que 20 sessoes cruas em que as duas versoes aparecem soltas.",
+  "desenho": "as 78 de KU. Extracao uniao v1+v5 no top-10 (~780 unidades, ~7 min), render com a data da sessao em cada linha e 'Today:' no topo — a configuracao que rendeu +30 em temporal. Leitor do projeto com raciocinio. Controle: os 41/78 do texto cru medidos hoje, mesmo corretor oficial.",
+  "previsao": {"controle_texto_cru": 41, "ponto": 55, "faixa": [38, 68], "de": 78,
+    "calibracao": "ponto alto porque o mecanismo e' o oposto do que falhou nas outras. Mas a faixa inclui NAO ganhar: o extrator foi medido perdendo 11 a 18 pontos de LEITURA nas outras categorias, e se essa perda for maior que o ganho de deconflito, a memoria de fatos perde ate em casa."},
+  "falsificacao": {
+    "morre_se": "<= 44, ou seja +3 ou menos. Ai a memoria de fatos NAO vence nem na categoria para a qual foi construida, e a conclusao do projeto muda de 'e uma troca' para 'e uma perda em toda parte' — o que seria o resultado mais duro do dia e o mais importante.",
+    "confirma_se": ">= 52, que tornaria KU uma sexta rota e o scene_memory parte do sistema em vez de codigo morto"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "criterio OFICIAL de knowledge-update e matcher lado a lado",
+    "as 78 NAO sao held-out — a nota vai junto do numero",
+    "guarda de truncagem ligada na extracao",
+    "diferenca de 1 ou 2 nao vira conclusao"
+  ]
+}
