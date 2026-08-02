@@ -1,0 +1,61 @@
+{
+  "nome": "sublistagem_ou_soma",
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "o_que_e": "DIAGNOSTICO, nao tratamento. Nenhum conserto e' proposto neste braco. Zero chamada nova ao modelo: as 113 respostas cruas do braco campeao ja' estao em cache-leitor e a guarda confirmou 113 de 113 antes desta previsao.",
+
+  "de_onde_vem": {
+    "fato_1": "61% dos erros de contagem sao PARA BAIXO (a resposta e' menor que o gabarito). Numero dado na tarefa; sera' RECALCULADO aqui como guarda de reproducao.",
+    "fato_2": "o leitor campeao roda com SYSTEM_ENUMERAR_V2, que manda escrever uma linha por item ANTES de responder. O rascunho da lista fica no texto cru, acima da linha ANSWER — nunca foi lido.",
+    "fato_3": "ENUMERAR ANTES DE CONTAR foi o unico dos doze bracos que pagou: +6 nas 113. Se o ganho veio de listar, a lista e' o objeto certo para auditar.",
+    "fato_4": "onze intervencoes em REPRESENTACAO deram ~0. A decomposicao por cobertura ja' mostrou que os 12 pontos que faltam ate' o teto de 82% sao busca. Este braco pergunta outra coisa: dentro do que o leitor JA' VE, ele perde na lista ou na conta?"
+  },
+
+  "braco_auditado": {
+    "celula": "bm25 top-20, texto cru, SYSTEM_ENUMERAR_V2, 2048 tokens de saida, SEM truncagem",
+    "por_que_essa": "e' a configuracao campea da contagem no ESTADO (70%, teto 82%). As notas publicadas dessa celula estao em resultados_acerto_seletor.json (celulas.bm25_top20) e em resultados_texto_recuperado_20_999.json (top20).",
+    "custo": "ZERO chamadas — leitura de disco"
+  },
+
+  "hipotese": "O leitor NAO erra aritmetica. Ele lista de menos. A subcontagem de 61% e' quase toda sub-listagem: o numero que ele da' bate com a lista que ele mesmo escreveu, e a lista e' que e' curta demais. Mecanismo: a instrucao 'skip nothing that fits' compete com a evidencia mencionada de passagem em 38 mil palavras de texto cru; o que nao entrou na lista nao existe para a soma.",
+
+  "risco_declarado": [
+    "O CONTADOR DE ITENS E' MEU, nao do modelo. Se a minha regra de 'linha de item' discordar do que o modelo considerou item, eu meco o meu parser e nao o leitor. Mitigacao: a regra esta congelada abaixo, foi desenhada olhando o FORMATO de 3 respostas (00ca467f, 0100672e, 078150f1) e nao o acerto de nenhuma; e as respostas sem lista nenhuma sao CONTADAS e ficam fora da particao, nunca imputadas a um lado.",
+    "NEM TODA DAS 113 E' ENUMERAVEL. A regex AGREGACAO pega 'how much' e 'total' tambem, e ai' o agregado nao e' a contagem de linhas (0100672e divide 60 por 5; 078150f1 subtrai 200 de 250). Contar linhas nessas seria inventar erro. O escopo esta fixado abaixo ANTES de olhar qualquer resultado, e as de fora sao reportadas em separado, nunca somadas na particao.",
+    "O GABARITO PODE NAO TER NUMERO. Fica fora, contado.",
+    "ESTE DIAGNOSTICO NAO PROVA CAUSA. 'a lista bate com a resposta' e' consistente com sub-listagem, mas tambem com o leitor listando exatamente o que a busca trouxe. O braco separa lista de soma; nao separa lista de cobertura."
+  ],
+
+  "regras_de_leitura_declaradas_antes": {
+    "linha_ANSWER": "a resposta do leitor e' o ultimo casamento de /ANSWER:\\s*(.+?)$/ — a MESMA funcao extrair_resposta do braco publicado. Respostas SEM a linha ANSWER sao CONTADAS e reportadas (licao 6), e ficam fora da particao.",
+    "linha_de_item": "no bloco ACIMA da linha ANSWER: toda linha nao vazia que (a) NAO comece com total|totals|sum|count|in total|altogether|grand total|number of|so|therefore|that is|that's|adding|calculation|summary|count of|number (case-insensitive, com ou sem marcador '-', '*', '1.') e (b) NAO seja aritmetica pura (so' digitos, espaco e $ + - * / = . , x ×). O que sobra e' um item. Marcadores de lista sao removidos antes de comparar.",
+    "numero_do_leitor": "primeiro numero da linha ANSWER, mesma regex NUM do braco publicado (/-?\\d[\\d,]*\\.?\\d*/, '$' removido).",
+    "numero_do_gabarito": "primeiro inteiro do gold_answer; se nao houver digito, a primeira palavra-numero de one..twenty. Sem nenhum dos dois, fora da particao.",
+    "escopo_da_particao": "as perguntas das 113 cuja pergunta casa /how many/i E cujo gabarito tem numero. As demais (how much / total / average / sem numero) sao reportadas em separado.",
+    "erro": "criterio PRIMARIO, sem corretor: numero_do_leitor != numero_do_gabarito. Os DOIS criterios do corretor (nota V1 e V2 lidas de resultados_acerto_seletor.json) e o substring_match_relaxed sao reportados lado a lado (licao 8), mas a particao e' definida sobre o criterio numerico, que e' exato para contagem.",
+    "particao": {
+      "so_lista": "n_itens == numero_do_leitor E n_itens != gabarito — listou de menos (ou de mais) e somou certo",
+      "so_soma": "n_itens == gabarito E numero_do_leitor != gabarito — listou certo e errou a conta",
+      "os_dois": "n_itens != gabarito E n_itens != numero_do_leitor",
+      "sem_lista": "zero linhas de item — fora da particao, contado",
+      "sem_linha_ANSWER": "fora da particao, contado"
+    },
+    "direcao": "abaixo = numero_do_leitor < gabarito; acima = >. Reportada para o erro E para a lista (n_itens < gabarito)."
+  },
+
+  "guarda_de_reproducao": "a fracao de erros PARA BAIXO recalculada nesta celula tem de cair entre 50% e 72% (o 61% dado na tarefa, com folga). Fora disso o braco PARA e reporta que a celula auditada nao e' a que gerou o 61% — auditar a celula errada nao diagnostica nada.",
+
+  "previsao": {
+    "so_lista": {"ponto": 0.80, "faixa": [0.65, 0.92], "em_palavras": "de cada 10 erros classificaveis, 8 sao lista curta com soma certa"},
+    "so_soma": {"ponto": 0.06, "faixa": [0.0, 0.15], "em_palavras": "somar 3 linhas nao e' o que um modelo desta classe erra"},
+    "os_dois": {"ponto": 0.14, "faixa": [0.05, 0.25]},
+    "sem_lista_nas_113": {"ponto": 12, "faixa": [4, 30], "em_palavras": "as de 'how much' mostram conta em vez de lista"},
+    "sem_linha_ANSWER": {"ponto": 0, "faixa": [0, 3], "em_palavras": "o braco publicado ja' reportou esse contador; se vier alto aqui, e' o meu parser que esta errado, nao o leitor"},
+    "direcao_da_lista": {"em_palavras": "onde a lista erra, ela erra PARA BAIXO na mesma proporcao do erro final — porque e' a mesma falha vista duas vezes", "ponto": 0.85, "faixa": [0.6, 1.0]}
+  },
+
+  "falsificacao": "a hipotese MORRE se so_soma >= 25% dos erros classificaveis. Nesse patamar existe um conserto barato de verdade — somar por codigo em vez de deixar o modelo somar — e a leitura 'ele lista de menos' estaria errada. Morre TAMBEM, por outro lado, se sem_lista + sem_linha_ANSWER passar de 40% das 113: ai' o rascunho nao existe na maioria dos casos e este diagnostico nao tem objeto.",
+
+  "o_que_isso_decide": "se so_lista dominar, somar por codigo NAO vale nada e o proximo movimento e' fazer o leitor achar mais itens (ou a busca entregar mais). Se so_soma for material, a aritmetica sai do modelo e vira codigo. Sao consertos opostos e este braco escolhe entre eles sem gastar chamada.",
+
+  "nao_proponho_conserto_neste_braco": true
+}
