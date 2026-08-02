@@ -1,0 +1,65 @@
+{
+  "o_que_e": "Decomposicao POST-HOC dos MESMOS dados pre-registrados de resultados_acerto_seletor.json. Nenhuma chamada de leitor nova, nenhuma barra nova, nenhuma barra movida. Existe porque o saldo esconde churn — foi assim que o braco da citacao consertou 12 e quebrou 11 nesta bancada — e porque o confundimento 1 da previsao (a ORDEM muda junto com a selecao) precisava ser separado do efeito de cobertura.",
+
+  "guarda_embutida_que_passou": {
+    "grupo_texto_identico": "Nas perguntas em que o texto do seletor e' byte a byte o do BM25 (46 no k=10, 46 no k=20), as viradas sao 0 para cima e 0 para baixo, nos dois k. E' o pedido identico batendo no mesmo cache e devolvendo a mesma nota. Se este grupo tivesse mexido, o arnes estaria com vazamento.",
+    "reproducao_do_controle": "As 113 respostas e as 113 notas V1 do BM25 top-20 batem com as publicadas em resultados_texto_recuperado_20_999.json: 0 desacordos, 79/113."
+  },
+
+  "viradas_por_grupo_de_sobreposicao_corretor_V2": {
+    "top10_tolerante": {
+      "texto_identico": {"n": 46, "sobe": 0, "desce": 0, "saldo": 0},
+      "so_a_ordem_muda": {"n": 39, "sobe": 1, "desce": 5, "saldo": -4},
+      "conjunto_diferente": {"n": 28, "sobe": 12, "desce": 4, "saldo": 8},
+      "total": 4
+    },
+    "top20_tolerante": {
+      "texto_identico": {"n": 46, "sobe": 0, "desce": 0, "saldo": 0},
+      "so_a_ordem_muda": {"n": 49, "sobe": 2, "desce": 5, "saldo": -3},
+      "conjunto_diferente": {"n": 18, "sobe": 6, "desce": 6, "saldo": 0},
+      "total": -3
+    }
+  },
+
+  "posicao_do_ouro_dentro_do_top_k_nas_de_so_ordem": {
+    "top10": {"bm25": 2.9, "seletor": 1.9, "n": 39},
+    "top20": {"bm25": 3.7, "seletor": 2.0, "n": 49},
+    "leitura": "Nas perguntas em que os dois escolhem AS MESMAS sessoes, o seletor poe as sessoes de ouro mais perto do inicio do texto — e o acerto CAI. Empurrar a evidencia para a frente de um contexto de 20 a 39 mil palavras nao ajudou este leitor; nas duas larguras o saldo foi negativo.",
+    "forca": "SUGESTIVO, nao estabelecido. Sao 6 viradas no k=10 (1 contra 5) e 7 no k=20 (2 contra 5), e os dois grupos se sobrepoem em perguntas — nao sao duas medidas independentes. O piso de ruido desta bancada e' 1 pergunta em 122. A direcao e' a mesma nos dois k e nos dois corretores, e e' a razao inteira de a celula do k=20 ser negativa apesar de +5 pontos de cobertura."
+  },
+
+  "decomposicao_por_cobertura_top10_tolerante": {
+    "ganham_cobertura": {"n": 16, "bm25_v1": 2, "seletor_v1": 10, "bm25_v2": 2, "seletor_v2": 12},
+    "perdem_cobertura": {"n": 4, "bm25_v1": 4, "seletor_v1": 1, "bm25_v2": 4, "seletor_v2": 1},
+    "cobertura_inalterada": {"n": 93, "bm25_v1": 71, "seletor_v1": 68, "bm25_v2": 72, "seletor_v2": 69},
+    "leitura": "A cobertura CONVERTE onde e' ganha: 2 -> 12 de 16 (B3 passou com folga). O que a anula sao as outras duas linhas: -3 nas 4 que perde e -3 nas 93 em que a cobertura NAO mudou. O ganho de recuperacao e' real e o saldo e' quase zero porque o mesmo ranking mexe em tudo o mais."
+  },
+
+  "decomposicao_por_cobertura_top20_tolerante": {
+    "ganham_cobertura": {"n": 9, "bm25_v2": 1, "seletor_v2": 5},
+    "perdem_cobertura": {"n": 4, "bm25_v2": 4, "seletor_v2": 1},
+    "leitura": "+4 nas ganhas, -3 nas perdidas, e o resto do saldo (-3) vem das 49 de so'-ordem. Os +5 pontos liquidos de cobertura do k=20 renderam ZERO."
+  },
+
+  "a_unica_resposta_sem_a_linha_ANSWER": {
+    "quantas": "1 de 678",
+    "onde": "estrito_top20, pergunta 157a136e — 'How many years older is my grandma than me?', gabarito 43",
+    "diagnostico": "TETO DE SAIDA, confirmado e nao presumido. A resposta em cache tem 6480 caracteres e 1188 palavras de enumeracao e termina no meio de uma frase ('\"You answer'), sem a linha ANSWER: o leitor gastou os 2048 tokens enumerando. Uma re-chamada do MESMO pedido, feita SO' para ler o finish_reason e sem escrever no cache, voltou STOP com 238 tokens de saida e com a linha ANSWER — ou seja, e' variancia de amostragem no orcamento, nao estouro deterministico.",
+    "o_que_NAO_foi_feito": "A re-chamada NAO substitui a medicao. Re-sortear uma pergunta depois de ver que ela saiu ruim e' escolher o resultado; a nota publicada continua sendo a da resposta original, contada como erro.",
+    "muda_alguma_barra": "Nao. Esta na celula estrito_top20, que ja' esta ABAIXO do controle (-2 V1, -3 V2); mesmo contando esta pergunta como acerto a celula fica em -1 e -2 e a B4 continua passando. 1 em 678 tambem esta abaixo do piso de ruido de 1 em 122 por celula."
+  },
+
+  "defeitos_da_rodada": {
+    "finish_reason_nao_STOP": "nenhum registrado nas chamadas novas",
+    "abstencoes_do_corretor": "0 em todas as 12 correcoes (6 celulas x 2 corretores)",
+    "retry_do_vertex": {"429": 10, "5xx": 0, "transporte": 0},
+    "chamadas_novas_de_leitor": {
+      "medido": 279,
+      "por_celula": {"bm25_top10": 0, "tolerante_top10": 67, "estrito_top10": 58,
+                     "bm25_top20": 0, "tolerante_top20": 67, "estrito_top20": 87},
+      "previsto": 337,
+      "por_que_a_diferenca": "a previsao contou cada celula do seletor contra o cache ANTES da rodada, uma de cada vez (67+96+67+107). Na execucao as celulas ESTRITAS herdaram de graca os textos que as TOLERANTES ja' tinham pago: nas perguntas em que os dois parsers produzem a mesma ordenacao, o texto e' o mesmo pedido. Sao 38 herdadas no k=10 e 20 no k=20. Os dois controles BM25 custaram 0, como previsto.",
+      "os_controles_custaram_zero": "as 113 respostas do BM25 top-10 SEM truncagem ja' estavam no cache do leitor com esta configuracao exata (2048 tokens, think=False, SYSTEM_ENUMERAR_V2); so' as notas dos dois corretores eram novas."
+    }
+  }
+}
