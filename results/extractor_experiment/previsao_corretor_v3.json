@@ -1,0 +1,40 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "a V2 (a352b24) trocou a chave do interruptor da forma do GABARITO para a da PERGUNTA. Duas das quatro barras dela cairam e o proprio agente publicou o diagnostico: 131 viradas para VERDADEIRO contra 5 para FALSO e' assinatura de regua FROUXA, nao de regua re-chaveada. Preferencia subiu 13,7 pontos sem o sistema mudar nada.",
+  "o_que_a_v2_consertou_e_deve_sobreviver": {
+    "contagem": "56 F->V com ZERO V->F. O gabarito que enumera o que contou parecia lista para a V1, que entao exigia todos os itens e recusava a contagem certa. Conserto limpo.",
+    "abstencao": "recusa contra gabarito de abstencao passou de 28/43 para 41/43, sem mexer nas recusas em pergunta normal (101/101 nas duas). Nao estava previsto e e' o maior furo dos tres.",
+    "porque_sobrevive_junto": "os dois vem da MESMA mudanca — parar de decidir completude pela forma do gabarito. Nao sao dois bullets separaveis."
+  },
+  "o_que_vazou": {
+    "bullet_culpado": "'QUESTION ASKS FOR SEVERAL THINGS: ... do not call several options a shotgun here' mais 'grade whether the substance of the answer matches the substance of the reference'",
+    "efeito_1_licenca": "despejo de nove categorias aceito contra gabarito que pede generos especificos; oito eventos de parque tematico aceitos; a regra anti-espingarda deixou de existir para toda a preferencia, porque toda pergunta de preferencia e' 'advice or recommendation'",
+    "efeito_2_especulacao": "'Veggie-Packed Pasta Primavera' aceito porque o juiz supos, de conhecimento de mundo, que a receita 'costuma levar tomate cereja'. 'Our Planet' aceito contra gabarito que pede documentarios PARECIDOS com 'Our Planet'. O ultimo bullet ja' proibia especular sobre ALCANCABILIDADE; nada proibia especular sobre CONTEUDO.",
+    "efeito_3_vazamento_lateral": "o titulo do video sozinho passou a valer contra gabarito que pede titulo E link — o caso exato documentado no comentario de SYSTEM_LEITOR_COMPLETO no mesmo arquivo"
+  },
+  "hipotese": "a chave por PERGUNTA esta certa e e' o que conserta contagem e abstencao. O que estraga e' a licenca explicita no ramo de 'varias coisas' e a ausencia de proibicao de especular sobre conteudo. A V3 mantem a chave e devolve as duas restricoes: espingarda continua sendo espingarda mesmo quando a pergunta pede recomendacao, e o juiz nao credita conteudo que a resposta nao afirma.",
+  "confundimento_declarado": "EU LI AS 44 VIRADAS ANTES DE ESCREVER A V3. A regua esta informada pelos casos, e isso e circular se as barras forem sobre os casos. Por isso NENHUMA barra abaixo e sobre um caso individual: sao propriedades agregadas e a suite de sanidade objetiva. O veredito da V3 sobre os casos vazados especificos entra como DIAGNOSTICO no resultado, nunca como barra.",
+  "previsao": {
+    "multi-session": {"v1": 0.554, "v2": 0.569, "v3_ponto": 0.569, "faixa": [0.562, 0.572]},
+    "temporal-reasoning": {"v1": 0.549, "v2": 0.551, "v3_ponto": 0.551, "faixa": [0.545, 0.556]},
+    "single-session-user": {"v1": 0.867, "v2": 0.897, "v3_ponto": 0.875, "faixa": [0.862, 0.890]},
+    "single-session-assistant": {"v1": 0.907, "v2": 0.929, "v3_ponto": 0.915, "faixa": [0.900, 0.930]},
+    "single-session-preference": {"v1": 0.226, "v2": 0.363, "v3_ponto": 0.256, "faixa": [0.220, 0.300]},
+    "raciocinio": "o sistema nao mudou entre as tres reguas. A V3 deve ficar colada na V2 onde a V2 consertou (multi, temporal) e voltar para perto da V1 onde ela vazou (preferencia, user, assistant)."
+  },
+  "falsificacao": {
+    "B1_o_conserto_da_contagem_sobrevive": "morre se as viradas F->V em multi-session contra a V1 forem < 50, OU se houver mais de 2 V->F. A V2 fez 56 e 0.",
+    "B2_o_conserto_da_abstencao_sobrevive": "morre se recusa aceita contra gabarito de abstencao ficar < 38 de 43. V1 = 28, V2 = 41.",
+    "B3_a_licenca_fechou": "morre se preferencia ficar ACIMA de 30%. V1 = 22,6%, V2 = 36,3%. Acima de 30 a licenca continua vazando; abaixo de 22 eu quebrei algo que a V1 tinha certo.",
+    "B4_nao_vazou_para_os_lados": "morre se user OU assistant se afastarem mais de 2 pontos percentuais da V1.",
+    "B5_sanidade_objetiva": "morre se qualquer uma falhar: resposta IDENTICA ao gabarito aceita 2529/2529; recusa em pergunta NORMAL rejeitada 101/101."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "o substring_match_relaxed e INVARIANTE a regua e e a ancora: se ele nao se move e o corretor se move, o delta e regua e nunca sistema",
+    "as duas direcoes de virada sao contadas separadas — saldo liquido esconde um corretor que conserta doze e quebra onze",
+    "o ANTES e o booleano ja publicado, nunca re-medido, como em recorrigir.py",
+    "a V2 fica CONGELADA no arquivo pela mesma razao que a V1: a chave do cache deriva do pedido real e apagar a string apaga o acesso as notas ja pagas",
+    "nenhuma conclusao a partir de diferenca de 1 ou 2 gradings"
+  ],
+  "o_que_isto_nao_e": "nao e um ganho de sistema e nao pode ser reportado como tal. Nenhum numero de acuracia sobe ou desce por merito do pipeline nesta rodada. E a terceira regua desta bancada em um dia, e o resultado tem de dizer isso na primeira linha."
+}
