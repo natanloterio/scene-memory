@@ -1,0 +1,25 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "correcao_que_motiva": "eu contei repetidamente as 24 perguntas de abstencao entre as 90 'inscoraveis por construcao'. ERRADO: o matcher lexical nunca as aceita, mas o corretor V3 aceita recusa contra gabarito de abstencao em 41 de 47 gradings. Elas sao scoraveis, e o que falha nelas e o SISTEMA — o leitor nao tem licenca para dizer que nao sabe. As 90 viram 66.",
+  "de_onde_vem": "o D3 da escada, pre-registrado em previsao_escada.json e nunca rodado. A hipotese tem mecanismo: a licenca de abstencao ja custou -15 em 156 quando foi dada sobre 600 a 2000 palavras de LINHA DE FATO, e o leitor se absteve de perguntas que acertava. O custo de uma licenca deveria cair com a qualidade da evidencia — e hoje as duas rotas rodam sobre texto cru bem recuperado, que e outra evidencia.",
+  "desenho": "as duas rotas nas suas configuracoes campeas de hoje. Contagem: denso top-20 + enumerar v2 + raciocinio (93/113). Temporal: BM25 top-20 cru datado + raciocinio (118/133). UMA variavel: a licenca acrescentada ao prompt do leitor. Tudo o mais identico, byte a byte.",
+  "a_licenca": "'If the facts above do not contain what the question asks for, do not guess and do not answer from general knowledge: reply exactly \"not mentioned\".' NAO e a v1 do enumerar, que dizia 'If the facts do not settle it' — aquela convidava a desistir na duvida; esta exige que a evidencia esteja AUSENTE, e nomeia a saida para o corretor reconhece-la.",
+  "as_duas_populacoes_medidas_separadas": "as perguntas _abs (12 em multi-sessao, 6 em temporal) e todas as outras. Somar as duas esconderia exatamente o efeito que matou a v1: ganhar nas de abstencao e perder nas normais.",
+  "previsao": {
+    "contagem_abs": {"controle": 4, "n": 12, "ponto": 8},
+    "contagem_normais": {"controle": 89, "n": 101, "ponto": 87},
+    "temporal_abs": {"controle": 4, "n": 6, "ponto": 5},
+    "temporal_normais": {"controle": 114, "n": 127, "ponto": 112},
+    "calibracao": "espero ganhar nas de abstencao e perder um pouco nas normais. O ponto liquido e +1 e +1 — a hipotese so vence se o ganho superar a perda, que e exatamente o que a v1 nao conseguiu."
+  },
+  "falsificacao": {
+    "morre_se": "o total de qualquer uma das duas rotas cair. Ai a licenca precisa de gatilho e nao existe gatilho por forma — pergunta de abstencao e indistinguivel de pergunta normal pelo texto.",
+    "confirma_se": "as duas rotas subirem, o que somaria as 24 perguntas de abstencao a lista do que o sistema pode alcancar"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "as duas populacoes SEMPRE separadas, nunca somadas antes de reportar",
+    "regua V3 — e a unica que aceita recusa contra gabarito de abstencao; o matcher fica ao lado e vai IGNORAR os ganhos de abstencao por construcao, e isso ja esta dito aqui",
+    "respostas sem a linha ANSWER contadas na rota de contagem",
+    "diferenca de 1 ou 2 nao vira conclusao em nenhuma das quatro celulas"
+  ]
+}
