@@ -1,0 +1,37 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "o roteador (595d4bd) provou que condicionar o pipeline a forma da pergunta paga: 56% -> 74% nas 422. Mas ele condiciona REPRESENTACAO. As tres coisas que definem o teto — precisao do localizador, contexto curto e RACIOCINIO — nunca rodaram juntas, e cada uma foi medida contra um controle que nao tinha as outras duas.",
+  "a_conta_que_motiva": {
+    "temporal": "teto 93% contra 71% de hoje. Dos 21 pontos, ~14 sao RACIOCINIO e ~8 evidencia — o inverso da contagem, onde evidencia pagou +24 e raciocinio +6. E o leitor roda com think=False em TODAS as rotas.",
+    "denso": "qwen3/trecho top-5 cobre 94/113 com 10621 palavras; o BM25 no top-10 cobre 89/113 com 20149. Melhor nos dois eixos, e nunca rodou com raciocinio nem dentro do roteador.",
+    "abstencao": "10 das 28 perguntas fora de alcance do teto sao de abstencao. O proprio braco do teto escreveu que sao inalcancaveis 'enquanto for instrucao global e nao despacho'. Isso e SISTEMA, nao regua."
+  },
+  "desenho": "ESCADA de quatro degraus nas 266 perguntas de multi-sessao e temporal, UMA variavel por degrau, todas corrigidas pela V3 e com o matcher ao lado. O tronco (156 de sessao unica) fica fora: nenhuma rota o toca e medi-lo seria pagar por um controle que ja existe.",
+  "degraus": {
+    "D0_base": "o roteador como esta' (595d4bd), re-corrigido pela V3. Controle.",
+    "D1_raciocinio": "D0 + think=True e 8192 tokens SO' na rota temporal",
+    "D2_denso": "D1 + localizador denso qwen3/trecho top-5 na rota contagem, texto cru",
+    "D3_abstencao": "D2 + licenca de abstencao no leitor das duas rotas"
+  },
+  "hipotese_do_D3_e_o_risco_dela": "a licenca de abstencao ja custou -15 em 156 quando foi dada como instrucao global sobre memoria de 600 a 2000 palavras de linha de fato. A hipotese nova, com mecanismo: o custo de uma licenca de abstencao e INVERSAMENTE proporcional a qualidade da evidencia — com evidencia fraca o leitor se abstem de perguntas que acertaria; com texto cru bem recuperado ele so' se abstem quando a evidencia falta mesmo. Se isso for falso, o D3 cai e a licenca so' serve com gatilho, que nao existe (perguntas de abstencao sao indistinguiveis pela forma).",
+  "previsao": {
+    "D0_base_V3": {"temporal": 95, "multi": 92, "total_266": 187},
+    "D1_raciocinio": {"temporal": {"ponto": 110, "faixa": [98, 120]}, "delta": "+15 em 133"},
+    "D2_denso": {"multi": {"ponto": 94, "faixa": [88, 100]}, "delta": "+2 em 133"},
+    "D3_abstencao": {"total_266": {"ponto": 205, "faixa": [185, 215]}, "delta": "+3, e eu espero que caia"},
+    "calibracao": "em multi-sessao errei para cima quatro vezes e para baixo uma; em temporal a data pagou +30 quando eu previa +12. O ponto do D1 e conservador contra a aritmetica do teto (que daria +19) porque a busca nao e oraculo."
+  },
+  "falsificacao": {
+    "D1_morre_se": "<= +4 perguntas em temporal. O piso de ruido de 1 em 122 escalado para 133 e ~1; +4 e' quatro vezes isso e ainda assim uma barra baixa, de proposito: se o raciocinio nao pagar nem isso na categoria onde ele vale 14 pontos do teto, ele nao paga em lugar nenhum e a rota temporal esta' presa na evidencia.",
+    "D2_morre_se": "<= +2 no subconjunto que a rota contagem captura. O braco isolado do denso deu +1; se dentro do roteador nao der mais, o localizador denso e' custo de infraestrutura sem retorno.",
+    "D3_morre_se": "o total das 266 cair em relacao ao D2. E a hipotese da evidencia-versus-licenca morre junto: sobraria que a licenca precisa de gatilho, e nao existe gatilho por forma para abstencao."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "TODA celula na regua V3, com o substring_match_relaxed ao lado — a preferencia esta fora deste braco, entao a instabilidade dela nao contamina nada aqui",
+    "respostas sem a linha esperada sao contadas e reportadas; com think=True isso ja quebrou uma medicao nesta bancada",
+    "cada degrau e comparado ao degrau ANTERIOR, nunca ao D0, e o acumulado e reportado separado",
+    "diferenca de 1 ou 2 perguntas nao vira conclusao",
+    "o corte de caracteres e contado; se morder sessao de ouro, entra na leitura"
+  ],
+  "o_que_isto_nao_e": "nao e uma corrida ate 100%. O teto medido destas duas categorias na V3 e' 93% em temporal e 86% na contagem; a escada inteira, se todos os degraus pagarem o previsto, chega a ~76% nas 266. O que ela decide e' QUAIS dos tres componentes merecem virar arquitetura."
+}
