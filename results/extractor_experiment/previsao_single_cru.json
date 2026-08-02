@@ -1,0 +1,23 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "texto cru + raciocinio pagou nas DUAS categorias fracas: contagem 59% -> 72% e temporal 71% -> 89%. As duas de sessao unica nunca receberam o tratamento porque nenhuma rota do roteador as toca — elas caem no tronco, que e' k=5/600 de linha de fato, a configuracao de julho.",
+  "hipotese": "o mecanismo medido duas vezes — texto cru le' 11 a 13 pontos melhor que linha de fato com a MESMA evidencia — nao e' propriedade de contagem nem de temporal. Se for geral, ele paga aqui tambem.",
+  "porque_o_ganho_e_pequeno_por_construcao": "user esta' em 63/70 com teto 65/70, assistant em 52/56 com teto 55/56. Ha' 5 perguntas de folga somadas. Este braco nao pode render mais que isso, e e' por isso que ele vem depois dos outros dois e nao antes.",
+  "risco_declarado": "e o maior risco da sessao em proporcao. As duas categorias estao a 90% e 93% e sao as unicas que NUNCA foram quebradas por um tratamento. Trocar 600 palavras de linha de fato por ~8 mil de texto cru e ligar raciocinio e' uma mudanca grande num lugar que ja' funciona — exatamente a forma da licao que custou -15 em 156.",
+  "desenho": "as 126 perguntas (70 user + 56 assistant). Texto CRU do top-5 do BM25, SEM data (datar feriu multi-sessao e nao ha' hipotese de que ajude aqui), leitor do projeto, think=True, 8192 tokens. Controle: as respostas do tronco ja' publicadas, re-corrigidas pela V3.",
+  "previsao": {
+    "user": {"controle": 63, "ponto": 64, "faixa": [60, 65]},
+    "assistant": {"controle": 52, "ponto": 53, "faixa": [49, 55]},
+    "calibracao": "ponto quase colado no controle de proposito. O tratamento pagou muito onde havia muito a ganhar; aqui ha' 5 perguntas no total e a chance de perder e' real."
+  },
+  "falsificacao": {
+    "morre_se": "qualquer uma das duas cair mais de 2 perguntas. Nesse caso o tratamento NAO e' geral: ele conserta pergunta que precisa varrer evidencia espalhada, e atrapalha pergunta de sessao unica, onde a resposta esta' num lugar so' e mais texto e' so' mais ruido.",
+    "confirma_se": "as duas juntas renderem >= +3, o que seria fechar mais da metade das 5 perguntas de folga"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "regua V3, com o substring_match_relaxed ao lado",
+    "respostas vazias e MAX_TOKENS contados e reportados",
+    "as duas categorias sao lidas SEPARADAS: somar 126 esconderia uma subindo e a outra caindo",
+    "diferenca de 1 ou 2 perguntas nao vira conclusao — e aqui a folga inteira e' 5, entao este braco provavelmente termina ilegivel, e isso ja' esta' dito antes de rodar"
+  ]
+}
