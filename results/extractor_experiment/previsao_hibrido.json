@@ -1,0 +1,21 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "os dois maiores achados do dia apontam para lados opostos. Onde o trabalho e LER, texto cru ganha por 11 a 18 pontos (quatro categorias). Onde o trabalho e ESCOLHER ENTRE DUAS VERSOES do mesmo fato, a memoria de fatos datada ganha por 23 (KU). As duas nunca foram dadas ao leitor JUNTAS.",
+  "hipotese": "nao sao alternativas, sao complementos. A lista de fatos datada e' um SUMARIO DECONFLITADO; o texto cru e' a EVIDENCIA. Um leitor que recebe o sumario primeiro e a evidencia depois deveria ter o melhor dos dois — e o custo marginal e' 2000 palavras sobre 20 a 36 mil, ou seja 6% a 10%.",
+  "porque_isto_nao_e_so_mais_contexto": "o braco do acervo inteiro (-1) e a curva de custo mostram que MAIS TEXTO nao ajuda por si. Aqui nao e mais texto do mesmo tipo: sao 2000 palavras de um tipo QUALITATIVAMENTE diferente, ordenadas por tempo e deconflitadas, que o texto cru nao contem em forma utilizavel.",
+  "desenho": "duas populacoes, as duas onde uma das familias ja venceu: as 78 de KU (fatos vencem, 64 contra 41) e as 135 da rota de contagem (texto cru vence). Memoria = fatos datados (2000 palavras) + '---' + texto cru do top-k de hoje. Leitor e corretor identicos aos controles.",
+  "previsao": {
+    "KU":       {"fatos": 64, "texto_cru": 41, "hibrido_ponto": 66, "faixa": [55, 72], "de": 78},
+    "contagem": {"texto_cru": 115, "hibrido_ponto": 117, "faixa": [105, 124], "de": 135},
+    "calibracao": "ponto so +2 nos dois. A hipotese e' bonita e o historico desta bancada e' que composicao raramente soma — a uniao de sorteios deu -1, a citacao mais enumerar deu +0 sobre o melhor isolado. Registro que espero POUCO, e que o valor esta em saber se compoe ou nao."
+  },
+  "falsificacao": {
+    "morre_se": "o hibrido nao superar o MELHOR isolado em cada populacao por pelo menos 3. Ai as duas representacoes nao compoem, e a arquitetura final e' rotear entre elas — nao empilha-las.",
+    "confirma_se": "ganhar >= 3 nas DUAS, o que tornaria o hibrido a memoria unica do sistema e dispensaria a escolha por rota"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "criterio OFICIAL, matcher ao lado",
+    "as duas populacoes lidas SEPARADAS — compor em uma e nao na outra e' um resultado, e somar esconderia",
+    "diferenca de 1 ou 2 nao vira conclusao"
+  ]
+}
