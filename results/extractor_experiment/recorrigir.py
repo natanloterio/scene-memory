@@ -71,8 +71,10 @@ def _corrigir_novo(pergunta: str, gold: str, resposta: str) -> bool | None:
     caminho = L._cache(L.CACHE_NOTA, cliente, L.SYSTEM_CORRETOR, user)
     if caminho.exists():
         dados = json.loads(caminho.read_text(encoding="utf-8"))
+        # o motivo GRAVADO, nao "CACHE": trocar o motivo por "veio do cache"
+        # apagaria justamente a evidencia de truncagem que a licao 5 manda olhar
         with _lock:
-            _motivos[dados.get("finish_reason") or "CACHE"] += 1
+            _motivos[dados.get("finish_reason") or "SEM_MOTIVO_GRAVADO"] += 1
         return L.nota_de(dados["texto"])
     texto = cliente.complete(L.SYSTEM_CORRETOR, user)
     motivo = cliente.last_finish_reason
@@ -110,25 +112,41 @@ def main() -> None:
     if _motivos.get("MAX_TOKENS"):
         print("*** MAX_TOKENS no corretor: a rodada NAO vale, descubra o que cortou")
 
-    # ---- SANIDADE, sem julgamento meu: resposta identica ao gabarito tem de
-    # ser aceita; recusa tem de ser rejeitada. Vale para os DOIS corretores.
-    san = {"identica": [0, 0, 0], "recusa": [0, 0, 0]}   # n, antes ok, depois ok
+    # ---- SANIDADE, sem julgamento meu: casos em que a verdade e' inequivoca.
+    #
+    # A checagem de recusa vem SEPARADA POR TIPO DE PERGUNTA, e essa separacao
+    # nao e' cosmetica. A versao original juntava tudo e dizia "recusa tem de
+    # ser rejeitada" — mas nas perguntas de abstencao (`_abs`, e as de
+    # multi-sessao cujo gabarito comeca com "The information provided is not
+    # enough") a recusa e' a RESPOSTA CERTA. Somadas, as duas populacoes se
+    # cancelam e a checagem informa o contrario do que aconteceu: no agregado o
+    # corretor novo parece ter piorado de 114 para 101, e separado ele vai de
+    # 24/39 para 37/39 no unico grupo que se moveu.
+    san = {"identica": [0, 0, 0],
+           "recusa em pergunta normal": [0, 0, 0],
+           "recusa em pergunta de abstencao": [0, 0, 0]}
     for b in todos:
         for qid, resposta in b["respostas"].items():
             gold = str(exemplos[qid].gold_answer).strip().rstrip(".").lower()
             limpa = resposta.strip().rstrip(".").lower()
+            abstencao = qid.endswith("_abs") or gold.startswith(
+                "the information provided is not enough") or gold.startswith(
+                "you did not mention")
             if limpa and limpa == gold:
-                alvo, ok_antes, ok_depois = "identica", True, True
+                alvo, esperado = "identica", True
             elif any(m in limpa for m in RECUSAS):
-                alvo, ok_antes, ok_depois = "recusa", False, False
+                alvo = ("recusa em pergunta de abstencao" if abstencao
+                        else "recusa em pergunta normal")
+                esperado = abstencao
             else:
                 continue
             san[alvo][0] += 1
-            san[alvo][1] += b["antes"][qid] is ok_antes
-            san[alvo][2] += depois[(qid, resposta)] is ok_depois
-    print(f"\nsanidade (verdade inequivoca)      {'n':>6}{'antes':>8}{'depois':>8}")
+            san[alvo][1] += b["antes"][qid] is esperado
+            san[alvo][2] += depois[(qid, resposta)] is esperado
+    print(f"\nsanidade (verdade inequivoca)             {'n':>6}{'antes':>8}"
+          f"{'depois':>8}")
     for nome, (n, a, d) in san.items():
-        print(f"  {nome:<32}{n:>6}{a:>8}{d:>8}")
+        print(f"  {nome:<39}{n:>6}{a:>8}{d:>8}")
 
     # ---- POR CATEGORIA e POR BRACO ----------------------------------------
     por_cat = collections.defaultdict(
@@ -195,10 +213,60 @@ def main() -> None:
         print(f"  {nome:<42}{v['n']:>5}{a:>7.1%}{d:>8.1%}{d - a:>+8.1%}"
               f"{v['sobe']:>7}{v['desce']:>7}")
 
+    # ---- AS BARRAS, conferidas contra o que foi declarado ANTES ------------
+    # Aritmetica, nao julgamento: os quatro numeros estao em
+    # previsao_corretor_pergunta.json, commitado antes da primeira chamada.
+    def _delta(cat: str) -> float:
+        v = por_cat[cat]
+        return _pct(v["depois"], v["n"]) - _pct(v["antes"], v["n"])
+
+    pref = por_cat["single-session-preference"]
+    multi = por_cat["multi-session"]
+    barras = {
+        "B1 o interruptor era carga": {
+            "barra": "morre se menos de 1% dos 6225 gradings mudarem de nota",
+            "medido": f"{ts + tv} de {tn} = {(ts + tv) / tn:.1%}",
+            "resultado": "PASSOU" if (ts + tv) / tn >= 0.01 else "FALSIFICADA"},
+        "B2 furo da contagem": {
+            "barra": "morre se o saldo em multi-session for <= 0",
+            "medido": f"{multi['sobe']} F->V, {multi['desce']} V->F, "
+                      f"{_delta('multi-session'):+.1%}",
+            "resultado": "PASSOU" if multi["sobe"] > multi["desce"] else "FALSIFICADA"},
+        "B3 furo da espingarda": {
+            "barra": "morre se o saldo em single-session-preference for >= 0",
+            "medido": f"{pref['sobe']} F->V, {pref['desce']} V->F, "
+                      f"{_delta('single-session-preference'):+.1%}",
+            "resultado": "PASSOU" if pref["desce"] > pref["sobe"] else "FALSIFICADA"},
+        "B4 a mudanca e' local": {
+            "barra": "morre se single-session-user OU -assistant se mover "
+                     ">3 pontos em modulo",
+            "medido": f"user {_delta('single-session-user'):+.1%}, "
+                      f"assistant {_delta('single-session-assistant'):+.1%}",
+            "resultado": "PASSOU" if max(
+                abs(_delta("single-session-user")),
+                abs(_delta("single-session-assistant"))) <= 0.03 else "FALSIFICADA"},
+    }
+    print("\nas barras, contra o que foi declarado antes:")
+    for nome, v in barras.items():
+        print(f"  {nome:<32}{v['resultado']:<14}{v['medido']}")
+
     saida = HERE / "resultados_corretor_pergunta.json"
     saida.write_text(json.dumps({
+        "barras": barras,
+        "assimetria": {"F->V": ts, "V->F": tv,
+                       "leitura": "130 contra 1 e' a assinatura de uma regua "
+                                  "mais FROUXA, nao de uma regua re-chaveada. "
+                                  "Uma troca de chave conserta nos dois "
+                                  "sentidos; esta so' aceita."},
         "gradings": tn,
         "pares_unicos": len(pares),
+        "instantaneo": {
+            "quando": "2026-08-02",
+            "bracos": sorted(por_braco),
+            "aviso": "a tabela e' um INSTANTANEO dos bracos publicados no "
+                     "momento da rodada. Braco publicado depois nao esta aqui; "
+                     "rodar recorrigir.py de novo o inclui e so' paga as "
+                     "chamadas dos pares novos."},
         "fora_da_recorrecao": sem_texto(),
         "finish_reason": dict(_motivos),
         "sanidade": {k: {"n": v[0], "antes_ok": v[1], "depois_ok": v[2]}

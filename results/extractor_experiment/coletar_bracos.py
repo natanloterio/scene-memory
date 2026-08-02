@@ -56,12 +56,31 @@ def bracos() -> list[dict]:
     return saida
 
 
+def _tem_notas_por_pergunta(no) -> bool:
+    if isinstance(no, dict):
+        if any(isinstance(no.get(k), dict) and no[k] and
+               all(v is None or isinstance(v, bool) for v in no[k].values())
+               for k in NOTAS):
+            return True
+        return any(_tem_notas_por_pergunta(v) for v in no.values())
+    if isinstance(no, list):
+        return any(_tem_notas_por_pergunta(v) for v in no)
+    return False
+
+
 def sem_texto() -> list[str]:
-    """Arquivos publicados que guardaram nota mas NAO o texto da resposta."""
+    """Publicados que guardaram NOTA por pergunta mas NAO o texto da resposta.
+
+    O criterio e' esse e nao "o arquivo nao tem a palavra respostas": um
+    arquivo sem nota por pergunta nao e' um braco perdido, e' outra coisa —
+    listar todos os dois juntos faria a saida acusar de irrecuperavel ate' o
+    proprio resultado desta rodada.
+    """
     fora = []
     for arquivo in sorted(HERE.glob("resultados_*.json")):
-        texto = arquivo.read_text(encoding="utf-8")
-        if '"respostas"' not in texto and '"resposta"' not in texto:
+        dados = json.loads(arquivo.read_text(encoding="utf-8"))
+        if _tem_notas_por_pergunta(dados) and '"respostas"' not in \
+                arquivo.read_text(encoding="utf-8"):
             fora.append(arquivo.name)
     return fora
 
