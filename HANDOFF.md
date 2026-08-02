@@ -62,7 +62,32 @@ máximo +11 das +36 que faltam. As outras ~25 têm que vir do **leitor**. Isso
 também explica o número da concorrência que a lei 5 não explicava — a Mastra
 ganha 10,5 pontos trocando gpt-4o por gpt-5-mini sem tocar na arquitetura.
 
-## O maior pote identificado: abstenção, +10
+## O eixo da abstenção está fechado nas duas direções
+
+Seis mecanismos, dois formatos, e o pote continua medido e fora de alcance:
+
+| mecanismo | direção | resultado |
+|---|---|---:|
+| licença v1 global | abster mais | −15 |
+| licença v1 em temporal | abster mais | −6 |
+| licença v2 em todas as rotas | abster mais | −13 |
+| conferência de identidade | abster mais | −3 |
+| segunda passada (chamada separada) | abster mais | **−62** |
+| conferente v2 (proíbe valor derivado) | abster mais | morre na tela barata |
+| licença v3 (proíbe valor derivado) | abster **menos** | **−2** |
+| licença com gatilho na rota de contagem | abster mais | **+3**, a única que pagou |
+
+A segunda passada tem **96% de recall** no alvo e leva a abstenção de 14 para 23
+de 24 — e morre porque dispara em 20% das perguntas que já estavam certas. A
+licença v3 faz **exatamente** o que foi desenhada para fazer (+2 no alvo, zero
+dano nas dez recusas certas) e morre por −4 difuso em 117 perguntas que não têm
+nada a ver com recusa.
+
+**A lei, agora com seis medições: texto acrescentado ao prompt do leitor cobra em
+perguntas que ele não menciona.** Não é sobre o conteúdo da instrução — é sobre
+acrescentar instrução. As três que pagaram têm gatilho por forma da pergunta.
+
+## O pote que sobrou medido, e sem mecanismo
 
 As 9 perguntas que o oráculo erra em temporal, auditadas uma a uma:
 
@@ -82,16 +107,19 @@ Nas 422: 24 perguntas de abstenção, o sistema acerta 14. Em temporal, 1 de 6.
 | abstenção (24) | 58% |
 | normais (398) | 89% |
 
-Três tentativas já morreram aqui — licença v1 (−15), licença v2 (−13),
-conferência de identidade (−3). **As três eram instrução no prompt de resposta.**
-O mecanismo que ainda não foi tentado é uma **segunda chamada separada**, que só
-pode converter resposta em recusa e não toca no que não dispara.
+Nas duas direções: 10 perguntas de abstenção que o sistema erra, e 9 recusas
+falsas (o sistema diz "not mentioned" e a resposta está lá). Dezenove perguntas,
+nenhum mecanismo de prompt que as alcance.
 
 ## O que fazer, em ordem
 
-1. **Segunda passada de abstenção.** Vale +10 e é cross-categoria. Medir as duas
-   populações separadas, sempre — foi somá-las que escondeu o efeito que matou a
-   licença v1.
+1. **Liberar acesso a um leitor pro da mesma geração.** É a alavanca mais direta
+   que existe e está bloqueada por acesso, não por medição: `gemini-3-pro` dá 404
+   neste projeto, e o único "modelo maior" já testado foi `gemini-2.5-pro`, que é
+   geração anterior e perdeu. A Mastra ganha 10,5 pontos trocando gpt-4o por
+   gpt-5-mini sem tocar na arquitetura, e ~25 das 36 perguntas que faltam estão
+   do lado do leitor. Enquanto isso não abrir, o teto do que dá para fazer aqui
+   está medido.
 2. **Híbrido no tronco.** Hoje KU só roda porque alguém disse que a pergunta é de
    KU — não existe gatilho de forma para "qual é a versão atual deste fato". Se a
    memória híbrida no tronco segurar o ganho de KU sem machucar o resto, a rota
