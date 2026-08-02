@@ -1,0 +1,20 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "hoje o raciocinio pagou em TODA rota onde foi ligado sobre texto cru: temporal +18 no conjunto, user +2, assistant +4. A rota de CONTAGEM ja recebeu texto cru mas NUNCA recebeu raciocinio — ela roda enumerar v2 com think=False e 2048 tokens desde que foi criada.",
+  "a_lacuna": "e a ultima celula do quadro que nao precisa de infraestrutura nova. Contagem esta em 81/113 = 72% contra teto de 97/113 = 86%.",
+  "o_que_ja_se_sabe_e_puxa_para_baixo": "no braco do teto, sobre a evidencia PERFEITA, o raciocinio valeu +2 em contagem (95 -> 97) contra +14 em temporal. Contar e uma operacao de varredura, nao de deducao: raciocinar nao acrescenta muito quando o trabalho e nao perder instancia.",
+  "o_que_puxa_para_cima": "em temporal o raciocinio sozinho sobre evidencia RUIM deu +6 e sobre evidencia boa o conjunto deu +18 — mais do que a soma das partes medidas isoladas. Se houver a mesma interacao aqui, o +2 do oraculo e piso e nao teto.",
+  "desenho": "as 113 perguntas de contagem. Mesma memoria da rota de contagem de hoje (texto cru do top-20 do BM25), mesmo enumerar v2, so muda think=False -> True e 2048 -> 8192 tokens. O orcamento de saida acompanha o raciocinio porque com 2048 e think=True esta bancada ja produziu 49 de 113 respostas SEM a linha ANSWER — nao e uma variavel a mais, e a condicao para a variavel existir.",
+  "previsao": {"controle": 81, "ponto": 85, "faixa": [79, 92], "teto": 97,
+    "calibracao": "ponto conservador entre o +2 do oraculo e o +6 que o raciocinio deu sozinho em temporal. A faixa inclui perder, porque enumerar ja e um procedimento explicito e raciocinio por cima pode competir com ele."},
+  "falsificacao": {
+    "morre_se": "<= 83, ou seja +2 ou menos. Ai o raciocinio nao e geral: ele paga em deducao (temporal, sessao unica) e nao em varredura (contagem), e a assimetria vira resultado publicavel.",
+    "confirma_forte_se": ">= 89, que fecharia metade das 16 que faltam ate o teto"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "regua V3, matcher ao lado",
+    "respostas sem a linha ANSWER contadas e reportadas — com think=True isso ja quebrou uma medicao aqui",
+    "controle e o D0/roteador re-corrigido pela V3 nas MESMAS 113, nao o numero publicado na V1",
+    "diferenca de 1 ou 2 perguntas nao vira conclusao"
+  ]
+}
