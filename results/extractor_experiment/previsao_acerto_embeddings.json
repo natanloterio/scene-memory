@@ -1,0 +1,78 @@
+{
+  "nome": "acerto_embeddings",
+  "data": "2026-08-02",
+  "de_onde_vem": [
+    "A cobertura ja' foi medida e a barra caiu (dff2ff1): nas 113 de contagem, qwen3-0.6b/trecho cobre 94/113 no top-5, 102/113 no top-10 e 110/113 no top-20, contra 69/89/99 do BM25. Isso e' cobertura, NAO acerto — nenhuma chamada de leitor foi feita la'.",
+    "A decomposicao ja' publicada diz que os 12 pontos entre 70% (texto cru do top-20 do BM25) e 82% (oraculo) sao INTEIRAMENTE cobertura de busca, depois de onze intervencoes em representacao somarem ~zero.",
+    "A curva de degradacao por comprimento, medida em 178666a: acerto QUANDO coberta e' 81% em 6 mil e em 19 mil palavras, 78% em 39 mil, 70% em 79 mil. O top-10 denso tem 19.557 palavras — metade do controle — e cai na parte PLANA da curva. E' a primeira config em que cobertura e comprimento andam no mesmo sentido.",
+    "O corte medido neste banco: 81% de acerto quando o ouro esta' completo no contexto, 12% quando nao esta'. Aplicado a 90% de cobertura da' 0,90*0,81 + 0,10*0,12 = 74% = 84/113. Essa e' a extrapolacao que este braco existe para verificar — e ela pode estar alta, porque as perguntas que o denso ganha sao exatamente as que o BM25 perde."
+  ],
+  "hipotese": "A cobertura extra do embedding denso VIRA acerto: lendo o texto cru do top-10 do qwen3-0.6b/trecho (19.557 palavras) o leitor acerta MAIS do que lendo o texto cru do top-20 do BM25 (38.834 palavras), com metade do texto.",
+
+  "alvo": "as MESMAS 113 perguntas de contagem de multi-session (categoria multi-session + regex AGREGACAO, definicao de alvos_acervo.py). Alvo e subconjunto identicos aos das celulas de texto cru ja' publicadas.",
+
+  "o_que_e_mantido_igual": {
+    "leitor": "vertex:gemini-3-flash-preview, SYSTEM_ENUMERAR_V2 (enumerar antes de contar), think=False, temperature 0, seed 42",
+    "orcamento_de_saida": "2048 tokens — o mesmo das celulas de texto cru publicadas",
+    "memoria": "texto CRU das sessoes escolhidas, juntadas por '\\n\\n' na ordem do ranqueador, SEM truncagem (o controle top-20 publicado tambem rodou sem truncagem: maxchars 293.107 e 113/113 acertos de cache reproduzidos hoje)",
+    "unica_diferenca": "DE ONDE VEM as sessoes: BM25 lexico contra qwen3-0.6b/trecho (max sobre janelas de 200 palavras, passo 150), com os MESMOS vetores ja' cacheados em cache-embeddings/"
+  },
+
+  "arms_pre_registrados": {
+    "PRIMARIO": "qwen3-0.6b/trecho top-10 — 19.557 palavras, cobertura 102/113 (90%). E' o UNICO que decide a barra.",
+    "secundarios_reportados_que_nao_decidem": [
+      "qwen3-0.6b/trecho top-5 — 10.621 palavras, cobertura 94/113 (83%)",
+      "qwen3-0.6b/trecho top-20 — 35.925 palavras, cobertura 110/113 (97%)"
+    ],
+    "controles_na_MESMA_rodada": [
+      "BM25 top-20 (38.834 palavras, cobertura 88%) — respostas RELIDAS do disco, sao byte a byte as da rodada publicada de 79/113",
+      "BM25 top-10 SEM truncagem (20.149 palavras, cobertura 79%) — comparacao de k pareado. NAO e' o 75/113 publicado: aquele rodou com truncagem em 120.000 chars, que cortou 74 dos 113 textos e deixou 18.724 palavras. Confundimento declarado.",
+      "BM25 top-5 (10.423 palavras, cobertura 61%) — respostas relidas do disco",
+      "oraculo: texto cru das sessoes de OURO (6.091 palavras, cobertura 100%) — respostas relidas do disco, 91/113 sob o corretor V1"
+    ]
+  },
+
+  "corretor": {
+    "primario": "SYSTEM_CORRETOR V2 (o default do repositorio hoje, de a352b24). TODOS os bracos desta rodada, inclusive os controles e o oraculo, sao RECORRIGIDOS com ele. O numero publicado de 79/113 e' do corretor V1; a comparacao que decide e' interna a esta rodada, arm contra arm, sob o MESMO corretor.",
+    "reportado_lado_a_lado": "SYSTEM_CORRETOR_V1 (as notas dos controles ja' estao cacheadas: 113/113 para top-5, top-10 e top-20) e substring_match_relaxed",
+    "nao_estou_alterando_o_corretor": "V2 ja' estava no repositorio e ja' tinha sido validado em rodada propria (d81ef52). Nenhuma mudanca de corretor acontece nesta rodada."
+  },
+
+  "previsao": {
+    "diferenca_que_decide__qwen3_top10_menos_bm25_top20__corretor_V2": {"ponto": 6, "faixa": [-1, 13]},
+    "qwen3_trecho_top10__corretor_V1": {"ponto": 84, "faixa": [77, 91]},
+    "qwen3_trecho_top5__corretor_V1": {"ponto": 78, "faixa": [70, 86]},
+    "qwen3_trecho_top20__corretor_V1": {"ponto": 85, "faixa": [77, 91]},
+    "bm25_top10_sem_truncagem__corretor_V1": {"ponto": 76, "faixa": [70, 82]},
+    "prob_de_bater_a_barra": 0.45,
+    "previsao_secundaria_de_eficiencia": "o top-5 denso (10.621 palavras, 27% do texto do controle) empata ou ganha do controle BM25 top-20. Declarada antes, NAO decide a barra.",
+    "sem_linha_ANSWER": "previsto 0 em todos os bracos, como nas celulas publicadas. Sera' contado e reportado sempre (licao do teto de saida)."
+  },
+
+  "falsificacao": {
+    "barra_que_decide": "vale_a_pena = true SOMENTE se (a) sob o corretor V2 o PRIMARIO (qwen3/trecho top-10) fizer pelo menos +6 perguntas a mais que o controle BM25 top-20 da MESMA rodada, E (b) o sinal continuar POSITIVO sob o corretor V1 e sob o substring_match_relaxed.",
+    "zona_de_empate": "diferenca de +3 a +5 sob o V2: ganho existe mas nao e' conclusivo — vale_a_pena = false, reportado como empate com sinal positivo.",
+    "hipotese_morta": "diferenca <= +2 sob o V2. Ai' a cobertura extra NAO vira acerto, e a decomposicao que diz 'os 12 pontos que faltam sao cobertura de busca' esta' errada. Braco falsificado e' resultado publicavel.",
+    "inversao_entre_criterios": "se o sinal for positivo num corretor e negativo no outro, vale_a_pena = false e o relato e' sobre a regua, nao sobre a busca."
+  },
+
+  "risco_declarado": [
+    "MULTIPLICIDADE: tres k densos rodam, UM decide. O top-10 esta' fixado como primario agora, antes de qualquer chamada. Os outros dois entram no relato como leitura, nunca como a barra.",
+    "CONFUNDIMENTO DE TEMPO: as respostas dos controles e do oraculo sao RELIDAS de arquivos gerados hoje mais cedo (commit 178666a, 11:48) e as do tratamento sao amostradas agora. Mesmo modelo, mesmo prompt, mesmo teto, temperature 0 e seed 42 — mas o endpoint e' '-preview' e deriva dentro do dia nao foi medida. Mitigacao parcial: reconstrui as memorias do BM25 top-5 e top-20 do zero e as 113 chamadas de cada uma bateram no cache do leitor, o que prova que o caminho de codigo que monta a memoria e' o mesmo. O que isso NAO prova e' que o modelo responderia igual se fosse chamado de novo.",
+    "CONFUNDIMENTO DE TRUNCAGEM NO K PAREADO: o 75/113 publicado do BM25 top-10 rodou com truncagem em 120.000 chars (74 de 113 textos cortados, 18.724 palavras). O controle de k pareado desta rodada roda SEM truncagem (20.149 palavras) e por isso e' um numero NOVO, nao o publicado. Os dois vao no relato.",
+    "TRANSFERENCIA NAO-LINEAR: as 13 perguntas que o denso cobre a mais no top-10 sao exatamente as que o BM25 perde. Nao ha razao para elas terem a mesma taxa condicional de 81% das faceis — podem pedir mais sessoes de ouro ao mesmo tempo, ou vocabulario mais raro. Se a taxa condicional delas for 60%, a previsao de 84 vira 82.",
+    "ARTEFATO DO BANCO, HERDADO DA ETAPA DE COBERTURA: com a consulta TROCADA, no top-10 o BM25 cobre 12% e o qwen3/trecho cobre 25% — o modelo denso explora MAIS o fato de as sessoes de ouro do LongMemEval parecerem vida pessoal e o palheiro do ShareGPT parecer despejo tecnico. O acerto medido aqui herda esse artefato inteiro. Num corpus onde ouro e distrator viessem da mesma distribuicao o ganho encolheria, e a parte que mais encolhe e' a do top-10 — que e' justamente o primario.",
+    "O TETO NAO E' 113: o oraculo, com 100% de cobertura e 6.091 palavras, fez 91/113 sob o V1. Vinte e duas perguntas o leitor erra COM o ouro na mao. Nenhum ganho de busca alcanca essas.",
+    "Um resultado positivo fala deste leitor, deste orcamento de saida, destas 113 perguntas de contagem e deste banco. Nao fala das outras cinco categorias, que nao sao tocadas nesta rodada."
+  ],
+
+  "regras_de_leitura_declaradas_antes": [
+    "PISO DE RUIDO: 1 pergunta em 122, medido com dois sorteios do mesmo extrator. Aqui n=113, entao diferenca de 1 ou 2 perguntas e' EMPATE, nao ganho, qualquer que seja o sinal.",
+    "CHECAGEM DE ARNES, antes de qualquer leitura: sob o corretor V1 o braco BM25 top-20 tem de dar 79/113 EXATO (as respostas sao as mesmas e as notas estao cacheadas), o top-5 tem de dar 66/113 e o oraculo 91/113. Se algum nao reproduzir, o arnes esta' errado e nenhum numero da rodada vale.",
+    "Reporto para TODO braco: acerto sob o corretor V2, acerto sob o corretor V1, substring_match_relaxed, palavras medias, cobertura completa do ouro, e quantas respostas vieram SEM a linha ANSWER.",
+    "Reporto o cruzamento PAREADO do primario contra o controle: quantas perguntas viraram de errado para certo e quantas de certo para errado. Um saldo de +6 feito de 6 ganhas e 0 perdidas nao e' a mesma coisa que 20 ganhas e 14 perdidas, e o segundo caso seria relatado como troca, nao como ganho.",
+    "Reporto o acerto separado por cobertura em cada braco (com o ouro completo / sem), que e' o que separa 'a busca falhou' de 'o texto nao bastou'.",
+    "Se o ganho vier junto com mais texto, parte dele e' orcamento e nao busca — por isso as palavras vao lado a lado. O primario tem METADE do texto do controle, entao esse desconto so' se aplica ao braco top-20 denso.",
+    "Nao mudo alvo, subconjunto, corretor nem barra depois de ver numero nenhum."
+  ]
+}
