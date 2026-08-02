@@ -1,0 +1,21 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "a Mastra publicou a MESMA arquitetura com dois leitores: gpt-4o da 84,23% e gpt-5-mini da 94,87%. Em preferencia especificamente, 73,3% -> 100%. Eu rodei um braco de modelo maior hoje, deu -2, e conclui que o residuo nao e do leitor — mas rodei em UMA rota so (contagem), justamente onde o trabalho e varredura e nao julgamento.",
+  "hipotese": "o ganho de leitor e' concentrado onde a tarefa exige JULGAMENTO e nao varredura. Preferencia (70%, a nossa pior) e KU (88%) sao as duas onde isso deveria aparecer; contagem, onde eu testei, e' a onde menos deveria — e nao apareceu, coerente.",
+  "desenho": "duas populacoes pequenas e de alto sinal: as 30 de preferencia (memoria e leitor da rota de recomendacao) e as 78 de KU (memoria hibrida). Leitor gemini-2.5-pro no lugar do gemini-3-flash. Corretor OFICIAL, inalterado. 2 threads por causa da cota de tokens/min.",
+  "previsao": {
+    "preferencia": {"controle": 21, "ponto": 24, "faixa": [18, 28], "de": 30},
+    "KU": {"controle": 69, "ponto": 71, "faixa": [62, 76], "de": 78},
+    "calibracao": "a Mastra ganhou 27 pontos em preferencia trocando o leitor. Eu previ so +10 porque o salto deles e de gpt-4o para gpt-5-mini, e o meu e de flash para 2.5-pro, que nao e o mesmo degrau."
+  },
+  "falsificacao": {
+    "morre_se": "nenhuma das duas subir mais que 2. Ai o -2 da contagem NAO era artefato de rota, o leitor nao e a alavanca nesta familia de arquitetura, e a conclusao que publiquei hoje fica de pe.",
+    "confirma_se": "preferencia >= 25, o que sozinho reordena a lista de proximos passos"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "corretor OFICIAL, e ele NAO muda junto com o leitor",
+    "as duas populacoes separadas",
+    "se a cota derrubar mais de 10% das chamadas, o braco nao vale e o motivo vai impresso",
+    "diferenca de 1 ou 2 nao vira conclusao — e em 30 perguntas isso e 7 pontos"
+  ]
+}
