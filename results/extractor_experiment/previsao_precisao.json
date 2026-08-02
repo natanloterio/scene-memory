@@ -1,0 +1,23 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "alvo": "single-session-user 63/70 = 91% contra 98,6% da Mastra com gpt-4o. E a UNICA categoria em que estamos atras da configuracao gpt-4o deles.",
+  "de_onde_vem": "auditoria das 6 erradas. Cinco sao a mesma coisa e eu a tinha classificado errado como 'licenca de abstencao': o leitor SUBSTITUI A ENTIDADE. O gabarito diz 'You did not mention this. You mentioned staying in JAPAN' e a resposta e 'two weeks' — sobre a Coreia, que nunca foi mencionada. Idem 'vintage films' (o usuario coleciona outra coisa) e 'uncle's birthday' (assou para outra pessoa).",
+  "porque_nao_e_licenca_de_abstencao": "a licenca v2 falhou global (-10) porque convida a desistir. O defeito aqui e' outro e mais especifico: o leitor acha um trecho PARECIDO e responde como se fosse o pedido. Nao falta permissao para recusar; falta CONFERIR a identidade do que foi perguntado.",
+  "a_instrucao": "Before answering, check that what you found is about EXACTLY what the question asks — the same person, place, object or event, not a similar one. If the sessions mention something similar but not the thing asked, say that the user did not mention it and name what they did mention instead.",
+  "porque_isso_pode_pagar_onde_a_licenca_falhou": "ela nao da licenca generica para recusar; exige uma CONFERENCIA de identidade e, quando falha, pede uma resposta com CONTEUDO ('name what they did mention instead') que e' exatamente a forma do gabarito de abstencao do LongMemEval.",
+  "desenho": "as 158 perguntas da rota TRONCO, onde vive a maioria das single-session-user. UMA variavel: a instrucao acrescentada ao leitor do projeto. Corretor OFICIAL. Por categoria, sempre.",
+  "previsao": {
+    "single-session-user": {"controle": 63, "ponto": 66, "de": 70},
+    "dano nas outras do tronco": {"ponto": "-1 a -4"},
+    "total_tronco": {"controle": 133, "ponto": 135, "faixa": [125, 142], "de": 158},
+    "calibracao": "tres das seis erradas sao exatamente este modo de falha, entao +3 e o ganho mecanico. A faixa larga porque toda instrucao global nesta bancada custou algo — quatro medicoes dizem isso."
+  },
+  "falsificacao": {
+    "morre_se": "o total do tronco cair, OU single-session-assistant sair de 56/56. A segunda de novo dura: e' a unica categoria em 100% e ja foi derrubada uma vez por instrucao larga."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "corretor OFICIAL, por categoria",
+    "as perguntas de gabarito de abstencao contadas separadas das outras",
+    "diferenca de 1 ou 2 nao vira conclusao"
+  ]
+}
