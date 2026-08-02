@@ -1,0 +1,32 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "dez intervencoes na contagem. Toda mudanca no que o leitor ve em 2000 palavras caiu dentro de mais ou menos 6. A unica que moveu trocou linha de fato por texto corrido: +26. E no mesmo tamanho — 5291 palavras de linha de fato dao 54%, 6091 palavras de texto cru dao 82%. Hoje o acervo inteiro foi falsificado (-1) com cobertura de selecao de 84%: a evidencia chega e a resposta continua errada.",
+  "hipotese": "para pergunta de contagem, a compressao em triplas e' a perda, e o teto de 82% nao depende de ser oraculo. Recuperar TRECHOS DE TEXTO CRU com busca real — sem extracao nenhuma — recupera a maior parte dele.",
+  "o_que_o_braco_isola": "o teto de 82% recebeu as sessoes de ouro DE GRACA. Este braco troca esse presente por BM25 de verdade e mantem todo o resto igual. A diferenca entre os dois e' exatamente o que o oraculo estava pagando.",
+  "cobertura_medida_antes": {
+    "top-3": {"perguntas_com_todo_o_ouro": "51%", "palavras": 6447},
+    "top-5": {"perguntas_com_todo_o_ouro": "61%", "palavras": 10423},
+    "referencia_do_teto": {"sessoes_de_ouro": "100%", "palavras": 6091}
+  },
+  "desenho": "as mesmas 113 perguntas de contagem de multi-sessao. Duas celulas: texto cru das top-3 e das top-5 sessoes do MESMO retriever BM25, leitor enumerar v2, 2048 tokens de saida, think=False — identico a celula texto_cru do braco do teto, para que a unica diferenca seja de onde vem o texto. Zero chamada de extracao: e texto cru.",
+  "confundimento_declarado": "o controle do sistema (67/113) rodou com 1024 tokens de saida e estas celulas rodam com 2048, porque 2048 e o que a celula do teto usou e a comparacao com o teto e a que importa. Em 2000 palavras de linha de fato a diferenca entre 256 e 1024 tokens valeu 3 perguntas; declaro que nao meco esse pedaco aqui.",
+  "previsao": {
+    "sistema (linha de fato, 2000 palavras, v2)": 67,
+    "teto (texto cru do OURO, v2)": 93,
+    "top-3 cru": {"ponto": 60, "faixa": [45, 75]},
+    "top-5 cru": {"ponto": 68, "faixa": [50, 82]},
+    "calibracao": "errei para cima quatro vezes em multi-sessao e para baixo uma. Ponto conservador: a cobertura do top-5 e 61% e o teto e 82%, entao 0,61 x 93 mais credito parcial da uns 68."
+  },
+  "falsificacao": {
+    "a_afirmacao_testada": "recuperar texto cru bate o pipeline de fatos na contagem",
+    "morre_se": "a melhor celula crua <= 67, o sistema. Ai o texto cru so ganha quando alguem entrega as sessoes certas, e os 82% eram um artefato do oraculo — o teto real deste projeto e mais baixo do que a bancada vinha dizendo, o que tambem e uma resposta",
+    "confirma_forte_se": ">= 78. Ai a arquitetura para contagem e despachar para leitura de texto, e a memoria de fatos serve para achar ONDE ler, nao O QUE ler"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "diferenca de 1 ou 2 perguntas nao e legivel",
+    "o custo em palavras e reportado junto e faz parte do resultado: 3x e 5x o orcamento atual",
+    "as respostas sem a linha ANSWER sao contadas e reportadas — foi assim que o braco do teto quase publicou 'raciocinio custa 15' com a medicao quebrada",
+    "os dois criterios lado a lado"
+  ],
+  "o_que_isto_nao_e": "nao e uma proposta de trocar a arquitetura do projeto inteiro. A citacao FERIU temporal e preferencia; se isto pagar, paga para PERGUNTA DE CONTAGEM, e o resultado e um despacho por forma de pergunta — a mesma conclusao que os dez bracos anteriores vinham empurrando."
+}
