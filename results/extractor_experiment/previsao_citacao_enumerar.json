@@ -1,0 +1,25 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "a citacao falhou como conserto UNIVERSAL (-6 nas 422) e passou como conserto LOCAL da contagem (+5 contra o proprio controle, 69 -> 74 em multi-sessao a k=10/2000). O enumerar tinha passado antes, +3 com gatilho em codigo. Sao os dois unicos consertos da contagem que pagaram, um na MEMORIA e outro no PROCEDIMENTO, e nunca rodaram juntos.",
+  "hipotese": "eles consertam perguntas DIFERENTES e somam. A citacao ataca a evidencia que nao da para reconhecer ('user noticed: numbness in my left hand' nao e contavel como consulta medica; a frase de onde ela veio e); o enumerar ataca o leitor que responde de uma vez e nunca lista. Um e' o que esta escrito na memoria, o outro e' o que se faz com ela.",
+  "desenho": "2x2 nas 113 perguntas de contagem de multi-sessao, k=10, 2000 palavras, TODAS as celulas com 1024 tokens de saida. Memoria em {tripla, citacao} x leitor em {do projeto, enumerar v2}. Os quatro pela MESMA funcao de selecao, com a mesma deduplicacao — o orcamento de saida nao varia junto com o prompt, que foi o confound que a sonda_enumerar ja teve de isolar com o braco base1024.",
+  "previsao": {
+    "tripla + projeto (controle)": 58,
+    "tripla + enumerar v2": 62,
+    "citacao + projeto": 63,
+    "citacao + enumerar v2": {"ponto": 67, "faixa": [60, 74]},
+    "calibracao": "errei para cima quatro vezes em multi-sessao e para baixo uma. O ponto e' aditivo com desconto: +5 e +4 separados dariam 67, e eu espero sobreposicao."
+  },
+  "falsificacao": {
+    "a_afirmacao_testada": "os dois consertos somam porque atacam perguntas diferentes",
+    "morre_se": "a celula citacao+v2 nao superar a MELHOR das duas celulas de um conserto so' por pelo menos 3 perguntas. Igual ou pior significa que os dois consertam as MESMAS perguntas, e a leitura passa a ser que existe um so' defeito visto de dois angulos",
+    "o_que_eu_meco_junto_para_nao_precisar_adivinhar": "a sobreposicao explicita — quais perguntas cada conserto vira de errado para certo, e se os dois conjuntos sao disjuntos. Isso decide entre 'somam' e 'sao a mesma coisa' sem depender do total"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "diferenca de 1 ou 2 perguntas nao e legivel e nao vira conclusao",
+    "o alvo sao as 113 que casam com o regex AGREGACAO, o mesmo de todos os bracos de contagem — nao mudo o alvo depois de ver o numero",
+    "so' o que vem depois de ANSWER: vai ao corretor, e respostas sem essa linha sao CONTADAS e reportadas",
+    "os dois criterios (corretor e substring_match_relaxed) lado a lado"
+  ],
+  "o_que_isto_nao_e": "nao e uma proposta de leitor unico. A citacao FERIU temporal (-6) e a preferencia (-2); se esta celula pagar, o resultado e um DESPACHO por forma de pergunta, nao um formato global — que e' exatamente a conclusao que os oito bracos anteriores vinham empurrando."
+}
