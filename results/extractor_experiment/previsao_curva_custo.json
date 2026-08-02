@@ -1,0 +1,22 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "o sistema le 35 mil palavras por pergunta com raciocinio ligado, contra 599 em julho. A acuracia foi de 56% para 87% e o custo de leitura subiu ~50x. Todo braco da sessao comparou um EXTREMO contra outro; o meio da curva nunca foi medido.",
+  "porque_importa": "35 mil palavras por pergunta inviabiliza uso real. Sem o joelho da curva, o resultado e' de bancada e nao de sistema.",
+  "desenho": "a rota de contagem, 135 perguntas, na configuracao campea (denso qwen3/trecho + enumerar v2 + raciocinio + licenca). UMA variavel: k em 3, 5, 10 contra o k=20 ja medido.",
+  "previsao": {
+    "k=20 (medido)": {"acerto": 115, "palavras": 35925},
+    "k=10": {"ponto": 110, "palavras": "~18 mil"},
+    "k=5": {"ponto": 100, "palavras": "~9 mil"},
+    "k=3": {"ponto": 88, "palavras": "~5,5 mil"},
+    "hipotese_do_joelho": "entre k=5 e k=10. A cobertura densa no top-5 e 83% e no top-10 e 90%; a curva de acerto deve seguir a de cobertura ate saturar."
+  },
+  "falsificacao": {
+    "morre_se": "a curva for LINEAR — se cada corte de k custar proporcionalmente ao texto removido, nao ha joelho e a unica escolha e' pagar ou perder. Operacionalmente: se k=5 ficar abaixo de 95, nao existe ponto barato aceitavel.",
+    "o_que_um_joelho_compraria": "se k=5 der >= 105 com 9 mil palavras, o sistema fica 4x mais barato por 10 perguntas — e essa e' uma troca que da para discutir, ao contrario de 35 mil palavras que nao da'."
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "acerto E palavras reportados juntos em cada ponto; nenhum numero de acuracia sozinho",
+    "regua V3",
+    "diferenca de 1 ou 2 perguntas nao vira conclusao"
+  ]
+}
