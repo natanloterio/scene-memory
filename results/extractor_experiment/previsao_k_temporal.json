@@ -1,0 +1,30 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "Duas coisas que so' ficaram lado a lado hoje. (1) A auditoria dos 19 erros de temporal: SEIS sao 'entidade errada' — o leitor escolhe o museu errado, a companhia aerea errada, o evento errado — e o oraculo acerta as seis. (2) O oraculo le 5.207 palavras (so' as sessoes de ouro) e o sistema le ~35 mil (top-20 cru datado). A diferenca entre os dois nao e' so' qualidade de selecao: e' VOLUME. E volume nunca foi medido nesta rota.",
+
+  "e_o_item_2_do_handoff_anterior": "'A curva de custo, aplicada. O joelho esta medido so' na contagem (k=5, 76% por 10 mil palavras, 3,4x mais barato). Medir nas outras cinco rotas e escolher o ponto de operacao.' Nunca foi executado. Esta e' a rota com a maior lacuna contra a Mastra (+14) e a unica com folga de evidencia medida (+10).",
+
+  "desenho": "UMA variavel: k na rota temporal. Tres celulas, k=5, k=10 e k=20. Memoria montada exatamente como hoje — texto cru datado, 'Today:' no topo, prefixo [AAAA/MM/DD] por sessao — leitor do projeto, 8192 tokens, raciocinio. O k=20 e' o controle e ja' esta em cache, entao custa zero.",
+
+  "o_confundimento_declarado": "k menor tem MENOS cobertura e MENOS volume ao mesmo tempo. Se k=10 vencer, isso NAO prova que volume atrapalha — prova que o ponto de operacao de hoje esta errado, que ja' e' uma conclusao util. Separar cobertura de volume exigiria k fixo com texto aparado, e isso e' outro braco.",
+
+  "previsao": {
+    "k20_controle": {"acerto": 114, "n": 129, "palavras": 35244},
+    "k10": {"ponto": 115, "faixa": [108, 121]},
+    "k5": {"ponto": 110, "faixa": [100, 118]},
+    "calibracao": "Na contagem, cair de k=20 para k=5 custou pouco e economizou 3,4x — o joelho estava em 5. Em temporal a evidencia e' CONCENTRADA (cobertura 94% no BM25 top-20 contra 79% na contagem), entao cortar deve doer menos em cobertura e ajudar mais em foco. Mas 129 perguntas e uma vale 0,8 ponto: espero movimento pequeno e a faixa e' larga de proposito."
+  },
+
+  "falsificacao": {
+    "morre_se": "nenhum k bater 114 por 3 ou mais. Ai' o ponto de operacao de hoje esta certo, os 6 erros de entidade errada nao sao de volume, e a rota temporal nao tem conserto barato — o que sobra la' e leitor, que e o que esta bloqueado por acesso.",
+    "confirma_se": "algum k >= 117, e ai' o joelho vale para as outras rotas tambem e o item 2 do handoff vira trabalho de verdade em vez de promessa."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "corretor OFICIAL, template temporal nas normais e ABSTENTION nas _abs",
+    "as tres celulas nas MESMAS 129 perguntas da rota, sempre",
+    "palavras por memoria reportadas junto do acerto — o ponto de operacao e' os dois",
+    "129 perguntas: uma vale 0,8 ponto. Nada abaixo de 3 vira conclusao"
+  ]
+}
