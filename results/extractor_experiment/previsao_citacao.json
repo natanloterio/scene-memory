@@ -1,0 +1,43 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "a pergunta do usuario: existe UMA mudanca que melhora as cinco categorias ao mesmo tempo? O mapa por categoria mostrou que elas dividem a MESMA linha de memoria e perdem coisas diferentes na mesma amputacao. E a tabela de eliminacao aponta para a mesma coisa: sete intervencoes mexeram em QUANTIDADE (k, orcamento, escopo, +33% de fatos, classe, duas passadas) e deram entre -6 e 0; a unica que moveu 28 perguntas trocou a REPRESENTACAO — texto cru das sessoes de ouro, 82% contra 56%.",
+  "contraste_que_sustenta": "5291 palavras de linhas de fato dao os mesmos 54% que 1993 palavras de linhas de fato. 6091 palavras de frase crua dao 82%. Nao falta memoria; falta o que a frase dizia.",
+  "hipotese": "renderizar a CITACAO que aterrou o fato, em vez da tripla. A citacao ja existe em Extracted.quote, ja foi validada como verbatim, e e jogada fora em render(). A SELECAO continua sendo por BM25 sobre a TRIPLA — mudar ranqueamento e impressao juntos foi exatamente o braco que deu -6.",
+  "custo_medido_antes": {
+    "palavras_por_tripla": 8.6,
+    "palavras_por_citacao": 12.2,
+    "linhas_em_2000_palavras": {"triplas": 234, "citacoes": 164},
+    "nota": "1,2 fatos por citacao distinta — deduplicar citacao quase nao ajuda. O preco e 30% menos linhas."
+  },
+  "risco_declarado": "30% menos linhas e diluicao real nas duas categorias de sessao unica, que estao em 86% e 89% e nao tem nada a ganhar. Este e o braco em que espero PERDER em algum lugar.",
+  "evidencia_contraria_conhecida": [
+    "a CLASSE (nomear o tipo do fato, mesma escrita) deu -1: nomear a categoria nao era o que faltava",
+    "ranquear pela frase de origem deu -6: o texto da citacao e mais ruidoso para o BM25 — por isso a selecao aqui NAO muda"
+  ],
+  "previsao": {
+    "braco_A_todas_as_422_k5_600": {
+      "controle": {"multi-session": 58, "temporal-reasoning": 50, "single-session-user": 60, "single-session-assistant": 50, "single-session-preference": 5, "total": 223},
+      "ponto": {"multi-session": 62, "temporal-reasoning": 53, "single-session-user": 58, "single-session-assistant": 49, "single-session-preference": 10, "total": 232},
+      "faixa_total": [215, 250]
+    },
+    "braco_B_ponto_de_operacao_k10_2000": {
+      "controle": {"multi-session": 72, "temporal-reasoning": 54},
+      "ponto": {"multi-session": 77, "temporal-reasoning": 58},
+      "faixa": {"multi-session": [70, 85], "temporal-reasoning": [52, 64]}
+    },
+    "calibracao": "em multi-sessao errei para cima quatro vezes e para baixo uma. Ponto conservador, faixa larga. A aposta grande e a preferencia: dobrar de 5 para 10."
+  },
+  "falsificacao": {
+    "a_afirmacao_testada": "UMA mudanca que melhora TODOS os fatores ao mesmo tempo",
+    "morre_se": "o total das 422 nao subir pelo menos 5 perguntas, OU duas categorias ou mais cairem alem de 2 perguntas",
+    "a_aposta_da_preferencia_morre_se": "preferencia < 8/30 — abaixo disso a incompatibilidade de FORMA nao e o que segura aquela categoria, e o conserto dela e outro (leitor com forma de recomendacao, nao de valor)",
+    "a_aposta_da_contagem_morre_se": "multi-sessao no braco B < 75/133 — a frase nao e o que as 28 perdidas precisavam, e sobra a hipotese de que a perda esta na EXTRACAO e nao na renderizacao"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "diferenca de 1 ou 2 perguntas nao e legivel e nao vira conclusao",
+    "o leitor e o DO PROJETO nas cinco categorias, sem enumerar: empilhar o v2 aqui mediria duas coisas de uma vez",
+    "os dois criterios (corretor LLM e substring_match_relaxed) sao reportados lado a lado, como em todo numero publicado desta bancada",
+    "zero chamada de extracao: os dois caches necessarios ja existem (k=5 das 422, k=10 das duas fracas)"
+  ],
+  "o_que_isto_nao_e": "nao e uma proposta de arquitetura nova. E a mesma memoria, o mesmo aterramento, a mesma selecao — so muda o que e IMPRESSO. Se pagar, a leitura e que a tripla e um bom INDICE e uma ma EVIDENCIA, e as duas funcoes deviam ser separadas em vez de compartilhar a mesma string."
+}
