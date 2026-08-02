@@ -1,0 +1,99 @@
+{
+  "data": "2026-08-02",
+  "previsao": "previsao_instancia.json, commitada em 69879f9 ANTES de rodar",
+  "script": "bakeoff_instancia.py",
+  "custo": "zero chamada de leitor, zero chamada de extrator. So' CPU.",
+  "alvo": "as 113 de multi-sessao que casam com AGREGACAO. Nao mudou.",
+
+  "veredito": "MECANISMO FALSIFICADO. O braco primario perdeu, e perdeu em todos os quatro cortes.",
+
+  "saida_da_maquina": {
+    "_nota": "o campo vale_a_pena aqui e' a barra MECANICA que o script avalia (max sobre os cinco bracos, nos dois cortes). A leitura esta' na secao seguinte e diverge dele — a divergencia e' o assunto, nao um erro.",
+    "n": 113,
+    "ks": [5, 10, 20, 30],
+    "esquemas": {
+      "bm25":        {"cobertura": {"5": 69, "10": 89, "20": 99,  "30": 108}, "palavras_top10": 20148.6},
+      "par-max":     {"cobertura": {"5": 65, "10": 83, "20": 95,  "30": 104}, "palavras_top10": 19758.2},
+      "turno-max":   {"cobertura": {"5": 69, "10": 80, "20": 102, "30": 105}, "palavras_top10": 19549.0},
+      "janela-max":  {"cobertura": {"5": 66, "10": 81, "20": 96,  "30": 107}, "palavras_top10": 20161.3},
+      "par-soma2":   {"cobertura": {"5": 69, "10": 85, "20": 98,  "30": 104}, "palavras_top10": 20042.4},
+      "par-hibrido": {"cobertura": {"5": 71, "10": 86, "20": 97,  "30": 105}, "palavras_top10": 20073.4}
+    },
+    "barra_literal": {"top10": 90, "top20": 100},
+    "barra_declarada": {"top10": 92, "top20": 102},
+    "vale_a_pena_mecanico": true
+  },
+
+  "pareado_contra_bm25": {
+    "_leitura": "ganha/perde entre os pares discordantes, e McNemar exato bilateral",
+    "par-max top-10":     {"ganha": 2, "perde": 8,  "liquido": -6, "p": 0.109},
+    "par-max top-20":     {"ganha": 1, "perde": 5,  "liquido": -4, "p": 0.219},
+    "turno-max top-10":   {"ganha": 1, "perde": 10, "liquido": -9, "p": 0.012},
+    "turno-max top-20":   {"ganha": 6, "perde": 3,  "liquido": 3,  "p": 0.508},
+    "janela-max top-10":  {"ganha": 2, "perde": 10, "liquido": -8, "p": 0.039},
+    "janela-max top-20":  {"ganha": 3, "perde": 6,  "liquido": -3, "p": 0.508},
+    "par-soma2 top-10":   {"ganha": 1, "perde": 5,  "liquido": -4, "p": 0.219},
+    "par-soma2 top-20":   {"ganha": 1, "perde": 2,  "liquido": -1, "p": 1.000},
+    "par-hibrido top-10": {"ganha": 1, "perde": 4,  "liquido": -3, "p": 0.375},
+    "par-hibrido top-20": {"ganha": 0, "perde": 2,  "liquido": -2, "p": 0.500}
+  },
+
+  "o_que_aconteceu_com_a_barra": {
+    "primario_par-max": "FALHOU nos dois cortes. -6 no top-10, -4 no top-20. A previsao dizia 93/113 no top-10 com faixa 74-88%; saiu 83/113 (73,5%), ABAIXO do piso da faixa que eu mesmo escrevi. A hipotese de dilucao esta' falsificada.",
+    "barra_declarada_+3": "atingida em UMA celula de dez: turno-max no top-20, 102/113, exatamente no minimo.",
+    "por_que_a_leitura_nao_e_ganho": [
+      "1. E' a UNICA celula positiva de dez. Eu declarei a barra +3 pensando em UM",
+      "   teste e depois rodei cinco bracos x dois cortes. A barra nao foi calibrada",
+      "   para dez chances. O erro de desenho e' meu e fica escrito aqui.",
+      "2. Os pares discordantes sao 6 ganha / 3 perde. McNemar bilateral p=0,51 —",
+      "   indistinguivel de cara-ou-coroa.",
+      "3. O MESMO braco perde 9 perguntas no top-10 (1 ganha / 10 perde, p=0,012) e",
+      "   3 no top-30. O sinal troca tres vezes ao longo de k. Melhora de busca de",
+      "   verdade nao faz isso.",
+      "4. Nenhum dos cinco bracos bate o bm25 no top-10 nem no top-30, e nenhum bate",
+      "   a barra literal do pedido no top-10 (>= 90/113): o melhor e' 86.",
+      "5. Registrado para quem quiser discordar: pela leitura literal e mecanica da",
+      "   barra, este braco PASSOU no top-20. Eu nao escondo a celula, eu recuso a",
+      "   inferencia. Quem quiser gastar leitor nela tem o numero na mao."
+    ],
+    "nao_foi_sorteio_de_empate": "checado: 45 das ~50 sessoes tem score>0 e nenhuma pergunta tem menos de 20 sessoes pontuadas. O top-20 nunca e' preenchido por desempate arbitrario."
+  },
+
+  "diagnostico_descritivo": {
+    "_aviso": "DESCRITIVO, sem barra e sem tratamento. Nao e' um braco e nao sustenta efeito.",
+    "perguntas_onde_o_top10_falha": 24,
+    "rank_da_pior_sessao_de_ouro": {"mediana": 26, "media": 24, "max": 41,
+      "faixa_10_14": 3, "faixa_15_19": 7, "faixa_20_29": 9, "faixa_30_mais": 5},
+    "fracao_dos_termos_da_pergunta_presentes_na_sessao": {
+      "sessoes_de_ouro_FORA_do_top10": 0.33,
+      "sessoes_de_ouro_DENTRO_do_top10": 0.57,
+      "_n": "36 fora, 45 dentro, nas mesmas 24 perguntas"
+    },
+    "leitura": [
+      "A sessao de ouro perdida nao esta' logo abaixo do corte: esta' na posicao 26",
+      "de ~50, no meio do monte, e contem um TERCO do vocabulario da pergunta contra",
+      "57% das que sao achadas. Ela nao usa as palavras da pergunta.",
+      "Isso explica por que a familia inteira falhou e por que falhou PARA BAIXO:",
+      "max-pooling so' recupera sessao cujos termos ESTAO la' e estao diluidos. Aqui",
+      "eles nao estao la'. E ao trocar soma por maximo o braco joga fora o sinal",
+      "difuso e fraco que era justamente o que segurava as sessoes de ouro no top-10",
+      "— dai as 8, 10 e 10 perdas.",
+      "Achado positivo do experimento, na direcao contraria a' hipotese: numa",
+      "pergunta de contagem a sessao de ouro NAO e' identificada pela sua melhor",
+      "passagem. O agregado da sessao inteira e' que carrega o sinal."
+    ]
+  },
+
+  "consequencia": [
+    "Ranqueador LEXICAL sobre este acervo esta' esgotado em granularidade. Ja foram",
+    "medidos: k maior (~0), guloso por termos (empate), localizador por fatos (31%),",
+    "e agora cinco agregacoes por instancia (todas <= 0 no top-10).",
+    "Os 21% que faltam sao descasamento de VOCABULARIO. O proximo braco com chance",
+    "nao e' outra agregacao — e' mudar o espaco de casamento (embedding) ou mudar a",
+    "consulta (expansao/parafrase do evento antes de buscar).",
+    "Nao proponho nenhum dos dois como conclusao aqui: seria hipotese sem medicao, e",
+    "a bancada ja tem onze dessas pagas."
+  ],
+
+  "vale_a_pena": false
+}
