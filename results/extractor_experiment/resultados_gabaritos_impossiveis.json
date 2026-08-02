@@ -1,0 +1,761 @@
+{
+  "o_que_e": "auditoria de gabaritos impossiveis nas 5 categorias do lme_heldout_s",
+  "veredito_das_barras": {
+    "B1_concentracao": {
+      "barra": "H1 morre se single-session-user E single-session-assistant tiverem, AS DUAS, mais de 15% de perguntas com corretor=true e matcher=false",
+      "medido": "single-session-user 12/70 = 17,1% | single-session-assistant 13/56 = 23,2%",
+      "resultado": "FALSIFICADA",
+      "o_que_isso_obriga": [
+        "O artefato NAO esta' concentrado em temporal e preferencia. A regua",
+        "subestima em TODAS as cinco categorias, e mais na que parecia mais",
+        "saudavel: single-session-assistant, 89% pelo corretor e 66% pelo matcher.",
+        "Excluir gabaritos nao conserta isso — em single-session-assistant nenhum",
+        "predicado estrutural flagra nada (P1=P2=abs=0) e ainda assim 13 respostas",
+        "certas foram recusadas. O conserto e' de COMPARADOR, nao de lista de",
+        "exclusao."
+      ]
+    },
+    "B2_preferencia_e_regua": {
+      "barra": "H3 morre se o corretor LLM aprovar MENOS de 40% das 30 de preferencia",
+      "medido": "corretor aprovou 17% (5 de 30); matcher aprovou 10% (3 de 30)",
+      "resultado": "FALSIFICADA",
+      "o_que_isso_obriga": [
+        "Os 17% nao sao explicados pela regua sozinha. Lendo as respostas do arm:",
+        "para 'Do you have any tips for getting around Tokyo?' o leitor respondeu",
+        "'Suica card'; para 'What should I serve for dinner this weekend?',",
+        "'Veggie-Packed Pasta Primavera'. O gabarito pede uma RECOMENDACAO moldada",
+        "pela preferencia; o leitor esta' instruido a devolver so' o valor. E'",
+        "genero errado, e nenhum juiz conserta isso. Excluir a categoria esconderia",
+        "uma falha real e barata de arrumar."
+      ]
+    },
+    "B3_a_generalizacao_acrescenta": {
+      "barra": "H2 morre se P3 flagar MENOS de 40 em temporal-reasoning, ou se em multi-session P3 for subconjunto de P2",
+      "medido": "temporal 40 (P2 sozinho da' 34) | multi-session 16, dos quais 14 fora de P2",
+      "resultado": "SOBREVIVEU, mas a clausula temporal passou por UMA pergunta — dentro do piso de ruido declarado; nao trato isso como conclusao. A clausula multi-session sobreviveu com folga (14 casos novos).",
+      "o_que_P3_de_fato_achou": [
+        "P3 nao descobriu um mecanismo novo: dos 63 flagados, 34 ja' eram P2, 23 sao",
+        "gabarito de ABSTENCAO e 1 e' falso positivo conhecido ('Dr. Arati",
+        "Prabhakar', que o proprio docstring avisava). Os 5 restantes sao gabaritos",
+        "de enumeracao. O achado util foi lateral: a classe de abstencao, que P3",
+        "pegou de rebote e que nenhum predicado congelado cobria.",
+        "P3 tambem VAZA: 80ec1f4f_abs ('0. You did not mention visitng any museum in",
+        "December') escapa porque a quebra de frase ignora digito solto, e e'",
+        "igualmente impossivel."
+      ]
+    },
+    "previsoes_que_erraram": [
+      "P3 em single-session-preference: previ 28 (faixa 20-30), deu 0. Motivo: o",
+      "gabarito-regua tem virgulas, entao a primeira frase contem alguma fatia que o",
+      "proprio matcher aceita e P3 nao dispara. A regua e' impossivel por OUTRA razao",
+      "(P1 pega as 30), nao por contiguidade.",
+      "P3 em single-session-assistant: previ 8 (faixa 2-20), deu 1 — e esse 1 e' falso",
+      "positivo. A categoria nao tem gabarito de duas frases.",
+      "P4 em single-session-assistant: previ 3-18%, deu 23,2%. Foi o erro que",
+      "falsificou B1.",
+      "P1 e P2 sairam exatos (30/0/0/0/0 e 34/2/0/0/0), como previsto — eram",
+      "regressao de predicado congelado, nao descoberta."
+    ]
+  },
+  "classificacao_manual": {
+    "legenda": {
+      "a": "o comparador nao alcanca — existe resposta certa, e nenhuma forma razoavel dela passa no substring_match_relaxed",
+      "b": "o gabarito e' regua e nao resposta",
+      "c": "o gabarito e' ambiguo ou esta' errado"
+    },
+    "multi-session": {
+      "n": 133,
+      "a_estrutural": {
+        "n": 14,
+        "de_que": "2 alternativa-na-2a-frase + 12 abstencao"
+      },
+      "a_por_moldura": {
+        "n": 8,
+        "de_que": "gabarito embrulha a resposta numa frase"
+      },
+      "a_por_enumeracao": {
+        "n": 3,
+        "de_que": "gabarito de contagem que so' aceita a LISTA, nunca o numero",
+        "exemplo": "gpt4_2f8be40d — 'I attended three weddings. The couples were Rachel and Mike, Emily and Sarah, and Jen and Tom.' A resposta 'three' e' recusada; qualquer resposta que contenha 'Emily and Sarah' passa, ate' com a contagem errada. Furo nos DOIS sentidos."
+      },
+      "b": {
+        "n": 0
+      },
+      "c": {
+        "n": 1,
+        "exemplo": "80ec1f4f_abs — gabarito '0. You did not mention visitng any museum in December' responde 0 E declara insuficiencia na mesma linha; nao da' para saber qual comportamento e' o certo."
+      }
+    },
+    "temporal-reasoning": {
+      "n": 133,
+      "a_estrutural": {
+        "n": 40,
+        "de_que": "34 alternativa-na-2a-frase + 6 abstencao"
+      },
+      "a_por_moldura": {
+        "n": 20
+      },
+      "b": {
+        "n": 0
+      },
+      "c": {
+        "n": 0,
+        "observacao": "as 34 de '18 days. 19 days (including the last day) is also acceptable' sao ambiguidade da PERGUNTA (contar o ultimo dia ou nao) que o gabarito resolve bem e o comparador destroi. Conto como (a), nao como (c): o gabarito esta' certo."
+      }
+    },
+    "single-session-user": {
+      "n": 70,
+      "a_estrutural": {
+        "n": 6,
+        "de_que": "6 abstencao"
+      },
+      "a_por_moldura": {
+        "n": 1
+      },
+      "b": {
+        "n": 0
+      },
+      "c": {
+        "n": 0,
+        "observacao": "10 das 12 discordancias tem a resposta CONTIDA no gabarito ('University of Melbourne' contra 'University of Melbourne in Australia'). Gabarito super-especificado, nao errado."
+      }
+    },
+    "single-session-assistant": {
+      "n": 56,
+      "a_estrutural": {
+        "n": 0
+      },
+      "a_por_moldura": {
+        "n": 20,
+        "exemplo": "0e5e2d1a — gold '38 subjects', resposta '38': recusada. 4baee567 — gold 'The Chiefs played the Jaguars 12 times at Arrowhead Stadium', resposta '12': recusada."
+      },
+      "b": {
+        "n": 0
+      },
+      "c": {
+        "n": 0
+      },
+      "nota": "NENHUM gabarito impossivel por construcao, e mesmo assim a maior discordancia de regua das cinco (23%). E' o contraexemplo que mata a ideia de resolver isso com lista de exclusao."
+    },
+    "single-session-preference": {
+      "n": 30,
+      "a_estrutural": {
+        "n": 0
+      },
+      "b": {
+        "n": 30,
+        "de_que": "todas — mediana de 58 palavras, 'The user would prefer responses that...'; descrevem propriedades de uma boa resposta, nao uma resposta"
+      },
+      "c": {
+        "n": 0
+      },
+      "nota": "o corretor LLM tambem so' aprova 17%, e a leitura das respostas mostra genero errado do leitor (valor curto onde se pedia recomendacao)."
+    }
+  },
+  "recomendacao": {
+    "1_excluir_de_qualquer_numero_de_substring": {
+      "quais": "as 36 de alternativa-na-2a-frase + as 24 de abstencao = 60 das 422 (14%)",
+      "por_categoria": {
+        "multi-session": 14,
+        "temporal-reasoning": 40,
+        "single-session-user": 6,
+        "single-session-assistant": 0,
+        "single-session-preference": 0
+      },
+      "argumento": [
+        "Sao impossiveis por CONSTRUCAO, nao por dificuldade. Nas 36, o gabarito",
+        "afirma a resposta e o matcher recusa essa mesma resposta. Nas 24 de",
+        "abstencao, a unica coisa que o matcher aceita e' a frase explicativa",
+        "inteira — mediana de 14 palavras, com os erros de digitacao do proprio",
+        "gabarito ('you did not mention how many paged do you have left'). Nenhuma",
+        "passou no matcher neste braco: 0 de 24.",
+        "Elas nao medem sistema; medem regua. Mantidas na conta, elas so' abaixam",
+        "todo braco pelo mesmo tanto, o que parece inofensivo — mas nao e': elas",
+        "estao concentradas em temporal (40 de 133), justamente a categoria que",
+        "esta' sendo comparada com as outras."
+      ],
+      "como_publicar": [
+        "LADO A LADO, nunca substituindo. Todo numero ja' publicado foi medido com",
+        "as 422 e tem que continuar reproduzivel. A linha nova e' 'sem as",
+        "impossiveis', com o n declarado. Neste braco (k=5/600): matcher 38,6% ->",
+        "48,2%; corretor 52,8% -> 60,8%.",
+        "O gate ja' existe no repositorio (`is_unscoreable_gold`) e e' usado em",
+        "scene_memory/eval/sq_reader.py — mas NENHUM script de",
+        "results/extractor_experiment/ o chama. E' onde todo numero publicado do",
+        "projeto e' produzido."
+      ]
+    },
+    "2_pontuar_a_parte_com_juiz_declarado": {
+      "quais": "as 30 de single-session-preference (regua) e as 24 de abstencao",
+      "argumento": [
+        "Regua e abstencao sao perguntas legitimas — 'o sistema recomenda coisa",
+        "coerente com a preferencia?' e 'o sistema sabe quando calar?' — e ambas so'",
+        "sao verificaveis por juiz. Viram DUAS metricas com nome proprio, com o juiz",
+        "declarado no relatorio, e nao entram na media com as outras.",
+        "NAO excluir a preferencia e esquece-la: a barra B2 falsificou 'e' so' a",
+        "regua'. O corretor tambem so' aprova 17%, e o motivo esta' na resposta, nao",
+        "no gabarito — o leitor devolve um valor curto ('Suica card') onde se pedia",
+        "uma recomendacao. Isso e' uma falha de sistema, barata, e a exclusao a",
+        "esconderia. E' a unica categoria que nunca foi tocada, e agora se sabe por",
+        "onde comecar."
+      ]
+    },
+    "3_nao_excluir_as_molduras_consertar_o_comparador": {
+      "quais": "49 gabaritos que embrulham a resposta numa frase (ssa 20, temporal 20, multi 8, ssu 1)",
+      "argumento": [
+        "Aqui o gabarito esta' certo e a resposta esta' certa; quem erra e' o",
+        "comparador, que so' testa gabarito-dentro-da-resposta e nunca o contrario.",
+        "'38' contra 'gold: 38 subjects' e' recusado. Excluir seria jogar fora",
+        "pergunta boa.",
+        "O conserto ja' existe no repositorio: `obj_match` (e2e.py) faz contencao",
+        "bidirecional para gabarito curto. Ele resgataria 28 das 422 respostas que o",
+        "matcher recusou, e o corretor LLM concorda com 24 dessas 28 — ou seja, o",
+        "resgate e' quase todo legitimo.",
+        "MAS: trocar o comparador muda TODO numero historico. Nao fazer isso na",
+        "mesma rodada de nenhum tratamento, e medir a troca como um braco proprio,",
+        "com previsao antes."
+      ]
+    },
+    "4_o_que_esta_auditoria_proibe": [
+      "Comparar bracos por matcher em single-session-assistant: 23% das perguntas ali",
+      "tem resposta certa recusada e nenhum predicado estrutural flagra nada.",
+      "Concluir que a lista de exclusao resolve o problema da regua. B1 caiu: o",
+      "desacordo e' de 9% a 23% em TODAS as categorias, inclusive nas limpas."
+    ]
+  },
+  "arm_do_desacordo": "k=5 / orcamento 600 / vertex:gemini-3-flash-preview (resultados_benchmark_completo.json) — UM braco so'; mede desacordo de regua, NUNCA teto de sistema",
+  "por_categoria": {
+    "multi-session": {
+      "n": 133,
+      "gold_palavras_mediana": 1,
+      "PRE_REGISTRADO": {
+        "P1_regua": {
+          "n": 0,
+          "ids": []
+        },
+        "P2_alternativa_2a_frase": {
+          "n": 2,
+          "ids": [
+            "60bf93ed",
+            "b3c15d39"
+          ]
+        },
+        "P3_trava_contiguidade": {
+          "n": 16,
+          "novos_alem_de_P1P2": 14,
+          "dos_quais_abstencao": 11,
+          "ids_novos": [
+            "09ba9854_abs",
+            "2311e44b_abs",
+            "60bf93ed_abs",
+            "6456829e_abs",
+            "88432d0a_abs",
+            "a96c20ee_abs",
+            "ba358f49_abs",
+            "e5ba910e_abs",
+            "edced276_abs",
+            "eeda8a6d_abs",
+            "gpt4_194be4b3",
+            "gpt4_2f8be40d",
+            "gpt4_372c3eed_abs",
+            "gpt4_7fce9456"
+          ]
+        },
+        "P4_corretor_sim_matcher_nao": {
+          "n": 12,
+          "pct": 9.0,
+          "ids": [
+            "1192316e",
+            "2311e44b_abs",
+            "3fdac837",
+            "5025383b",
+            "5a7937c8",
+            "60bf93ed",
+            "60bf93ed_abs",
+            "6456829e",
+            "6cb6f249",
+            "80ec1f4f_abs",
+            "aae3761f",
+            "e831120c"
+          ]
+        },
+        "P5_corretor_nao_matcher_sim": {
+          "n": 3,
+          "pct": 2.3,
+          "ids": [
+            "129d1232",
+            "91b15a6e",
+            "d851d5ba"
+          ]
+        }
+      },
+      "DESCRITIVO_POS_HOC": {
+        "D1_abstencao": {
+          "n": 12,
+          "passaram_no_matcher_neste_arm": 0,
+          "menor_alternativa_aceita_mediana_palavras": 15.0,
+          "ids": [
+            "09ba9854_abs",
+            "2311e44b_abs",
+            "60bf93ed_abs",
+            "6456829e_abs",
+            "80ec1f4f_abs",
+            "88432d0a_abs",
+            "a96c20ee_abs",
+            "ba358f49_abs",
+            "e5ba910e_abs",
+            "edced276_abs",
+            "eeda8a6d_abs",
+            "gpt4_372c3eed_abs"
+          ]
+        },
+        "D2_moldura": {
+          "n": 8,
+          "ids": [
+            "3fdac837",
+            "aae3761f",
+            "gpt4_194be4b3",
+            "gpt4_2f8be40d",
+            "gpt4_59c863d7",
+            "gpt4_7fce9456",
+            "gpt4_ab202e7f",
+            "gpt4_f2262a51"
+          ]
+        },
+        "D3_composicao_do_P4": {
+          "P2": 1,
+          "abstencao": 3,
+          "resposta_contida_no_gold": 4,
+          "resto": 4
+        },
+        "D4_obj_match_resgataria": {
+          "n": 3,
+          "corretor_concorda": 3
+        },
+        "D5_acerto_do_arm": {
+          "com_tudo": {
+            "n": 133,
+            "matcher": 36.8,
+            "corretor": 43.6
+          },
+          "sem_as_impossiveis": {
+            "n": 119,
+            "excluidas": 14,
+            "matcher": 41.2,
+            "corretor": 45.4
+          }
+        }
+      }
+    },
+    "temporal-reasoning": {
+      "n": 133,
+      "gold_palavras_mediana": 5,
+      "PRE_REGISTRADO": {
+        "P1_regua": {
+          "n": 0,
+          "ids": []
+        },
+        "P2_alternativa_2a_frase": {
+          "n": 34,
+          "ids": [
+            "08f4fc43",
+            "0bb5a684",
+            "0db4c65d",
+            "2a1811e2",
+            "2c63a862",
+            "2ebe6c90",
+            "4dfccbf7",
+            "8077ef71",
+            "8c18457d",
+            "993da5e2",
+            "9a707b81",
+            "a3045048"
+          ]
+        },
+        "P3_trava_contiguidade": {
+          "n": 40,
+          "novos_alem_de_P1P2": 6,
+          "dos_quais_abstencao": 6,
+          "ids_novos": [
+            "982b5123_abs",
+            "c8090214_abs",
+            "gpt4_70e84552_abs",
+            "gpt4_93159ced_abs",
+            "gpt4_c27434e8_abs",
+            "gpt4_fe651585_abs"
+          ]
+        },
+        "P4_corretor_sim_matcher_nao": {
+          "n": 27,
+          "pct": 20.3,
+          "ids": [
+            "08f4fc43",
+            "0bb5a684",
+            "2a1811e2",
+            "2c63a862",
+            "2ebe6c92",
+            "4dfccbf8",
+            "982b5123_abs",
+            "993da5e2",
+            "9a707b82",
+            "a3045048",
+            "b9cfe692",
+            "c8090214",
+            "dcfa8644",
+            "f0853d11"
+          ]
+        },
+        "P5_corretor_nao_matcher_sim": {
+          "n": 3,
+          "pct": 2.3,
+          "ids": [
+            "gpt4_7abb270c",
+            "gpt4_f420262c",
+            "gpt4_f49edff3"
+          ]
+        }
+      },
+      "DESCRITIVO_POS_HOC": {
+        "D1_abstencao": {
+          "n": 6,
+          "passaram_no_matcher_neste_arm": 0,
+          "menor_alternativa_aceita_mediana_palavras": 11.0,
+          "ids": [
+            "982b5123_abs",
+            "c8090214_abs",
+            "gpt4_70e84552_abs",
+            "gpt4_93159ced_abs",
+            "gpt4_c27434e8_abs",
+            "gpt4_fe651585_abs"
+          ]
+        },
+        "D2_moldura": {
+          "n": 20,
+          "ids": [
+            "0bc8ad93",
+            "4dfccbf8",
+            "6e984302",
+            "eac54add",
+            "gpt4_0a05b494",
+            "gpt4_18c2b244",
+            "gpt4_45189cb4",
+            "gpt4_68e94287",
+            "gpt4_68e94288",
+            "gpt4_7abb270c",
+            "gpt4_7ca326fa",
+            "gpt4_7f6b06db",
+            "gpt4_98f46fc6",
+            "gpt4_a1b77f9c"
+          ]
+        },
+        "D3_composicao_do_P4": {
+          "P2": 9,
+          "abstencao": 1,
+          "resposta_contida_no_gold": 10,
+          "resto": 7
+        },
+        "D4_obj_match_resgataria": {
+          "n": 8,
+          "corretor_concorda": 8
+        },
+        "D5_acerto_do_arm": {
+          "com_tudo": {
+            "n": 133,
+            "matcher": 19.5,
+            "corretor": 37.6
+          },
+          "sem_as_impossiveis": {
+            "n": 93,
+            "excluidas": 40,
+            "matcher": 28.0,
+            "corretor": 43.0
+          }
+        }
+      }
+    },
+    "single-session-user": {
+      "n": 70,
+      "gold_palavras_mediana": 2.0,
+      "PRE_REGISTRADO": {
+        "P1_regua": {
+          "n": 0,
+          "ids": []
+        },
+        "P2_alternativa_2a_frase": {
+          "n": 0,
+          "ids": []
+        },
+        "P3_trava_contiguidade": {
+          "n": 6,
+          "novos_alem_de_P1P2": 6,
+          "dos_quais_abstencao": 6,
+          "ids_novos": [
+            "0862e8bf_abs",
+            "15745da0_abs",
+            "19b5f2b3_abs",
+            "29f2956b_abs",
+            "bc8a6e93_abs",
+            "f4f1d8a4_abs"
+          ]
+        },
+        "P4_corretor_sim_matcher_nao": {
+          "n": 12,
+          "pct": 17.1,
+          "ids": [
+            "0862e8bf_abs",
+            "29f2956b_abs",
+            "3d86fd0a",
+            "4100d0a0",
+            "6f9b354f",
+            "b320f3f8",
+            "b86304ba",
+            "bc8a6e93",
+            "d52b4f67",
+            "dccbc061",
+            "f4f1d8a4",
+            "f8c5f88b"
+          ]
+        },
+        "P5_corretor_nao_matcher_sim": {
+          "n": 0,
+          "pct": 0.0,
+          "ids": []
+        }
+      },
+      "DESCRITIVO_POS_HOC": {
+        "D1_abstencao": {
+          "n": 6,
+          "passaram_no_matcher_neste_arm": 0,
+          "menor_alternativa_aceita_mediana_palavras": 9.5,
+          "ids": [
+            "0862e8bf_abs",
+            "15745da0_abs",
+            "19b5f2b3_abs",
+            "29f2956b_abs",
+            "bc8a6e93_abs",
+            "f4f1d8a4_abs"
+          ]
+        },
+        "D2_moldura": {
+          "n": 1,
+          "ids": [
+            "b86304ba"
+          ]
+        },
+        "D3_composicao_do_P4": {
+          "P2": 0,
+          "abstencao": 2,
+          "resposta_contida_no_gold": 10,
+          "resto": 0
+        },
+        "D4_obj_match_resgataria": {
+          "n": 13,
+          "corretor_concorda": 9
+        },
+        "D5_acerto_do_arm": {
+          "com_tudo": {
+            "n": 70,
+            "matcher": 68.6,
+            "corretor": 85.7
+          },
+          "sem_as_impossiveis": {
+            "n": 64,
+            "excluidas": 6,
+            "matcher": 75.0,
+            "corretor": 90.6
+          }
+        }
+      }
+    },
+    "single-session-assistant": {
+      "n": 56,
+      "gold_palavras_mediana": 2.5,
+      "PRE_REGISTRADO": {
+        "P1_regua": {
+          "n": 0,
+          "ids": []
+        },
+        "P2_alternativa_2a_frase": {
+          "n": 0,
+          "ids": []
+        },
+        "P3_trava_contiguidade": {
+          "n": 1,
+          "novos_alem_de_P1P2": 1,
+          "dos_quais_abstencao": 0,
+          "ids_novos": [
+            "e3fc4d6e"
+          ]
+        },
+        "P4_corretor_sim_matcher_nao": {
+          "n": 13,
+          "pct": 23.2,
+          "ids": [
+            "0e5e2d1a",
+            "16c90bf4",
+            "352ab8bd",
+            "488d3006",
+            "4baee567",
+            "58470ed2",
+            "6222b6eb",
+            "65240037",
+            "8752c811",
+            "89527b6b",
+            "ac031881",
+            "e8a79c70",
+            "e9327a54"
+          ]
+        },
+        "P5_corretor_nao_matcher_sim": {
+          "n": 0,
+          "pct": 0.0,
+          "ids": []
+        }
+      },
+      "DESCRITIVO_POS_HOC": {
+        "D1_abstencao": {
+          "n": 0,
+          "passaram_no_matcher_neste_arm": 0,
+          "menor_alternativa_aceita_mediana_palavras": null,
+          "ids": []
+        },
+        "D2_moldura": {
+          "n": 20,
+          "ids": [
+            "16c90bf4",
+            "1d4da289",
+            "2bf43736",
+            "352ab8bd",
+            "41275add",
+            "4388e9dd",
+            "4baee567",
+            "58470ed2",
+            "6222b6eb",
+            "65240037",
+            "6ae235be",
+            "7161e7e2",
+            "71a3fd6b",
+            "8752c811"
+          ]
+        },
+        "D3_composicao_do_P4": {
+          "P2": 0,
+          "abstencao": 0,
+          "resposta_contida_no_gold": 11,
+          "resto": 2
+        },
+        "D4_obj_match_resgataria": {
+          "n": 4,
+          "corretor_concorda": 4
+        },
+        "D5_acerto_do_arm": {
+          "com_tudo": {
+            "n": 56,
+            "matcher": 66.1,
+            "corretor": 89.3
+          },
+          "sem_as_impossiveis": {
+            "n": 56,
+            "excluidas": 0,
+            "matcher": 66.1,
+            "corretor": 89.3
+          }
+        }
+      }
+    },
+    "single-session-preference": {
+      "n": 30,
+      "gold_palavras_mediana": 57.5,
+      "PRE_REGISTRADO": {
+        "P1_regua": {
+          "n": 30,
+          "ids": [
+            "06878be2",
+            "06f04340",
+            "07b6f563",
+            "09d032c9",
+            "0a34ad58",
+            "0edc2aef",
+            "195a1a1b",
+            "1a1907b4",
+            "1c0ddc50",
+            "1d4e3b97",
+            "1da05512",
+            "32260d93"
+          ]
+        },
+        "P2_alternativa_2a_frase": {
+          "n": 0,
+          "ids": []
+        },
+        "P3_trava_contiguidade": {
+          "n": 0,
+          "novos_alem_de_P1P2": 0,
+          "dos_quais_abstencao": 0,
+          "ids_novos": []
+        },
+        "P4_corretor_sim_matcher_nao": {
+          "n": 4,
+          "pct": 13.3,
+          "ids": [
+            "1a1907b4",
+            "54026fce",
+            "95228167",
+            "d24813b1"
+          ]
+        },
+        "P5_corretor_nao_matcher_sim": {
+          "n": 2,
+          "pct": 6.7,
+          "ids": [
+            "1c0ddc50",
+            "fca70973"
+          ]
+        }
+      },
+      "DESCRITIVO_POS_HOC": {
+        "D1_abstencao": {
+          "n": 0,
+          "passaram_no_matcher_neste_arm": 0,
+          "menor_alternativa_aceita_mediana_palavras": null,
+          "ids": []
+        },
+        "D2_moldura": {
+          "n": 0,
+          "ids": []
+        },
+        "D3_composicao_do_P4": {
+          "P2": 0,
+          "abstencao": 0,
+          "resposta_contida_no_gold": 0,
+          "resto": 4
+        },
+        "D4_obj_match_resgataria": {
+          "n": 0,
+          "corretor_concorda": 0
+        },
+        "D5_acerto_do_arm": {
+          "com_tudo": {
+            "n": 30,
+            "matcher": 10.0,
+            "corretor": 16.7
+          },
+          "sem_as_impossiveis": {
+            "n": 0,
+            "excluidas": 30,
+            "matcher": null,
+            "corretor": null
+          }
+        }
+      }
+    }
+  },
+  "total": {
+    "n": 422,
+    "impossiveis_estruturais": 90,
+    "matcher_com_tudo": 38.6,
+    "corretor_com_tudo": 52.8,
+    "matcher_sem_impossiveis": 48.2,
+    "corretor_sem_impossiveis": 60.8
+  }
+}
