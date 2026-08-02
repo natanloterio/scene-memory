@@ -1,0 +1,18 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "o denso bateu o BM25 na contagem em +7, replicado em duas reguas, e com MENOS texto. Temporal nunca recebeu: a rota dela usa BM25 top-20 de texto cru datado e faz 118/133 contra teto de 124.",
+  "hipotese": "o ganho do denso e do RANQUEADOR e nao da categoria. Se for, temporal ganha algo entre 0 e 6 — o teto limita.",
+  "porque_o_teto_limita_a_previsao": "faltam 6 perguntas. Mesmo um ranqueador perfeito nao pode render mais que isso, e parte das 6 e residuo que o proprio teto chama de fora de alcance. Este e o primeiro braco da sessao cujo ganho maximo possivel e menor que o piso de leitura vezes tres.",
+  "desenho": "as 133 de temporal. Embeddings qwen3-0.6b/trecho das sessoes delas (GPU local, zero API), mesma janela e passo de cobertura_embeddings, mesma INSTRUCAO na consulta. Memoria: top-20 denso de texto cru DATADO, identica em todo o resto a celula campea. Leitor do projeto, think=True, 8192 tokens. So muda o ranqueador.",
+  "previsao": {"controle_bm25": 118, "ponto": 120, "faixa": [114, 124], "teto": 124,
+    "calibracao": "+2 e' o ponto porque o teto so' deixa +6 e a cobertura em temporal ja e melhor que em multi-sessao — ha menos para o ranqueador consertar."},
+  "falsificacao": {
+    "morre_se": "<= +2, que aqui e' o piso de leitura. Ai o ganho do denso e' especifico da contagem, onde a evidencia esta espalhada em 2,6 sessoes e achar todas e o trabalho; em temporal a evidencia e mais concentrada e o BM25 ja a acha.",
+    "e_esse_resultado_negativo_vale": "vale, e e' o mais provavel: separa 'denso e melhor' de 'denso e melhor quando a evidencia esta espalhada', que sao recomendacoes de arquitetura diferentes"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "regua V3, matcher ao lado; controle e o 118/133 medido hoje na mesma memoria e mesmo leitor",
+    "cobertura completa do ouro reportada ANTES do acerto, como em todo braco de busca desta bancada",
+    "diferenca de 1 ou 2 perguntas nao vira conclusao — e aqui o teto so' deixa 6"
+  ]
+}
