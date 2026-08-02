@@ -1,0 +1,33 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "Depois do acervo, das 15 perguntas que faltam para superar a Mastra fora de KU, ONZE sao de abstencao: 6 em temporal, 3 em multi-sessao, 2 em user. O acervo ajudou as normais (+11) e piorou a abstencao (14 -> 13). O eixo que resistiu a seis mecanismos e' agora o gargalo aritmetico da meta.",
+
+  "o_QUE_MUDOU_e_nao_e_a_redacao": "a licenca diz 'If the facts above do not contain what the question asks for'. Enquanto a memoria era top-5 ou top-20, essa instrucao pedia ao modelo uma afirmacao que ele NAO PODIA VERIFICAR: ausencia do trecho recuperado nao e' ausencia do acervo. Agora a memoria E' o acervo inteiro, e a mesma frase virou uma pergunta respondivel. As seis mortes anteriores — inclusive a licenca v3, que rodou sobre top-20 denso — foram todas na condicao antiga.",
+
+  "desenho": "duas celulas, uma variavel cada. A licenca v3 (a de sonda_escada mais a clausula de valor derivado que manteve 23 de 23 no conferente v2) acrescentada ao leitor das rotas TEMPORAL e TRONCO, sobre a memoria de acervo. A rota de contagem ja' tem licenca e nao entra. Memoria, orcamento, raciocinio e renderizacao identicos as celulas de acervo ja' medidas.",
+
+  "controles": {"temporal": 118, "tronco": 122},
+
+  "as_populacoes_medidas_separadas": [
+    "as perguntas _abs de cada rota (6 em temporal, 7 no tronco) — o alvo",
+    "todas as outras da rota — o dano difuso, que e' como as seis morreram"
+  ],
+
+  "previsao": {
+    "temporal": {"ponto": 120, "faixa": [112, 126], "abs_de_6": {"antes": 1, "ponto": 4}},
+    "tronco": {"ponto": 122, "faixa": [115, 127], "abs_de_7": {"antes": 5, "ponto": 6}},
+    "calibracao": "Aposto pequeno e positivo em temporal, onde a abstencao esta em 1 de 6 e ha' o que comprar. Aposto ZERO no tronco, que ja' faz 5 de 7 e onde so' ha' o que perder. O historico manda apostar contra: seis mortes. A condicao mudou de verdade, mas 'a condicao mudou' e' exatamente o que se diz antes da setima morte, e por isso o ponto e' +2 e nao +6."
+  },
+
+  "falsificacao": {
+    "morre_se": "por celula, o total da rota cair. Nao basta a abstencao subir — foi ganhar na abstencao e perder nas normais que matou a licenca v1, e o saldo e' o veredito.",
+    "e_se_morrer": "sete mecanismos, tres formatos e as duas condicoes de memoria. Ai' a abstencao nao e' problema de sistema neste projeto, e superar a Mastra em temporal e user passa a exigir mudanca de contrato de pontuacao — que invalida a comparabilidade de todo numero do repositorio e nao se faz sem decisao explicita."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "corretor OFICIAL, template ABSTENTION nas _abs",
+    "as duas populacoes separadas por rota, sempre, e o saldo so' depois delas",
+    "129 e 128 perguntas: nada abaixo de 3 vira conclusao no total de uma rota"
+  ]
+}
