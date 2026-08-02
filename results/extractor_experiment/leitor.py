@@ -57,7 +57,11 @@ MODELO = "vertex:gemini-3-flash-preview"
 CACHE_RESPOSTA = HERE / "cache-leitor"
 CACHE_NOTA = HERE / "cache-corretor"
 
-SYSTEM_CORRETOR = (
+# O CORRETOR V1, CONGELADO. Nao e' mais usado para corrigir: fica aqui porque a
+# chave do cache-corretor deriva do pedido real, e o pedido inclui este texto.
+# Apagar a string apagaria o acesso as 2352 notas ja' pagas — e com elas a
+# possibilidade de reproduzir qualquer numero publicado antes de 2026-08-02.
+SYSTEM_CORRETOR_V1 = (
     "You grade one answer against the reference answer. Reply with ONLY a JSON "
     'object: {"certo": true|false, "porque": "<up to 12 words>"}\n'
     "\n"
@@ -74,6 +78,64 @@ SYSTEM_CORRETOR = (
     "graded correct, and that turned a shotgun into a point.\n"
     "- This does NOT apply when the reference itself is a list: there the "
     "answer must give all of its items.\n"
+    "- You are NOT shown the memory the answer came from. Do not speculate "
+    "about whether the answer was reachable — grade only what is written."
+)
+
+# O CORRETOR V2. UMA variavel muda: a CHAVE do interruptor.
+#
+# A V1 decidia pela forma do GABARITO — "isto nao vale quando o gabarito e' uma
+# lista". Duas consequencias medidas nesta base, ANTES de qualquer chamada nova:
+#
+#   1. Um gabarito longo de preferencia parece uma lista, entao a regra
+#      anti-espingarda desligava. Resultado: 24 gradings de
+#      single-session-preference com cara de espingarda foram aceitos. Caso
+#      real: "Any suggestions?" para coquetel, gabarito falando do ESTILO de
+#      resposta que o usuario prefere, resposta despejando seis coqueteis —
+#      aceita.
+#
+#   2. Um gabarito de contagem que enumera o que contou tambem parece uma
+#      lista, e ai' entrava a exigencia "o gabarito lista varios, a resposta
+#      precisa dar TODOS". Resultado: a contagem CERTA era recusada. Em 17
+#      gradings o numero da resposta e' exatamente o do gabarito e a nota e'
+#      FALSO — "I attended three weddings. The couples were Rachel and Mike,
+#      Emily and Sarah, and Jen and Tom." contra a resposta "3".
+#
+# Os dois furos sao o MESMO defeito visto de dois lados: a forma do gabarito nao
+# diz quantas coisas foram pedidas. Quem diz e' a pergunta. Por isso os dois
+# bullets que chaveavam no gabarito mudam juntos — mover so' um produziria um
+# corretor que julga espingarda pela pergunta e completude pelo gabarito, o que
+# e' incoerente por construcao, nao "uma variavel a menos".
+SYSTEM_CORRETOR = (
+    "You grade one answer against the reference answer. Reply with ONLY a JSON "
+    'object: {"certo": true|false, "porque": "<up to 12 words>"}\n'
+    "\n"
+    "- TRUE when the answer states the reference's key content: the same names, "
+    "values, numbers. Wording, extra politeness and extra detail are fine.\n"
+    "- FALSE for a refusal, for \"I don't know\", and for an answer that names "
+    "the topic without the value the reference asserts.\n"
+    "- FIRST read the QUESTION and decide what it asks for: ONE value (one "
+    "name, one number, one date, one choice), or SEVERAL things (a list, or "
+    "advice and a recommendation). Decide this from the QUESTION alone. The "
+    "shape of the reference does NOT decide it: a reference may spell out its "
+    "reasoning, or enumerate the items it counted, and still be answering a "
+    "question that asked for a single value.\n"
+    "- QUESTION ASKS FOR ONE VALUE: the answer must give that value, and only "
+    "that value is required. An answer that offers several alternatives hoping "
+    "one is right is FALSE. Naming eight candidates is not answering, even "
+    "when the correct one is among them. Measured: asked for one zombie name, "
+    "an answer listing eight — with the right one inside — was graded correct, "
+    "and that turned a shotgun into a point. A long or detailed reference does "
+    "not license a shotgun. And the other way round: when the question asks "
+    "HOW MANY and the reference gives the number and then enumerates the "
+    "items, the number alone is TRUE — the question did not ask for the "
+    "items.\n"
+    "- QUESTION ASKS FOR SEVERAL THINGS: judge the content, and do not call "
+    "several options a shotgun here. When the question asks for a list and the "
+    "reference lists SEVERAL items, the answer must give ALL of them — one of "
+    "four is FALSE. When the question asks for advice or a recommendation, "
+    "grade whether the substance of the answer matches the substance of the "
+    "reference.\n"
     "- You are NOT shown the memory the answer came from. Do not speculate "
     "about whether the answer was reachable — grade only what is written."
 )
@@ -100,15 +162,28 @@ def responder(memoria: str, pergunta: str, cliente,
                    f"Facts:\n{memoria}\n\nQuestion: {pergunta}\nAnswer:")
 
 
-def corrigir(pergunta: str, gold: str, resposta: str, cliente) -> bool | None:
-    bruto = _chamar(CACHE_NOTA, cliente, SYSTEM_CORRETOR,
-                    f"QUESTION:\n{pergunta}\n\nREFERENCE ANSWER:\n{gold}\n\n"
-                    f"ANSWER TO GRADE:\n{resposta}\n\nJSON:")
+def user_corretor(pergunta: str, gold: str, resposta: str) -> str:
+    """A mensagem do corretor, montada num lugar so'.
+
+    A chave do cache vem do pedido real; montar este texto em dois lugares e'
+    exatamente como se le o cache errado em silencio.
+    """
+    return (f"QUESTION:\n{pergunta}\n\nREFERENCE ANSWER:\n{gold}\n\n"
+            f"ANSWER TO GRADE:\n{resposta}\n\nJSON:")
+
+
+def nota_de(bruto: str) -> bool | None:
     inicio, fim = bruto.find("{"), bruto.rfind("}")
     try:
         return bool(json.loads(bruto[inicio:fim + 1]).get("certo"))
     except (ValueError, json.JSONDecodeError):
         return None          # abstencao explicita, nunca contada como erro
+
+
+def corrigir(pergunta: str, gold: str, resposta: str, cliente,
+             system: str = SYSTEM_CORRETOR) -> bool | None:
+    return nota_de(_chamar(CACHE_NOTA, cliente, system,
+                           user_corretor(pergunta, gold, resposta)))
 
 
 def cliente_leitor(max_tokens: int = 256):
