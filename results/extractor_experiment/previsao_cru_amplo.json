@@ -1,0 +1,35 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "o texto cru do top-10 deu 66% contra 59% do pipeline de fatos, e o corte por cobertura mostrou que os 15 pontos ate o teto de 81% sao INTEIROS de busca. Cinco ranqueadores lexicais foram medidos hoje e nenhum melhora a cobertura: b=0 da +2, cobertura-gulosa empata, uniao-por-termo despenca para 37%. Ranquear melhor esta esgotado; sobra recuperar MAIS.",
+  "curva_de_cobertura_medida_antes": {
+    "k=10": {"cobertura": "79%", "palavras": 20149},
+    "k=20": {"cobertura": "88%", "palavras": 38834},
+    "k=30": {"cobertura": "96%", "palavras": 56577},
+    "k=todas": {"cobertura": "100%", "palavras": 78637},
+    "oraculo": {"cobertura": "100%", "palavras": 6091, "acerto": "81%"}
+  },
+  "hipotese": "a cobertura e a restricao que sobrou, e ela se compra com volume. No limite — TODAS as sessoes, sem busca nenhuma — a cobertura e 100% por construcao e o unico fator restante e se o leitor acha a evidencia em 78 mil palavras.",
+  "o_que_o_braco_isola": "k=todas contra o oraculo tem a MESMA cobertura de 100% e 13x a diferenca de palavras. A distancia entre os dois e' degradacao por comprimento pura, sem nenhum outro fator. E a primeira medicao disso nesta bancada em escala real; em 18 mil palavras ela valeu 3 pontos.",
+  "desenho": "as mesmas 113 de contagem, texto cru, leitor enumerar v2, 2048 tokens, think=False — identico as outras celulas de texto cru. Duas celulas novas: k=20 e k=todas. Teto de caracteres subido para 600000 e o numero de textos cortados e reportado; com 120000 o braco anterior cortou 74 de 113 e isso ja foi contabilizado la.",
+  "custo_declarado": "78 mil palavras por pergunta na celula maior, ~40x o orcamento do sistema. NAO e proposta de producao. E a medicao de onde esta o teto quando a busca deixa de ser um fator.",
+  "previsao": {
+    "sistema (linha de fato, 2000 pal.)": 67,
+    "texto cru top-10 (18724 pal.)": 75,
+    "oraculo (6091 pal., cobertura 100%)": 91,
+    "texto cru top-20": {"ponto": 78, "faixa": [70, 86]},
+    "texto cru TODAS": {"ponto": 82, "faixa": [60, 93]},
+    "calibracao": "a aritmetica pura de cobertura da 82 para k=20 e 92 para todas. Desconto pesado na celula grande porque a degradacao em 78 mil palavras e exatamente o que nunca foi medido — e o unico numero desta previsao que eu nao tenho como ancorar."
+  },
+  "falsificacao": {
+    "a_afirmacao_testada": "a cobertura e a restricao, e volume de texto cru a compra",
+    "morre_se": "k=todas <= 75, o mesmo do top-10. Ai a cobertura extra e engolida pela degradacao, o volume nao e caminho, e a busca volta a ser obrigatoria — com o agravante de que nenhum ranqueador lexical a melhora",
+    "confirma_forte_se": "k=todas >= 85. Ai a contagem chega perto do teto SEM BUSCA NENHUMA, e a arquitetura para essa forma de pergunta e contexto cheio, nao memoria"
+  },
+  "regras_de_leitura_declaradas_antes": [
+    "diferenca de 1 ou 2 perguntas nao e legivel",
+    "as respostas sem a linha ANSWER sao contadas e reportadas — foi assim que o braco do teto quase publicou uma medicao quebrada",
+    "os textos cortados pelo teto de caracteres sao contados e reportados, e se cortarem sessao de ouro isso entra na leitura",
+    "os dois criterios lado a lado"
+  ],
+  "o_que_isto_nao_e": "nao e uma proposta de jogar a memoria fora. As outras quatro categorias nao foram medidas assim, o custo e proibitivo em producao, e a citacao ja mostrou que o que ajuda contagem fere temporal. E' a medicao do teto de UMA forma de pergunta com a busca removida da equacao."
+}
