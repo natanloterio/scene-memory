@@ -1,0 +1,13 @@
+{
+  "escrita_em": "2026-08-02, ANTES de rodar (e commitada antes)",
+  "de_onde_vem": "o teto (5674a7b) mediu a folga: extracao + busca custam 28 perguntas em 113, o raciocinio custa 2. O gargalo nao e o leitor.",
+  "hipotese": "o extrator nao e deterministico — dois sorteios do mesmo prompt na mesma unidade compartilham 11% a 71% das triplas. A sessao inteira tratou isso como ruido a controlar. Se a perda de EXTRACAO e o gargalo, a mesma propriedade e alavanca: a uniao de dois sorteios tem recall maior que qualquer um. E os dois caches ja existem.",
+  "risco_declarado": "mais fatos disputam o mesmo orcamento de 2000 palavras. Foi assim que k=20 com corte de 600 ficou NOVE pontos pior que k=5 com o mesmo corte. Por isso o braco mede tambem quantos fatos a uniao acrescenta: se acrescentar muito e o acerto nao subir, a resposta e DILUICAO, nao falta de recall.",
+  "previsao": {
+    "fatos_acrescentados_pelo_sorteio_2": "+50% a +120% sobre o sorteio 1, dado que a sobreposicao de triplas medida foi de 11% a 71%",
+    "acerto_nas_113": {"sorteio_1_com_v2": 0.56, "faixa": [0.54, 0.64], "ponto": 0.58},
+    "calibracao": "em multi-sessao errei para cima quatro vezes e para baixo uma. Faixa larga de proposito e ponto conservador."
+  },
+  "falsificacao": "<= 56% mata a uniao de sorteios SOB ORCAMENTO. O diagnostico seguinte estaria no numero de fatos acrescentados: muitos fatos novos + acerto parado = diluicao, e o proximo passo seria uniao com selecao por relacao em vez de por BM25 de linha; poucos fatos novos = os sorteios divergem na FORMA e concordam no CONTEUDO, e a perda de extracao nao e recuperavel por repeticao.",
+  "o_que_isto_nao_e": "nao e uma proposta de producao — extrair duas vezes dobra o custo de escrita. E um teste de ONDE esta a perda. Se a uniao pagar, a versao barata e um extrator com recall maior, nao dois sorteios."
+}
