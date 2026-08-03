@@ -1,0 +1,34 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "Abri as 8 erradas de KU, como a previsao anterior mandava. SEIS SAO DE ABSTENCAO e so' duas sao erro de conteudo. E a rota de KU nunca teve licenca — nem a v1, nem a v3. O pote e' exatamente a lacuna: 70 + 6 = 76, que e' o numero para superar a Mastra em KU.",
+
+  "as_seis_sao_de_um_tipo_muito_limpo": "cada uma nomeia uma entidade ausente com uma PARECIDA presente: Shinjuku contra Harajuku, Dr. Johnson contra Dr. Smith, table tennis contra tennis, football contra baseball, restaurante italiano contra coreano, Software Engineer Manager contra Senior Software Engineer. E' o caso que o texto da licenca descreve melhor.",
+
+  "e_o_que_joga_contra": "quatro das seis sao 'how many / how often / how long' — a forma de VALOR DERIVADO que produziu recusa falsa em todas as medicoes anteriores. Por isso a licenca aqui e' a V3, que tem a clausula de valor derivado; ela manteve 23 de 23 verdadeiros no conferente v2 e limpou um terco dos falsos.",
+
+  "o_gatilho": "a rota de KU e' gateada (por rotulo — ressalva grave para o numero, e ela vai junto). Para este braco isso significa que a licenca nao pode cobrar em nenhuma das outras 422 perguntas, por construcao. Mesmo desenho do braco anterior, que rendeu zero porque o defeito diagnosticado nao existia; aqui o defeito esta contado, sao 6 de 8.",
+
+  "desenho": "UMA variavel: LICENCA_V3 acrescentada ao leitor da rota de KU. Memoria identica a celula B (fatos datados + acervo datado), mesmo orcamento, mesmo raciocinio, mesmo corretor oficial com template de knowledge-update nas normais e ABSTENTION nas _abs.",
+
+  "controle": {"total": 70, "abstencao": "0 de 6", "normais": "70 de 72"},
+
+  "previsao": {
+    "abstencao": {"ponto": 4, "faixa": [2, 6], "de": 6},
+    "normais": {"ponto": 67, "faixa": [62, 70], "de": 72},
+    "total": {"ponto": 71, "faixa": [65, 76]},
+    "calibracao": "A licenca sobre o acervo teve recall PERFEITO nas outras duas rotas (13 de 13), entao espero pegar quase todas as 6. O que decide e' a precisao: la' foram 25 recusas para 13 certas. Aqui as 72 normais de KU sao perguntas de valor unico ('qual e o meu X atual'), nao de agregacao — ha' menos armadilha de valor derivado que em temporal e contagem. Por isso o ponto e' +1 e nao 0, mas a faixa cruza o zero e este braco pode perfeitamente morrer."
+  },
+
+  "falsificacao": {
+    "morre_se": "o total cair, ou seja < 70. Ganhar na abstencao e perder o mesmo nas normais e' o resultado que ja' apareceu sete vezes e nao vira ponto.",
+    "confirma_se": ">= 73",
+    "o_alvo": "76 supera a Mastra em KU. Exige as 6 de abstencao sem perder nenhuma normal, que seria precisao perfeita — nao aposto nisso."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "as duas populacoes separadas: as 6 _abs e as 72 normais, sempre",
+    "quantas recusas ao todo e quantas eram verdadeiras — a precisao vai publicada, como nas outras rotas",
+    "78 perguntas: uma vale 1,3 ponto. Nada abaixo de 3 vira conclusao no total"
+  ]
+}
