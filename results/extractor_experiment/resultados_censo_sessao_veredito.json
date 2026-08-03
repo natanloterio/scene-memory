@@ -178,5 +178,22 @@
       "gpt4_fe651585_abs"
     ],
     "consequencia": "o teto do ganho do C3 na rota era 2, e ele fez exatamente 2. O -32 nao e' ganho baixo, e' dano alto."
+  },
+  "placar_das_minhas_previsoes": {
+    "acertei": {
+      "C1_nas_17": "previ 5 [2,9], deu 2 — dentro",
+      "C2_abstencao": "previ 3 [1,5] e declarei a barra em 3; deu 2 — MORREU como a barra mandava",
+      "censo_zero_nas_6": "previ 5 [3,6], deu 6 — deteccao perfeita",
+      "custo": "previ +16% de overhead e ~mesmos tokens; medido +16%",
+      "ganho_fora_da_rota": "previ 5 [3,5], deu 5/5",
+      "quebras_fora_da_rota": "previ 9 [3,22], deu 21 — dentro da faixa, mas no topo dela"
+    },
+    "ERREI": {
+      "a_direcao_da_ultima_hipotese": "previ que o dano do C3 seria MENOR fora de temporal (15% contra 29%), porque la' a resposta e' um valor escrito e nao precisa de duas ancoras de data. Deu 35% — MAIOR. A faixa cobriu o numero, mas o mecanismo que eu propus estava errado: purificar ate' a frase perde contexto em qualquer rota, nao so' onde ha' aritmetica.",
+      "C1_nas_129": "previ 121 [113,126], deu 104 — FORA da faixa, por baixo",
+      "C3_nas_17": "nao previ C3 separadamente na previsao original; ele entrou na emenda 3 com ponto 4 [1,8] e deu 7",
+      "recall_do_map_nas_17": "previ 0.91 [0.76,1.0], deu 0.65 — fora da faixa. Nas 129 deu 0.81, dentro."
+    },
+    "a_previsao_que_mais_ensinou": "a de C1 nas 129. Eu previ +3 e deu -14. O erro tem endereco: eu tratei o recall do map como o parametro critico e declarei a barra nele; o parametro critico era a PRECISAO, e quando a emenda 2 inverteu a barra eu nao reajustei a previsao de acerto junto."
   }
 }
