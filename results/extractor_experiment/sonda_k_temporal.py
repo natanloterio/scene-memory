@@ -128,9 +128,17 @@ def main() -> None:
         linha = "".join(f"{sum(saida[f'k{k}']['certo'][q] for q in alvos if notas[q]['categoria']==cat):>7}" for k in KS)
         print(f"{cat:<30}{linha}   de {n[cat]}")
 
+    # FUNDE em vez de sobrescrever. Esta sonda rodou tres vezes — (5,10,20),
+    # depois --k=40 --k=0, depois --k=0 — e cada rodada APAGOU as celulas
+    # anteriores. As notas por pergunta de k=5 e k=10 se perderam; sobreviveram
+    # so' os totais impressos no commit 811de8a. E' o mesmo defeito que ja' foi
+    # consertado em sonda_acervo_rotas.py e que aqui passou batido: um resultado
+    # que some porque a rodada seguinte foi menor.
     destino = HERE / "resultados_k_temporal.json"
-    destino.write_text(json.dumps({"controle": CONTROLE, **saida}, indent=2,
-                                  ensure_ascii=False), encoding="utf-8")
+    anterior = (json.loads(destino.read_text(encoding="utf-8"))
+                if destino.exists() else {})
+    destino.write_text(json.dumps({**anterior, "controle": CONTROLE, **saida},
+                                  indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nescrito em {destino.name}")
 
 
