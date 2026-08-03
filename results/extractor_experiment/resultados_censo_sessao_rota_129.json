@@ -1,0 +1,2217 @@
+{
+  "modo": "rota",
+  "n": 129,
+  "tipos": {},
+  "recall_ouro": [
+    223,
+    274
+  ],
+  "volume_mediano": 2,
+  "custo": {
+    "chamadas_alvos": 129,
+    "chamadas_map": 6445,
+    "palavras_entrada_map": 10175313,
+    "segundos": 858,
+    "sem_parse": 0,
+    "bloqueadas": 1
+  },
+  "alvos": {
+    "001be529": [
+      "the user applied for asylum",
+      "a decision was made on the user's asylum application",
+      "the user waited for a period of time for the decision"
+    ],
+    "08f4fc43": [
+      "the user attended a Sunday mass at St. Mary's Church",
+      "the user attended an Ash Wednesday service at the cathedral"
+    ],
+    "0bb5a684": [
+      "the user was preparing for a team meeting",
+      "the user attended a workshop on 'Effective Communication in the Workplace"
+    ],
+    "0bc8ad92": [
+      "the user visited a museum",
+      "the user was with a friend during a museum visit"
+    ],
+    "0bc8ad93": [
+      "the user mentioned visiting a museum",
+      "the user visited a museum two months ago"
+    ],
+    "0db4c65d": [
+      "the user finished reading 'The Seven Husbands of Evelyn Hugo",
+      "the user attended a book reading event at the local library",
+      "the author of 'The Silent Patient' discussed her latest thriller novel at the event"
+    ],
+    "0ea62687": [
+      "the user owns a car",
+      "the user recorded miles per gallon data a few months ago",
+      "the user has current miles per gallon data"
+    ],
+    "15745da0": [
+      "the user collects vintage cameras"
+    ],
+    "15745da0_abs": [
+      "the user collects vintage films"
+    ],
+    "2a1811e2": [
+      "the user mentioned the Hindu festival of Holi",
+      "the user mentioned a Sunday mass at St. Mary's Church"
+    ],
+    "2ebe6c92": [
+      "the user finished a book",
+      "the user finished a book a week ago"
+    ],
+    "370a8ff4": [
+      "the user had the flu",
+      "the user recovered from the flu",
+      "the user went on a 10th jog outdoors"
+    ],
+    "4dfccbf7": [
+      "the user started taking ukulele lessons",
+      "the user decided to take an acoustic guitar to a guitar tech for servicing"
+    ],
+    "4dfccbf8": [
+      "the user did something with Rachel",
+      "the user and Rachel did something on a specific Wednesday two months ago"
+    ],
+    "5e1b23de": [
+      "the user attended a photography workshop"
+    ],
+    "6613b389": [
+      "the user has an anniversary",
+      "Rachel got engaged"
+    ],
+    "6e984302": [
+      "the user mentioned an investment",
+      "the investment was for a competition",
+      "the user bought something"
+    ],
+    "71017276": [
+      "the user met up with their aunt",
+      "the user received a crystal chandelier"
+    ],
+    "71017277": [
+      "the user received a piece of jewelry last Saturday"
+    ],
+    "726462e0": [
+      "the user made a purchase from a new clothing brand",
+      "the user received a discount on that purchase"
+    ],
+    "7405e8b1": [
+      "the user placed a first order from HelloFresh",
+      "the user received a discount on their first HelloFresh order",
+      "the user placed a first order from UberEats",
+      "the user received a discount on their first UberEats order"
+    ],
+    "8077ef71": [
+      "the user attended a networking event"
+    ],
+    "8c18457d": [
+      "the user bought a gift for their brother's graduation ceremony",
+      "the user bought a birthday gift for their best friend"
+    ],
+    "92a0aa75": [
+      "the user has a current role",
+      "the user is working"
+    ],
+    "982b5123": [
+      "the user booked an Airbnb",
+      "the Airbnb is in San Francisco"
+    ],
+    "993da5e2": [
+      "the user has a new area rug",
+      "the user rearranged their living room furniture"
+    ],
+    "9a707b81": [
+      "the user attended a baking class",
+      "the baking class was at a local culinary school",
+      "the user made a friend's birthday cake"
+    ],
+    "9a707b82": [
+      "the user mentioned cooking something",
+      "the user has a friend",
+      "the user cooked for their friend"
+    ],
+    "9aaed6a3": [
+      "the user earned cashback",
+      "the user shopped at SaveMart",
+      "the user shopped last Thursday"
+    ],
+    "a3045048": [
+      "the user's best friend had a birthday party",
+      "the user ordered a gift for their best friend"
+    ],
+    "a3838d2b": [
+      "the user participated in charity events",
+      "the user participated in the 'Run for the Cure' event"
+    ],
+    "af082822": [
+      "the user attended a friends and family sale",
+      "the sale was at Nordstrom"
+    ],
+    "b29f3365": [
+      "the user was taking guitar lessons",
+      "the user bought a new guitar amp"
+    ],
+    "b46e15ed": [
+      "the user participated in two charity events",
+      "the charity events occurred on consecutive days"
+    ],
+    "b46e15ee": [
+      "the user participated in a charity event",
+      "the charity event occurred a month ago"
+    ],
+    "b9cfe692": [
+      "the user finished reading 'The Seven Husbands of Evelyn Hugo",
+      "the user finished reading 'The Nightingale",
+      "the user mentioned how long it took to read 'The Seven Husbands of Evelyn Hugo",
+      "the user mentioned how long it took to read 'The Nightingale"
+    ],
+    "bbf86515": [
+      "the user participated in the 'Turbocharged Tuesdays' event",
+      "the user mentioned an event called 'Rack Fest"
+    ],
+    "bcbe585f": [
+      "the user attended a bird watching workshop",
+      "the workshop was at the local Audubon society"
+    ],
+    "c8090214": [
+      "the user bought an iPhone 13 Pro",
+      "the user attended the Holiday Market"
+    ],
+    "c8090214_abs": [
+      "the user bought an iPad",
+      "the user attended the Holiday Market"
+    ],
+    "c9f37c46": [
+      "the user watched stand-up comedy specials regularly",
+      "the user attended an open mic night",
+      "the open mic night was at a local comedy club"
+    ],
+    "cc6d1ec1": [
+      "the user has been bird watching",
+      "the user attended a bird watching workshop"
+    ],
+    "dcfa8644": [
+      "the user bought Adidas running shoes",
+      "the user owned old Converse sneakers",
+      "a shoelace on the Converse sneakers broke"
+    ],
+    "e4e14d04": [
+      "the user was a member of 'Book Lovers Unite",
+      "the user attended a meetup"
+    ],
+    "eac54adc": [
+      "the user launched a website",
+      "the user signed a contract with their first client"
+    ],
+    "eac54add": [
+      "the user mentioned a business milestone",
+      "the user mentioned a business milestone four weeks ago"
+    ],
+    "f0853d11": [
+      "the 'Walk for Hunger' event occurred",
+      "the 'Coastal Cleanup' event occurred"
+    ],
+    "gpt4_0a05b494": [
+      "the user met a woman selling jam at a farmer's market",
+      "the user met a tourist from Australia"
+    ],
+    "gpt4_0b2f1d21": [
+      "the user purchased a coffee maker",
+      "a stand mixer malfunctioned"
+    ],
+    "gpt4_18c2b244": [
+      "the user signed up for the rewards program at ShopRite",
+      "the user used a Buy One Get One Free coupon on Luvs diapers at Walmart",
+      "the user redeemed $12 cashback for a $10 Amazon gift card from Ibotta"
+    ],
+    "gpt4_1916e0ea": [
+      "the user cancelled a FarmFresh subscription",
+      "the user did online grocery shopping from Instacart"
+    ],
+    "gpt4_1a1dc16d": [
+      "the user had a meeting with Rachel",
+      "the user attended or discussed a pride parade"
+    ],
+    "gpt4_1d4ab0c9": [
+      "the user started watering an herb garden",
+      "the user harvested a first batch of fresh herbs"
+    ],
+    "gpt4_1e4a8aeb": [
+      "the user attended a gardening workshop",
+      "the user planted tomato saplings"
+    ],
+    "gpt4_1e4a8aec": [
+      "the user did a gardening-related activity",
+      "the user did a gardening-related activity two weeks ago"
+    ],
+    "gpt4_213fd887": [
+      "the user participated in a volleyball league",
+      "the user participated in a charity 5K run",
+      "the charity 5K run was to raise money for a local children's hospital"
+    ],
+    "gpt4_21adecb5": [
+      "the user completed an undergraduate degree",
+      "the user submitted a master's thesis"
+    ],
+    "gpt4_2312f94c": [
+      "the user got a Samsung Galaxy S22",
+      "the user got a Dell XPS 13"
+    ],
+    "gpt4_2487a7cb": [
+      "the user attended the 'Effective Time Management' workshop",
+      "the user attended the 'Data Analysis using Python' webinar"
+    ],
+    "gpt4_2655b836": [
+      "the user has a new car",
+      "the car had its first service",
+      "the car had an issue after the service"
+    ],
+    "gpt4_2d58bcd6": [
+      "the user finished reading 'The Hate U Give",
+      "the user finished reading 'The Nightingale"
+    ],
+    "gpt4_2f56ae70": [
+      "the user started using a streaming service"
+    ],
+    "gpt4_2f584639": [
+      "the user bought a necklace for their sister",
+      "the user bought a photo album for their mom"
+    ],
+    "gpt4_2f91af09": [
+      "the user started writing again three weeks ago",
+      "the user completed short stories",
+      "the user completed poems",
+      "the user completed pieces for a writing challenge"
+    ],
+    "gpt4_385a5000": [
+      "the user started tomato seeds",
+      "the user started marigold seeds"
+    ],
+    "gpt4_45189cb4": [
+      "the user watched sports events in January",
+      "the user mentioned specific sports events they watched"
+    ],
+    "gpt4_468eb063": [
+      "the user met Emma"
+    ],
+    "gpt4_468eb064": [
+      "the user had a lunch last Tuesday",
+      "the user met with someone during that lunch"
+    ],
+    "gpt4_483dd43c": [
+      "the user started watching 'The Crown",
+      "the user started watching 'Game of Thrones"
+    ],
+    "gpt4_4929293a": [
+      "the user's cousin had a wedding",
+      "Michael had an engagement party"
+    ],
+    "gpt4_4929293b": [
+      "the user has a relative",
+      "a life event involving the user's relative occurred",
+      "the user participated in a life event a week ago"
+    ],
+    "gpt4_4edbafa2": [
+      "the user attended a BBQ event in June",
+      "the user attended more than one BBQ event in June"
+    ],
+    "gpt4_4ef30696": [
+      "the user finished reading 'The Nightingale",
+      "the user started reading 'The Hitchhiker's Guide to the Galaxy"
+    ],
+    "gpt4_4fc4f797": [
+      "the user received feedback about their car's suspension",
+      "the user tested a new suspension setup"
+    ],
+    "gpt4_5438fa52": [
+      "the user attended a cultural festival",
+      "the user started Spanish classes"
+    ],
+    "gpt4_59149c77": [
+      "the user visited the Museum of Modern Art (MoMA)",
+      "the user visited the 'Ancient Civilizations' exhibit at the Metropolitan Museum of Art"
+    ],
+    "gpt4_59149c78": [
+      "the user participated in an art-related event",
+      "the user mentioned the art-related event two weeks ago"
+    ],
+    "gpt4_61e13b3c": [
+      "the user sold homemade baked goods at the Farmers' Market",
+      "the user participated in the Spring Fling Market"
+    ],
+    "gpt4_65aabe59": [
+      "the user set up a smart thermostat",
+      "the user set up a mesh network system"
+    ],
+    "gpt4_68e94287": [
+      "the user participated in the #PlankChallenge",
+      "the user posted a vegan chili recipe"
+    ],
+    "gpt4_68e94288": [
+      "the user participated in a social media activity 5 days ago"
+    ],
+    "gpt4_6dc9b45b": [
+      "the user attended the Seattle International Film Festival"
+    ],
+    "gpt4_6ed717ea": [
+      "the user purchased a dog bed for Max",
+      "the user purchased training pads for Luna"
+    ],
+    "gpt4_70e84552": [
+      "the user fixed the fence",
+      "the user trimmed the goats' hooves"
+    ],
+    "gpt4_70e84552_abs": [
+      "the user fixed the fence",
+      "the user purchased three cows from Peter"
+    ],
+    "gpt4_74aed68e": [
+      "the user replaced their spark plugs",
+      "the user participated in the Turbocharged Tuesdays auto racking event"
+    ],
+    "gpt4_76048e76": [
+      "the user took care of a bike in February",
+      "the user took care of a car in February"
+    ],
+    "gpt4_78cf46a3": [
+      "the narrator lost their phone charger",
+      "the narrator received a new phone case"
+    ],
+    "gpt4_7a0daae1": [
+      "the user bought a new tennis racket",
+      "the user received the tennis racket"
+    ],
+    "gpt4_7abb270c": [
+      "the user visited six museums",
+      "the user mentioned the order of museum visits"
+    ],
+    "gpt4_7bc6cf22": [
+      "the user read the March 15th issue of The New Yorker"
+    ],
+    "gpt4_7ca326fa": [
+      "Emma graduated",
+      "Rachel graduated",
+      "Alex graduated"
+    ],
+    "gpt4_7ddcf75f": [
+      "the user went on a whitewater rafting trip",
+      "the trip was in the Oregon mountains"
+    ],
+    "gpt4_7de946e7": [
+      "the user dealt with a persistent cough",
+      "the user dealt with a skin tag removal"
+    ],
+    "gpt4_7f6b06db": [
+      "the user took three trips",
+      "the user took these trips in the past three months"
+    ],
+    "gpt4_7fce9456": [
+      "the user viewed properties",
+      "the user made an offer on a townhouse",
+      "the townhouse is in the Brookside neighborhood"
+    ],
+    "gpt4_8279ba02": [
+      "the user bought a smoker"
+    ],
+    "gpt4_8279ba03": [
+      "the user bought a kitchen appliance",
+      "the user mentioned a purchase made 10 days ago"
+    ],
+    "gpt4_85da3956": [
+      "the user attended the 'Summer Nights' festival",
+      "the festival was at Universal Studios Hollywood"
+    ],
+    "gpt4_88806d6e": [
+      "the user met Mark and Sarah",
+      "the user met Tom"
+    ],
+    "gpt4_8c8961ae": [
+      "the user took a trip to Europe with family",
+      "the user took a solo trip to Thailand"
+    ],
+    "gpt4_8e165409": [
+      "the user repotted a spider plant",
+      "the user gave Mrs. Johnson cuttings from a spider plant"
+    ],
+    "gpt4_93159ced": [
+      "the user started a job at NovaTech",
+      "the user worked somewhere before starting at NovaTech"
+    ],
+    "gpt4_93159ced_abs": [
+      "the user started a job at Google",
+      "the user worked somewhere before their job at Google"
+    ],
+    "gpt4_93f6379c": [
+      "the user joined a group called 'Page Turners",
+      "the user joined a group called 'Marketing Professionals"
+    ],
+    "gpt4_98f46fc6": [
+      "the user participated in a charity gala",
+      "the user participated in a charity bake sale"
+    ],
+    "gpt4_a2d1d1f6": [
+      "the user has an herb garden kit",
+      "the user harvested a batch of fresh herbs",
+      "the user mentioned the date of the harvest"
+    ],
+    "gpt4_af6db32f": [
+      "the user watched the Super Bowl"
+    ],
+    "gpt4_b0863698": [
+      "the user participated in a 5K charity run"
+    ],
+    "gpt4_b4a80587": [
+      "the user went on a road trip to the coast",
+      "a new prime lens arrived"
+    ],
+    "gpt4_b5700ca9": [
+      "the user attended a Maundy Thursday service",
+      "the service was at the Episcopal Church"
+    ],
+    "gpt4_c27434e8": [
+      "the user started a Ferrari model project",
+      "the user started a Japanese Zero fighter plane model project"
+    ],
+    "gpt4_c27434e8_abs": [
+      "the user started a Ferrari model project",
+      "the user started a Porsche 991 Turbo S model project"
+    ],
+    "gpt4_cd90e484": [
+      "the user has new binoculars",
+      "the user saw American goldfinches",
+      "the American goldfinches returned to the area"
+    ],
+    "gpt4_d31cdae3": [
+      "the narrator took a solo trip to Europe",
+      "the narrator took a family road trip across the American Southwest"
+    ],
+    "gpt4_d6585ce8": [
+      "the user attended concerts in the past two months",
+      "the user attended musical events in the past two months"
+    ],
+    "gpt4_d6585ce9": [
+      "the user went to a music event last Saturday"
+    ],
+    "gpt4_d9af6064": [
+      "the user set up a smart thermostat",
+      "the user set up a new router"
+    ],
+    "gpt4_e061b84f": [
+      "the user participated in three sports events",
+      "the sports events occurred during the past month"
+    ],
+    "gpt4_e061b84g": [
+      "the user participated in a sports event",
+      "the user mentioned a sports event two weeks ago"
+    ],
+    "gpt4_e072b769": [
+      "the user started using the cashback app 'Ibotta"
+    ],
+    "gpt4_e414231e": [
+      "the user fixed their mountain bike",
+      "the user decided to upgrade their road bike's pedals"
+    ],
+    "gpt4_ec93e27f": [
+      "the user used a bus",
+      "the user used a train"
+    ],
+    "gpt4_f420262c": [
+      "the user flew with multiple airlines",
+      "the user flew with airlines before today"
+    ],
+    "gpt4_f49edff3": [
+      "the user helped a friend prepare a nursery",
+      "the user helped a cousin pick out stuff for a baby shower",
+      "the user ordered a customized phone case for a friend's birthday"
+    ],
+    "gpt4_fa19884c": [
+      "the user started playing along to their favorite songs on an old keyboard",
+      "the user discovered a bluegrass band"
+    ],
+    "gpt4_fa19884d": [
+      "the user started listening to a new artist",
+      "the user listened to an artist last Friday"
+    ],
+    "gpt4_fe651585": [
+      "Rachel became a parent",
+      "Alex became a parent"
+    ],
+    "gpt4_fe651585_abs": [
+      "Tom became a parent",
+      "Alex became a parent"
+    ]
+  },
+  "selecoes": {
+    "001be529": [
+      46
+    ],
+    "08f4fc43": [
+      26,
+      30
+    ],
+    "0bb5a684": [
+      5,
+      19
+    ],
+    "0bc8ad92": [
+      9,
+      11,
+      27
+    ],
+    "0bc8ad93": [
+      8,
+      9,
+      11,
+      20
+    ],
+    "0db4c65d": [
+      30,
+      40
+    ],
+    "0ea62687": [
+      0
+    ],
+    "15745da0": [
+      3,
+      7,
+      41
+    ],
+    "15745da0_abs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "2a1811e2": [
+      3,
+      18,
+      26
+    ],
+    "2ebe6c92": [
+      46
+    ],
+    "370a8ff4": [
+      20
+    ],
+    "4dfccbf7": [
+      7,
+      13,
+      19,
+      39,
+      42
+    ],
+    "4dfccbf8": [
+      4,
+      44
+    ],
+    "5e1b23de": [
+      13,
+      15
+    ],
+    "6613b389": [
+      2,
+      12
+    ],
+    "6e984302": [
+      19,
+      43
+    ],
+    "71017276": [
+      44
+    ],
+    "71017277": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "726462e0": [
+      11
+    ],
+    "7405e8b1": [
+      11
+    ],
+    "8077ef71": [
+      9,
+      14,
+      48
+    ],
+    "8c18457d": [
+      9,
+      31
+    ],
+    "92a0aa75": [
+      7,
+      33,
+      37
+    ],
+    "982b5123": [
+      26
+    ],
+    "993da5e2": [
+      5,
+      8,
+      15,
+      16,
+      31,
+      33,
+      46
+    ],
+    "9a707b81": [
+      19,
+      22,
+      50
+    ],
+    "9a707b82": [
+      13,
+      16,
+      32,
+      54
+    ],
+    "9aaed6a3": [
+      17
+    ],
+    "a3045048": [
+      26,
+      37
+    ],
+    "a3838d2b": [
+      12,
+      25,
+      34,
+      36,
+      38
+    ],
+    "af082822": [
+      9,
+      38
+    ],
+    "b29f3365": [
+      18,
+      31
+    ],
+    "b46e15ed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "b46e15ee": [
+      1,
+      11,
+      23,
+      30
+    ],
+    "b9cfe692": [
+      9,
+      13,
+      27
+    ],
+    "bbf86515": [
+      30,
+      35
+    ],
+    "bcbe585f": [
+      20
+    ],
+    "c8090214": [
+      28
+    ],
+    "c8090214_abs": [
+      39
+    ],
+    "c9f37c46": [
+      5,
+      35
+    ],
+    "cc6d1ec1": [
+      36
+    ],
+    "dcfa8644": [
+      16,
+      36
+    ],
+    "e4e14d04": [
+      11,
+      41
+    ],
+    "eac54adc": [
+      0,
+      27
+    ],
+    "eac54add": [
+      9,
+      32,
+      36
+    ],
+    "f0853d11": [
+      19
+    ],
+    "gpt4_0a05b494": [
+      7,
+      37
+    ],
+    "gpt4_0b2f1d21": [
+      3,
+      7,
+      14,
+      15,
+      44
+    ],
+    "gpt4_18c2b244": [
+      25,
+      36,
+      37
+    ],
+    "gpt4_1916e0ea": [
+      4,
+      17
+    ],
+    "gpt4_1a1dc16d": [
+      34,
+      42
+    ],
+    "gpt4_1d4ab0c9": [
+      13,
+      30
+    ],
+    "gpt4_1e4a8aeb": [
+      2
+    ],
+    "gpt4_1e4a8aec": [
+      30,
+      48
+    ],
+    "gpt4_213fd887": [
+      7,
+      16
+    ],
+    "gpt4_21adecb5": [
+      25,
+      38
+    ],
+    "gpt4_2312f94c": [
+      8,
+      21
+    ],
+    "gpt4_2487a7cb": [
+      21,
+      43
+    ],
+    "gpt4_2655b836": [
+      12,
+      13
+    ],
+    "gpt4_2d58bcd6": [
+      4,
+      45
+    ],
+    "gpt4_2f56ae70": [
+      24,
+      27,
+      36
+    ],
+    "gpt4_2f584639": [
+      9,
+      18
+    ],
+    "gpt4_2f91af09": [
+      8,
+      42
+    ],
+    "gpt4_385a5000": [
+      12,
+      52
+    ],
+    "gpt4_45189cb4": [
+      1,
+      3,
+      4
+    ],
+    "gpt4_468eb063": [
+      10
+    ],
+    "gpt4_468eb064": [
+      17
+    ],
+    "gpt4_483dd43c": [
+      19,
+      39
+    ],
+    "gpt4_4929293a": [
+      17,
+      29
+    ],
+    "gpt4_4929293b": [
+      11,
+      12,
+      32,
+      48
+    ],
+    "gpt4_4edbafa2": [
+      33,
+      41
+    ],
+    "gpt4_4ef30696": [
+      2,
+      42
+    ],
+    "gpt4_4fc4f797": [
+      22,
+      36
+    ],
+    "gpt4_5438fa52": [
+      3,
+      20,
+      24,
+      26
+    ],
+    "gpt4_59149c77": [
+      5,
+      29
+    ],
+    "gpt4_59149c78": [
+      2,
+      31,
+      38
+    ],
+    "gpt4_61e13b3c": [
+      32,
+      45
+    ],
+    "gpt4_65aabe59": [
+      21,
+      39
+    ],
+    "gpt4_68e94287": [
+      13,
+      21
+    ],
+    "gpt4_68e94288": [
+      34
+    ],
+    "gpt4_6dc9b45b": [
+      44
+    ],
+    "gpt4_6ed717ea": [
+      14,
+      20
+    ],
+    "gpt4_70e84552": [
+      10,
+      43
+    ],
+    "gpt4_70e84552_abs": [
+      51
+    ],
+    "gpt4_74aed68e": [
+      2
+    ],
+    "gpt4_76048e76": [
+      20,
+      22
+    ],
+    "gpt4_78cf46a3": [
+      37,
+      48
+    ],
+    "gpt4_7a0daae1": [
+      9,
+      12
+    ],
+    "gpt4_7abb270c": [
+      47
+    ],
+    "gpt4_7bc6cf22": [
+      5
+    ],
+    "gpt4_7ca326fa": [
+      14,
+      20,
+      54
+    ],
+    "gpt4_7ddcf75f": [
+      13
+    ],
+    "gpt4_7de946e7": [
+      28,
+      44
+    ],
+    "gpt4_7f6b06db": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+    ],
+    "gpt4_7fce9456": [
+      23,
+      29,
+      30,
+      37,
+      41
+    ],
+    "gpt4_8279ba02": [
+      10,
+      12,
+      13,
+      25,
+      48
+    ],
+    "gpt4_8279ba03": [
+      36
+    ],
+    "gpt4_85da3956": [
+      24,
+      43
+    ],
+    "gpt4_88806d6e": [
+      9,
+      44
+    ],
+    "gpt4_8c8961ae": [
+      6,
+      20
+    ],
+    "gpt4_8e165409": [
+      3,
+      22,
+      33
+    ],
+    "gpt4_93159ced": [
+      0
+    ],
+    "gpt4_93159ced_abs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "gpt4_93f6379c": [
+      3,
+      37
+    ],
+    "gpt4_98f46fc6": [
+      6,
+      13
+    ],
+    "gpt4_a2d1d1f6": [
+      14
+    ],
+    "gpt4_af6db32f": [
+      24,
+      35,
+      40
+    ],
+    "gpt4_b0863698": [
+      28,
+      38
+    ],
+    "gpt4_b4a80587": [
+      11,
+      25
+    ],
+    "gpt4_b5700ca9": [
+      25
+    ],
+    "gpt4_c27434e8": [
+      18,
+      27
+    ],
+    "gpt4_c27434e8_abs": [
+      0,
+      41
+    ],
+    "gpt4_cd90e484": [
+      34,
+      39
+    ],
+    "gpt4_d31cdae3": [
+      20,
+      29
+    ],
+    "gpt4_d6585ce8": [
+      3,
+      26,
+      53
+    ],
+    "gpt4_d6585ce9": [
+      0,
+      17
+    ],
+    "gpt4_d9af6064": [
+      41,
+      43
+    ],
+    "gpt4_e061b84f": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+    ],
+    "gpt4_e061b84g": [
+      11,
+      32,
+      39
+    ],
+    "gpt4_e072b769": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "gpt4_e414231e": [
+      1,
+      24
+    ],
+    "gpt4_ec93e27f": [
+      0,
+      11,
+      27
+    ],
+    "gpt4_f420262c": [
+      19,
+      29,
+      40,
+      45,
+      46
+    ],
+    "gpt4_f49edff3": [
+      19,
+      40,
+      43
+    ],
+    "gpt4_fa19884c": [
+      6,
+      18,
+      37
+    ],
+    "gpt4_fa19884d": [
+      38
+    ],
+    "gpt4_fe651585": [
+      41,
+      48
+    ],
+    "gpt4_fe651585_abs": [
+      9
+    ]
+  },
+  "censos": {
+    "001be529": [
+      1,
+      1,
+      1
+    ],
+    "08f4fc43": [
+      1,
+      1
+    ],
+    "0bb5a684": [
+      2,
+      1
+    ],
+    "0bc8ad92": [
+      3,
+      1
+    ],
+    "0bc8ad93": [
+      4,
+      0
+    ],
+    "0db4c65d": [
+      1,
+      1,
+      1
+    ],
+    "0ea62687": [
+      3,
+      1,
+      1
+    ],
+    "15745da0": [
+      3
+    ],
+    "15745da0_abs": [
+      0
+    ],
+    "2a1811e2": [
+      2,
+      2
+    ],
+    "2ebe6c92": [
+      1,
+      0
+    ],
+    "370a8ff4": [
+      1,
+      1,
+      1
+    ],
+    "4dfccbf7": [
+      4,
+      5
+    ],
+    "4dfccbf8": [
+      2,
+      0
+    ],
+    "5e1b23de": [
+      2
+    ],
+    "6613b389": [
+      2,
+      1
+    ],
+    "6e984302": [
+      0,
+      0,
+      2
+    ],
+    "71017276": [
+      0,
+      1
+    ],
+    "71017277": [
+      0
+    ],
+    "726462e0": [
+      1,
+      1
+    ],
+    "7405e8b1": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "8077ef71": [
+      3
+    ],
+    "8c18457d": [
+      1,
+      1
+    ],
+    "92a0aa75": [
+      3,
+      3
+    ],
+    "982b5123": [
+      1,
+      1
+    ],
+    "993da5e2": [
+      6,
+      6
+    ],
+    "9a707b81": [
+      2,
+      2,
+      2
+    ],
+    "9a707b82": [
+      3,
+      2,
+      1
+    ],
+    "9aaed6a3": [
+      0,
+      1,
+      1
+    ],
+    "a3045048": [
+      2,
+      1
+    ],
+    "a3838d2b": [
+      4,
+      1
+    ],
+    "af082822": [
+      1,
+      2
+    ],
+    "b29f3365": [
+      1,
+      2
+    ],
+    "b46e15ed": [
+      0,
+      0
+    ],
+    "b46e15ee": [
+      4,
+      0
+    ],
+    "b9cfe692": [
+      2,
+      2,
+      1,
+      1
+    ],
+    "bbf86515": [
+      1,
+      1
+    ],
+    "bcbe585f": [
+      1,
+      1
+    ],
+    "c8090214": [
+      1,
+      1
+    ],
+    "c8090214_abs": [
+      0,
+      1
+    ],
+    "c9f37c46": [
+      1,
+      1,
+      1
+    ],
+    "cc6d1ec1": [
+      1,
+      1
+    ],
+    "dcfa8644": [
+      1,
+      1,
+      1
+    ],
+    "e4e14d04": [
+      2,
+      1
+    ],
+    "eac54adc": [
+      1,
+      1
+    ],
+    "eac54add": [
+      3,
+      0
+    ],
+    "f0853d11": [
+      1,
+      1
+    ],
+    "gpt4_0a05b494": [
+      1,
+      1
+    ],
+    "gpt4_0b2f1d21": [
+      4,
+      4
+    ],
+    "gpt4_18c2b244": [
+      1,
+      1,
+      1
+    ],
+    "gpt4_1916e0ea": [
+      1,
+      1
+    ],
+    "gpt4_1a1dc16d": [
+      1,
+      1
+    ],
+    "gpt4_1d4ab0c9": [
+      1,
+      1
+    ],
+    "gpt4_1e4a8aeb": [
+      1,
+      1
+    ],
+    "gpt4_1e4a8aec": [
+      2,
+      1
+    ],
+    "gpt4_213fd887": [
+      1,
+      1,
+      1
+    ],
+    "gpt4_21adecb5": [
+      1,
+      1
+    ],
+    "gpt4_2312f94c": [
+      2,
+      1
+    ],
+    "gpt4_2487a7cb": [
+      1,
+      1
+    ],
+    "gpt4_2655b836": [
+      2,
+      1,
+      0
+    ],
+    "gpt4_2d58bcd6": [
+      1,
+      2
+    ],
+    "gpt4_2f56ae70": [
+      3
+    ],
+    "gpt4_2f584639": [
+      2,
+      1
+    ],
+    "gpt4_2f91af09": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "gpt4_385a5000": [
+      1,
+      1
+    ],
+    "gpt4_45189cb4": [
+      3,
+      3
+    ],
+    "gpt4_468eb063": [
+      1
+    ],
+    "gpt4_468eb064": [
+      1,
+      1
+    ],
+    "gpt4_483dd43c": [
+      1,
+      1
+    ],
+    "gpt4_4929293a": [
+      1,
+      1
+    ],
+    "gpt4_4929293b": [
+      7,
+      4,
+      1
+    ],
+    "gpt4_4edbafa2": [
+      2,
+      1
+    ],
+    "gpt4_4ef30696": [
+      1,
+      1
+    ],
+    "gpt4_4fc4f797": [
+      1,
+      1
+    ],
+    "gpt4_5438fa52": [
+      3,
+      1
+    ],
+    "gpt4_59149c77": [
+      1,
+      1
+    ],
+    "gpt4_59149c78": [
+      3,
+      0
+    ],
+    "gpt4_61e13b3c": [
+      1,
+      1
+    ],
+    "gpt4_65aabe59": [
+      1,
+      1
+    ],
+    "gpt4_68e94287": [
+      1,
+      1
+    ],
+    "gpt4_68e94288": [
+      1
+    ],
+    "gpt4_6dc9b45b": [
+      1
+    ],
+    "gpt4_6ed717ea": [
+      1,
+      1
+    ],
+    "gpt4_70e84552": [
+      1,
+      1
+    ],
+    "gpt4_70e84552_abs": [
+      1,
+      0
+    ],
+    "gpt4_74aed68e": [
+      2,
+      1
+    ],
+    "gpt4_76048e76": [
+      1,
+      1
+    ],
+    "gpt4_78cf46a3": [
+      1,
+      1
+    ],
+    "gpt4_7a0daae1": [
+      1,
+      1
+    ],
+    "gpt4_7abb270c": [
+      1,
+      1
+    ],
+    "gpt4_7bc6cf22": [
+      1
+    ],
+    "gpt4_7ca326fa": [
+      1,
+      1,
+      1
+    ],
+    "gpt4_7ddcf75f": [
+      1,
+      1
+    ],
+    "gpt4_7de946e7": [
+      1,
+      1
+    ],
+    "gpt4_7f6b06db": [
+      0,
+      0
+    ],
+    "gpt4_7fce9456": [
+      2,
+      3,
+      3
+    ],
+    "gpt4_8279ba02": [
+      5
+    ],
+    "gpt4_8279ba03": [
+      1,
+      1
+    ],
+    "gpt4_85da3956": [
+      2,
+      2
+    ],
+    "gpt4_88806d6e": [
+      1,
+      1
+    ],
+    "gpt4_8c8961ae": [
+      1,
+      1
+    ],
+    "gpt4_8e165409": [
+      2,
+      2
+    ],
+    "gpt4_93159ced": [
+      1,
+      0
+    ],
+    "gpt4_93159ced_abs": [
+      0,
+      0
+    ],
+    "gpt4_93f6379c": [
+      1,
+      1
+    ],
+    "gpt4_98f46fc6": [
+      1,
+      1
+    ],
+    "gpt4_a2d1d1f6": [
+      1,
+      1,
+      1
+    ],
+    "gpt4_af6db32f": [
+      3
+    ],
+    "gpt4_b0863698": [
+      2
+    ],
+    "gpt4_b4a80587": [
+      1,
+      1
+    ],
+    "gpt4_b5700ca9": [
+      1,
+      1
+    ],
+    "gpt4_c27434e8": [
+      2,
+      1
+    ],
+    "gpt4_c27434e8_abs": [
+      2,
+      0
+    ],
+    "gpt4_cd90e484": [
+      1,
+      1,
+      1
+    ],
+    "gpt4_d31cdae3": [
+      1,
+      1
+    ],
+    "gpt4_d6585ce8": [
+      1,
+      1
+    ],
+    "gpt4_d6585ce9": [
+      2
+    ],
+    "gpt4_d9af6064": [
+      1,
+      2
+    ],
+    "gpt4_e061b84f": [
+      0,
+      0
+    ],
+    "gpt4_e061b84g": [
+      3,
+      0
+    ],
+    "gpt4_e072b769": [
+      0
+    ],
+    "gpt4_e414231e": [
+      1,
+      2
+    ],
+    "gpt4_ec93e27f": [
+      2,
+      1
+    ],
+    "gpt4_f420262c": [
+      4,
+      5
+    ],
+    "gpt4_f49edff3": [
+      1,
+      1,
+      1
+    ],
+    "gpt4_fa19884c": [
+      2,
+      2
+    ],
+    "gpt4_fa19884d": [
+      1,
+      0
+    ],
+    "gpt4_fe651585": [
+      1,
+      1
+    ],
+    "gpt4_fe651585_abs": [
+      0,
+      1
+    ]
+  },
+  "censo_zero": 26,
+  "C3": {
+    "certo": {
+      "001be529": true,
+      "08f4fc43": true,
+      "0bb5a684": false,
+      "0bc8ad92": true,
+      "0bc8ad93": true,
+      "0db4c65d": true,
+      "0ea62687": false,
+      "15745da0": true,
+      "15745da0_abs": false,
+      "2a1811e2": true,
+      "2ebe6c92": true,
+      "370a8ff4": false,
+      "4dfccbf7": true,
+      "4dfccbf8": true,
+      "5e1b23de": true,
+      "6613b389": true,
+      "6e984302": false,
+      "71017276": true,
+      "71017277": false,
+      "726462e0": true,
+      "7405e8b1": false,
+      "8077ef71": true,
+      "8c18457d": true,
+      "92a0aa75": false,
+      "982b5123": false,
+      "993da5e2": true,
+      "9a707b81": false,
+      "9a707b82": true,
+      "9aaed6a3": false,
+      "a3045048": false,
+      "a3838d2b": false,
+      "af082822": true,
+      "b29f3365": true,
+      "b46e15ed": false,
+      "b46e15ee": true,
+      "b9cfe692": true,
+      "bbf86515": true,
+      "bcbe585f": true,
+      "c8090214": true,
+      "c8090214_abs": false,
+      "c9f37c46": false,
+      "cc6d1ec1": false,
+      "dcfa8644": false,
+      "e4e14d04": true,
+      "eac54adc": true,
+      "eac54add": false,
+      "f0853d11": false,
+      "gpt4_0a05b494": true,
+      "gpt4_0b2f1d21": false,
+      "gpt4_18c2b244": true,
+      "gpt4_1916e0ea": true,
+      "gpt4_1a1dc16d": true,
+      "gpt4_1d4ab0c9": true,
+      "gpt4_1e4a8aeb": false,
+      "gpt4_1e4a8aec": true,
+      "gpt4_213fd887": true,
+      "gpt4_21adecb5": true,
+      "gpt4_2312f94c": true,
+      "gpt4_2487a7cb": true,
+      "gpt4_2655b836": false,
+      "gpt4_2d58bcd6": false,
+      "gpt4_2f56ae70": true,
+      "gpt4_2f584639": true,
+      "gpt4_2f91af09": false,
+      "gpt4_385a5000": true,
+      "gpt4_45189cb4": true,
+      "gpt4_468eb063": true,
+      "gpt4_468eb064": true,
+      "gpt4_483dd43c": true,
+      "gpt4_4929293a": true,
+      "gpt4_4929293b": true,
+      "gpt4_4edbafa2": true,
+      "gpt4_4ef30696": true,
+      "gpt4_4fc4f797": true,
+      "gpt4_5438fa52": true,
+      "gpt4_59149c77": true,
+      "gpt4_59149c78": false,
+      "gpt4_61e13b3c": true,
+      "gpt4_65aabe59": false,
+      "gpt4_68e94287": true,
+      "gpt4_68e94288": true,
+      "gpt4_6dc9b45b": true,
+      "gpt4_6ed717ea": true,
+      "gpt4_70e84552": true,
+      "gpt4_70e84552_abs": false,
+      "gpt4_74aed68e": false,
+      "gpt4_76048e76": false,
+      "gpt4_78cf46a3": true,
+      "gpt4_7a0daae1": true,
+      "gpt4_7abb270c": false,
+      "gpt4_7bc6cf22": true,
+      "gpt4_7ca326fa": true,
+      "gpt4_7ddcf75f": true,
+      "gpt4_7de946e7": true,
+      "gpt4_7f6b06db": false,
+      "gpt4_7fce9456": false,
+      "gpt4_8279ba02": true,
+      "gpt4_8279ba03": true,
+      "gpt4_85da3956": true,
+      "gpt4_88806d6e": true,
+      "gpt4_8c8961ae": true,
+      "gpt4_8e165409": true,
+      "gpt4_93159ced": false,
+      "gpt4_93159ced_abs": false,
+      "gpt4_93f6379c": true,
+      "gpt4_98f46fc6": true,
+      "gpt4_a2d1d1f6": true,
+      "gpt4_af6db32f": true,
+      "gpt4_b0863698": true,
+      "gpt4_b4a80587": true,
+      "gpt4_b5700ca9": true,
+      "gpt4_c27434e8": true,
+      "gpt4_c27434e8_abs": false,
+      "gpt4_cd90e484": false,
+      "gpt4_d31cdae3": true,
+      "gpt4_d6585ce8": false,
+      "gpt4_d6585ce9": false,
+      "gpt4_d9af6064": true,
+      "gpt4_e061b84f": false,
+      "gpt4_e061b84g": true,
+      "gpt4_e072b769": false,
+      "gpt4_e414231e": true,
+      "gpt4_ec93e27f": true,
+      "gpt4_f420262c": false,
+      "gpt4_f49edff3": true,
+      "gpt4_fa19884c": true,
+      "gpt4_fa19884d": true,
+      "gpt4_fe651585": false,
+      "gpt4_fe651585_abs": true
+    },
+    "respostas": {
+      "001be529": "Over a year",
+      "08f4fc43": "30",
+      "0bb5a684": "5",
+      "0bc8ad92": "5",
+      "0bc8ad93": "No",
+      "0db4c65d": "18 days",
+      "0ea62687": "10",
+      "15745da0": "three months",
+      "15745da0_abs": "2 years, 2 months, 20 days",
+      "2a1811e2": "21",
+      "2ebe6c92": "\"The Nightingale\" by Kristin Hannah",
+      "370a8ff4": "10",
+      "4dfccbf7": "24",
+      "4dfccbf8": "ukulele lessons",
+      "5e1b23de": "3",
+      "6613b389": "2",
+      "6e984302": "a modeling tool set, a wire cutter, and a sculpting mat",
+      "71017276": "4",
+      "71017277": "my husband",
+      "726462e0": "10%",
+      "7405e8b1": "Unknown",
+      "8077ef71": "26",
+      "8c18457d": "7",
+      "92a0aa75": "2 years and 4 months",
+      "982b5123": "3",
+      "993da5e2": "1 week",
+      "9a707b81": "24",
+      "9a707b82": "chocolate cake",
+      "9aaed6a3": "Unknown",
+      "a3045048": "5",
+      "a3838d2b": "2",
+      "af082822": "2",
+      "b29f3365": "4 weeks",
+      "b46e15ed": "6",
+      "b46e15ee": "Walk for Hunger",
+      "b9cfe692": "5.5 weeks",
+      "bbf86515": "4",
+      "bcbe585f": "4",
+      "c8090214": "7",
+      "c8090214_abs": "7",
+      "c9f37c46": "0 months",
+      "cc6d1ec1": "recently",
+      "dcfa8644": "24",
+      "e4e14d04": "2 weeks",
+      "eac54adc": "19",
+      "eac54add": "Collaborated with an influencer who promoted my product to her 10,000 followers",
+      "f0853d11": "6",
+      "gpt4_0a05b494": "The woman selling jam at the farmer's market",
+      "gpt4_0b2f1d21": "purchase of the coffee maker",
+      "gpt4_18c2b244": "1. I used a Buy One Get One Free coupon on Luvs diapers at Walmart\n2. I redeemed $12 cashback for a $10 Amazon gift card from Ibotta\n3. I signed up for the rewards program at ShopRite",
+      "gpt4_1916e0ea": "54",
+      "gpt4_1a1dc16d": "meeting with Rachel",
+      "gpt4_1d4ab0c9": "24",
+      "gpt4_1e4a8aeb": "23",
+      "gpt4_1e4a8aec": "planted 12 new tomato saplings",
+      "gpt4_213fd887": "volleyball league",
+      "gpt4_21adecb5": "6",
+      "gpt4_2312f94c": "Samsung Galaxy S22",
+      "gpt4_2487a7cb": "Data Analysis using Python webinar",
+      "gpt4_2655b836": "None",
+      "gpt4_2d58bcd6": "The Nightingale",
+      "gpt4_2f56ae70": "Disney+",
+      "gpt4_2f584639": "photo album",
+      "gpt4_2f91af09": "22",
+      "gpt4_385a5000": "tomatoes",
+      "gpt4_45189cb4": "NBA game, College Football National Championship, NFL playoffs",
+      "gpt4_468eb063": "9",
+      "gpt4_468eb064": "Emma",
+      "gpt4_483dd43c": "Game of Thrones",
+      "gpt4_4929293a": "Michael's engagement party",
+      "gpt4_4929293b": "cousin's wedding",
+      "gpt4_4edbafa2": "2023/06/03",
+      "gpt4_4ef30696": "1",
+      "gpt4_4fc4f797": "38",
+      "gpt4_5438fa52": "the start of my Spanish classes",
+      "gpt4_59149c77": "7",
+      "gpt4_59149c78": "local farm stay",
+      "gpt4_61e13b3c": "3",
+      "gpt4_65aabe59": "mesh network system",
+      "gpt4_68e94287": "my post about vegan chili recipe",
+      "gpt4_68e94288": "#PlankChallenge",
+      "gpt4_6dc9b45b": "4",
+      "gpt4_6ed717ea": "training pads for Luna",
+      "gpt4_70e84552": "fixing the fence",
+      "gpt4_70e84552_abs": "purchasing three cows from Peter",
+      "gpt4_74aed68e": "0",
+      "gpt4_76048e76": "car",
+      "gpt4_78cf46a3": "receiving their new phone case",
+      "gpt4_7a0daae1": "1",
+      "gpt4_7abb270c": "Natural History Museum, Modern Art Museum",
+      "gpt4_7bc6cf22": "12",
+      "gpt4_7ca326fa": "Emma, Rachel, Alex",
+      "gpt4_7ddcf75f": "3",
+      "gpt4_7de946e7": "persistent cough",
+      "gpt4_7f6b06db": "Paris, Tokyo, New York",
+      "gpt4_7fce9456": "some",
+      "gpt4_8279ba02": "10",
+      "gpt4_8279ba03": "smoker",
+      "gpt4_85da3956": "3 weeks",
+      "gpt4_88806d6e": "Tom",
+      "gpt4_8c8961ae": "solo trip to Thailand",
+      "gpt4_8e165409": "14",
+      "gpt4_93159ced": "Unknown",
+      "gpt4_93159ced_abs": "2 years",
+      "gpt4_93f6379c": "Page Turners",
+      "gpt4_98f46fc6": "charity bake sale",
+      "gpt4_a2d1d1f6": "3",
+      "gpt4_af6db32f": "17",
+      "gpt4_b0863698": "7 days ago",
+      "gpt4_b4a80587": "arrival of the new prime lens",
+      "gpt4_b5700ca9": "4",
+      "gpt4_c27434e8": "Japanese Zero fighter plane model",
+      "gpt4_c27434e8_abs": "Porsche 991 Turbo S model",
+      "gpt4_cd90e484": "0 days",
+      "gpt4_d31cdae3": "the family road trip across the American Southwest",
+      "gpt4_d6585ce8": "Billie Eilish concert, music festival in Brooklyn, music festival in Brooklyn",
+      "gpt4_d6585ce9": "my sister",
+      "gpt4_d9af6064": "new router",
+      "gpt4_e061b84f": "Swimming competition, tennis tournament, marathon",
+      "gpt4_e061b84g": "company's annual charity soccer tournament",
+      "gpt4_e072b769": "68",
+      "gpt4_e414231e": "4",
+      "gpt4_ec93e27f": "train",
+      "gpt4_f420262c": "JetBlue, Delta, American Airlines, American Airlines",
+      "gpt4_f49edff3": "the day I helped my friend prepare the nursery, the day I helped my cousin pick out stuff for her baby shower, and the day I ordered a customized phone case for my friend's birthday",
+      "gpt4_fa19884c": "6",
+      "gpt4_fa19884d": "a bluegrass band that features a banjo player",
+      "gpt4_fe651585": "Rachel",
+      "gpt4_fe651585_abs": "Unknown"
+    },
+    "acerto": 86,
+    "palavras_memoria": 37
+  }
+}
