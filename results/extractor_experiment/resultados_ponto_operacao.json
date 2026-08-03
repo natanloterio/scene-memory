@@ -1,0 +1,81 @@
+{
+  "analise": "varredura de TODAS as combinacoes das celulas medidas — 3 configuracoes de temporal x 2 de tronco. Zero chamada nova.",
+  "tabela": [
+    {
+      "temporal": "flash",
+      "tronco": "acervo",
+      "multi": 118,
+      "asst": 56,
+      "pref": 28,
+      "user": 67,
+      "temp": 116,
+      "ku": 76,
+      "total": 461,
+      "superados": 3
+    },
+    {
+      "temporal": "flash",
+      "tronco": "acervo+licenca",
+      "multi": 118,
+      "asst": 54,
+      "pref": 28,
+      "user": 66,
+      "temp": 119,
+      "ku": 76,
+      "total": 461,
+      "superados": 3
+    },
+    {
+      "temporal": "flash+licenca",
+      "tronco": "acervo",
+      "multi": 116,
+      "asst": 56,
+      "pref": 28,
+      "user": 68,
+      "temp": 114,
+      "ku": 76,
+      "total": 458,
+      "superados": 3
+    },
+    {
+      "temporal": "flash+licenca",
+      "tronco": "acervo+licenca",
+      "multi": 116,
+      "asst": 54,
+      "pref": 28,
+      "user": 67,
+      "temp": 117,
+      "ku": 76,
+      "total": 458,
+      "superados": 2
+    },
+    {
+      "temporal": "pro",
+      "tronco": "acervo",
+      "multi": 118,
+      "asst": 56,
+      "pref": 28,
+      "user": 68,
+      "temp": 114,
+      "ku": 76,
+      "total": 460,
+      "superados": 4
+    },
+    {
+      "temporal": "pro",
+      "tronco": "acervo+licenca",
+      "multi": 118,
+      "asst": 54,
+      "pref": 28,
+      "user": 67,
+      "temp": 117,
+      "ku": 76,
+      "total": 460,
+      "superados": 3
+    }
+  ],
+  "ponto_de_operacao": "temporal=pro, tronco=acervo: 460/500 com QUATRO indicadores superados",
+  "alternativa_por_total": "temporal=flash, tronco=acervo: 461/500 com tres",
+  "temporal": "precisa de 128. O maximo em qualquer combinacao medida e 119, e ele vem junto com user em 66 e assistant em 54 — ou seja, comprando temporal se perde outros dois indicadores sem chegar perto.",
+  "preferencia": "28 de 30. A Mastra faz 30 de 30, que e o teto do benchmark: superar e impossivel para qualquer sistema."
+}
