@@ -1,0 +1,28 @@
+{
+  "temporal": {
+    "sem": 118,
+    "solta": 115,
+    "gateada": 118,
+    "recusas_preservadas": [
+      9,
+      5
+    ],
+    "recusas_descartadas": [
+      5,
+      1
+    ]
+  },
+  "tronco": {
+    "sem": 122,
+    "solta": 122,
+    "gateada": 122,
+    "recusas_preservadas": [
+      11,
+      7
+    ],
+    "recusas_descartadas": [
+      0,
+      0
+    ]
+  }
+}
