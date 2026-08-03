@@ -1,0 +1,83 @@
+{
+  "controle": 28,
+  "total": 26,
+  "n": 30,
+  "alvos": {
+    "195a1a1b": [
+      false,
+      false
+    ],
+    "75832dbd": [
+      false,
+      false
+    ]
+  },
+  "quebrou": [
+    "54026fce",
+    "a89d7624"
+  ],
+  "certo": {
+    "06878be2": true,
+    "06f04340": true,
+    "07b6f563": true,
+    "09d032c9": true,
+    "0a34ad58": true,
+    "0edc2aef": true,
+    "195a1a1b": false,
+    "1a1907b4": true,
+    "1c0ddc50": true,
+    "1d4e3b97": true,
+    "1da05512": true,
+    "32260d93": true,
+    "35a27287": true,
+    "38146c39": true,
+    "505af2f5": true,
+    "54026fce": false,
+    "57f827a0": true,
+    "6b7dfb22": true,
+    "75832dbd": false,
+    "75f70248": true,
+    "8a2466db": true,
+    "95228167": true,
+    "a89d7624": false,
+    "afdc33df": true,
+    "b0479f84": true,
+    "b6025781": true,
+    "caf03d32": true,
+    "d24813b1": true,
+    "d6233ab6": true,
+    "fca70973": true
+  },
+  "respostas": {
+    "06878be2": "To complement your **Sony A7R IV** and **Sony 24-70mm f/2.8 lens**, a professional backpack from **Peak Design** or **Think Tank Photo** will provide the durability and comfort you requested. To complete your **Gitzo GT3543LS** setup, you should consider the **Gitzo GH3382QD ballhead**, which is specifically designed to handle the weight of your gear. Additionally, the **Godox AK-R1 magnetic accessory kit** is a perfect creative complement for your new **Godox V1** flash.",
+    "06f04340": "You should serve grilled chicken or fish paired with a quinoa salad that incorporates your homegrown cherry tomatoes and fresh basil, similar to the roasted vegetable version you recently enjoyed. To further utilize your harvest, create a refreshing garden salad using your mint and basil as a healthy side for your mom's 60th birthday dinner. This meal will perfectly complement the lemon blueberry poppy seed cake and blueberry lemon glaze you have already chosen.",
+    "07b6f563": "To replace the cracked screen protector on your iPhone 13 Pro, you should look for a high-quality tempered glass protector from brands like Zagg or TechArmor. You could also fulfill your plan to get a wireless charging power bank for cable-free convenience, which would be a great upgrade from your current Best Buy model. For a wallet case, since you were concerned about the bulk of the OtterBox, a slim leather option from Nomad or Bellroy would better suit your needs.",
+    "09d032c9": "To manage your battery life, you should utilize the **portable power bank** and **wireless charging pad** you recently acquired for your move to **Edinburgh**. Keeping these organized in your **Bellroy Tech Kit** or **Peak Design Tech Pouch** will ensure your **Anker PowerCore** or **Mophie Powerstation** is ready for your long-haul flight from **JFK**. This is especially important for maintaining power during your 30-40 minute commutes or while navigating the colder Scottish weather.",
+    "0a34ad58": "Since you are nervous, use your Suica card to handle the specific transfer at Shimbashi Station for your Tsukiji Fish Market trip. You can stay organized by keeping your Nikko National Park guided tour details in your TripIt app, and for a direct route to the Park Hyatt Tokyo, stick with the Narita Express (N'EX) to avoid the transfer at Ueno. These specific tools will help you navigate from Shinjuku to shopping districts like Harajuku and Ginza.",
+    "0edc2aef": "Based on your interest in the **Space Needle Romance Package** at **The Edgewater Hotel**, you should consider the **W South Beach** in Miami, which offers luxury suites with private plunge pools and balconies. Like the **W Seattle** you researched for its rooftop pool, this location features high-end amenities that align with your preference for unique hotel features. This would be an excellent spot to relax your back in a neutral position after your Sunday morning tennis matches.",
+    "195a1a1b": "To help you wind down by 9:30 pm, you can use the **Insight Timer** app for the **guided imagery** exercises you mentioned for coping with emotions and finding comfort. You could also spend time on your **cityscape painting** project, utilizing the **fabric stamping** and **drybrushing** techniques you recently mastered. Finally, consider writing in the **journal** you started on January 15th to reflect on your progress or draft new **poetry**.",
+    "1a1907b4": "You should prepare the Pimm's Cup with a Twist using your Hendrick's gin and the Ruby Red Grapefruit simple syrup you selected for its balanced flavor and pink hue. Be sure to muddle the cucumber slices as you planned to provide the fresh texture you prefer over using juice. Serving this cocktail in your Collins glass will beautifully highlight the drink's color and the garnishes you've chosen.",
+    "1c0ddc50": "During your 40-minute commute on your hybrid bike from 123 Oak St to 456 Main St, you can listen to the \"How I Built This\" podcast or start a history series like \"Hardcore History.\" This allows you to stay productive without checking social media while you follow the creek bike path to avoid busy roads and steep hills. You could also listen to the audiobook \"Guns, Germs, and Steel\" to learn about the \"lucky latitudes\" while you travel to your 9-5 shift.",
+    "1d4e3b97": "The improvement you're noticing is likely because you replaced the **old bike's chain and cassette** on February 1st, which you previously noted contributed to a boost in performance. You can continue to monitor your speed and distance accurately during these Sunday rides using your new **Garmin bike computer**.",
+    "1da05512": "Since you just launched your website and business plan on February 10th, a NAS device would provide the centralized, high-capacity storage you need to manage those professional files more effectively than your current external hard drive. Setting it up now would secure your data before your September backpacking trip to Vogelsang High Sierra Camp and your upcoming travel to Dallas and San Antonio. Choosing a model with AES-256 bit encryption will specifically address your security concerns for backing up your Samsung Galaxy S22 Ultra and laptop while you are away.",
+    "32260d93": "Since you binged the \"Crime Junkie\" podcast and are researching the Great Sphinx, you should watch the documentary \"The Pyramid Code\" or \"Secrets of the Pharaohs.\" If you prefer comedy like John Mulaney's \"Kid Gorgeous,\" I recommend \"Hasan Minhaj: Homecoming King\" on Netflix. These options directly connect to your interests in true crime, ancient history, and stand-up storytelling.",
+    "35a27287": "For your stay in **Medellín**, you can attend events hosted by the **Medellín Language Exchange** or **Language Exchange Medellín** groups to find the cultural exchange you enjoyed while volunteering. If you are in **Belo Horizonte**, the **Feira de Arte e Artesanato** takes place this Sunday in the **Afonso Pena** neighborhood and features local artisans and street art. You should also check the **local community center** where you found the **watercolor class** flyer for any festivals or events happening this weekend.",
+    "38146c39": "You should try using **turbinado sugar** or **muscovado sugar**, as you previously found these provide a richer and more intense flavor in your other baking projects. Adding **dark chocolate** or **walnuts** would also work well, since these are ingredients you already enjoy in your energy balls and carrot cake. For a unique twist inspired by your recent interest in spicy and fruity flavors, a small amount of **gochugaru** could provide the extra kick you are looking for.",
+    "505af2f5": "To enhance your current almond milk and vanilla extract recipe while meeting your goal to reduce sugar, try adding fresh mint from your garden or a hint of ginger to match your interest in Lemon Ginger coffee. You could also incorporate hemp seeds for a protein boost similar to your guava oatmeal. These ingredients provide flavor and nutrition without the need for extra honey or sweeteners.",
+    "54026fce": "You can organize **virtual coffee breaks** on a **reliable video conferencing platform** to replace the watercooler conversations you miss while working from home. To ensure team buy-in, present this as a **collaborative suggestion** in your next meeting and establish **ground rules** like \"no work talk\" to keep the atmosphere light. You might also consider setting up a dedicated **virtual \"coffee shop\"** space for ongoing, informal social interactions.",
+    "57f827a0": "When placing your new mid-century modern walnut dresser, ensure it does not obstruct the signal path from your Asus RT-AC68U router to your laptop and smart speaker. You should also set up a dedicated area for your self-help book and wireless charging pad to support your 10 PM \"do not disturb\" sleep routine. Finally, use cable organizers to manage the wires for your bedroom electronics, similar to the organization project you planned for your TV.",
+    "6b7dfb22": "To find new inspiration, try painting the fresh basil and rosemary from your balcony herb garden using the realistic flower techniques you've been practicing. You could also use your palette knives to capture the intricate architecture of the Alhambra in Granada or the textures of your Spider-Man figurines. Finally, consider focusing your 30-day painting challenge on the Buddhist concept of impermanence you learned at your meditation retreat.",
+    "75832dbd": "You should follow the latest proceedings from **NeurIPS, ICML, and ICLR**, as these are the specific conferences where you aim to publish your research on **multi-agent and multi-modal reinforcement learning**. I also recommend tracking recent publications by **Dr. Stefano V. Albrecht** at the **University of Edinburgh**, whose work aligns with your goal of creating autonomous agents like **Rover** for environmental sustainability. These resources will help you refine your **multimodal RL agent** as you prepare for the **MSc in AI** program.",
+    "75f70248": "It is possible, especially since you are currently refinishing an old oak coffee table and have a cat, Luna, who sheds a lot in the living room. The dust from the table or dander trapped in your reupholstered Victorian armchair could be triggering your sneezing. Your plan to use a spider plant or snake plant for air purification should help improve the air quality in that space.",
+    "8a2466db": "To further your expertise in Adobe Premiere Pro, you should consult the official Adobe documentation and specialized YouTube channels like Premiere Bro and Video Copilot. You can also take structured online courses on platforms like Udemy, LinkedIn Learning, and Skillshare to master the Lumetri Color Panel and Curves panel. These specific resources will help you refine the cinematic grading and color matching techniques you have been exploring.",
+    "95228167": "When comparing the **Gibson Les Paul** to your **Fender Stratocaster**, pay close attention to how the heavier mahogany body and thicker neck profile affect your comfort. You should specifically test a model with a **coil-tap or coil-splitting** feature to see if it provides the necessary clarity for your planned use of **open D tuning**. Also, try playing the fingerpicking intro to \"**Blackbird**\" to determine if the **humbucker pickups** offer the definition you want for acoustic-like patterns.",
+    "a89d7624": "Since you enjoyed the music scene at Red Rocks Amphitheatre, you should check out other local venues like The Ogden Theatre or The Bluebird Theater. You might also enjoy grabbing dinner at The Ship Rock Grille to take advantage of their outdoor seating with a view of the rocks before a show. For a meal nearby, consider trying the BBQ at Wayne's Smoke Shack or GQue BBQ.",
+    "afdc33df": "To organize your space, use dividers in your **utensil holder** to separate categories and keep frequently used items in the front. Protect your **granite countertop** by using coasters and pads to prevent scratches, and clean it with a gentle baking soda paste. For the **garbage disposal**, grind ice and rock salt to scrub away debris or use a mixture of baking soda and vinegar to deodorize.",
+    "b0479f84": "Since you enjoyed **Our Planet**, you should watch **Chasing Coral** on Netflix to see the reef conservation efforts you researched for your upcoming trip to **Belize**. You might also enjoy **Dynasties**, as it focuses on the intimate family dynamics of animals like the emperor penguins you were curious about. Both documentaries align perfectly with your interest in nature and your new business, **GreenEarth Co.**",
+    "b6025781": "You can prepare the **Lentil Bolognese** you were interested in to serve over **quinoa** and **roasted vegetables**. For a Mexican-inspired meal, make **Chicken Fajitas** using the marinating and pounding techniques you asked about to keep the **chicken breast** tender. You should also include the **roasted sweet potatoes** seasoned with **fresh rosemary** and a batch of **homemade granola** to have as snacks during the week.",
+    "caf03d32": "To achieve consistent results with your cashew-based yogurt, you should use a thermometer rather than just waiting 2-3 hours to ensure the mixture reaches the precise temperature needed to set properly. This accuracy helps prevent the runny consistency you were concerned about and ensures the same success you had with your beef stew. Additionally, using a nut milk bag or cheesecloth to strain the mixture will guarantee the smooth texture you are looking for.",
+    "d24813b1": "You could bake the **lemon lavender pound cake** you've been planning with **ground dried lavender buds**, **buttermilk**, and a mix of **granulated and brown sugar**. Another great option for your colleagues is a batch of **chewy chocolate chip cookies**, using **honey** or **Greek yogurt** to ensure they stay moist. You might also consider the **oatmeal raisin with nuts** recipe you were interested in experimenting with for a **healthier** variety.",
+    "d6233ab6": "Attending your reunion is a great idea since you have such happy memories of the debate team and AP Economics. You can share your recent highlights, like seeing Khalid at the Greek Theatre or your progress on the velvet and lace quilt, with the old high school friends you mentioned are now graduating. Just be sure to stick to your budget in YNAB for any costs and avoid the \"vortex of endless scrolling\" on social media when sharing photos of the event.",
+    "fca70973": "For your next theme park weekend, I suggest booking the **Universal Studios Hollywood VIP Experience** to finally try the **Gourmet Buffet** and the **Behind-the-Scenes Tour** you were interested in. This package aligns with your interest in **Halloween Horror Nights** by providing front-of-line access to mazes and an inside look at the makeup and special effects departments. It is a perfect follow-up to your recent visits to **Disneyland**, **Knott's Berry Farm**, and **Six Flags Magic Mountain**."
+  }
+}
