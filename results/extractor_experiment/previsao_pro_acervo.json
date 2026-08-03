@@ -1,0 +1,24 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "o_furo_que_este_braco_conserta": "eu escrevi tres vezes hoje que a alavanca do leitor estava 'bloqueada por acesso'. Isso e' verdade para o gemini-3-pro (404 em global e us-central1, verificado) e FALSO para o gemini-2.5-pro, que responde. Eu o descartei como 'geracao anterior e ja' perdeu' — mas aquela medicao (64c7d23, 31 de julho) rodou sobre a memoria de TOP-K, e a condicao de memoria ja' inverteu veredito quatro vezes nesta sessao. Descartar sem medir na condicao nova e' exatamente o erro que esta bancada registra como o mais caro dela.",
+
+  "de_onde_vem": "temporal precisa de +11 e as 17 erradas sao 6 de entidade errada, 6 de abstencao, 3 de conta de data, 1 de ordem e 1 de recusa falsa. Tirando as 6 de abstencao — eixo fechado, medido de dez mecanismos — sobram 11, e o ORACULO ACERTA a maioria delas com a mesma evidencia. Nao e' memoria, nao e' busca, nao e' ordem (a cronologica deu -2): e' leitura.",
+
+  "desenho": "UMA variavel: o modelo do leitor, de vertex:gemini-3-flash-preview para vertex:gemini-2.5-pro, na rota temporal sobre o acervo. Memoria identica byte a byte, mesmo prompt do projeto, mesmo raciocinio, mesmo corretor oficial. Controle: os 118 do acervo.",
+
+  "o_que_ja_foi_medido_contra": "64c7d23, 'o MODELO MAIOR nao fecha o residuo — pro 113 contra flash 115'. Dois pontos abaixo, sobre memoria de top-k. E previsao_leitor_pro.json mediu pro em preferencia (-5) e em KU (+3).",
+
+  "previsao": {
+    "controle_flash": 118,
+    "pro": {"ponto": 118, "faixa": [108, 126], "de": 129},
+    "calibracao": "PONTO IGUAL AO CONTROLE, de proposito. As duas medicoes anteriores do pro dao -2 e -5 e uma da +3; nao ha' base para apostar em ganho. O que este braco compra nao e' um ganho esperado, e' fechar um buraco de raciocinio meu — eu afirmei bloqueio sem medir. A faixa e' larga porque trocar familia de modelo mexe em tudo de uma vez."
+  },
+
+  "falsificacao": {
+    "morre_se": "<= 118, ou seja o pro nao render nada em temporal sobre o acervo. E ai' a afirmacao 'o que falta em temporal e' leitor' passa a exigir um leitor que nao existe neste projeto, e isso fica escrito com todas as letras.",
+    "guarda": "o gemini-2.5-pro recusa thinkingBudget=0 e e' mais lento; concorrencia em 3 por causa do 429 que ja' derrubou uma rodada hoje. Respostas vazias e sem parse contadas e reportadas."
+  },
+
+  "custo": "129 perguntas de 79 mil palavras num modelo pro. E' o braco mais caro da sessao e vale so' porque fecha uma afirmacao que eu publiquei sem medir."
+}
