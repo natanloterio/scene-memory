@@ -287,6 +287,22 @@ def selecionar(mapa_q, blocos) -> list[int]:
     return idx or [b[0] for b in blocos]
 
 
+def selecao_bm25(exemplo, k: int) -> list[int]:
+    """O CONTROLE BARATO do canal A: pureza sem nenhum julgamento.
+
+    O BM25 poe uma sessao de ouro na posicao 1 (mediana) e o ouro inteiro
+    dentro do top-20 em 15 das 17 — logo achar nao e' o gargalo, e o que o map
+    precisa entregar e' PARAR. Um corte de k pequeno tambem para. Se ele ja'
+    paga, o map por modelo tem de bater ELE, nao o acervo.
+    """
+    from scene_memory.retrieve.base import make as make_retriever  # noqa: PLC0415
+    quantas = min(k, len(exemplo.units))
+    ordem = [r.unit_id for r in make_retriever("bm25").retrieve(
+        exemplo.units, exemplo.query, quantas)]
+    pos = {u.id: i for i, u in enumerate(exemplo.units)}
+    return sorted(pos[uid] for uid in ordem)
+
+
 def censo_de(mapa_q, alvos) -> list[int]:
     return [sum(1 for s in mapa_q.values() if j in s["alvos"])
             for j in range(len(alvos))]

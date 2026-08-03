@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """A sonda do CENSO POR SESSAO. O mecanismo esta em `censo_sessao.py`.
 
-Tres modos, e o de vazao vem primeiro de proposito: sem saber quantas
-requisicoes por minuto o Vertex aceita com chamadas PEQUENAS, o custo das 129
-e' chute. As 12 threads do sistema sao o limite de pedidos de 79 mil palavras,
-nao deste braco.
+Quatro modos, e os dois primeiros vem antes de proposito.
 
-  --vazao   2 perguntas, so' o map, mede requisicoes/min e retentativas
-  --tela    as 17 erradas de temporal-reasoning, C1 e C2
-  --rota    as 129 da rota temporal, C1 e C2, contra o controle de 118
+  --vazao    2 perguntas, so' o map, mede requisicoes/min e retentativas
+  --barato   B2/B3/B5: pureza SEM modelo de selecao — o controle do canal A
+  --tela     as 17 erradas de temporal-reasoning: C1 (foco) e C2 (foco+censo)
+  --rota     as 129 da rota temporal, contra o controle de 118
 
-Previsao em `previsao_censo_sessao.json`, commitada ANTES.
+POR QUE O `--barato` VEM ANTES DO MAP. O BM25 poe uma sessao de ouro na posicao
+1 (mediana) e o ouro inteiro dentro do top-20 em 15 das 17. Achar nunca foi o
+gargalo; o que falta e' PARAR. Cortar em k=2 tambem para, e custa 17 chamadas
+em vez de 875. Se o corte burro ja' paga, o map por modelo tem de bater ELE.
+
+Acrescente `--129` a `--barato` para rodar as celulas baratas na rota inteira.
+
+Previsoes em `previsao_censo_sessao.json` e nas duas emendas, commitadas ANTES.
 """
 from __future__ import annotations
 
@@ -34,16 +39,17 @@ import scene_memory.reader.vertex as V  # noqa: E402
 CONTROLE_129 = 118
 BARRA_TELA = 4
 BARRA_ABSTENCAO = 3
+KS_BARATO = (2, 3, 5)
 
 
-def alvos_da_tela() -> tuple[list[str], dict, dict]:
+def alvos_da_tela():
     d = json.loads((HERE / "resultados_diagnostico_deficit.json").read_text(
         encoding="utf-8"))["temporal"]["erradas"]
     return ([e["id"] for e in d], {e["id"]: e["rota"] for e in d},
             {e["id"]: e["tipo"] for e in d})
 
 
-def alvos_da_rota() -> tuple[list[str], dict, dict]:
+def alvos_da_rota():
     pub = json.loads((HERE / "resultados_sistema.json").read_text(
         encoding="utf-8"))
     qids = sorted(q for q, r in pub["rotas"].items() if r == "temporal")
@@ -56,147 +62,160 @@ def base_de(qids, rotas) -> dict:
         encoding="utf-8"))["k0"]["certo"]
     ar = json.loads((HERE / "resultados_acervo_rotas.json").read_text(
         encoding="utf-8"))
-    fora = {}
-    for q in qids:
-        r = rotas[q]
-        fora[q] = bool(kt.get(q) if r == "temporal" else ar[r]["certo"].get(q))
-    return fora
+    return {q: bool(kt.get(q) if rotas[q] == "temporal"
+                    else ar[rotas[q]]["certo"].get(q)) for q in qids}
+
+
+def avaliar(qids, rotas, exemplos, notas, memorias, juiz) -> dict:
+    with ThreadPoolExecutor(C.POOL_REDUCE) as p:
+        respostas = dict(zip(qids, p.map(
+            lambda q: C.responder_reduce(rotas[q], memorias[q],
+                                         str(exemplos[q].query)), qids)))
+    with ThreadPoolExecutor(C.POOL_REDUCE) as p:
+        certo = dict(zip(qids, p.map(
+            lambda q: S.corrigir_oficial(juiz, notas[q]["categoria"], q,
+                                         str(exemplos[q].query),
+                                         str(exemplos[q].gold_answer),
+                                         respostas[q]), qids)))
+    return {"certo": certo, "respostas": respostas,
+            "acerto": sum(certo.values()),
+            "palavras_memoria": round(statistics.mean(
+                len(memorias[q].split()) for q in qids))}
+
+
+def tabela_tela(saida, qids, tipos, exemplos) -> None:
+    abs_ids = [q for q in qids if tipos.get(q) == "abstencao"]
+    out_ids = [q for q in qids if tipos.get(q) != "abstencao"]
+    print(f"\n{'celula':<8}{'acerto':>10}{'abstencao':>12}{'outras':>10}"
+          f"{'palavras':>10}")
+    for nome, v in saida.items():
+        c = v["certo"]
+        print(f"{nome:<8}{v['acerto']:>6}/{len(qids):<3}"
+              f"{sum(c[q] for q in abs_ids):>8}/{len(abs_ids):<3}"
+              f"{sum(c[q] for q in out_ids):>7}/{len(out_ids):<3}"
+              f"{v['palavras_memoria']:>10}")
+    print(f"{'hoje':<8}{0:>6}/{len(qids):<3}{0:>8}/{len(abs_ids):<3}"
+          f"{0:>7}/{len(out_ids):<3}{'~79 mil':>10}")
+    print(f"{'oraculo':<8}{9:>6}/{len(qids):<3}{1:>8}/{len(abs_ids):<3}"
+          f"{8:>7}/{len(out_ids):<3}{5207:>10}")
+    melhor = max(saida, key=lambda k: saida[k]["acerto"])
+    print(f"\n  barra >= {BARRA_TELA} das 17: "
+          f"{'PASSA' if saida[melhor]['acerto'] >= BARRA_TELA else 'MORRE'}"
+          f"  ({melhor} com {saida[melhor]['acerto']})")
+    if "C2" in saida:
+        n = sum(saida["C2"]["certo"][q] for q in abs_ids)
+        print(f"  barra C2 >= {BARRA_ABSTENCAO} das 6 de abstencao: "
+              f"{'PASSA' if n >= BARRA_ABSTENCAO else 'MORRE'}  ({n})")
+    for nome, v in saida.items():
+        for q in qids:
+            if v["certo"][q]:
+                print(f"    {nome} consertou [{tipos.get(q, '')}] {q}: "
+                      f"{str(exemplos[q].query)[:66]}")
+
+
+def tabela_rota(saida, qids, rotas, notas) -> None:
+    base = base_de(qids, rotas)
+    print(f"\n{'celula':<8}{'acerto':>10}{'delta':>8}{'virou':>8}{'quebrou':>9}"
+          f"{'palavras':>10}")
+    print(f"{'hoje':<8}{sum(base.values()):>6}/{len(qids):<3}")
+    for nome, v in saida.items():
+        c = v["certo"]
+        print(f"{nome:<8}{v['acerto']:>6}/{len(qids):<3}"
+              f"{v['acerto'] - CONTROLE_129:>+8}"
+              f"{sum(1 for q in qids if c[q] and not base[q]):>8}"
+              f"{sum(1 for q in qids if base[q] and not c[q]):>9}"
+              f"{v['palavras_memoria']:>10}")
+    print(f"  controle {CONTROLE_129}; barra PAGA >= {CONTROLE_129 + 3}")
+    n = collections.Counter(notas[q]["categoria"] for q in qids)
+    print(f"\n{'categoria (dentro da rota)':<30}{'hoje':>6}"
+          + "".join(f"{k:>7}" for k in saida) + "     de")
+    for cat in sorted(n):
+        alvo = [q for q in qids if notas[q]["categoria"] == cat]
+        print(f"{cat:<30}{sum(base[q] for q in alvo):>6}"
+              + "".join(f"{sum(v['certo'][q] for q in alvo):>7}"
+                        for v in saida.values())
+              + f"     {n[cat]}")
 
 
 def main() -> None:
     modo = ("vazao" if "--vazao" in sys.argv
+            else "barato" if "--barato" in sys.argv
             else "rota" if "--rota" in sys.argv else "tela")
     exemplos, notas, cru = carregar()
-
-    if modo == "rota":
-        qids, rotas, tipos = alvos_da_rota()
-    else:
-        qids, rotas, tipos = alvos_da_tela()
-        if modo == "vazao":
-            qids = qids[:2]
-
+    grande = modo == "rota" or (modo == "barato" and "--129" in sys.argv)
+    qids, rotas, tipos = alvos_da_rota() if grande else alvos_da_tela()
+    if modo == "vazao":
+        qids = qids[:2]
     pool = next((int(a.split("=", 1)[1]) for a in sys.argv[1:]
                  if a.startswith("--pool=")), C.POOL_MAP)
     print(f"modo {modo}: {len(qids)} perguntas, pool={pool}")
 
-    alvos, mapa, contexto, custo = C.rodar_map(exemplos, cru, qids, rotas, pool)
-
-    tent = V.retry_stats()
-    print(f"\nMAP  {custo['chamadas_map']} chamadas em {custo['segundos']}s"
-          f"   {custo['chamadas_map'] / max(custo['segundos'], 1) * 60:.0f} req/min"
-          f"   retentativas {tent}")
-    print(f"     entrada {custo['palavras_entrada_map']:,} palavras"
-          f"   sem parse {custo['sem_parse']}")
-    if modo == "vazao":
-        print("\nso' vazao. Nada de acerto medido aqui.")
-        return
-
-    # ------------------------------------------------------------- guardas
-    pegos = tot = 0
-    volumes, censos, selecoes = [], {}, {}
-    for q in qids:
-        blocos, hoje, alinhadas = contexto[q]
-        a, b = C.recall_ouro(mapa[q], blocos, cru[q])
-        pegos, tot = pegos + a, tot + b
-        idx = C.selecionar(mapa[q], blocos)
-        selecoes[q] = idx
-        volumes.append(sum(1 for s in mapa[q].values() if s["relevante"]))
-        censos[q] = C.censo_de(mapa[q], alvos[q])
-    recall = pegos / max(tot, 1)
-    med = statistics.median(volumes)
-    print(f"\nGUARDAS  recall do ouro {pegos}/{tot} = {recall:.0%}"
-          f"   (barra 0.80, previsto 0.91)")
-    print(f"         volume mediano {med:.0f} de "
-          f"{statistics.median(len(contexto[q][0]) for q in qids):.0f}"
-          f"   (barra <=20, previsto 6)")
-    print(f"         selecao vazia em {sum(1 for v in volumes if not v)}")
-
-    # ------------------------------------------------------------- reduce
-    memorias = {}
-    for nome in ("C1", "C2"):
-        for q in qids:
-            blocos, hoje, alinhadas = contexto[q]
-            censo = (C.texto_censo(alvos[q], censos[q], len(blocos))
-                     if nome == "C2" else None)
-            memorias[(nome, q)] = C.render(rotas[q], blocos, selecoes[q], hoje,
-                                           alinhadas, censo or None)
-
     juiz = S.cliente(256, False)
-    saida = {}
-    for nome in ("C1", "C2"):
-        with ThreadPoolExecutor(C.POOL_REDUCE) as p:
-            respostas = dict(zip(qids, p.map(
-                lambda q: C.responder_reduce(rotas[q], memorias[(nome, q)],
-                                             str(exemplos[q].query)), qids)))
-        with ThreadPoolExecutor(C.POOL_REDUCE) as p:
-            certo = dict(zip(qids, p.map(
-                lambda q: S.corrigir_oficial(juiz, notas[q]["categoria"], q,
-                                             str(exemplos[q].query),
-                                             str(exemplos[q].gold_answer),
-                                             respostas[q]), qids)))
-        pal = statistics.mean(len(memorias[(nome, q)].split()) for q in qids)
-        saida[nome] = {"certo": certo, "respostas": respostas,
-                       "palavras_memoria": round(pal),
-                       "acerto": sum(certo.values())}
+    saida, extra = {}, {}
 
-    # ------------------------------------------------------------- veredito
-    if modo == "tela":
-        print(f"\n{'celula':<6}{'acerto':>10}{'abstencao':>12}{'outras':>9}"
-              f"{'palavras':>10}")
-        abs_ids = [q for q in qids if tipos.get(q) == "abstencao"]
-        out_ids = [q for q in qids if tipos.get(q) != "abstencao"]
-        for nome in ("C1", "C2"):
-            c = saida[nome]["certo"]
-            print(f"{nome:<6}{sum(c.values()):>6}/{len(qids):<3}"
-                  f"{sum(c[q] for q in abs_ids):>8}/{len(abs_ids):<3}"
-                  f"{sum(c[q] for q in out_ids):>6}/{len(out_ids):<3}"
-                  f"{saida[nome]['palavras_memoria']:>10}")
-        print("       teto do oraculo 9/17, sendo 1/6 em abstencao")
-        melhor = max(saida, key=lambda k: saida[k]["acerto"])
-        ok = saida[melhor]["acerto"] >= BARRA_TELA
-        okb = sum(saida["C2"]["certo"][q] for q in abs_ids) >= BARRA_ABSTENCAO
-        print(f"\n  barra C1/C2 >= {BARRA_TELA} das 17: "
-              f"{'PASSA' if ok else 'MORRE'} ({melhor} com {saida[melhor]['acerto']})")
-        print(f"  barra C2 >= {BARRA_ABSTENCAO} das 6 de abstencao: "
-              f"{'PASSA' if okb else 'MORRE'}")
-        for nome in ("C1", "C2"):
+    # ------------------------------------------------- celulas SEM modelo de selecao
+    if modo == "barato":
+        for k in KS_BARATO:
+            memorias = {}
             for q in qids:
-                if saida[nome]["certo"][q]:
-                    print(f"    {nome} consertou [{tipos.get(q,'')}] {q}: "
-                          f"{str(exemplos[q].query)[:70]}")
+                blocos, hoje, alin = C.blocos_de(exemplos[q], cru[q])
+                memorias[q] = C.render(rotas[q], blocos,
+                                       C.selecao_bm25(exemplos[q], k), hoje,
+                                       alin, None)
+            saida[f"B{k}"] = avaliar(qids, rotas, exemplos, notas, memorias,
+                                     juiz)
     else:
-        base = base_de(qids, rotas)
-        print(f"\n{'celula':<6}{'acerto':>10}{'delta':>8}{'virou':>8}"
-              f"{'quebrou':>9}{'palavras':>10}")
-        print(f"{'hoje':<6}{sum(base.values()):>6}/{len(qids):<3}")
-        for nome in ("C1", "C2"):
-            c = saida[nome]["certo"]
-            virou = sum(1 for q in qids if c[q] and not base[q])
-            quebrou = sum(1 for q in qids if base[q] and not c[q])
-            print(f"{nome:<6}{sum(c.values()):>6}/{len(qids):<3}"
-                  f"{sum(c.values()) - CONTROLE_129:>+8}{virou:>8}{quebrou:>9}"
-                  f"{saida[nome]['palavras_memoria']:>10}")
-        print(f"  controle {CONTROLE_129}; barra PAGA >= {CONTROLE_129 + 3}")
-        cat = collections.Counter()
-        n = collections.Counter()
-        for q in qids:
-            n[notas[q]["categoria"]] += 1
-        for nome in ("C1", "C2"):
-            for q in qids:
-                cat[(nome, notas[q]["categoria"])] += saida[nome]["certo"][q]
-        print(f"\n{'categoria (dentro da rota)':<30}{'hoje':>7}{'C1':>7}{'C2':>7}")
-        for k in sorted(n):
-            h = sum(base[q] for q in qids if notas[q]["categoria"] == k)
-            print(f"{k:<30}{h:>7}{cat[('C1', k)]:>7}{cat[('C2', k)]:>7}"
-                  f"   de {n[k]}")
+        # ------------------------------------------------------------- map
+        alvos, mapa, contexto, custo = C.rodar_map(exemplos, cru, qids, rotas,
+                                                   pool)
+        print(f"\nMAP  {custo['chamadas_map']} chamadas em {custo['segundos']}s"
+              f"   {custo['chamadas_map'] / max(custo['segundos'], 1) * 60:.0f}"
+              f" req/min   retentativas {V.retry_stats()}")
+        print(f"     entrada {custo['palavras_entrada_map']:,} palavras"
+              f"   sem parse {custo['sem_parse']}")
+        if modo == "vazao":
+            print("\nso' vazao. Nada de acerto medido aqui.")
+            return
 
-    destino = HERE / f"resultados_censo_sessao_{modo}.json"
+        pegos = tot = 0
+        volumes, censos, selecoes = [], {}, {}
+        for q in qids:
+            blocos = contexto[q][0]
+            a, b = C.recall_ouro(mapa[q], blocos, cru[q])
+            pegos, tot = pegos + a, tot + b
+            selecoes[q] = C.selecionar(mapa[q], blocos)
+            volumes.append(sum(1 for s in mapa[q].values() if s["relevante"]))
+            censos[q] = C.censo_de(mapa[q], alvos[q])
+        med = statistics.median(volumes)
+        print(f"\nGUARDAS  recall do ouro {pegos}/{tot} = {pegos/max(tot,1):.0%}"
+              f"   (barra 0.80)")
+        print(f"         volume mediano {med:.0f} de "
+              f"{statistics.median(len(contexto[q][0]) for q in qids):.0f}"
+              f"   (barra dura <=10; o oraculo tem 2)")
+        print(f"         selecao vazia em {sum(1 for v in volumes if not v)}"
+              f"   claims medianas {statistics.median(len(alvos[q]) for q in qids):.0f}")
+        zero = sum(1 for q in qids if censos[q] and min(censos[q]) == 0)
+        print(f"         censo com alguma claim ZERO em {zero} de {len(qids)}")
+        extra = {"recall_ouro": [pegos, tot], "volume_mediano": med,
+                 "custo": custo, "alvos": alvos, "selecoes": selecoes,
+                 "censos": censos, "censo_zero": zero}
+
+        for nome in ("C1", "C2"):
+            memorias = {}
+            for q in qids:
+                blocos, hoje, alin = contexto[q]
+                censo = (C.texto_censo(alvos[q], censos[q], len(blocos))
+                         if nome == "C2" else None)
+                memorias[q] = C.render(rotas[q], blocos, selecoes[q], hoje,
+                                       alin, censo or None)
+            saida[nome] = avaliar(qids, rotas, exemplos, notas, memorias, juiz)
+
+    (tabela_rota(saida, qids, rotas, notas) if grande
+     else tabela_tela(saida, qids, tipos, exemplos))
+
+    destino = HERE / f"resultados_censo_sessao_{modo}{'_129' if grande else ''}.json"
     destino.write_text(json.dumps(
-        {"modo": modo, "n": len(qids), "custo": custo,
-         "recall_ouro": [pegos, tot], "volume_mediano": med,
-         "alvos": alvos, "selecoes": selecoes, "censos": censos,
-         "tipos": tipos,
-         **{k: {kk: vv for kk, vv in v.items()} for k, v in saida.items()}},
+        {"modo": modo, "n": len(qids), "tipos": tipos, **extra, **saida},
         indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nescrito em {destino.name}")
 
