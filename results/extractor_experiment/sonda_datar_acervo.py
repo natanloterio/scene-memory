@@ -34,12 +34,27 @@ sys.path.insert(0, str(HERE))
 import leitor as L  # noqa: E402
 import sistema as S  # noqa: E402
 from olhar_multissessao import carregar  # noqa: E402
-from sonda_enumerar import extrair_resposta  # noqa: E402
+from sonda_enumerar import SYSTEM_ENUMERAR_V2, extrair_resposta  # noqa: E402
+from sonda_acervo_rotas import memoria_acervo  # noqa: E402
+from sonda_licenca_v3 import LICENCA_V3  # noqa: E402
 
 from scene_memory.retrieve.base import make as make_retriever  # noqa: E402
 
 CHARS_MAX = 700000
 CONTROLE = {"tronco": 122, "contagem": 117}
+
+# --licenca3 troca a licenca da rota de contagem pela V3, que tem a clausula de
+# valor derivado, e NAO data a memoria. E' outro braco no mesmo arquivo porque a
+# montagem da memoria de acervo por rota vive aqui e duplica-la seria o defeito
+# que a impressao digital existe para eliminar.
+LICENCA3 = "--licenca3" in sys.argv
+
+# Concorrencia configuravel. Com 12 threads e 79 mil palavras por pedido, o
+# Vertex devolveu 429 apos 9 tentativas — o limite e' de TAXA, nao de cota do
+# dia: uma chamada solta logo depois passou. Memoria de acervo pede menos
+# paralelismo que as celulas de top-k.
+POOL = int(next((a.split("=", 1)[1] for a in sys.argv[1:]
+                 if a.startswith("--pool=")), "12"))
 
 
 def acervo_datado(rota: str, exemplo, cru_item, denso):
@@ -79,14 +94,17 @@ def main() -> None:
     denso = S.Denso()
     juiz = S.cliente(256, False)
     saida = {}
-    for rota in ("tronco", "contagem"):
+    for rota in (["contagem"] if LICENCA3 else ["tronco", "contagem"]):
         alvos = sorted(q for q, r in pub["rotas"].items() if r == rota)
         system, tokens, pensar = S.LEITOR[rota]
+        if LICENCA3:
+            system = SYSTEM_ENUMERAR_V2 + LICENCA_V3
         cli = S.cliente(tokens, pensar)
 
         memorias, fora, cortadas = {}, [], 0
         for q in alvos:
-            m = acervo_datado(rota, exemplos[q], cru[q], denso)
+            m = (memoria_acervo(rota, exemplos[q], denso) if LICENCA3
+                 else acervo_datado(rota, exemplos[q], cru[q], denso))
             if m is None:
                 fora.append(q)
                 continue
@@ -94,7 +112,7 @@ def main() -> None:
             cortadas += m[1]
         qids = sorted(memorias)
 
-        with ThreadPoolExecutor(12) as pool:
+        with ThreadPoolExecutor(POOL) as pool:
             brutas = dict(zip(qids, pool.map(
                 lambda q: L._chamar(L.CACHE_RESPOSTA, cli, system,
                                     L.user_leitor(memorias[q],
@@ -107,7 +125,7 @@ def main() -> None:
             respostas = {q: (b or "").strip() for q, b in brutas.items()}
             sem_linha = 0
 
-        with ThreadPoolExecutor(12) as pool:
+        with ThreadPoolExecutor(POOL) as pool:
             certo = dict(zip(qids, pool.map(
                 lambda q: S.corrigir_oficial(juiz, notas[q]["categoria"], q,
                                              str(exemplos[q].query),
@@ -118,7 +136,7 @@ def main() -> None:
 
         total, ctrl = sum(certo.values()), CONTROLE[rota]
         print(f"\n{rota}: {len(alvos)} perguntas, controle (acervo sem data) {ctrl}")
-        print(f"  acervo DATADO   {total:>4}/{len(alvos)}  {total/len(alvos):>4.0%}"
+        print(f"  {'licenca v3    ' if LICENCA3 else 'acervo DATADO '} {total:>4}/{len(alvos)}  {total/len(alvos):>4.0%}"
               f"   {total-ctrl:+d}   sem alinhamento {len(fora)}, cortadas {cortadas}"
               + (f", sem linha ANSWER {sem_linha}" if rota == "contagem" else ""))
         print("  " + ("PAGA" if total > ctrl else "MORRE: o total da rota nao subiu"))
@@ -140,7 +158,8 @@ def main() -> None:
                        "respostas": respostas,
                        "por_categoria": {c: [ca[c], cd[c], n[c]] for c in n}}
 
-    destino = HERE / "resultados_datar_acervo.json"
+    destino = HERE / ("resultados_licenca_v3_acervo.json" if LICENCA3
+                      else "resultados_datar_acervo.json")
     anterior = (json.loads(destino.read_text(encoding="utf-8"))
                 if destino.exists() else {})
     destino.write_text(json.dumps({**anterior, **saida}, indent=2,
