@@ -1,0 +1,122 @@
+{
+  "rodado_em": "2026-08-03",
+  "braco": "CENSO POR SESSAO — map-reduce, uma chamada de modelo por sessao",
+  "previsoes": [
+    "previsao_censo_sessao.json (1ae3119)",
+    "previsao_censo_sessao_emenda.json (3050200)",
+    "previsao_censo_sessao_emenda2.json (01a01e2)",
+    "previsao_censo_sessao_emenda3.json",
+    "previsao_censo_sessao_regua_nova.json",
+    "previsao_censo_filtrado.json"
+  ],
+  "VEREDITO": "MORTO. Nenhuma das cinco celulas chega ao controle de 118 nas 129, e a barra era 121.",
+  "as_129_da_rota_temporal": {
+    "populacoes": {
+      "abstencao": 6,
+      "normais": 123
+    },
+    "hoje_acervo": {
+      "total": 118,
+      "abstencao": "0/6",
+      "normais": "118/123"
+    },
+    "C1_map_sessoes_inteiras": {
+      "total": 104,
+      "delta": -14,
+      "abstencao": "0/6",
+      "normais": "104/123",
+      "virou": 1,
+      "quebrou": 15,
+      "palavras": 8623
+    },
+    "C2_C1_mais_censo": {
+      "total": 102,
+      "delta": -16,
+      "abstencao": "2/6",
+      "normais": "100/123",
+      "virou": 2,
+      "quebrou": 18
+    },
+    "C3_so_as_citacoes": {
+      "total": 86,
+      "delta": -32,
+      "abstencao": "1/6",
+      "normais": "85/123",
+      "virou": 2,
+      "quebrou": 34,
+      "palavras": 36
+    },
+    "C4_censo_filtrado": {
+      "total": 103,
+      "delta": -15,
+      "abstencao": "2/6",
+      "normais": "101/123"
+    },
+    "C5_citacoes_mais_censo_filtrado": {
+      "total": 88,
+      "delta": -30,
+      "abstencao": "2/6",
+      "normais": "86/123",
+      "palavras": 97
+    },
+    "CONTROLE_B2_top2_bm25": {
+      "total": 88,
+      "delta": -30,
+      "chamadas_de_selecao": 0
+    },
+    "CONTROLE_B3_top3_bm25": {
+      "total": 98,
+      "delta": -20,
+      "chamadas_de_selecao": 0
+    },
+    "CONTROLE_B5_top5_bm25": {
+      "total": 103,
+      "delta": -15,
+      "chamadas_de_selecao": 0
+    }
+  },
+  "as_tres_causas_da_morte": {
+    "1_redundancia": "C1 = 104 e B5 = 103. O map por modelo, 6.445 chamadas, faz o MESMO que cortar no top-5 do BM25 com zero chamadas de selecao. Este era o criterio de morte de mecanismo declarado antes de rodar: se C1 ~ B, o modelo de selecao nao esta fazendo nada que um corte de k nao faca.",
+    "2_a_tela_das_17_e_regressao_a_media": "C3 fez 7 das 17 na tela e e' a PIOR celula nas 129 (-32): conserta 2 e quebra 34. O vies estava declarado desde a previsao — as 17 sao, por construcao, as erradas do acervo, entao qualquer memoria menor acerta algumas.",
+    "3_o_censo_detecta_e_nao_converte": "recall 6/6 nas abstencoes das 129 — deteccao PERFEITA, e ela aponta a claim exata que falta. Precisao 23% (26 disparos), 32% com o filtro meta (19 disparos). A licenca de abstencao que ja' existia mede 43% de precisao com o mesmo recall de 100%. O censo e' PIOR que o mecanismo que ja' estava na prateleira, e mesmo com a deteccao perfeita o leitor so' converte 2 das 6."
+  },
+  "o_que_o_braco_ENSINOU_e_sobrevive_a_morte_dele": {
+    "1_achar_nunca_foi_o_gargalo": "BM25 puro, zero chamada: mediana da posicao de uma sessao de ouro = 1, ouro completo dentro do top-20 em 15 das 17. O top-20 e' a configuracao publicada e ela erra as 17.",
+    "2_o_gargalo_e_a_FRASE_dentro_da_sessao": "C1 e C3 usam a MESMA selecao. C1 le' a sessao inteira e faz 2 das 17; C3 le' so' a citacao que o map extraiu daquela mesma sessao e faz 7. Com 1.600 palavras o leitor erra; com a frase certa acerta. E o map, lendo 1.600 palavras, ACHA a frase.",
+    "3_mas_purificar_ate_a_frase_custa_caro_fora_da_tela": "C3 nas 129: 86. A citacao de 30 palavras joga fora o contexto que as outras 123 precisam.",
+    "4_ausencia_por_PROPOSICAO_funciona_e_por_entidade_nao": "grep puro: censo por entidade e' cego em 2 das 6 (Google 7/46, Tom 20/51); por proposicao os seis dao zero. Isso vale para qualquer mecanismo de abstencao desta bancada, nao so' para este braco.",
+    "5_o_falso_positivo_do_censo_tem_UMA_assinatura": "as claims que disparam zero em pergunta respondivel sao sobre o VALOR QUE A PERGUNTA PEDE ('quanto tempo levou', 'no fim de semana passado'), nao sobre fatos do usuario. Filtrar por regex sobe a precisao de 23% para 32% sem perder recall — e ainda assim fica abaixo dos 43% da licenca."
+  },
+  "guardas_medidas": {
+    "recall_do_ouro_nas_129": "223/274 = 81% (barra 0.80, PASSOU)",
+    "recall_do_ouro_nas_17": "30/46 = 65% (ROMPEU)",
+    "volume_mediano": "2 sessoes de 50 — exatamente o regime do oraculo",
+    "sem_parse": "0 em 7.286 chamadas de map",
+    "sessoes_bloqueadas_pelo_filtro_do_vertex": 1,
+    "modo_de_falha_do_map": "em perguntas com duas sessoes de ouro ele marca UMA. Nos museus, 1 de 6. Usar 'relevante OU menciona alguma claim' sobe o recall de 65% para 67% — nao resolve."
+  },
+  "custo_real_medido": {
+    "chamadas_de_map": {
+      "tela_17": 841,
+      "rota_129": 6445
+    },
+    "chamadas_de_claims": 146,
+    "chamadas_de_reduce": {
+      "tela": 85,
+      "rota": 645
+    },
+    "chamadas_do_controle_barato": 438,
+    "total_aproximado_sem_corretor": 8600,
+    "palavras_de_entrada_no_map": {
+      "tela": 1339069,
+      "rota": 10175313
+    },
+    "overhead_sobre_a_passada_unica": "+16% — CONFIRMA a hipotese de custo: mesmo texto, o que multiplica e' o numero de REQUISICOES",
+    "vazao": {
+      "pool_48_curto": "346 req/min, 305 retentativas 429",
+      "pool_12_sustentado": "281 req/min, 351 retentativas em 6.445 chamadas",
+      "pool_32_sustentado": "MORRE com 429 apos 9 tentativas"
+    },
+    "tempo": "~1h30 de relogio, das 08:08 as 09:37"
+  }
+}
