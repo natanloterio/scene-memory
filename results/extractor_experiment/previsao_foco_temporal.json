@@ -1,0 +1,24 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "eu_disse_que_nao_havia_sexto_eixo_e_havia": "escrevi no commit anterior que acabava a lista de mecanismos. Existe um sexto e a evidencia dele estava na minha frente o tempo todo: o ORACULO. Ele usa o MESMO leitor, o MESMO prompt e o MESMO raciocinio, le' 5.207 palavras em vez de 79 mil, e acerta a maioria das 11 que o sistema erra. A diferenca entre os dois nao e' cobertura — o acervo tem 100% por construcao — e' FOCO.",
+
+  "por_que_isto_nao_e_o_seletor_que_ja_morreu": "o braco do seletor (previsao_acerto_seletor.json) rodou na rota de CONTAGEM, escolhendo entre as unidades do top-10, e a hipotese dele era comprar COBERTURA — 'os 12 pontos que o seletor compra no top-10 viram acerto'. Aqui a cobertura ja' esta em 100% e a hipotese e' o contrario: com tudo na mesa, tirar o que nao serve. Sao duas alegacoes diferentes sobre duas populacoes diferentes.",
+
+  "e_o_que_joga_contra": "a curva de k em temporal e' MONOTONICA — cortar de 20 para 10 custou 5 perguntas e de 10 para 5 custou outras 5. Cortar sempre doeu. A aposta e' que cortar por RELEVANCIA JULGADA e' diferente de cortar por posicao no ranking, e essa distincao nunca foi medida nesta rota.",
+
+  "desenho_a_TELA_barata": "assimetrica e declarada, a terceira desta sessao. Duas chamadas por pergunta, so' nas 11 que o flash erra: (1) o leitor recebe o acervo com cada sessao numerada e datada e devolve SO' os numeros das sessoes necessarias para responder; (2) o leitor recebe so' essas sessoes, no formato de sempre, e responde. Barra >= 4 das 11, a mesma das outras duas telas.",
+
+  "previsao": {
+    "acerta_das_11": {"ponto": 3, "faixa": [1, 6]},
+    "sessoes_escolhidas": {"ponto": "4 a 8 de ~50"},
+    "calibracao": "O oraculo acerta 8 das 11 com selecao PERFEITA. A pergunta e' quanto da selecao perfeita um seletor real entrega. Aposto abaixo da barra porque 5 das 11 sao de abstencao e, nelas, o seletor honesto devolve 'nenhuma sessao serve' — o que ja' e' a resposta certa, mas o leitor da etapa 2 recebe memoria vazia e nao ha' medicao anterior de como ele se comporta assim. Ponto 3, e a faixa vai ate' 6."
+  },
+
+  "falsificacao": {
+    "morre_se": "< 4 das 11.",
+    "e_se_morrer": "ai' sim acaba a lista, com SEIS eixos medidos e a diferenca entre oraculo e sistema registrada como residuo nao explicado — o que ja' e' um resultado, e mais honesto que atribui-la ao proximo palpite."
+  },
+
+  "custo": "22 chamadas, 11 delas de 79 mil palavras. Concorrencia 2."
+}
