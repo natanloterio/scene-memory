@@ -1,34 +1,50 @@
 #!/usr/bin/env python3
-"""O ESTADO ATUAL DO SISTEMA, por pergunta, num arquivo so'.
+"""O estado ATUAL do sistema, por pergunta, num arquivo so'. 500 perguntas.
 
-POR QUE ISTO EXISTE, e a razao e' um erro ja' cometido mais de uma vez nesta
-bancada, inclusive por mim: **`resultados_sistema.json` NAO e' o estado atual.**
-Ele e' a configuracao de 375/422, anterior ao acervo inteiro. E' o arquivo com o
-nome mais obvio, e quem o usa como linha de base publica um delta inflado.
+POR QUE ISTO EXISTE — e' conserto de uma armadilha, nao conveniencia.
 
-O estado de hoje esta espalhado por tres arquivos e precisa ser remontado:
+`resultados_sistema.json` tem o nome mais obvio da pasta e NAO e' o estado
+atual: ele e' a reconstrucao verificavel da configuracao ANTERIOR, 375/422.
+Quem o usa como linha de base mede contra um sistema que ja' nao existe e
+publica um delta inflado — 86 pontos inflado, no caso. Isso aconteceu de
+verdade nesta bancada, em 2026-08-03, na avaliacao do braco de verificacao de
+ausencia por busca: o pote foi calculado contra 375 antes de alguem notar.
 
-  resultados_k_temporal.json  chave `k0`   -> a rota temporal (129 perguntas)
-  resultados_acervo_rotas.json             -> tronco, contagem, recomendacao
-  resultados_ku_combinado.json             -> knowledge-update (78)
+O estado real de hoje (461/500) esta espalhado por tres arquivos, cada um
+escrito por uma sonda diferente, nenhum deles com "sistema" no nome:
 
-Montar isso a mao em cada analise foi exatamente o que produziu o erro: um agente
-recebeu de mim a instrucao de usar o arquivo errado, percebeu sozinho e
-remontou. O proximo pode nao perceber. Dai este modulo.
+  resultados_k_temporal.json  ["k0"]          rota temporal,     129 perguntas
+  resultados_acervo_rotas.json ["tronco"]     rota tronco,       128
+                               ["contagem"]   rota contagem,     135
+                               ["recomendacao"]                   30
+  resultados_ku_combinado.json                knowledge-update,   78
 
-A GUARDA LEVANTA. Se os totais nao baterem, o script morre em vez de escrever.
-Um arquivo canonico que sai errado em silencio e' pior que nao ter arquivo —
-seria a mesma armadilha com um nome mais convincente.
+Montar essa uniao a mao em cada analise foi o que produziu o erro. Agora se
+importa: `from estado_atual import carregar` devolve tudo pronto.
 
-DUAS CONFIGURACOES DEFENSAVEIS, e as duas ficam registradas:
+O QUE `resultados_sistema.json` AINDA SERVE: o campo `rotas`. Conferido — as
+422 rotas dele batem com esta uniao, zero divergencias. O que nao serve e'
+`certo` e `respostas` como linha de base.
 
-  flash em temporal   461/500, TRES indicadores superados
+DUAS CONFIGURACOES DEFENSAVEIS, e as duas ficam registradas porque a escolha
+entre elas nao e' obvia:
+
+  flash em temporal   461/500, TRES indicadores superados   <- a base daqui
   pro em temporal     460/500, QUATRO indicadores superados
 
-A segunda troca uma pergunta do total por um indicador: leva
-single-session-user de 67 (empate) para 68 (supera) e temporal de 116 para 114.
-A base deste arquivo e' a PRIMEIRA, porque maximiza o total e usa um modelo so';
-a variante vai medida ao lado.
+A segunda troca uma pergunta do total por um indicador: `15745da0_abs` e'
+categoria single-session-user e vira, levando user de 67 (empate) para 68
+(supera), enquanto temporal cai de 116 para 114. A base deste arquivo e' a
+primeira, porque maximiza o total e usa um modelo so'; a variante vai medida ao
+lado, CALCULADA de `resultados_pro_acervo.json` e nao transcrita a mao.
+
+A GUARDA. Se a soma nao der 461/500, se uma categoria sair do esperado, se uma
+pergunta aparecer em duas fontes, se faltar pergunta do dataset ou se a
+variante pro nao bater, este script LEVANTA e nao escreve. Arquivo canonico que
+sai errado em silencio e' pior que nao ter arquivo — a armadilha voltaria com
+um selo de canonico. Quando o sistema melhorar de verdade, as constantes
+ESPERADO_* mudam junto, no mesmo commit que produziu a melhora, e a mudanca
+fica visivel no diff.
 
 Uso: /home/loterio/anaconda3/bin/python3 .../estado_atual.py
 """
@@ -43,96 +59,193 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE))
 
-from olhar_multissessao import carregar  # noqa: E402
+from scene_memory import datasets  # noqa: E402
 
-# Os alvos da Mastra com gpt-5-mini, em perguntas. Superar exige +1 sobre estes.
+SAIDA = HERE / "resultados_estado_atual.json"
+BRUTO = HERE.parents[1] / "data" / "lme_raw" / "longmemeval_s.json"
+
+# de onde vem cada nota: (arquivo, celula, rota)
+FONTES = [
+    ("resultados_k_temporal.json", "k0", "temporal"),
+    ("resultados_acervo_rotas.json", "tronco", "tronco"),
+    ("resultados_acervo_rotas.json", "contagem", "contagem"),
+    ("resultados_acervo_rotas.json", "recomendacao", "recomendacao"),
+    ("resultados_ku_combinado.json", None, "ku"),
+]
+VARIANTE_PRO = ("resultados_pro_acervo.json", None, "temporal")
+
+# a concorrencia (Mastra com gpt-5-mini). Superar exige +1 sobre estes.
+# preference vale 30 de 30, que e' o TETO do benchmark: la' so' da' para empatar.
 ALVO = {"multi-session": 116, "single-session-assistant": 53,
-        "single-session-preference": 30, "single-session-user": 67,
+        "single-session-user": 67, "single-session-preference": 30,
         "temporal-reasoning": 127, "knowledge-update": 75}
+TETO_DO_BENCHMARK = {"single-session-preference"}
 
-# A guarda, declarada aqui e nao descoberta na leitura do resultado.
-ESPERADO = {"multi-session": 118, "single-session-assistant": 56,
-            "single-session-preference": 28, "single-session-user": 67,
-            "temporal-reasoning": 116, "knowledge-update": 76}
-TOTAL_ESPERADO = 461
+# a guarda. Muda junto com o sistema, no mesmo commit da melhora.
+ESPERADO_TOTAL = 461
+ESPERADO_N = 500
+ESPERADO_CATEGORIA = {
+    "multi-session": 118, "single-session-assistant": 56,
+    "single-session-user": 67, "single-session-preference": 28,
+    "temporal-reasoning": 116, "knowledge-update": 76,
+}
+ESPERADO_VARIANTE_PRO = {"total": 460, "single-session-user": 68,
+                         "temporal-reasoning": 114, "superados": 4}
 
 
-def montar() -> dict:
-    """{qid: (certo, resposta, rota, categoria, de_onde)} para as 500."""
-    exemplos, notas, _ = carregar()
-    fora = {}
+def _celula(arquivo: str, celula: str | None) -> dict:
+    bruto = json.loads((HERE / arquivo).read_text(encoding="utf-8"))
+    return bruto[celula] if celula else bruto
 
-    temporal = json.loads((HERE / "resultados_k_temporal.json").read_text(
-        encoding="utf-8"))["k0"]
-    for qid, v in temporal["certo"].items():
-        fora[qid] = (bool(v), temporal["respostas"].get(qid, ""), "temporal",
-                     notas[qid]["categoria"], "resultados_k_temporal.json:k0")
 
-    rotas = json.loads((HERE / "resultados_acervo_rotas.json").read_text(
-        encoding="utf-8"))
-    for rota, dados in rotas.items():
-        for qid, v in dados["certo"].items():
-            fora[qid] = (bool(v), dados["respostas"].get(qid, ""), rota,
-                         notas[qid]["categoria"],
-                         f"resultados_acervo_rotas.json:{rota}")
+def _categorias() -> dict[str, str]:
+    """categoria de cada pergunta, do JSON bruto do benchmark."""
+    return {i["question_id"]: i["question_type"]
+            for i in json.loads(BRUTO.read_text(encoding="utf-8"))}
 
-    ku = json.loads((HERE / "resultados_ku_combinado.json").read_text(
-        encoding="utf-8"))
-    for qid, v in ku["certo"].items():
-        fora[qid] = (bool(v), ku["respostas"].get(qid, ""), "knowledge-update",
-                     "knowledge-update", "resultados_ku_combinado.json")
-    return fora
+
+def carregar(fontes=FONTES) -> dict[str, dict]:
+    """{qid: {certo, resposta, rota, categoria, origem}} para as 500."""
+    cru = _categorias()
+    do_dataset = {e.id for nome in ("lme_heldout_s", "lme_ku_s")
+                  for e in datasets.load(nome)}
+
+    estado: dict[str, dict] = {}
+    for arquivo, celula, rota in fontes:
+        dados = _celula(arquivo, celula)
+        respostas = dados.get("respostas", {})
+        for qid, certo in dados["certo"].items():
+            if qid in estado:
+                raise ValueError(
+                    f"{qid} aparece em duas fontes: {estado[qid]['origem']} "
+                    f"e {arquivo}[{celula}]. As fontes deveriam ser disjuntas.")
+            estado[qid] = {
+                "certo": bool(certo),
+                "resposta": respostas.get(qid, ""),
+                "rota": rota,
+                "categoria": cru.get(qid, "knowledge-update"),
+                "origem": f"{arquivo}[{celula}]" if celula else arquivo,
+            }
+    faltam = sorted(do_dataset - set(estado))
+    if faltam:
+        raise ValueError(f"{len(faltam)} perguntas do dataset sem nota: "
+                         f"{faltam[:5]}")
+    return estado
+
+
+def _por_categoria(estado):
+    certo, n = collections.Counter(), collections.Counter()
+    for v in estado.values():
+        certo[v["categoria"]] += v["certo"]
+        n[v["categoria"]] += 1
+    return certo, n
+
+
+def confere(estado: dict[str, dict]) -> dict:
+    """levanta se o estado nao for o esperado. Devolve os totais se for."""
+    problemas = []
+    if len(estado) != ESPERADO_N:
+        problemas.append(f"n = {len(estado)}, esperado {ESPERADO_N}")
+
+    cat_certo, cat_n = _por_categoria(estado)
+    total = sum(cat_certo.values())
+    if total != ESPERADO_TOTAL:
+        problemas.append(f"total = {total}, esperado {ESPERADO_TOTAL}")
+    for c, esperado in ESPERADO_CATEGORIA.items():
+        if cat_certo[c] != esperado:
+            problemas.append(f"{c} = {cat_certo[c]}, esperado {esperado}")
+    if set(cat_n) != set(ESPERADO_CATEGORIA):
+        problemas.append(f"categorias = {sorted(cat_n)}, "
+                         f"esperado {sorted(ESPERADO_CATEGORIA)}")
+
+    if problemas:
+        raise ValueError(
+            "estado atual NAO bate o esperado; nada foi escrito.\n  "
+            + "\n  ".join(problemas)
+            + "\n\nSe o sistema melhorou de verdade, atualize ESPERADO_TOTAL e "
+              "ESPERADO_CATEGORIA em estado_atual.py NO MESMO COMMIT da "
+              "melhora. Se nao melhorou, alguma fonte mudou por baixo.")
+
+    return {"total": [total, len(estado)],
+            "por_categoria": {c: [cat_certo[c], cat_n[c]]
+                              for c in sorted(cat_n)}}
+
+
+def variante_pro() -> dict:
+    """a configuracao alternativa, calculada da fonte e conferida tambem."""
+    fontes = [VARIANTE_PRO] + [f for f in FONTES if f[2] != "temporal"]
+    estado = carregar(fontes)
+    cat_certo, _ = _por_categoria(estado)
+    total = sum(cat_certo.values())
+    superados = [c for c in sorted(cat_certo) if cat_certo[c] > ALVO[c]]
+    medido = {"total": total,
+              "single-session-user": cat_certo["single-session-user"],
+              "temporal-reasoning": cat_certo["temporal-reasoning"],
+              "superados": len(superados)}
+    if medido != ESPERADO_VARIANTE_PRO:
+        raise ValueError(
+            f"variante pro nao bate: {medido} contra {ESPERADO_VARIANTE_PRO}; "
+            "nada foi escrito.")
+    return {"onde": VARIANTE_PRO[0], "total": total,
+            "por_categoria": {c: cat_certo[c] for c in sorted(cat_certo)},
+            "superados": superados,
+            "troca": "uma pergunta do total por um indicador: 15745da0_abs e' "
+                     "single-session-user e vira, levando user de 67 (empate) "
+                     "para 68 (supera); temporal cai de 116 para 114"}
+
+
+def situacao(certo: int, categoria: str) -> str:
+    d = certo - ALVO[categoria]
+    if categoria in TETO_DO_BENCHMARK:
+        return "empata (teto)" if d >= 0 else f"faltam {-d} p/ empatar"
+    return "supera" if d > 0 else ("iguala" if d == 0 else f"faltam {-d}")
 
 
 def main() -> None:
-    estado = montar()
-    n = collections.Counter()
-    c = collections.Counter()
-    for certo, _, _, categoria, _ in estado.values():
-        n[categoria] += 1
-        c[categoria] += certo
+    estado = carregar()
+    totais = confere(estado)
+    pro = variante_pro()
 
-    print(f"{'categoria':<28}{'certas':>8}{'n':>6}{'alvo':>7}  situacao")
-    for categoria in sorted(n):
-        falta = ALVO[categoria] + 1 - c[categoria]
-        if categoria == "single-session-preference":
-            sit = ("empata" if c[categoria] >= 30
-                   else f"faltam {30 - c[categoria]} p/ empatar")
-        else:
-            sit = ("SUPERA" if falta <= 0 else
-                   "iguala" if falta == 1 else f"faltam {falta}")
-        print(f"{categoria:<28}{c[categoria]:>8}{n[categoria]:>6}"
-              f"{ALVO[categoria]:>7}  {sit}")
-    total = sum(c.values())
-    print(f"{'TOTAL':<28}{total:>8}{sum(n.values()):>6}{sum(ALVO.values()):>7}")
+    cab = f"{'categoria':<28}{'acerto':>10}{'alvo':>7}{'situacao':>20}"
+    print(cab)
+    print("-" * len(cab))
+    for c, (certo, n) in totais["por_categoria"].items():
+        print(f"{c:<28}{f'{certo}/{n}':>10}{ALVO[c]:>7}"
+              f"{situacao(certo, c):>20}")
+    t, n = totais["total"]
+    print(f"{'TOTAL':<28}{f'{t}/{n}':>10}{sum(ALVO.values()):>7}")
 
-    # ---------------------------------------------------------- a guarda
-    quebras = [f"{k}: {c[k]} contra {v} esperado"
-               for k, v in ESPERADO.items() if c[k] != v]
-    if total != TOTAL_ESPERADO:
-        quebras.append(f"TOTAL: {total} contra {TOTAL_ESPERADO} esperado")
-    if quebras:
-        raise SystemExit(
-            "GUARDA: o estado montado nao bate com o publicado.\n  "
-            + "\n  ".join(quebras)
-            + "\n\nOu uma sonda sobrescreveu uma celula, ou uma configuracao "
-              "mudou sem este arquivo ser atualizado. NAO escrevi nada — um "
-              "arquivo canonico errado e' pior que nenhum.")
+    por_rota = collections.Counter()
+    n_rota = collections.Counter()
+    for v in estado.values():
+        por_rota[v["rota"]] += v["certo"]
+        n_rota[v["rota"]] += 1
+    print(f"\n{'rota':<16}{'acerto':>10}   origem")
+    origem = {v["rota"]: v["origem"] for v in estado.values()}
+    for r in sorted(n_rota):
+        print(f"{r:<16}{f'{por_rota[r]}/{n_rota[r]}':>10}   {origem[r]}")
 
-    destino = HERE / "resultados_estado_atual.json"
-    destino.write_text(json.dumps({
-        "total": total,
-        "por_categoria": {k: [c[k], n[k], ALVO[k]] for k in sorted(n)},
-        "superados": [k for k in sorted(n) if c[k] > ALVO[k]],
-        "variante_pro_em_temporal": {
-            "total": 460, "user": 68, "temporal": 114, "superados": 4,
-            "onde": "resultados_pro_acervo.json",
-            "troca": "uma pergunta do total por um indicador"},
-        "por_pergunta": {q: {"certo": v[0], "resposta": v[1], "rota": v[2],
-                             "categoria": v[3], "de_onde": v[4]}
-                         for q, v in sorted(estado.items())},
+    print(f"\nvariante pro em temporal: {pro['total']}/500, "
+          f"{len(pro['superados'])} superados ({', '.join(pro['superados'])})")
+
+    SAIDA.write_text(json.dumps({
+        "o_que_e": "estado atual do sistema, por pergunta, nas 500. "
+                   "NAO use resultados_sistema.json como linha de base: "
+                   "ele e' a configuracao anterior, 375/422.",
+        "gerado_por": "estado_atual.py",
+        "guarda": {"total": ESPERADO_TOTAL,
+                   "por_categoria": ESPERADO_CATEGORIA,
+                   "variante_pro": ESPERADO_VARIANTE_PRO,
+                   "efeito": "o script levanta e nao escreve se nao bater"},
+        "alvo_da_concorrencia": ALVO,
+        "totais": totais,
+        "superados": [c for c, (certo, _) in totais["por_categoria"].items()
+                      if certo > ALVO[c]],
+        "por_rota": {r: [por_rota[r], n_rota[r]] for r in sorted(n_rota)},
+        "variante_pro_em_temporal": pro,
+        "perguntas": {q: estado[q] for q in sorted(estado)},
     }, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nguarda passou. escrito em {destino.name}")
+    print(f"\n-> {SAIDA.name}  ({len(estado)} perguntas)")
 
 
 if __name__ == "__main__":
