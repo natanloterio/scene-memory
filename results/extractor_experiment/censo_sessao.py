@@ -61,6 +61,8 @@ import sistema as S  # noqa: E402
 from olhar_multissessao import carregar  # noqa: E402
 from sonda_enumerar import extrair_resposta  # noqa: E402
 
+from scene_memory.reader.vertex import ConteudoBloqueado  # noqa: E402
+
 CACHE_ALVOS = HERE / "cache-censo-alvos"
 CACHE_MAP = HERE / "cache-censo-map"
 
@@ -166,8 +168,18 @@ def user_map(hoje: str, data: str, texto: str, pergunta: str,
 
 
 def mapear_uma(cli, hoje, data, texto, pergunta, alvos) -> dict:
-    bruto = L._chamar(CACHE_MAP, cli, SYSTEM_MAP,
-                      user_map(hoje, data, texto, pergunta, alvos))
+    # O filtro do Vertex recusa o PROMPT em algumas sessoes de conversa real.
+    # Numa passada unica isso derrubaria a pergunta inteira; aqui derrubaria as
+    # outras 6.444 chamadas da rodada. A sessao bloqueada vira "nao julgada" e o
+    # numero delas e' REPORTADO — silenciar seria transformar um bloqueio em
+    # "esta sessao nao tinha nada", que e' o defeito exato que o cliente levanta
+    # excecao para evitar.
+    try:
+        bruto = L._chamar(CACHE_MAP, cli, SYSTEM_MAP,
+                          user_map(hoje, data, texto, pergunta, alvos))
+    except ConteudoBloqueado:
+        return {"relevante": False, "alvos": [], "trecho": "", "parse": True,
+                "bloqueada": True}
     obj = _json_de(bruto)
     nums = obj.get("targets") or []
     achou = sorted({int(n) - 1 for n in nums
@@ -176,7 +188,7 @@ def mapear_uma(cli, hoje, data, texto, pergunta, alvos) -> dict:
     return {"relevante": bool(obj.get("relevant")),
             "alvos": achou,
             "trecho": str(obj.get("quote") or "")[:400],
-            "parse": bool(obj)}
+            "parse": bool(obj), "bloqueada": False}
 
 
 # ---------------------------------------------------------------- passo 2
@@ -333,7 +345,8 @@ def rodar_map(exemplos, cru, qids, rotas, pool: int = POOL_MAP):
         mapa[q][i] = s
     custo = {"chamadas_alvos": len(qids), "chamadas_map": len(tarefas),
              "palavras_entrada_map": palavras_entrada, "segundos": round(segundos),
-             "sem_parse": sum(1 for s in saidas if not s["parse"])}
+             "sem_parse": sum(1 for s in saidas if not s["parse"]),
+             "bloqueadas": sum(1 for s in saidas if s.get("bloqueada"))}
     return alvos, mapa, contexto, custo
 
 

@@ -172,7 +172,8 @@ def main() -> None:
               f"   {custo['chamadas_map'] / max(custo['segundos'], 1) * 60:.0f}"
               f" req/min   retentativas {V.retry_stats()}")
         print(f"     entrada {custo['palavras_entrada_map']:,} palavras"
-              f"   sem parse {custo['sem_parse']}")
+              f"   sem parse {custo['sem_parse']}"
+              f"   sessoes bloqueadas pelo filtro {custo.get('bloqueadas', 0)}")
         if modo == "vazao":
             print("\nso' vazao. Nada de acerto medido aqui.")
             return
