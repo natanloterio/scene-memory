@@ -80,6 +80,83 @@ KU e contagem.
 
 O que decide não está no texto da pergunta.
 
+## As quatro investigações de 2026-08-03 (agentes)
+
+Quatro propostas para temporal, cada uma com barra declarada antes. **Três
+morreram, uma achou o mecanismo — e o resultado que decide ainda não fechou.**
+
+| proposta | veredito |
+|---|---|
+| aritmética de datas em código | **morta** — teto 3, marginal **+1** |
+| tabela de eventos datados | **morta** — 0 a +2 por ~11 mil chamadas |
+| busca literal de ausência | **medida, não integrar** — +4 real, não move indicador |
+| `k` adaptativo por confiança | **morto em acerto**, −44% em **custo de leitura** |
+| **map-reduce por sessão (C3)** | **7 das 17 com 39 palavras** — dano pendente |
+
+### O achado: o gargalo é a FRASE, não a sessão
+
+| célula | acerto nas 17 | palavras |
+|---|---:|---:|
+| hoje (acervo inteiro) | 0/17 | ~79.000 |
+| corte de `k` (controle) | 5/17 | 6.910 |
+| **só as citações (C3)** | **7/17** | **39** |
+| oráculo (sessões de ouro) | 9/17 | 5.207 |
+
+O map lê uma sessão de 1.600 palavras e **acha a frase**; o leitor com a mesma
+sessão inteira erra. Já se sabia que não era seleção de sessão — o BM25 põe o
+ouro em posição mediana 0 em **todos** os grupos, inclusive nos erros. O que
+faltava isolar era **localização dentro da sessão**.
+
+**Ressalva que decide:** a tela mede o que conserta, não o que quebra. E há
+descasamento de população — as 17 são erradas da *categoria* (133); a *rota* tem
+129 com 118 certas, e **só 2 dos 7 estão nela**. A previsão de dano, commitada
+antes em `ee195ea`: **31 quebras [16, 52]** nas 118, porque 76 delas precisam de
+**duas âncoras** e o map escolhe mediana de 2 sessões de ~50, com recall de ouro
+de 70%.
+
+### Auditoria de gabarito: a parede não é do benchmark
+
+15 alcançáveis, 1 ambíguo, 1 inalcançável. **Teto honesto de temporal: 132.**
+Dezesseis dos 17 são falha de sistema, e as 12 de abstenção (6 temporal, 6 KU)
+são alcançáveis **sem exceção**.
+
+### As 11 que o acervo quebra não são mecanismo
+
+Em **10 das 11 o distrator já estava na janela do controle** — "thesis" 37 contra
+37, "charity" 146 contra 146. O acervo não trouxe distrator; é o mesmo material
+numa pilha maior. Cinco modos em onze casos, e 2 dos 5 com sorteios medidos
+**mudam de resultado sem mudar nada**. O teto de 396/422 não é atacável.
+
+### Preferência: teto 30, e só por composição
+
+| configuração | acerto |
+|---|---:|
+| acervo | 28/30 |
+| leitor pro | 27/30 |
+| **união acervo + pro** | **30/30** |
+
+Nenhuma das 30 é errada pelos dois leitores. Não há gatilho executável, e
+inventar um repetiria o teto de roteamento por forma. **Os dois braços de prompt
+morreram pela mesma causa:** reduziram o detalhe pessoal nomeado, que é
+exatamente o que o corretor declara medir.
+
+### O achado de método que atinge todo número desta bancada
+
+**A semente não torna o corretor determinístico.** O mesmo par (pergunta,
+resposta) deu `True` numa passada e `False` em outra, a temperatura 0. Uma
+resposta foi aprovada em **6 de 27 amostras (22%)** — então 28/30 vira 29/30 em
+uma rodada em cinco sem nada mudar. **Toda diferença de ±1 a ±2 daqui vive dentro
+dessa banda.**
+
+### Quatro coisas publicadas que caíram
+
+- o acervo alonga respostas em preferência: **falso** (mediana +1,5 palavra; a
+  resposta mais longa do conjunto está certa)
+- "recomenda dois aplicativos": **não é o que separa** — respostas aprovadas
+  nomeiam aplicativos igual
+- "o BM25 já põe o ouro em primeiro nas erradas": é a **linha de base**
+- o precedente de KU para bloco de fatos era **+1**, não +7
+
 ## O que fazer
 
 1. **Um leitor Gemini de geração atual e porte maior.** `gemini-3-pro` dá 404 em
