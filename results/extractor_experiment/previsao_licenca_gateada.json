@@ -1,0 +1,29 @@
+{
+  "escrita_em": "2026-08-03, ANTES de calcular (e commitada antes)",
+
+  "de_onde_vem": "Tres medicoes da MESMA licenca, em tres rotas, com precisoes muito diferentes: temporal 43% (14 recusas, 6 certas), tronco 64% (11 e 7), KU 86% (7 e 6). A variavel que separa as tres estava declarada ANTES da rodada de KU: onde a pergunta pede um valor ESCRITO a licenca acerta; onde pede um valor CALCULADO — total, contagem, dias entre duas datas — ela confunde 'nao esta escrito' com 'nao foi mencionado'.",
+
+  "o_gatilho_ja_existe": "AGREGACAO, em sonda_enumerar.py: how many | how much | total | in all | combined | altogether | average. E' o mesmo regex que escolhe a rota de contagem, escrito ha' dias, calibrado contra rotulo de categoria e NUNCA contra acerto por pergunta. Nao e' um gatilho novo desenhado para este resultado.",
+
+  "a_politica": "a licenca vale na pergunta que NAO casa AGREGACAO; na que casa, o leitor responde sem licenca. Por rota, e' escolher por pergunta entre duas celulas que ja' foram medidas inteiras.",
+
+  "desenho": "ZERO chamada nova. As duas celulas — com licenca e sem licenca — ja' rodaram nas rotas temporal e tronco (sonda_licenca_acervo.py). Isto e' recombinacao offline: para cada pergunta, pego o resultado da celula que a politica escolheria.",
+
+  "por_que_isto_NAO_e_afinar_no_resultado": "a hipotese de que valor derivado quebra a licenca foi escrita ANTES da licenca v3 (previsao_licenca_v3.json, de manha) e confirmada la'; a calibracao da previsao de KU disse ANTES da rodada que KU teria menos armadilha por ser de valor unico, e a precisao veio 86%. O gatilho e' codigo que ja' existia. O que e' novo aqui e' so' juntar as tres coisas — e mesmo assim o resultado vai marcado, porque a escolha de recombinar veio depois de ver as precisoes.",
+
+  "controles": {"temporal_sem_licenca": 118, "tronco_sem_licenca": 122,
+                "temporal_com_licenca": 115, "tronco_com_licenca": 122},
+
+  "previsao": {
+    "temporal": {"ponto": 121, "faixa": [116, 125], "de": 129},
+    "tronco": {"ponto": 124, "faixa": [120, 127], "de": 128},
+    "calibracao": "Em temporal a licenca custou 9 nas normais e comprou 6 na abstencao; se o gatilho cortar a maior parte das recusas falsas sem perder as certas, sobra algo entre +2 e +5. No tronco ela ja' empatava, entao o gatilho so' pode ajudar. Aposto menos no tronco porque la' a precisao ja' era 64% e sobra menos para limpar."
+  },
+
+  "falsificacao": {
+    "morre_se": "por rota, nao bater o controle SEM licenca por 3 ou mais. Nao basta melhorar em relacao a licenca solta — a comparacao honesta e' contra o sistema de hoje, que nao tem licenca nenhuma nessas duas rotas.",
+    "guarda": "reporto quantas recusas o gatilho preserva e quantas descarta, separando verdadeiras de falsas. Se ele descartar recusa VERDADEIRA, isso aparece."
+  },
+
+  "o_alvo": "user precisa de +1 e esta no tronco; temporal precisa de +12 e tem 6 de abstencao alcancaveis. Nenhuma das duas rotas fecha a lacuna sozinha."
+}
