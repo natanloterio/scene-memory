@@ -1,0 +1,74 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar qualquer medicao de acerto",
+  "braco": "CENSO POR SESSAO — map-reduce, uma chamada de modelo por sessao",
+  "sonda": "censo_sessao.py + sonda_censo_sessao.py",
+
+  "a_proposta": "Trocar UMA chamada com 50 sessoes (79 mil palavras) por 50 chamadas com uma sessao cada (~1.600 palavras) que so' julgam relevancia, mais uma chamada de reducao que le' as sessoes escolhidas na renderizacao da propria rota. Duas celulas: C1 so' o foco; C2 = C1 mais uma linha de CENSO que diz, para cada coisa nomeada na pergunta, em quantas das N sessoes ela aparece.",
+
+  "de_onde_vem": {
+    "1_o_oraculo_acerta_9_das_17": "as ~2 sessoes de ouro, MESMO leitor e MESMO prompt, 5.207 palavras, resultados_teto_oficial.json. Existe +9 na mesa acessivel so' por escolher sessoes.",
+    "2_o_oraculo_erra_5_das_6_de_abstencao": "escolher sessoes NAO conserta abstencao. A sessao de ouro de uma pergunta de abstencao carrega a evidencia PARCIAL — o Ferrari esta la', o Porsche nunca foi mencionado — e o leitor nao tem como saber que nao esta. Este e o motivo de existir a celula C2.",
+    "3_por_que_nao_e_o_seletor_que_morreu": "o seletor de foco (0 de 11) lia as 79 mil palavras numeradas e escolhia numa passada — a MESMA patologia que tentava consertar. Aqui nenhuma chamada ve' mais de uma sessao, entao a falha de busca em contexto longo desaparece por construcao.",
+    "4_o_censo_e_evidencia_positiva_de_ausencia": "cinquenta relatorios negativos sao uma OBSERVACAO afirmada, nao o silencio de 79 mil palavras que o leitor teria de interpretar. Nenhum outro mecanismo desta bancada produz isso."
+  },
+
+  "populacoes_medidas_separadas": {
+    "tela": "as 17 erradas de temporal-reasoning (resultados_diagnostico_deficit.json), em 3 rotas: temporal 9, contagem 4, tronco 4",
+    "dentro_da_tela": {"abstencao": 6, "item_errado": 6, "recusa_falsa": 3, "conta_de_tempo": 2},
+    "dano": "as 129 da rota temporal, controle 118 (resultados_k_temporal.json, k0)"
+  },
+
+  "linha_de_base_medida_hoje": {
+    "as_17": 0,
+    "teto_do_oraculo_nas_17": 9,
+    "as_17_que_o_oraculo_erra": ["370a8ff4", "6e984301", "c8090214_abs", "gpt4_70e84552_abs", "gpt4_7abb270c", "gpt4_93159ced_abs", "gpt4_c27434e8_abs", "gpt4_fe651585_abs"],
+    "rota_temporal_129": 118,
+    "temporal_reasoning_133": 116,
+    "alvo_mastra": 127
+  },
+
+  "guardas_antes_do_acerto": {
+    "recall_do_map": {
+      "o_que_e": "das sessoes marcadas como answer_session_ids nas 17, quantas o map marca relevante=true",
+      "ponto": 0.91,
+      "faixa": [0.76, 1.0],
+      "barra": "abaixo de 0.80 o C1 MORRE por construcao — o reduce nao pode ler o que o map jogou fora, e eu sei a causa sem gastar o reduce"
+    },
+    "volume_selecionado": {
+      "o_que_e": "mediana de sessoes que o map marca relevante, de ~50",
+      "ponto": 6,
+      "faixa": [3, 15],
+      "barra": "mediana acima de 20 significa que isto nao e' o regime do oraculo, e' o acervo com passos extras — o braco perde o mecanismo antes de perder o numero"
+    },
+    "parse": {"barra": "menos de 2% das chamadas de map sem JSON valido"}
+  },
+
+  "previsao_pontual": {
+    "C1_foco_nas_17": {"ponto": 5, "faixa": [2, 9], "barra_para_seguir": 4},
+    "C1_nas_6_de_abstencao": {"ponto": 1, "faixa": [0, 3], "porque": "o oraculo faz 1 de 6; foco puro nao deveria passar disso"},
+    "C2_nas_6_de_abstencao": {"ponto": 3, "faixa": [1, 5], "barra": 3},
+    "C2_total_nas_17": {"ponto": 7, "faixa": [3, 11]},
+    "C1_nas_129": {"ponto": 121, "faixa": [113, 126], "barra_paga": 121},
+    "C2_nas_129": {"ponto": 120, "faixa": [110, 126], "porque": "o censo compra abstencao e cobra recusa falsa; em temporal a licenca ja' mediu 43% de precisao, e o censo e' uma licenca com evidencia"}
+  },
+
+  "o_raciocinio_da_previsao": "Tres forcas. (a) A favor de C1: o teto do oraculo e' 9 e o julgamento por sessao e' uma tarefa de contexto curto, onde este leitor nao falha. (b) Contra C1: o map traz ruido junto — sessoes que mencionam o topico sem responder — e o reduce volta a ter de escolher, so' que entre 6 e nao entre 50; alem disso 2 das 17 sao aritmetica de data, que nenhuma selecao conserta, e 1 e' ordenar seis museus, que o oraculo tambem erra. (c) C2 e' o unico braco que mira as 6 de abstencao com evidencia em vez de instrucao, mas herda o risco medido de toda maquinaria de recusa em temporal: onde a resposta precisa ser CALCULADA, qualquer texto que fale de ausencia empurra para a recusa.",
+
+  "o_que_falsifica": {
+    "C1": "menos de 4 das 17. Se o recall do map for alto e o C1 ainda der menos de 4, o veredito e' forte: nem escolher as sessoes certas conserta, e a causa das 17 nao e' selecao.",
+    "C2": "menos de 3 das 6 de abstencao, ou dano maior que 5 nas 129",
+    "a_arquitetura_inteira": "C1 e C2 abaixo da barra nas 17 — map-reduce por sessao morre nesta bancada e o registro fica"
+  },
+
+  "custo_previsto": {
+    "tela_17": {"chamadas": 900, "tokens_entrada_estimados": 1900000, "minutos": 12},
+    "rota_129": {"chamadas": 6800, "tokens_entrada_estimados": 14000000, "minutos": 60},
+    "a_afirmacao_a_conferir": "os tokens de ENTRADA do map sao ~os mesmos da passada unica porque e' o mesmo texto; o que muda e' o numero de requisicoes e o system prompt repetido por sessao. Barra: overhead abaixo de 20%."
+  },
+
+  "desvios_declarados": {
+    "D1": "o map recebe a data da sessao e o 'Today' em TODAS as rotas, inclusive tronco e contagem, onde o sistema de hoje nao data a memoria. haystack_dates nao e' rotulo de gabarito e sem data uma pergunta como 'o que mencionei quatro semanas atras' e' insoluvel no map. O REDUCE mantem a renderizacao da rota, entao a data nao vaza para a resposta.",
+    "D2": "a ordem do reduce e' a ORIGINAL das unidades, que e' a do oraculo (sonda_teto_quatro.memoria_de), e nao a do BM25 que a rota temporal usa hoje. O comparador declarado deste braco e' o oraculo.",
+    "D3": "seleção vazia cai no acervo inteiro — o comportamento de hoje. Sem isso o braco poderia parecer bom so' por recusar quando o map falha."
+  }
+}
