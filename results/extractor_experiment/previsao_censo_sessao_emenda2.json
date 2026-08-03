@@ -1,0 +1,45 @@
+{
+  "escrita_em": "2026-08-03, ANTES de qualquer medicao de acerto e ANTES de uma unica chamada de modelo deste braco",
+  "emenda_a": "previsao_censo_sessao.json (1ae3119) e previsao_censo_sessao_emenda.json (3050200)",
+  "o_que_muda": "a guarda que decide se o braco tem MECANISMO deixa de ser o recall do map e passa a ser a PRECISAO dele",
+
+  "o_que_motivou": {
+    "medicao": "auditar_recall_ouro.py — BM25 puro, ZERO chamada de modelo, resultados_recall_ouro_17.json",
+    "o_numero": {
+      "mediana_da_posicao_de_uma_sessao_de_ouro_no_bm25": 1,
+      "ouro_completo_dentro_do_top_20": "15 de 17",
+      "ouro_completo_dentro_do_top_5": "9 de 17",
+      "ao_menos_uma_sessao_de_ouro_no_top_3": "16 de 17"
+    },
+    "o_que_isso_derruba": "a leitura ingenua de que o sistema erra as 17 porque nao ACHA as sessoes. Ele achava: em 15 das 17 o ouro inteiro ja' estava no top-20 do BM25, que foi a configuracao publicada, e as 17 estavam erradas la' tambem. Um ranqueador sem modelo ja' resolve o achar.",
+    "o_que_isso_NAO_derruba": "o oraculo acerta 9 das 17 lendo SO' o ouro, 5.207 palavras. O top-20 tambem contem o ouro e le' ~32 mil. A diferenca entre os dois nao e' o que esta dentro — e' o que esta JUNTO. O gargalo e' PUREZA, nao cobertura.",
+    "consequencia_para_este_braco": "o canal A continua vivo, mas com a barra invertida: um map generoso nao vale nada. Se o map marcar 15 sessoes de 50, o braco reproduz o top-20 — configuracao ja' medida, que erra as 17. O que o braco tem de entregar e' PARAR, e parar perto de 2."
+  },
+
+  "guarda_nova_declarada_agora": {
+    "precisao_do_map": {
+      "o_que_e": "volume mediano de sessoes marcadas relevante=true",
+      "regime_do_oraculo": 2,
+      "barra_dura": "mediana acima de 10 = o braco esta no regime do top-20, que ja' foi medido e erra as 17. Nesse caso o canal A e' declarado SEM MECANISMO mesmo que o acerto suba, porque a subida nao seria do mecanismo alegado.",
+      "ponto": 6,
+      "faixa": [3, 15]
+    },
+    "a_guarda_de_recall_continua_valendo": "abaixo de 0.80 o reduce nao pode ler o que o map jogou fora. As duas juntas sao a tesoura: recall alto E volume baixo, ou o braco nao tem o mecanismo que alega ter."
+  },
+
+  "barras_de_acerto_inalteradas": {
+    "C1_nas_17": 4,
+    "C2_nas_6_de_abstencao": 3,
+    "C1_nas_129": 121
+  },
+
+  "custo_medido_antes_de_rodar": {
+    "as_17": {"sessoes": 841, "palavras_de_acervo": 1339069,
+              "passada_unica": {"chamadas": 17, "palavras_entrada": 1339069},
+              "map_reduce": {"chamadas": 875, "palavras_entrada": 1557729, "overhead": "+16%"}},
+    "as_129_da_rota": {"sessoes": 6445, "palavras_de_acervo": 10175313,
+                       "passada_unica": {"chamadas": 129, "palavras_entrada": 10175313},
+                       "map_reduce": {"chamadas": 6703, "palavras_entrada": 11851013, "overhead": "+16%"}},
+    "a_afirmacao_conferida": "CONFIRMADA. Os tokens de entrada sao os mesmos mais 16% de system prompt repetido por sessao. O que multiplica por 50 e' o numero de REQUISICOES, nao o volume."
+  }
+}

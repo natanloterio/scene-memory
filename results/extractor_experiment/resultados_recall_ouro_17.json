@@ -1,0 +1,127 @@
+{
+  "posicoes": {
+    "2ebe6c90": [
+      0,
+      2
+    ],
+    "370a8ff4": [
+      0,
+      1
+    ],
+    "6e984301": [
+      0,
+      1
+    ],
+    "982b5123_abs": [
+      0,
+      32
+    ],
+    "c8090214_abs": [
+      0,
+      39
+    ],
+    "d01c6aa8": [
+      0,
+      1
+    ],
+    "eac54add": [
+      13,
+      14
+    ],
+    "gpt4_1d80365e": [
+      0,
+      1
+    ],
+    "gpt4_2f56ae70": [
+      1,
+      3,
+      4
+    ],
+    "gpt4_70e84552_abs": [
+      0,
+      2
+    ],
+    "gpt4_7abb270c": [
+      0,
+      1,
+      3,
+      5,
+      12,
+      16
+    ],
+    "gpt4_93159ced_abs": [
+      2,
+      7
+    ],
+    "gpt4_a1b77f9c": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "gpt4_c27434e8_abs": [
+      0,
+      1
+    ],
+    "gpt4_e414231f": [
+      0,
+      1
+    ],
+    "gpt4_f420262d": [
+      0,
+      1,
+      2,
+      7,
+      13
+    ],
+    "gpt4_fe651585_abs": [
+      0,
+      6
+    ]
+  },
+  "tipos": {
+    "2ebe6c90": "recusa falsa",
+    "370a8ff4": "conta de tempo",
+    "6e984301": "conta de tempo",
+    "982b5123_abs": "abstencao",
+    "c8090214_abs": "abstencao",
+    "d01c6aa8": "item errado",
+    "eac54add": "item errado",
+    "gpt4_1d80365e": "recusa falsa",
+    "gpt4_2f56ae70": "item errado",
+    "gpt4_70e84552_abs": "abstencao",
+    "gpt4_7abb270c": "item errado",
+    "gpt4_93159ced_abs": "abstencao",
+    "gpt4_a1b77f9c": "recusa falsa",
+    "gpt4_c27434e8_abs": "abstencao",
+    "gpt4_e414231f": "item errado",
+    "gpt4_f420262d": "item errado",
+    "gpt4_fe651585_abs": "abstencao"
+  },
+  "por_k": {
+    "1": {
+      "ouro_completo": 0,
+      "ao_menos_um": 14
+    },
+    "3": {
+      "ouro_completo": 8,
+      "ao_menos_um": 16
+    },
+    "5": {
+      "ouro_completo": 9,
+      "ao_menos_um": 16
+    },
+    "10": {
+      "ouro_completo": 12,
+      "ao_menos_um": 16
+    },
+    "20": {
+      "ouro_completo": 15,
+      "ao_menos_um": 17
+    }
+  },
+  "mediana_posicao": 1.0,
+  "n": 17
+}
