@@ -227,3 +227,35 @@ Interpretação, não medição: os dois déficits são a mesma dificuldade — 
 que deixar de fora**. Em temporal o sistema para quando não devia e não para
 quando devia. Em preferência ele não para de falar, e a frase a mais carrega o
 detalhe errado.
+
+
+## A tela barata produziu um falso positivo — limite do método
+
+Usei três vezes hoje o mesmo padrão: rodar um mecanismo **só nas erradas**, com
+barra declarada, para matar barato antes de medir a população inteira. Ele
+funcionou duas vezes (leitor pro e voto de três, mortos por 2/11 e 0/11) e
+**falhou uma**.
+
+O C3 fez **7 das 17** na tela — o melhor de todas as células — e é **a pior nas
+129**: conserta 2 e quebra 34. Selecionar a população pelos erros e medir ali é
+selecionar pelo ruído; o que sobe na tela é em parte regressão à média.
+
+**A tela mata com segurança e não promove com segurança.** Um resultado ruim nela
+continua sendo motivo suficiente para parar. Um resultado bom é licença para
+medir, nunca resultado.
+
+## E o mecanismo do map: a seleção é redundante, a citação é que age
+
+| célula | acerto nas 129 | o que faz |
+|---|---:|---|
+| B5 (top-5 do BM25) | 103 | **zero** chamadas de seleção |
+| C1 (map escolhe sessões inteiras) | 104 | 6.445 chamadas |
+| C3 (só as citações do map) | 86 | as mesmas 6.445 |
+
+**C1 e B5 empatam.** Seis mil chamadas de seleção fazem o mesmo que cortar `k`
+sem modelo nenhum — era o critério de morte declarado antes de rodar.
+
+E C1 contra C3 isola o resto: **mesma seleção**, memórias diferentes. Com a
+sessão inteira o leitor faz 2/17; com a citação extraída daquela mesma sessão,
+7/17. O map **acha** a frase que o leitor não acha. Purificar até a frase é o que
+custa −32 nas outras.
