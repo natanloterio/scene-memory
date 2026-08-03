@@ -1,0 +1,24 @@
+{
+  "n": 11,
+  "voto": 0,
+  "uniao": 2,
+  "barra": 4,
+  "por_sorteio": {
+    "101": 0,
+    "202": 2,
+    "303": 2
+  },
+  "voto_certo": {
+    "15745da0_abs": false,
+    "370a8ff4": false,
+    "c8090214_abs": false,
+    "eac54add": false,
+    "gpt4_2f56ae70": false,
+    "gpt4_70e84552_abs": false,
+    "gpt4_7abb270c": false,
+    "gpt4_7fce9456": false,
+    "gpt4_93159ced_abs": false,
+    "gpt4_c27434e8_abs": false,
+    "gpt4_fe651585_abs": false
+  }
+}
