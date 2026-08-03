@@ -1,0 +1,24 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "Sobrou UM eixo nao testado em temporal, e ele nao e' texto de prompt: quantas vezes o leitor le. A auto-consistencia foi medida uma vez (sonda_autoconsistencia.py, tres sorteios a temperatura 0.7, sementes 101/202/303) e rendeu +2 — na rota de CONTAGEM, sobre memoria de top-20. Em temporal, sobre o acervo, nunca.",
+
+  "por_que_agora_e_diferente": "todos os doze bracos de prompt desta sessao morreram pela mesma lei; os dois que pagaram foram MEMORIA e COMPOSICAO. Voto de amostras nao acrescenta uma palavra ao pedido — muda so' temperatura e semente, que entram no corpo da requisicao e portanto na impressao digital do cache. E a hipotese tem o mesmo apoio que teve na contagem: la', duas leituras do MESMO acervo com contextos diferentes acertavam 79 cada e a uniao dava 87. Parte do erro e' instabilidade, nao incapacidade.",
+
+  "o_que_as_6_de_entidade_errada_parecem": "'qual servico de streaming comecei a usar mais recentemente' (HBO em vez de Disney+), 'com qual companhia aerea voei mais em marco e abril' (American em vez de United), 'onde foi o evento de arte de duas semanas atras' (uma fazenda em vez do Metropolitan). Sao escolhas entre itens parecidos em 79 mil palavras — exatamente a forma de erro que varia de amostra para amostra.",
+
+  "desenho_a_TELA_barata": "assimetrica e declarada, igual a do conferente v2 e a do leitor pro. Tres sorteios (temperatura 0.7, sementes 101/202/303) SO' nas 11 perguntas que o flash erra na rota temporal. Conto em quantas o voto de maioria acerta. Um resultado ruim mata; um resultado bom NAO e' o braco — e' licenca para rodar as 129 e medir o saldo, porque o voto tambem pode quebrar o que estava certo.",
+
+  "previsao": {
+    "voto_acerta_das_11": {"ponto": 3, "faixa": [1, 6]},
+    "ao_menos_um_sorteio_acerta": {"ponto": 6, "faixa": [3, 9]},
+    "calibracao": "Espero que a uniao seja bem maior que o voto — foi o que aconteceu na contagem (uniao 87, sorteio 79). Uniao alta com voto baixo significa que a variancia existe e o voto de tres nao a colhe; ai' o mecanismo certo seria outro e nao mais amostras. Ponto 3 porque 5 das 11 sao de abstencao e as amostras nao vao mudar isso."
+  },
+
+  "falsificacao": {
+    "morre_se": "o voto acertar menos de 4 das 11. Barra igual a do leitor pro, pela mesma razao: abaixo disso nao ha' o que medir nas 118 certas.",
+    "e_se_morrer": "acaba a lista de mecanismos que eu sei propor para temporal com o que existe neste projeto — memoria, prompt, roteamento, modelo e amostragem, os cinco medidos."
+  },
+
+  "custo": "33 chamadas de 79 mil palavras, concorrencia 2 por causa do 429."
+}
