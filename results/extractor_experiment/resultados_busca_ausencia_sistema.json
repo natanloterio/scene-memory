@@ -1,0 +1,221 @@
+{
+  "base_461": {
+    "knowledge-update": [
+      76,
+      78
+    ],
+    "multi-session": [
+      118,
+      133
+    ],
+    "single-session-assistant": [
+      56,
+      56
+    ],
+    "single-session-preference": [
+      28,
+      30
+    ],
+    "single-session-user": [
+      67,
+      70
+    ],
+    "temporal-reasoning": [
+      116,
+      133
+    ]
+  },
+  "politicas": {
+    "A todas as rotas": {
+      "disparos": 11,
+      "virou": [
+        "982b5123_abs",
+        "c8090214_abs",
+        "gpt4_70e84552_abs",
+        "gpt4_c27434e8_abs",
+        "gpt4_fe651585_abs"
+      ],
+      "quebrou": [
+        "0edc2aef",
+        "25e5aa4f"
+      ],
+      "ja_recusava_segue_certa": [
+        "031748ae_abs",
+        "60bf93ed_abs",
+        "edced276_abs"
+      ],
+      "dano_latente_ja_errada": [
+        "gpt4_f420262d"
+      ],
+      "liquido": 3,
+      "total": 464,
+      "por_categoria": {
+        "knowledge-update": [
+          76,
+          78
+        ],
+        "multi-session": [
+          118,
+          133
+        ],
+        "single-session-assistant": [
+          56,
+          56
+        ],
+        "single-session-preference": [
+          27,
+          30
+        ],
+        "single-session-user": [
+          66,
+          70
+        ],
+        "temporal-reasoning": [
+          121,
+          133
+        ]
+      },
+      "indicadores_movidos": [
+        "single-session-preference",
+        "single-session-user",
+        "temporal-reasoning"
+      ],
+      "indicadores_superados_antes": [
+        "knowledge-update",
+        "multi-session",
+        "single-session-assistant"
+      ],
+      "indicadores_superados_depois": [
+        "knowledge-update",
+        "multi-session",
+        "single-session-assistant"
+      ]
+    },
+    "B so temporal": {
+      "disparos": 4,
+      "virou": [
+        "c8090214_abs",
+        "gpt4_70e84552_abs",
+        "gpt4_c27434e8_abs",
+        "gpt4_fe651585_abs"
+      ],
+      "quebrou": [],
+      "ja_recusava_segue_certa": [],
+      "dano_latente_ja_errada": [],
+      "liquido": 4,
+      "total": 465,
+      "por_categoria": {
+        "knowledge-update": [
+          76,
+          78
+        ],
+        "multi-session": [
+          118,
+          133
+        ],
+        "single-session-assistant": [
+          56,
+          56
+        ],
+        "single-session-preference": [
+          28,
+          30
+        ],
+        "single-session-user": [
+          67,
+          70
+        ],
+        "temporal-reasoning": [
+          120,
+          133
+        ]
+      },
+      "indicadores_movidos": [
+        "temporal-reasoning"
+      ],
+      "indicadores_superados_antes": [
+        "knowledge-update",
+        "multi-session",
+        "single-session-assistant"
+      ],
+      "indicadores_superados_depois": [
+        "knowledge-update",
+        "multi-session",
+        "single-session-assistant"
+      ]
+    },
+    "C fora de recomendacao": {
+      "disparos": 10,
+      "virou": [
+        "982b5123_abs",
+        "c8090214_abs",
+        "gpt4_70e84552_abs",
+        "gpt4_c27434e8_abs",
+        "gpt4_fe651585_abs"
+      ],
+      "quebrou": [
+        "25e5aa4f"
+      ],
+      "ja_recusava_segue_certa": [
+        "031748ae_abs",
+        "60bf93ed_abs",
+        "edced276_abs"
+      ],
+      "dano_latente_ja_errada": [
+        "gpt4_f420262d"
+      ],
+      "liquido": 4,
+      "total": 465,
+      "por_categoria": {
+        "knowledge-update": [
+          76,
+          78
+        ],
+        "multi-session": [
+          118,
+          133
+        ],
+        "single-session-assistant": [
+          56,
+          56
+        ],
+        "single-session-preference": [
+          28,
+          30
+        ],
+        "single-session-user": [
+          66,
+          70
+        ],
+        "temporal-reasoning": [
+          121,
+          133
+        ]
+      },
+      "indicadores_movidos": [
+        "single-session-user",
+        "temporal-reasoning"
+      ],
+      "indicadores_superados_antes": [
+        "knowledge-update",
+        "multi-session",
+        "single-session-assistant"
+      ],
+      "indicadores_superados_depois": [
+        "knowledge-update",
+        "multi-session",
+        "single-session-assistant"
+      ]
+    }
+  },
+  "veredito": {
+    "linha_de_base": "461/500, remontada de resultados_k_temporal.json k0 + resultados_acervo_rotas.json + resultados_ku_combinado.json. Bate o HANDOFF por categoria (118/56/28/67/116/76). NAO usei resultados_sistema.json, que e' a configuracao antiga de 375/422 e daria pote errado.",
+    "pote_sob_a_base_atual": 11,
+    "chamadas_de_modelo_gastas": 0,
+    "nota_do_corretor_para_as_5_viradas": "todas as 5 ja' tem 'not mentioned' com certo=true em resultados_licenca_acervo.json (4 em temporal, 982b5123_abs no tronco). Nenhuma nota nova foi precisa.",
+    "indicador_movido_para_alem_do_alvo": "NENHUM, em nenhuma das tres politicas",
+    "superados_antes_e_depois": "os mesmos tres em A, B e C: knowledge-update, multi-session, single-session-assistant. temporal-reasoning precisaria de 128 e o melhor caso chega a 121.",
+    "A_faz_dano": "A perde o EMPATE de single-session-user (67=67 -> 66) e afunda preference (28 -> 27). C perde o mesmo empate. So' B e' neutra em indicador.",
+    "recomendacao": "NAO INTEGRAR. O +4 de B nao move indicador, e B e' a politica ajustada. A politica nao ajustada (A) custa dois indicadores para render +3 no total. Fica registrado como medido."
+  }
+}
