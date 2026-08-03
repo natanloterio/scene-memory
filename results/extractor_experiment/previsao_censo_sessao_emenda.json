@@ -1,0 +1,35 @@
+{
+  "escrita_em": "2026-08-03, ANTES de qualquer medicao de acerto e ANTES de uma unica chamada de modelo deste braco",
+  "emenda_a": "previsao_censo_sessao.json (commitada em 1ae3119)",
+  "o_que_muda": "o alvo do censo deixa de ser a ENTIDADE que a pergunta nomeia e passa a ser a PROPOSICAO que ela pressupoe",
+
+  "o_que_motivou": {
+    "medicao": "auditar_ausencia_literal.py — grep literal, ZERO chamada de modelo, resultados_ausencia_literal.json",
+    "tabela": {
+      "982b5123_abs": "Sacramento 0/46 — entidade basta",
+      "c8090214_abs": "iPad 0/57 — entidade basta",
+      "gpt4_70e84552_abs": "Peter 0/52 — entidade basta",
+      "gpt4_c27434e8_abs": "Porsche 991 Turbo S 0/50 — entidade basta",
+      "gpt4_93159ced_abs": "Google 7/46 — CEGO. O Google e' mencionado sete vezes; o que falta e' o usuario ter COMECADO a trabalhar la'. 'job at Google' 0/46.",
+      "gpt4_fe651585_abs": "Tom 20/51 — CEGO. O Tom aparece em vinte sessoes; nenhuma diz que ele virou pai. 'Tom became a parent' 0/51."
+    },
+    "conclusao": "censo por entidade e' cego em 2 das 6 — um terco da populacao que o canal B existe para atacar. E o cego nao e' aleatorio: e' exatamente o caso em que a pergunta pressupoe um EVENTO sobre alguem que o acervo conhece bem, que e' a forma mais dificil de abstencao."
+  },
+
+  "porque_isto_nao_e_mexer_na_barra_depois_de_ver_o_resultado": "nenhum acerto foi medido e nenhuma chamada de modelo foi feita neste braco. A auditoria e' sobre a ESTRUTURA do problema — quantas vezes uma string aparece no acervo — e estava disponivel antes da previsao original; eu e' que nao a fiz. As barras de acerto ficam TODAS onde estavam.",
+
+  "barras_inalteradas": {
+    "recall_do_map": 0.80,
+    "volume_mediano": 20,
+    "C1_nas_17": 4,
+    "C2_nas_6_de_abstencao": 3,
+    "C1_nas_129": 121
+  },
+
+  "previsao_nova_que_a_emenda_cria": {
+    "censo_zero_nas_6_de_abstencao": {"ponto": 5, "faixa": [3, 6], "o_que_e": "em quantas das 6 o censo devolve 0 para a claim que o gabarito diz que falta"},
+    "censo_zero_falso_nas_ja_certas_da_rota": {"ponto": 0.15, "o_que_e": "fracao das 129 em que alguma claim recebe 0 sem que a pergunta seja de abstencao — este e' o custo do canal B e ele aparece nas 129, nao na tela"}
+  },
+
+  "o_risco_que_a_emenda_cria": "proposicao e' mais dificil de julgar que substantivo. Um map conservador vai dizer 'esta sessao nao AFIRMA a claim' com frequencia alta, e o censo vira zero em pergunta respondivel — falso positivo de ausencia. E' por isso que a previsao acima registra um numero para censo-zero FALSO: sem ele o canal B so' teria como parecer bom."
+}

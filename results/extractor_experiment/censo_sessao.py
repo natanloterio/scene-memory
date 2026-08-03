@@ -72,19 +72,41 @@ CHARS_MAX = 700000
 ALVOS_MAX = 4
 
 # ---------------------------------------------------------------- passo 0
+#
+# EMENDA DECLARADA, e ela vem de uma auditoria de GREP feita antes de gastar uma
+# chamada (previsao_censo_sessao_emenda.json). O desenho commitado pedia as
+# ENTIDADES que a pergunta nomeia. Contando as entidades literalmente no acervo
+# das 6 de abstencao:
+#
+#   Sacramento 0/46 · iPad 0/57 · Peter 0/52 · "Porsche 991 Turbo S" 0/50   OK
+#   Google 7/46 · Tom 20/51                                                 CEGO
+#
+# Nas duas ultimas a coisa que falta NAO e' a entidade: o Google e' mencionado
+# sete vezes e o usuario ainda nao trabalha la'; o Tom aparece em vinte sessoes
+# e nenhuma diz que ele virou pai. Censo por entidade e' cego para metade da
+# populacao que o braco existe para atacar — entao o alvo passa a ser a
+# PROPOSICAO que a pergunta pressupoe, nao o substantivo que ela cita.
+# Conferido no mesmo grep: "job at Google" 0/46 e "working at Google" 0/46.
 SYSTEM_ALVOS = (
     "You are given one question that a user asks about their own past "
     "conversations. You do NOT answer it.\n"
     "\n"
-    "List the specific things the question NAMES: an object, a product, a "
-    "person, a place, a work, an event, an activity.\n"
+    "The question takes some things for granted. List them as CLAIMS: short "
+    "statements that a single past conversation could confirm.\n"
     "\n"
-    'Reply with ONLY a JSON object: {"targets": ["<thing>", ...]}\n'
+    'Reply with ONLY a JSON object: {"targets": ["<claim>", ...]}\n'
     "\n"
-    "- Copy the words from the question. Do not invent, generalise or expand.\n"
-    "- Leave out generic words (thing, time, day, week, month, year) and leave "
-    "out the user and the assistant themselves.\n"
-    "- At most four targets. Empty list when the question names nothing "
+    "- One claim per thing the question assumes happened, exists or was said. "
+    'Example: "Who became a parent first, Tom or Alex?" gives '
+    '["Tom became a parent", "Alex became a parent"]. '
+    '"How long had I worked before my current job at Google?" gives '
+    '["the user started a job at Google", "the user worked somewhere before '
+    'that"].\n'
+    "- Keep the question's own words for names, products and places. Do not "
+    "invent details it does not state.\n"
+    "- A claim must be checkable against one conversation: name WHO or WHAT "
+    "plus what happened, not a bare noun.\n"
+    "- At most four claims. Empty list when the question assumes nothing "
     "specific."
 )
 
@@ -99,9 +121,9 @@ SYSTEM_MAP = (
     'Reply with ONLY a JSON object: {"targets": [<numbers>], "relevant": '
     'true|false, "quote": "<up to 30 words, verbatim>"}\n'
     "\n"
-    "- targets: the numbers of the listed TARGETS this session actually "
-    "mentions. A target counts only when the session names that specific "
-    "thing; the general topic is not enough.\n"
+    "- targets: the numbers of the listed CLAIMS that this session actually "
+    "states. A claim counts only when the session says that specific thing "
+    "happened; naming the person or the topic is not enough.\n"
     "- relevant: true when this session states something the question asks "
     "about — the event, the date, the object, the person, the number.\n"
     "- quote: the shortest verbatim span that supports it; empty string when "
@@ -140,7 +162,7 @@ def user_map(hoje: str, data: str, texto: str, pergunta: str,
     lista = ("\n".join(f"{i + 1}. {a}" for i, a in enumerate(alvos))
              if alvos else "(none)")
     return (f"Today: {hoje}\n\nSession date: {data}\n\nSESSION:\n{texto}\n\n"
-            f"Question: {pergunta}\n\nTARGETS:\n{lista}\n\nJSON:")
+            f"Question: {pergunta}\n\nCLAIMS:\n{lista}\n\nJSON:")
 
 
 def mapear_uma(cli, hoje, data, texto, pergunta, alvos) -> dict:
@@ -193,15 +215,22 @@ def render(rota: str, blocos, idx: list[int], hoje: str, alinhadas: bool,
 
 
 def texto_censo(alvos: list[str], contagem: list[int], n_sessoes: int) -> str:
+    """O relatorio do censo. E' AFIRMACAO de ausencia, nao instrucao de recusa.
+
+    A diferenca importa porque toda instrucao de recusa ja' foi medida nesta
+    rota e cobra caro: a licenca de abstencao faz 14 recusas em temporal para 6
+    certas, 43% de precisao. O censo nao manda recusar — ele reporta uma
+    contagem que o leitor pode usar ou ignorar, e a ultima linha diz o que uma
+    contagem zero significa, sem dizer o que fazer com ela.
+    """
     if not alvos:
         return ""
-    linhas = [f"SESSION CENSUS — all {n_sessoes} stored sessions were checked "
-              f"one by one:"]
+    linhas = [f"CLAIM CENSUS — each of the {n_sessoes} stored sessions was "
+              f"read on its own and checked against these claims:"]
     for a, c in zip(alvos, contagem):
-        linhas.append(f'- "{a}": mentioned in {c} of {n_sessoes} sessions.')
-    linhas.append("A thing mentioned in 0 sessions was never discussed with "
-                  "you, so a question that depends on it cannot be answered "
-                  "from what the user told you.")
+        linhas.append(f'- "{a}": stated in {c} of the {n_sessoes} sessions.')
+    linhas.append("A claim stated in 0 sessions never came up in any "
+                  "conversation with this user.")
     return "\n".join(linhas)
 
 
@@ -269,4 +298,3 @@ def recall_ouro(mapa_q, blocos, cru_item) -> tuple[int, int]:
     alvo = [b[0] for b in blocos if b[3] in ouro]
     pego = [i for i in alvo if mapa_q.get(i, {}).get("relevante")]
     return len(pego), len(alvo)
-</content>
