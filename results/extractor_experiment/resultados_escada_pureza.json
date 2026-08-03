@@ -1,0 +1,16 @@
+{
+  "o_que_e": "a escada de PUREZA nas 17 erradas de temporal-reasoning, com os pontos que ja' existiam medidos, montada ANTES de qualquer celula nova",
+  "fonte_de_cada_ponto": {
+    "acervo": "resultados_k_temporal.json (k0) + resultados_acervo_rotas.json — a configuracao de hoje, 461/500",
+    "publicada": "resultados_sistema.json — temporal k=20, tronco k=5, contagem top-20 denso, a configuracao de 444/500",
+    "oraculo": "resultados_teto_oficial.json — so' as sessoes de answer_session_ids, mesmo leitor e mesmo prompt"
+  },
+  "escada": [
+    {"config": "acervo inteiro", "palavras": 79000, "acerto_nas_17": 0},
+    {"config": "publicada (k=20 / k=5 / top-20)", "palavras": 32000, "acerto_nas_17": 4},
+    {"config": "oraculo (sessoes de ouro)", "palavras": 5207, "acerto_nas_17": 9}
+  ],
+  "as_4_que_a_configuracao_menor_acertava": ["982b5123_abs", "d01c6aa8", "eac54add", "gpt4_e414231f"],
+  "a_leitura": "monotonica: menos palavras, mais acerto. As 17 nao sao um conjunto fixo de dificeis — QUATRO delas foram quebradas pela adocao do acervo, que no liquido pagou +10 no total do benchmark.",
+  "o_vies_que_vai_junto": "esta populacao foi DEFINIDA como as erradas do acervo. Qualquer configuracao diferente acerta algumas por regressao a media, e por isso nenhum numero na tela das 17 vale sozinho. E' exatamente por isso que a medicao nas 129 e' obrigatoria: la' a populacao nao foi escolhida pelo resultado."
+}
