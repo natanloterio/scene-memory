@@ -1,0 +1,59 @@
+{
+  "escrita_em": "2026-08-03, ANTES de o C3 rodar nas 129 da rota temporal",
+  "o_que_preve": "onde o dano do C3 (so' as citacoes, 39 palavras) cai nas perguntas que hoje estao CERTAS na rota temporal",
+  "chamadas_de_modelo_para_fazer_esta_previsao": 0,
+  "classificacao_em": "baldes_c3.py / resultados_baldes_c3.json",
+
+  "correcao_de_populacao_antes_de_qualquer_numero": {
+    "o_que_me_foi_dito": "112 certas na rota temporal",
+    "o_que_e": "118 certas de 129. A rota temporal tem 129 perguntas e 118 acertos (estado_atual.py). O 112 vem de 129 menos 17, mas os 17 sao as erradas da CATEGORIA temporal-reasoning (133), nao da rota.",
+    "e_isso_muda_o_teto_do_ganho": "dos 17 alvos da tela, so' 9 estao na rota temporal; 8 estao em contagem e tronco. E dos 7 que o C3 acerta, so' DOIS estao na rota: gpt4_2f56ae70 e gpt4_fe651585_abs. Os outros 5 (2ebe6c90, 6e984301, 982b5123_abs, gpt4_a1b77f9c, gpt4_f420262d) estao fora e a rodada --rota nao os alcanca."
+  },
+
+  "o_mecanismo_de_dano": "o map devolve UMA citacao de ate' 30 palavras por sessao que ele marca relevante. Cada sessao de ouro perdida e' um fato que nao chega. Medido na tela, na MESMA rodada que produziu o C3: o map escolhe mediana de 2 sessoes de ~50, recall de sessao de ouro 32/46 = 70%, e cobertura COMPLETA do ouro em 8 das 17 perguntas. Com selecao tao estreita, uma pergunta de duas ancoras nao tem folga nenhuma.",
+
+  "o_que_NAO_e_o_risco": "a data. Conferi `render_trechos` em censo_sessao.py: a citacao vai datada (`[data] trecho`) e com `Today:` no topo, igual a rota de hoje. Aritmetica de data nao quebra por perder a data.",
+
+  "correcao_do_balde_1_como_me_foi_proposto": "agregacao de muitos itens quase nao existe nesta rota. Das 118, INVENTARIO puro ('quantos eventos') sao 2 perguntas e ORDEM DE 3+ sao 8 — dez ao todo. O que domina e' ARITMETICA DE DATA ('quantos dias entre X e Y'), 47 perguntas, que sao duas ancoras e uma subtracao. Entao o dano nao vai ser governado por agregacao; vai ser governado por COBERTURA MULTI-ANCORA.",
+
+  "os_baldes": {
+    "UMA ANCORA": {"n": 22, "n_ouro": "<=1", "contraste": 1, "conta_itens": 16},
+    "DUAS ANCORAS": {"n": 76, "n_ouro": "2", "contraste": 19, "conta_itens": 54},
+    "MUITAS ANCORAS": {"n": 20, "n_ouro": ">=3", "contraste": 7, "conta_itens": 14}
+  },
+
+  "os_parametros_que_estou_assumindo": {
+    "p_recall_de_sessao_de_ouro_nas_118": {"ponto": 0.90, "faixa": [0.82, 0.95],
+      "de_onde": "0,70 medido na tela, ajustado PARA CIMA porque as 118 sao as perguntas cuja evidencia o leitor ja' acha em 79 mil palavras — sao as achaveis. E' a suposicao mais fraca desta previsao e e' onde ela morre se estiver errada."},
+    "q_a_citacao_carrega_o_fato": {"ancora_simples": 0.93, "ordem_ou_inventario": 0.70,
+      "de_onde": "um span de 30 palavras cobre um evento datado; nao cobre 'e mais nada aconteceu', que e' o que contagem e ordem exigem."}
+  },
+
+  "previsao_de_quebras": {
+    "UMA ANCORA": {"ponto": 4, "faixa": [1, 7], "taxa": "1 - p*q = 16%"},
+    "DUAS ANCORAS": {"ponto": 19, "faixa": [10, 31], "taxa": "1 - p^2*q = 25%"},
+    "MUITAS ANCORAS": {"ponto": 8, "faixa": [5, 14], "taxa": "1 - p^3*q, com q menor nas 10 de ordem/inventario = 40%"},
+    "TOTAL": {"ponto": 31, "faixa": [16, 52]}
+  },
+
+  "previsao_de_placar_na_rota": {
+    "hoje": 118,
+    "ganho": {"ponto": 2, "faixa": [2, 4], "por_que": "os 2 acertos do C3 que estao NESTA rota, mais no maximo as 2 erradas da rota que nao entraram na tela"},
+    "depois": {"ponto": 89, "faixa": [70, 104]},
+    "liquido": {"ponto": -29, "faixa": [-50, -9]},
+    "veredito_previsto": "o C3 MORRE na rodada da rota. O ganho e' de 2 e o dano e' de dezenas."
+  },
+
+  "a_previsao_distintiva_que_ninguem_fez_ainda": {
+    "afirmacao": "parte das quebras nao vao ser omissao ('not mentioned'); vao ser INVERSAO — resposta errada que contradiz o que a memoria diz.",
+    "mecanismo": "a citacao e' um span verbatim curto. Quando a frase que carrega a resposta tem contraste ou plano-versus-desfecho ('eu ia fazer X mas acabei fazendo Y'), 30 palavras podem trazer o X e deixar o 'mas acabei fazendo Y' de fora.",
+    "onde": "27 das 118 tem marca de contraste na frase que carrega o gabarito: 1 em UMA ANCORA, 19 em DUAS, 7 em MUITAS. A lista esta em resultados_baldes_c3.json, campo `contexto`.",
+    "numero": {"quebras_por_inversao": {"ponto": 7, "faixa": [3, 13]},
+               "concentracao": "espero que a taxa de quebra dentro das 27 com contraste seja pelo menos 1,5x a taxa nas 91 sem contraste"},
+    "como_falsificar": "se a taxa de quebra nas 27 com contraste for igual ou menor que nas 91 sem, esta parte da previsao esta morta, independente do total."
+  },
+
+  "o_que_me_faria_errar_para_o_lado_otimista": "se o map, lendo 1.600 palavras por vez, tiver recall de ouro perto de 1,0 nas perguntas faceis, o dano de duas ancoras cai de 25% para menos de 10% e o total vai para a beira inferior da faixa. Foi exatamente a tese do braco — 'o map acha a frase que o leitor nao acha' — e ela pode valer mais nas faceis do que nas 17 dificeis onde foi medida.",
+
+  "o_que_me_faria_errar_para_o_lado_pessimista": "se o map for generoso e selecionar muitas sessoes nas perguntas faceis (o prompt manda ser generoso em `relevant`), a memoria deixa de ser 39 palavras e vira algo bem maior — e ai' o C3 nao e' o que a tela mediu, e a comparacao de custo cai junto."
+}
