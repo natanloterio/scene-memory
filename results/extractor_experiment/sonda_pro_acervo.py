@@ -31,6 +31,7 @@ sys.path.insert(0, str(HERE))
 import leitor as L  # noqa: E402
 import sistema as S  # noqa: E402
 from olhar_multissessao import carregar  # noqa: E402
+from sonda_acervo_rotas import memoria_acervo  # noqa: E402
 from sonda_k_temporal import memoria_k  # noqa: E402
 
 from scene_memory.reader.clients import make_client, set_token_budget  # noqa: E402
@@ -39,7 +40,11 @@ import scene_memory.reader.vertex  # noqa: E402,F401
 
 MODELO_PRO = "vertex:gemini-2.5-pro"
 TOKENS = 8192
-CONTROLE = 118
+# --rota= escolhe a rota. O pro em preferencia foi medido uma vez (-5) sobre
+# top-5; sobre o acervo, nunca.
+ROTA = next((a.split("=", 1)[1] for a in sys.argv[1:]
+             if a.startswith("--rota=")), "temporal")
+CONTROLE = {"temporal": 118, "recomendacao": 28}[ROTA]
 POOL = int(next((a.split("=", 1)[1] for a in sys.argv[1:]
                  if a.startswith("--pool=")), "3"))
 
@@ -67,9 +72,11 @@ FIXA_MIN = 4          # das 17 erradas, o minimo para valer a rodada inteira
 def main() -> None:
     exemplos, notas, cru = carregar()
     pub = json.loads((HERE / "resultados_sistema.json").read_text(encoding="utf-8"))
-    base = json.loads((HERE / "resultados_k_temporal.json").read_text(
-        encoding="utf-8"))["k0"]["certo"]
-    alvos = sorted(q for q, r in pub["rotas"].items() if r == "temporal")
+    base = (json.loads((HERE / "resultados_k_temporal.json").read_text(
+        encoding="utf-8"))["k0"]["certo"] if ROTA == "temporal"
+        else json.loads((HERE / "resultados_acervo_rotas.json").read_text(
+            encoding="utf-8"))[ROTA]["certo"])
+    alvos = sorted(q for q, r in pub["rotas"].items() if r == ROTA)
     if TELA:
         alvos = [q for q in alvos if not base.get(q)]
     if CATS:
@@ -77,11 +84,14 @@ def main() -> None:
 
     memorias = {}
     for q in alvos:
-        m = memoria_k(exemplos[q], cru[q], 0)
-        if m is not None:
-            memorias[q] = m[0]
+        if ROTA == "temporal":
+            m = memoria_k(exemplos[q], cru[q], 0)
+            if m is not None:
+                memorias[q] = m[0]
+        else:
+            memorias[q] = memoria_acervo(ROTA, exemplos[q], S.Denso())[0]
     qids = sorted(memorias)
-    print(f"rota temporal: {len(alvos)} perguntas, controle (flash) {CONTROLE}")
+    print(f"rota {ROTA}: {len(alvos)} perguntas, controle (flash) {CONTROLE}")
     print(f"  leitor {MODELO_PRO}, {POOL} threads")
 
     cli = set_token_budget(make_client(MODELO_PRO), TOKENS)
@@ -89,7 +99,7 @@ def main() -> None:
     with ThreadPoolExecutor(POOL) as pool:
         respostas = dict(zip(qids, pool.map(
             lambda q: (L.responder(memorias[q], str(exemplos[q].query), cli,
-                                   SYSTEM_PROJETO) or "").strip(), qids)))
+                                   S.LEITOR[ROTA][0]) or "").strip(), qids)))
     juiz = S.cliente(256, False)
     with ThreadPoolExecutor(4) as pool:
         certo = dict(zip(qids, pool.map(
@@ -119,7 +129,11 @@ def main() -> None:
         return
     print(f"\n  pro   {total:>4}/{len(alvos)}  {total/len(alvos):>4.0%}"
           f"   {total-CONTROLE:+d} vs flash   vazias {vazias}")
-    print(f"  previsao 118, faixa 108-126")
+    # a linha de previsao segue a ROTA. Rodando --rota=recomendacao ela imprimia
+    # a previsao de temporal — o numero medido estava certo, o rotulo ao lado
+    # nao, e rotulo errado ao lado de numero certo e' como se le' a tabela errada.
+    print("  previsao " + ("118, faixa 108-126" if ROTA == "temporal"
+                           else "27, faixa 22-30"))
     print("  " + ("PAGA" if total > CONTROLE else "MORRE: o pro nao rende"))
     viram = [q for q in alvos if certo[q] and not base.get(q)]
     caem = [q for q in alvos if not certo[q] and base.get(q)]
@@ -136,7 +150,8 @@ def main() -> None:
     for c in sorted(n):
         print(f"    {c:<28}{a[c]:>4} -> {b[c]:<4} {b[c]-a[c]:+d}   de {n[c]}")
 
-    destino = HERE / ("resultados_pro_cats.json" if CATS
+    destino = HERE / (f"resultados_pro_{ROTA}.json" if ROTA != "temporal"
+                      else "resultados_pro_cats.json" if CATS
                       else "resultados_pro_acervo.json")
     destino.write_text(json.dumps(
         {"modelo": MODELO_PRO, "controle": CONTROLE, "total": total,
