@@ -1,0 +1,29 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "a_aritmetica_que_precisa_ficar_registrada": "a Mastra faz 100% em preferencia (30 de 30). SUPERAR esse indicador e' impossivel para qualquer sistema — o maximo e' empatar. Este braco persegue o empate, e isso vale ser dito antes de qualquer numero.",
+
+  "de_onde_vem": "as 2 erradas de preferencia, abertas uma a uma contra a regua oficial. As duas sao erro real, e cada uma tem um endereco:\n  195a1a1b — a regua diz que o usuario NAO quer sugestao que envolva o celular. A resposta abre com 'avoiding screens and social media' e em seguida recomenda DOIS APLICATIVOS (Insight Timer, Calm). Contradiz a si mesma.\n  75832dbd — a regua pede IA em saude, com deep learning para imagem medica. A resposta despeja NeurIPS, CVPR, ICML, a patente, o projeto Rover, conferencias de miniaturas pintadas e workshops de fotografia. Usa muitos detalhes do usuario e nenhum e' o certo.",
+
+  "o_defeito_e_do_meu_proprio_prompt": "o prompt de recomendacao que eu reescrevi manda 'use ALL of the prior details that apply, not just one'. Isso foi posto para consertar o modo de falha oposto — resposta que ancorava em um detalhe so'. Mas empurra para o leque, e o leque e' exatamente o que a regua de 75832dbd recusa. A clausula de evitar existe ('Avoid what the user said they do not want') e nao foi obedecida em 195a1a1b.",
+
+  "desenho": "UMA celula, so' a rota de recomendacao (30 perguntas, gatilho por forma, memoria de acervo inalterada). O prompt v3 muda duas coisas e so' duas: (1) troca 'use TODOS os detalhes que se aplicam' por 'escolha os detalhes que respondem A ESTA pergunta e deixe os outros de fora — um leque de interesses do usuario nao e' resposta'; (2) transforma a clausula de evitar em CONFERENCIA explicita: 'antes de responder, releia a sua sugestao e retire o que o usuario disse que evita — inclusive quando voce mesmo escreveu que estava evitando'.",
+
+  "controle": 28,
+
+  "previsao": {
+    "ponto": 29, "faixa": [25, 30], "de": 30,
+    "calibracao": "As duas erradas tem endereco e o prompt mira nos dois. Mas 30 perguntas fazem uma valer 3,3 pontos, e esta bancada ja' mediu seis vezes que mexer em prompt cobra onde nao se olhava — aqui as 28 certas sao o que ha' a perder. Ponto +1 e faixa que desce ate' 25 por isso."
+  },
+
+  "falsificacao": {
+    "morre_se": "< 28, ou seja o prompt v3 custar. E ai' fica o v2 e preferencia para em 28.",
+    "empata_com_a_mastra_se": "30, que e' o teto do indicador."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "corretor OFICIAL, template PREFERENCE",
+    "30 perguntas: nada abaixo de 2 vira conclusao",
+    "reporto as duas alvo por nome — se o total subir mas as duas alvo continuarem erradas, o ganho foi em outra parte e o diagnostico estava errado"
+  ]
+}
