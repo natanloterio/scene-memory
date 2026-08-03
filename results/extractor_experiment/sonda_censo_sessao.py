@@ -195,6 +195,24 @@ def tabela_outras(saida, qids, tipos, exemplos) -> None:
                 print(f"    {nome} QUEBROU {q}: {str(exemplos[q].query)[:62]}")
 
 
+def tabela_procedencia(saida, qids, proced) -> None:
+    """O corte que decide: o ganho existe SO' onde a citacao esta certa?"""
+    base = base_de(qids, {q: "temporal" for q in qids})
+    print(f"\n{'de onde veio a citacao':<26}{'n':>5}{'hoje':>7}"
+          + "".join(f"{k:>7}" for k in saida) + f"{'  delta':>8}")
+    for grupo in ("ouro_completo", "ouro_parcial", "errada", "zero"):
+        alvo = [q for q in qids if proced.get(q) == grupo]
+        if not alvo:
+            continue
+        h = sum(base[q] for q in alvo)
+        linha = "".join(f"{sum(v['certo'][q] for q in alvo):>7}"
+                        for v in saida.values())
+        ultimo = sum(list(saida.values())[-1]["certo"][q] for q in alvo)
+        print(f"{grupo:<26}{len(alvo):>5}{h:>7}{linha}{ultimo - h:>+8}")
+    print("  'zero' e' o CONTROLE INTERNO: sem citacao o pedido e' identico ao"
+          " de hoje, entao qualquer diferenca ali e' ruido do corretor.")
+
+
 def main() -> None:
     modo = ("vazao" if "--vazao" in sys.argv
             else "barato" if "--barato" in sys.argv
@@ -265,6 +283,7 @@ def main() -> None:
 
         celulas = [a.split("=", 1)[1].split(",") for a in sys.argv[1:]
                    if a.startswith("--celulas=")]
+        proced = {}
         for nome in (celulas[0] if celulas else ["C1", "C2", "C3"]):
             memorias = {}
             for q in qids:
@@ -276,13 +295,21 @@ def main() -> None:
                 else:
                     al, ct = [], []
                 censo = C.texto_censo(al, ct, len(blocos)) if al else None
-                memorias[q] = (
-                    C.render_trechos(rotas[q], blocos, mapa[q], selecoes[q],
-                                     hoje, alin, censo)
-                    if nome in ("C3", "C5")
-                    else C.render(rotas[q], blocos, selecoes[q], hoje, alin,
-                                  censo))
+                if nome == "C6":
+                    memorias[q], tem = C.render_acervo_com_citacoes(
+                        exemplos[q], cru[q], blocos, mapa[q], selecoes[q], alin)
+                    proced[q] = C.procedencia(mapa[q], blocos, cru[q],
+                                              selecoes[q])
+                elif nome in ("C3", "C5"):
+                    memorias[q] = C.render_trechos(
+                        rotas[q], blocos, mapa[q], selecoes[q], hoje, alin, censo)
+                else:
+                    memorias[q] = C.render(rotas[q], blocos, selecoes[q], hoje,
+                                           alin, censo)
             saida[nome] = avaliar(qids, rotas, exemplos, notas, memorias, juiz)
+        if proced:
+            extra["procedencia"] = proced
+            tabela_procedencia(saida, qids, proced)
 
     if modo == "outras":
         tabela_outras(saida, qids, tipos, exemplos)

@@ -282,6 +282,65 @@ def filtrar_meta(alvos: list[str], contagem: list[int]):
     return [p[0] for p in pares], [p[1] for p in pares]
 
 
+def render_acervo_com_citacoes(exemplo, cru_item, blocos, mapa_q, idx,
+                               alinhadas: bool) -> tuple[str, bool]:
+    """(memoria, tem_nota) — as citacoes SOMADAS ao acervo, nao no lugar dele.
+
+    O C3 mostrou que a citacao carrega o fato e que remover o resto custa 29% a
+    35% de quebra. Esta celula testa a unica leitura que sobreviveu: o leitor
+    nao LOCALIZA a frase, entao mostre a frase E deixe o resto onde estava.
+
+    O CORPO VEM DE `sonda_k_temporal.memoria_k(.., 0)`, que e' a memoria de HOJE
+    byte a byte — ordem BM25, datada, "Today:" no comeco. Nao e' o `render`
+    desta sonda, que usa ordem original. A razao e' o controle interno: quando o
+    map nao devolve citacao nenhuma o pedido fica IDENTICO ao de hoje, da cache
+    hit e a resposta tem de ser a mesma. Se divergir ali, o braco esta medindo
+    outra coisa e eu sei antes de olhar o total.
+
+    As notas vao no TOPO porque posicao e' saliencia, e a hipotese e' sobre
+    localizar. Isso e' tambem o risco declarado: com recall de 81%, uma em cinco
+    recebe uma citacao ERRADA no lugar mais visivel da memoria.
+    """
+    from sonda_k_temporal import memoria_k  # noqa: PLC0415
+    corpo = memoria_k(exemplo, cru_item, 0)[0]
+    notas = []
+    for i in idx:
+        trecho = str(mapa_q.get(i, {}).get("trecho") or "").strip()
+        if not trecho:
+            continue
+        data = blocos[i][1]
+        notas.append(f"[{data}] {trecho}" if alinhadas and data else trecho)
+    if not notas:
+        return corpo, False
+    cabeca = ("NOTES — each session below was also read on its own, and this is "
+              "what that pass found:\n" + "\n".join(notas))
+    return f"{cabeca}\n\n{corpo}"[:CHARS_MAX], True
+
+
+def procedencia(mapa_q, blocos, cru_item, idx) -> str:
+    """De onde veio a citacao. QUATRO grupos, e o quarto nao estava no pedido.
+
+    O corte pedido era ouro / errada / zero. Computado sobre as 129 ANTES de
+    rodar, ele degenera: 'errada' tem ZERO perguntas — em 122 de 122 com
+    citacao, ao menos uma veio de sessao de ouro. O recall de 81% e' sobre
+    SESSOES (223 de 274), nao sobre perguntas; por pergunta o map quase nunca
+    erra o alvo inteiro, ele perde a SEGUNDA ancora.
+
+    Entao o grupo que discrimina e' ouro COMPLETO contra ouro PARCIAL, que e'
+    exatamente o mecanismo de dano que ja' estava nomeado. 'errada' fica no
+    codigo porque em outra populacao ele pode nao ser vazio.
+    """
+    ouro = set(cru_item.get("answer_session_ids") or [])
+    idx_ouro = {b[0] for b in blocos if b[3] in ouro}
+    com = {i for i in idx if str(mapa_q.get(i, {}).get("trecho") or "").strip()}
+    if not com:
+        return "zero"
+    pegos = com & idx_ouro
+    if not pegos:
+        return "errada"
+    return "ouro_completo" if pegos == idx_ouro else "ouro_parcial"
+
+
 def texto_censo(alvos: list[str], contagem: list[int], n_sessoes: int) -> str:
     """O relatorio do censo. E' AFIRMACAO de ausencia, nao instrucao de recusa.
 

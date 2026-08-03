@@ -1,25 +1,67 @@
 {
-  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
-
-  "de_onde_vem": "O braco do map-reduce morreu nas tres rotas, mas deixou um achado limpo: com a MESMA selecao de sessoes, o leitor faz 2/17 com a sessao inteira e 7/17 com a citacao que o map extraiu daquela sessao. O map ACHA a frase que o leitor nao acha. O que matou o C3 foi substituir o contexto pela frase — 29% a 35% de quebra em qualquer rota, e 91% das quebras sao resposta errada.",
-
-  "a_celula": "citacao SOMADA ao acervo, nao no lugar dele. As citacoes que o map devolveu vao no TOPO da memoria de hoje, sem remover uma palavra. Ataca 'o leitor nao localiza a frase' sem pagar 'a frase perdeu o contexto'.",
-
-  "controle": {"rota": "temporal", "n": 129, "acerto": 118, "memoria": "acervo inteiro, ~79 mil palavras"},
-
-  "previsao": {
-    "ponto": 118, "faixa": [113, 122],
-    "razao": "APOSTO EM NADA. Trinta e nove palavras somadas a 79 mil sao 0,05% do texto, e doze bracos desta bancada morreram acrescentando texto ao prompt do leitor. O efeito teria de vir de POSICAO — o topo e' saliente — e nao de conteudo novo, porque o conteudo ja' esta la' dentro."
+  "escrita_em": "2026-08-03, ANTES de rodar a celula C6",
+  "celula": "C6 — as citacoes do map SOMADAS ao acervo, no topo, sem remover nada",
+  "porque_existe": "e' a unica leitura que sobreviveu ao braco: o C3 mostrou que a citacao carrega o fato (2/17 com a sessao inteira, 7/17 com a citacao da MESMA sessao) e que remover o resto custa 29% a 35% de quebra. Esta celula separa as duas coisas — mostra a frase E deixa o contexto onde estava.",
+  "controle_interno": "o corpo vem de sonda_k_temporal.memoria_k(.., 0), que e' a memoria de hoje BYTE A BYTE. Quando o map nao devolve citacao o pedido e' identico ao de hoje e da cache hit — VERIFICADO antes de rodar. Sao 7 perguntas, e nelas o C6 tem de reproduzir o acerto de hoje (5). Se divergir, o braco esta medindo outra coisa.",
+  "o_palpite_do_lead_e_o_meu": {
+    "dele": "118 +- 3, porque 39 palavras somadas a 79 mil sao 0,05% do texto e doze bracos morreram acrescentando texto ao prompt",
+    "meu": 119,
+    "faixa": [
+      112,
+      124
+    ],
+    "porque_espero_quase_o_mesmo": "concordo com a razao dele. O que me faz esperar +1 em vez de 0 e' que o ganho aqui nao vem de MAIS TEXTO — vem de POSICAO. A citacao e' o fato exato no lugar mais saliente, e nada foi removido, entao o modo de dano do C3 (perder contexto) nao existe nesta celula. Mas o teto do ganho na rota e' pequeno: das 11 erradas, o C3 so' converteu 2.",
+    "barra_paga": 121,
+    "barra_morre": "abaixo de 118"
   },
-
-  "o_risco_declarado": "Citacao ERRADA no topo e' pior que citacao nenhuma, porque posicao e' saliencia. O recall de ouro do map e' 81%: uma em cada cinco perguntas vai receber um palpite errado no lugar mais visivel da memoria. Se o dano superar o ganho, e' esse o mecanismo.",
-
-  "o_corte_que_decide_o_que_vem_depois": "acerto separado em tres grupos, e ele vale mais que o total: (a) citacao veio de sessao de OURO, (b) veio de sessao ERRADA, (c) o map devolveu ZERO citacoes (7 das 129; no C3 essas foram perda garantida, 0 onde hoje acerta 5). Se o ganho existir so' em (a) e o dano so' em (b), o mecanismo nao e' 'somar citacao' — e' 'somar citacao quando o map tem confianca', e a proxima pergunta passa a ser se existe sinal de confianca no map. Se os tres grupos nao diferirem, a citacao e' decorativa e o braco fecha.",
-
-  "falsificacao": {
-    "morre_se": "<= 118, ou seja nao render nada sobre o acervo puro",
-    "confirma_se": ">= 121, tres acima do controle, que e a barra que esta bancada usa numa populacao deste tamanho"
+  "o_risco_declarado_e_a_correcao_dele": {
+    "o_que_o_lead_apontou": "citacao errada no topo e' pior que citacao nenhuma, porque posicao e' saliencia; com recall de 81%, uma em cinco receberia palpite errado no lugar mais visivel",
+    "o_que_eu_medi_antes_de_rodar": "o grupo 'citacao errada' tem ZERO perguntas de 129. O recall de 81% e' sobre SESSOES (223 de 274), nao sobre perguntas — por pergunta o map quase nunca erra o alvo inteiro, ele perde a SEGUNDA ancora.",
+    "consequencia": "o risco existe, mas nao na forma prevista. O grupo que discrimina e' ouro COMPLETO contra ouro PARCIAL."
   },
-
-  "custo": "129 chamadas de leitor + 129 de corretor. O map ja' esta pago nas 129."
+  "os_grupos_medidos_antes_de_rodar": {
+    "ouro_completo": {
+      "n": 94,
+      "certas_hoje": 90
+    },
+    "ouro_parcial": {
+      "n": 28,
+      "certas_hoje": 23
+    },
+    "errada": {
+      "n": 0,
+      "certas_hoje": 0
+    },
+    "zero": {
+      "n": 7,
+      "certas_hoje": 5
+    }
+  },
+  "previsao_por_grupo": {
+    "ouro_completo": {
+      "delta": 2,
+      "faixa": [
+        -2,
+        5
+      ],
+      "porque": "a citacao certa e completa no topo e' o caso favoravel; e' aqui que o mecanismo tem de aparecer se existir"
+    },
+    "ouro_parcial": {
+      "delta": -1,
+      "faixa": [
+        -5,
+        2
+      ],
+      "porque": "uma ancora no topo e a outra enterrada pode ancorar o leitor na metade errada da conta"
+    },
+    "zero": {
+      "delta": 0,
+      "faixa": [
+        0,
+        0
+      ],
+      "porque": "CONTROLE INTERNO, pedido identico ao de hoje. Qualquer desvio aqui e' ruido do corretor, que outro agente mediu como nao-deterministico mesmo a temperatura 0"
+    }
+  },
+  "o_que_o_corte_decide": "se o ganho aparecer SO' em ouro_completo e o dano SO' em ouro_parcial, o mecanismo nao e' 'somar citacao' — e' 'somar citacao quando o map cobriu todas as ancoras', e a proxima pergunta e' se existe sinal de confianca no map (por exemplo: numero de claims cobertas contra numero de claims). Se os tres grupos se moverem igual, a citacao e' decorativa e o braco fecha de vez."
 }
