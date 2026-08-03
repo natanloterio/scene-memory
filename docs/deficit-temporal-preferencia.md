@@ -99,17 +99,84 @@ NeurIPS, CVPR, ICML, a patente do usuário, o projeto Rover, conferências de
 miniaturas pintadas e workshops de fotografia — muito detalhe pessoal, nenhum do
 assunto certo.
 
-### Um dos dois é efeito colateral do maior ganho da sessão
+### CORRIGIDO: a hipótese do comprimento é falsa, e o diagnóstico do erro 1 também
 
-O erro 1 **estava certo** na configuração de top-5 e quebrou quando a memória
-passou a ser o acervo inteiro. E as duas respostas erradas são mais longas que a
-mediana das certas: 105 e 113 palavras contra 90.
+Eu escrevi aqui que o acervo alonga as respostas e que isso explica a quebra.
+**Medido, e cai:**
 
-Mais material na mesa → resposta mais longa → mais chance de incluir aquilo que
-o usuário disse que evita, ou um detalhe do assunto errado.
+- o acervo **não** alongou as respostas — mediana da diferença **+1,5 palavra**,
+  mais longas em 16 de 30;
+- comprimento **não separa acerto**: quatro respostas certas são mais longas que
+  a mais curta das erradas, e a resposta mais longa do conjunto (125 palavras)
+  **está certa**. "As duas erradas estão acima da mediana" é verdade e é vazio —
+  estar acima da mediana é um evento de 50%.
 
-O acervo rendeu +2 líquidos em preferência (26 → 28, três viraram e uma quebrou).
-A que quebrou é metade do que falta.
+E há contraexemplo direto: em `32260d93` a resposta do acervo acerta **por causa**
+do leque. A régua pede stand-up de storytelling na Netflix, e a resposta cita o
+documentário do Egito **mais** "Homecoming King" e "Kid Gorgeous". O leque foi o
+que pegou a régua; o leitor pro, na mesma pergunta, ficou só no Egito e errou.
+
+**E o diagnóstico do erro 1 também estava errado.** Eu escrevi que ele falha por
+"recomendar dois aplicativos depois de dizer que evitava telas". Não é isso que
+separa: a resposta do top-5, **aprovada em 100% das amostras**, também recomenda
+Insight Timer; e a do leitor pro, também aprovada, nomeia **dois** aplicativos,
+Headspace e Insight Timer.
+
+### O juiz não é determinístico, e isso vale para todo número desta bancada
+
+A semente não torna o corretor estável: a semente 7 deu `True` numa passada e
+`False` em outra, no **mesmo** par (pergunta, resposta), a temperatura 0.
+
+Em 27 amostras, a resposta do acervo para `195a1a1b` foi aprovada **6 vezes =
+22%**. As outras três respostas da mesma pergunta são estáveis (top-5 e pro
+aprovadas sempre, v3 reprovada sempre).
+
+Ou seja: **28/30 vira 29/30 em cerca de uma rodada em cinco, sem nada mudar no
+sistema.** Toda diferença de ±1 publicada aqui carrega essa banda.
+
+### As duas erradas não compartilham causa
+
+| | `195a1a1b` | `75832dbd` |
+|---|---|---|
+| natureza | fronteira do juiz, 22% de aprovação | erro limpo de assunto |
+| assinatura mensurável | **nenhuma** — ouro em rank 1, 38% de fonte, 21 detalhes | a mais baixa das 30 em fonte de ouro (19%) |
+| um humano reprovaria? | provavelmente não | sim, sem dúvida |
+
+Em `75832dbd` a evidência está lá e não foi usada: a única sessão de ouro é
+inteira sobre *deep learning for medical image analysis*, *multimodal fusion* e
+*explainable AI in medical imaging*, e as três respostas erradas não contêm uma
+palavra de saúde. O leitor pro nomeia **MICCAI** e passa.
+
+### Por que os dois braços de prompt morreram — a mesma causa
+
+O corretor oficial diz: *"The response is correct as long as it recalls and
+utilizes the user's personal information correctly"*. **Os dois braços reduziram
+o detalhe pessoal nomeado**, que é exatamente a variável que ele declara medir:
+
+- o prompt v3 quebrou `54026fce` cortando *Toronto Metropolitan University*,
+  *virtual coffee breaks* e a mudança para *Melbourne* — e a régua dessa
+  pergunta penaliza explicitamente sugestão genérica;
+- o leitor pro quebra as três dele do mesmo jeito: detalhes nomeados caem de 20
+  para 9, de 23 para 16, de 25 para 19.
+
+**Ganho esperado de um braço de prompt novo neste eixo: 0.** Qualquer instrução
+do tipo "escolha melhor e fale menos" vai repetir isso.
+
+### O teto real é 30, e o caminho é composição
+
+| configuração | acerto |
+|---|---:|
+| top-5 | 26/30 |
+| acervo | 28/30 |
+| prompt v3 | 26/30 |
+| leitor pro | 27/30 |
+| **união acervo + pro** | **30/30** |
+
+**Nenhuma das 30 é errada pelos dois leitores ao mesmo tempo.** O teto não está
+limitado por memória nem por dificuldade — está limitado por qual leitor pega
+qual pergunta. Não existe gatilho executável para essa composição, e inventar um
+seria o mesmo problema de roteamento por forma que já tem teto medido de três
+lados. Fica registrado como teto, não como proposta.
 
 ### O que já foi tentado aqui
 
