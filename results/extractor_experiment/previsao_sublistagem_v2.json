@@ -1,0 +1,70 @@
+{
+  "nome": "sublistagem_v2_conta_propria",
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+  "o_que_e": "DIAGNOSTICO, nao tratamento. Segunda tentativa da pergunta que sonda_sublistagem.py (066ce46) deixou ABERTA: dentro do que o leitor ja' ve, ele perde na lista ou na conta? Zero chamada nova: as mesmas 113 respostas cruas do braco campeao, ja' confirmadas 113 de 113 em cache-leitor.",
+
+  "de_onde_vem": {
+    "fato_1": "o v1 PAROU na propria guarda por dois motivos: (a) o 61% para baixo nao e' da celula campea (la' deu 39%, e a guarda-varredura mostrou que a subcontagem e' funcao da COBERTURA, 76%->29% conforme o ouro entra); (b) o contador de linhas era MEU e discordou de 24 das 40 respostas certas — mediu o parser, nao o leitor. O proprio resultados_sublistagem.md, secao 4, nomeia o instrumento que falta: comparar o total que o leitor escreve com a conta que ele mesmo mostra no rascunho.",
+    "fato_2": "o rascunho existe em 113 de 113 (medido no v1) e contem linhas de agregacao EXPLICITAS: 'Total: 2', '250 - 200 = 50', '$60 / 5 = $12'. Visto no FORMATO de 8 respostas ja' citadas nominalmente no .md commitado (00ca467f, 0100672e, 078150f1, 10d9b85a, 2311e44b, 28dc39ac, 2788b940, 60472f9c): 7 das 8 tem linha de agregacao; 10d9b85a nao tem nenhuma.",
+    "fato_3": "na celula campea os erros numericos sao 28 de 113: 11 para baixo, 17 para cima (resultados_sublistagem.json, guarda_subcontagem). A pergunta lista-ou-soma continua valida ai', so' que sem a premissa do 61%.",
+    "fato_4": "MECANISMO QUE MUDA em relacao ao braco falsificado: o v1 media a minha regra de 'linha de item'; este mede a CONTA DO PROPRIO MODELO. Avalia por codigo cada expressao 'a op b = c' que o modelo escreveu e compara a ULTIMA linha de agregacao do rascunho com a linha ANSWER. Nao existe nocao minha de item em lugar nenhum do instrumento — e' por isso que nao e' variacao cosmetica do arm morto."
+  },
+
+  "braco_auditado": {
+    "celula": "bm25 top-20, texto cru, SYSTEM_ENUMERAR_V2, 2048 tokens de saida, SEM truncagem — a mesma do v1",
+    "custo": "ZERO chamadas — leitura de disco pelo request_fingerprint"
+  },
+
+  "hipotese": "O leitor NAO erra o passo aritmetico que ele externaliza. Quando a linha ANSWER esta errada, a conta mostrada no rascunho e' internamente correta E fiel a resposta — o erro esta nas ENTRADAS da conta (lista curta, item errado, evidencia duplicada). Consequencia decisoria: somar por codigo nao compra nada na celula campea; o proximo movimento continua sendo entrada/cobertura.",
+
+  "definicao_de_conta": "conta = o passo de agregacao EXTERNALIZADO pelo modelo. conta_falha significa: reavaliar por codigo a aritmetica que o modelo escreveu (ou copiar fielmente o total que ele declarou) mudaria a resposta. Erros que o codigo NAO poderia recomputar a partir do rascunho (ex.: tratar 'Zumba on Tuesdays and Thursdays' como 1 em vez de 2) contam como ENTRADA — porque somar por codigo tambem nao os consertaria. A particao e' definida pela decisao que ela alimenta.",
+
+  "risco_declarado": [
+    "O PARSER DE CONTA E' MEU. Se a regex de expressao ou a de total errar o casamento, eu meco o parser de novo. Mitigacao dupla: (a) as regras abaixo sao CONSERVADORAS — o que nao casar vira sem_traco, contado fora, nunca imputado a um lado; (b) a guarda do instrumento abaixo repete nos ACERTOS o teste que matou o v1: se o instrumento acusar conta_falha em mais de 15% dos acertos com traco, ele esta medindo a si mesmo e o braco PARA.",
+    "N PEQUENO. Sao ~28 erros numericos; a particao decide entre consertos, nao estima taxa fina. O piso de ruido da bancada e' 1 pergunta; a barra de 25% (~6 de 24) fica acima disso, mas frações individuais de 1-2 perguntas nao serao interpretadas.",
+    "TRACO IMPLICITO. Rascunhos sem linha de agregacao (lista e direto ANSWER) sao indecomponiveis por este instrumento e ficam fora, contados. Se forem a maioria dos erros, o braco nao tem objeto e PARA (guarda de objeto).",
+    "ESTE DIAGNOSTICO NAO PROVA CAUSA DA ENTRADA ERRADA. 'entrada_errada' junta lista curta, item a mais (duplicata da busca) e valor mal lido; separa-los do lado da cobertura ja' foi feito na guarda-varredura e nao e' refeito aqui."
+  ],
+
+  "regras_de_leitura_declaradas_antes": {
+    "resposta": "extrair_resposta de sonda_enumerar (ultimo casamento de ANSWER:). Sem linha ANSWER: contado e fora (o v1 mediu 0 nas 113).",
+    "rascunho": "todo o texto ACIMA do ultimo 'ANSWER:' (rfind sobre o texto em maiusculas), com marcador de lista removido linha a linha (mesma regex MARCADOR do v1).",
+    "numeros": "as MESMAS funcoes numero() e numero_gabarito() de sonda_sublistagem (regex NUM, $ removido, palavras one..twenty no gabarito). Igualdade numerica com tolerancia 0.01.",
+    "linha_de_conta": "linha do rascunho onde casa NUMU (op NUMU)+ '=' NUM, com NUMU = numero com $ opcional e ate' uma palavra de unidade colada, op em {+ - * / x ×}. Avaliacao por codigo: os numeros e operadores do trecho casado, na ordem, montados em expressao Python (x/× viram *) e avaliados com precedencia padrao. A linha PASSA se |avaliado - declarado| <= 0.01.",
+    "linha_de_total": "linha do rascunho que, apos remover marcador, casa /^(?:so[,:]? )?(?:the )?(?:grand |in |overall )?(?:total|sum|count|number)\\b/i e tem numero depois do rotulo; o valor e' o primeiro numero apos o rotulo. Se a mesma linha casar conta, ela e' conta.",
+    "agregacao_final": "a ULTIMA linha do rascunho que seja conta ou total; valor = resultado declarado (conta) ou numero do total. tem_traco = existe tal linha.",
+    "checagens": {
+      "conta_interna_ok": "TODAS as linhas de conta do rascunho passam na avaliacao por codigo (vacuo-verdadeira se nao ha' linha de conta mas ha' total)",
+      "transcricao_ok": "|numero(resposta) - valor(agregacao_final)| <= 0.01"
+    },
+    "erro": "criterio PRIMARIO, sem corretor: numero(resposta) != numero_gabarito(gold), ambos presentes — o mesmo do v1. As notas V1/V2 do corretor (resultados_acerto_seletor.json, celulas.bm25_top20) e o substring_match_relaxed sao reportados lado a lado (licao 8), mas a particao e' sobre o criterio numerico.",
+    "particao_dos_erros": {
+      "sem_traco": "sem agregacao_final — indecomponivel, contado fora da particao",
+      "conta_falha": "tem traco E (alguma linha de conta reprovada por codigo OU transcricao_ok falso). Sub-relato: em quantas a conta reavaliada por codigo daria o gabarito.",
+      "entrada_errada": "tem traco E conta_interna_ok E transcricao_ok — o modelo agregou fielmente o proprio rascunho; o erro entrou antes da conta"
+    },
+    "direcao": "entre entrada_errada, fracao com numero(resposta) < gabarito; reportada tambem para conta_falha.",
+    "lado_dos_acertos": "a MESMA desmontagem rodada nas perguntas que o leitor acertou (criterio numerico), para a guarda do instrumento e para calibrar o parser em publico."
+  },
+
+  "guardas": {
+    "instrumento": "nos ACERTOS numericos com traco, conta_falha tem de ser <= 15%. Acima disso o instrumento acusa erro onde o leitor acertou — esta medindo a si mesmo, como o v1 — e o braco PARA sem publicar particao.",
+    "objeto": "se sem_traco > 50% dos erros numericos, a maioria dos erros nao mostra a conta e a particao nao alcanca o fenomeno — o braco PARA e reporta.",
+    "cache": "se qualquer uma das 113 respostas faltar no cache, PARA — meio cache nao diagnostica nada (mesma guarda do v1)."
+  },
+
+  "previsao": {
+    "conta_falha_fracao": {"ponto": 0.08, "faixa": [0.0, 0.20], "em_palavras": "de ~24 erros decomponiveis, 0 a 4 sao conta errada; aritmetica de 2-6 parcelas nao e' o que um modelo desta classe erra"},
+    "entrada_errada_fracao": {"ponto": 0.92, "faixa": [0.80, 1.0]},
+    "sem_traco_nos_erros": {"ponto": 4, "faixa": [0, 12], "em_palavras": "1 dos 8 formatos vistos nao tinha traco (~14%); nos 28 erros isso da' ~4"},
+    "sem_traco_nas_113": {"ponto": 15, "faixa": [3, 40]},
+    "acertos_com_traco_conta_falha": {"ponto": 0.02, "faixa": [0.0, 0.15], "em_palavras": "e' a guarda do instrumento: nos acertos o traco tem de fechar quase sempre"},
+    "direcao_entrada_errada_para_baixo": {"ponto": 0.40, "faixa": [0.15, 0.65], "em_palavras": "na campea o erro global e' 39% para baixo; as entradas erradas devem espelhar isso, nao os 61% das celulas de fato"}
+  },
+
+  "falsificacao": "a hipotese MORRE se conta_falha >= 25% dos erros decomponiveis (tem_traco). Nesse patamar somar/reavaliar por codigo o rascunho e' um conserto barato real e a leitura 'o erro esta nas entradas' cai. Independentemente disso, o BRACO (nao a hipotese) para sem particao se a guarda do instrumento (>15% de conta_falha nos acertos com traco) ou a guarda de objeto (sem_traco > 50% dos erros) disparar.",
+
+  "o_que_isso_decide": "se entrada_errada dominar, somar por codigo NAO vale um braco de tratamento na celula campea, e o proximo movimento continua sendo o que a decomposicao ja' aponta: cobertura de busca e qualidade das entradas (inclusive duplicata de evidencia, vista no formato de 28dc39ac que lista o mesmo jogo duas vezes). Se conta_falha for material, existe conserto barato: reavaliar por codigo a conta que o modelo ja' escreve.",
+
+  "nao_proponho_conserto_neste_braco": true
+}
