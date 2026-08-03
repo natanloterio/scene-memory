@@ -111,6 +111,16 @@ RECOMENDACAO_ALARGADO = re.compile("|".join([
 # recomendacao entra DEPOIS delas porque "how many ... should i" e' contagem.
 ROTAS = ("temporal", "contagem", "recomendacao", "tronco")
 
+# Vai dentro do JSON de saida. Este arquivo tem o nome mais obvio da pasta e ja'
+# foi usado como linha de base por engano, medindo um delta 86 pontos inflado.
+AVISO = (
+    "NAO use este arquivo como linha de base. Ele e' a reconstrucao verificavel "
+    "da configuracao ANTERIOR (375/422). O estado atual do sistema e' 461/500 e "
+    "esta' em resultados_estado_atual.json, gerado por estado_atual.py. "
+    "Deste arquivo, o campo `rotas` continua valendo (bate com o estado atual, "
+    "zero divergencias nas 422); `certo` e `respostas` nao."
+)
+
 
 def rota(pergunta: str, alargado: bool = True) -> str:
     """A rota desta pergunta. Funcao SO' do texto — nenhum rotulo do benchmark."""
@@ -359,7 +369,8 @@ def rodar() -> None:
 
     destino = HERE / "resultados_sistema.json"
     destino.write_text(json.dumps(
-        {"certo": certo, "respostas": respostas, "rotas": rotas,
+        {"_AVISO": AVISO,
+         "certo": certo, "respostas": respostas, "rotas": rotas,
          "fallback": sum(1 for q in qids if rotas[q] == "contagem"
                          and denso.ordem(exemplos[q]) is None),
          "sem_linha_answer": sem_linha, "sem_datas": fora,
