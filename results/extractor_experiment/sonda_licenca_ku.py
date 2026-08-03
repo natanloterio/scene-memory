@@ -37,13 +37,17 @@ import sistema as S  # noqa: E402
 import sistema_ku as KU  # noqa: E402
 from cache_paths import cliente_de  # noqa: E402
 from sonda_ku_acervo import CHARS_MAX, acervo_datado  # noqa: E402
+from sonda_leitor_ku import SYSTEM_KU  # noqa: E402
 from sonda_licenca_v3 import LICENCA_V3  # noqa: E402
 
 from scene_memory import datasets  # noqa: E402
 from scene_memory.scene.answer import SYSTEM as SYSTEM_PROJETO  # noqa: E402
 
 TOKENS = 8192
-CONTROLE = 70
+# --combinado empilha a instrucao de recencia com a licenca. Declarado como
+# braco de COMPOSICAO em previsao_ku_combinado.json, nao como uma variavel.
+COMBINADO = "--combinado" in sys.argv
+CONTROLE = 74 if COMBINADO else 70
 ALVO_MASTRA = 76
 BRUTO = HERE.parents[1] / "data" / "lme_raw" / "longmemeval_s.json"
 REC = re.compile(r"not mentioned|do not mention|does not mention|not enough|"
@@ -74,7 +78,8 @@ def main() -> None:
     with ThreadPoolExecutor(12) as pool:
         respostas = dict(zip(qids, pool.map(
             lambda q: (L.responder(memorias[q], str(exemplos[q].query), cli,
-                                   SYSTEM_PROJETO + LICENCA_V3) or "").strip(),
+                                   (SYSTEM_KU if COMBINADO else SYSTEM_PROJETO)
+                                   + LICENCA_V3) or "").strip(),
             qids)))
     juiz = S.cliente(256, False)
     with ThreadPoolExecutor(12) as pool:
@@ -100,12 +105,13 @@ def main() -> None:
     print(f"  {'TOTAL':<12}{CONTROLE:>4} -> {total:<4} {total-CONTROLE:+d}")
     print(f"  recusou em {len(recusou)}, {len(verdade)} verdadeiras -> precisao "
           f"{len(verdade)/max(len(recusou),1):.0%}, recall {len(verdade)}/{len(ab)}")
-    print(f"  previsao: abstencao 4 de 6, normais 67 de 72, total 71 (65-76)")
+    print(f"  previsao: {'75 (faixa 70-77)' if COMBINADO else 'total 71 (65-76)'}")
     print("  " + ("PAGA" if total > CONTROLE else "MORRE: o total nao subiu"))
     print(f"  alvo para superar a Mastra: {ALVO_MASTRA}"
           + ("   ALCANCADO" if total >= ALVO_MASTRA else ""))
 
-    destino = HERE / "resultados_licenca_ku.json"
+    destino = HERE / ("resultados_ku_combinado.json" if COMBINADO
+                      else "resultados_licenca_ku.json")
     destino.write_text(json.dumps(
         {"controle": CONTROLE, "total": total, "n": len(exemplos),
          "abstencao": [a_ab, d_ab, len(ab)], "normais": [a_no, d_no, len(no)],
