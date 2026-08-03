@@ -1,0 +1,9 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+  "o_que_este_braco_NAO_pode_fazer": "a Mastra faz 30 de 30 em preferencia. Este braco NAO pode satisfazer a meta — no maximo empata. Vai declarado no topo porque medir algo que nao pode ganhar e' legitimo so' se a razao estiver escrita: preferencia e' a unica categoria que sobra onde progresso e' aritmeticamente possivel (28 -> 30), e o teto dela nunca foi testado com outro leitor sobre o acervo.",
+  "de_onde_vem": "o leitor pro foi medido em preferencia uma vez e deu -5 — sobre a memoria de TOP-5 e com o prompt antigo. Hoje a rota tem acervo inteiro e o prompt v2 de recomendacao, e a condicao de memoria ja' inverteu veredito cinco vezes nesta sessao.",
+  "desenho": "UMA variavel: o modelo do leitor na rota de recomendacao, de gemini-3-flash-preview para gemini-2.5-pro. Memoria de acervo, prompt v2, raciocinio e corretor identicos. 30 perguntas.",
+  "controle": 28,
+  "previsao": {"ponto": 27, "faixa": [22, 30], "razao": "aposto ABAIXO do controle. O unico dado direto que existe do pro nesta categoria e' -5, e as 28 certas sao muito mais o que ha' a perder do que as 2 erradas sao o que ha' a ganhar. Rodo porque e' barato e porque e' o ultimo lugar onde progresso e' possivel, nao porque espero ganho."},
+  "falsificacao": {"morre_se": "< 28", "empata_com_a_mastra_se": "30"}
+}
