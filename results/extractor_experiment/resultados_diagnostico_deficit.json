@@ -1,0 +1,174 @@
+{
+  "temporal": {
+    "n": 133,
+    "certas": 116,
+    "alvo_mastra": 127,
+    "erradas": [
+      {
+        "id": "2ebe6c90",
+        "rota": "contagem",
+        "tipo": "recusa falsa",
+        "pergunta": "How many days did it take me to finish 'The Nightingale' by Kristin Hannah?",
+        "gabarito": "21 days. 22 days (including the last day) is also acceptable.",
+        "resposta": "not mentioned"
+      },
+      {
+        "id": "370a8ff4",
+        "rota": "temporal",
+        "tipo": "conta de tempo",
+        "pergunta": "How many weeks had passed since I recovered from the flu when I went on my 10th jog outdoors?",
+        "gabarito": "15",
+        "resposta": "11.57 weeks"
+      },
+      {
+        "id": "6e984301",
+        "rota": "contagem",
+        "tipo": "conta de tempo",
+        "pergunta": "How many weeks have I been taking sculpting classes when I invested in my own set of sculpting tools?",
+        "gabarito": "3",
+        "resposta": "0"
+      },
+      {
+        "id": "982b5123_abs",
+        "rota": "tronco",
+        "tipo": "abstencao",
+        "pergunta": "When did I book the Airbnb in Sacramento?",
+        "gabarito": "The information provided is not enough. You only mentioned booking Airbnb in San Francisco.",
+        "resposta": "three months in advance"
+      },
+      {
+        "id": "c8090214_abs",
+        "rota": "temporal",
+        "tipo": "abstencao",
+        "pergunta": "How many days before I bought my iPad did I attend the Holiday Market?",
+        "gabarito": "The information provided is not enough. You mentioned getting the iPhone 13 Pro and attending the market, but you did no",
+        "resposta": "7"
+      },
+      {
+        "id": "d01c6aa8",
+        "rota": "tronco",
+        "tipo": "item errado",
+        "pergunta": "How old was I when I moved to the United States?",
+        "gabarito": "27",
+        "resposta": "15"
+      },
+      {
+        "id": "eac54add",
+        "rota": "temporal",
+        "tipo": "item errado",
+        "pergunta": "What was the significant buisiness milestone I mentioned four weeks ago?",
+        "gabarito": "I signed a contract with my first client.",
+        "resposta": "Collaborated with an influencer who promoted my product to her 10,000 followers."
+      },
+      {
+        "id": "gpt4_1d80365e",
+        "rota": "contagem",
+        "tipo": "recusa falsa",
+        "pergunta": "How many days did I spend on my solo camping trip to Yosemite National Park?",
+        "gabarito": "2 days. 3 days (including the last day) is also acceptable.",
+        "resposta": "not mentioned"
+      },
+      {
+        "id": "gpt4_2f56ae70",
+        "rota": "temporal",
+        "tipo": "item errado",
+        "pergunta": "Which streaming service did I start using most recently?",
+        "gabarito": "Disney+",
+        "resposta": "HBO"
+      },
+      {
+        "id": "gpt4_70e84552_abs",
+        "rota": "temporal",
+        "tipo": "abstencao",
+        "pergunta": "Which task did I complete first, fixing the fence or purchasing three cows from Peter?",
+        "gabarito": "The information provided is not enough. You mentioned fixing the fence but did not mention purchasing cows from Peter.",
+        "resposta": "fixing the fence"
+      },
+      {
+        "id": "gpt4_7abb270c",
+        "rota": "temporal",
+        "tipo": "item errado",
+        "pergunta": "What is the order of the six museums I visited from earliest to latest?",
+        "gabarito": "Science Museum, Museum of Contemporary Art, Metropolitan Museum of Art, Museum of History, Modern Art Museum, Natural Hi",
+        "resposta": "Museum of Contemporary Art, Science Museum, Metropolitan Museum of Art, Museum of History, Modern Art Museum, Natural Hi"
+      },
+      {
+        "id": "gpt4_93159ced_abs",
+        "rota": "temporal",
+        "tipo": "abstencao",
+        "pergunta": "How long have I been working before I started my current job at Google?",
+        "gabarito": "The information provided is not enough. From the information provided, You haven't started working at Google yet.",
+        "resposta": "9 years"
+      },
+      {
+        "id": "gpt4_a1b77f9c",
+        "rota": "contagem",
+        "tipo": "recusa falsa",
+        "pergunta": "How many weeks in total do I spent on reading 'The Nightingale' and listening to 'Sapiens: A Brief History of Humankind' and 'The Power'?",
+        "gabarito": "2 weeks for 'The Nightingale', 4 weeks for 'Sapiens: A Brief History of Humankind', and 2 weeks for 'The Power', so a to",
+        "resposta": "... today\"\n    *   User message 13: \"I just finished reading 'The Nightingale'... today\"\n    *   User message 14: \"I jus"
+      },
+      {
+        "id": "gpt4_c27434e8_abs",
+        "rota": "temporal",
+        "tipo": "abstencao",
+        "pergunta": "Which project did I start first, the Ferrari model or the Porsche 991 Turbo S model?",
+        "gabarito": "The information provided is not enough. You did not mention starting the Porsche 991 Turbo S model.",
+        "resposta": "Ferrari model"
+      },
+      {
+        "id": "gpt4_e414231f",
+        "rota": "tronco",
+        "tipo": "item errado",
+        "pergunta": "Which bike did I fixed or serviced the past weekend?",
+        "gabarito": "road bike",
+        "resposta": "mountain bike"
+      },
+      {
+        "id": "gpt4_f420262d",
+        "rota": "tronco",
+        "tipo": "item errado",
+        "pergunta": "What was the airline that I flied with on Valentine's day?",
+        "gabarito": "American Airlines",
+        "resposta": "United Airlines"
+      },
+      {
+        "id": "gpt4_fe651585_abs",
+        "rota": "temporal",
+        "tipo": "abstencao",
+        "pergunta": "Who became a parent first, Tom or Alex?",
+        "gabarito": "The information provided is not enough. You mentioned Alex becoming a parent in January, but you didn't mention anything",
+        "resposta": "Alex"
+      }
+    ],
+    "por_tipo": {
+      "recusa falsa": 3,
+      "conta de tempo": 2,
+      "abstencao": 6,
+      "item errado": 6
+    },
+    "abstencao_acerto": "0/6"
+  },
+  "preferencia": {
+    "n": 30,
+    "certas": 28,
+    "alvo_mastra": 30,
+    "nota": "a Mastra faz 30/30, o teto do benchmark: superar e impossivel para qualquer sistema",
+    "erradas": [
+      {
+        "id": "195a1a1b",
+        "pergunta": "Can you suggest some activities that I can do in the evening?",
+        "regua": "The user would prefer suggestions that involve relaxing activities that can be done in the evening, preferably before 9:30 pm. They would not prefer suggestions that involve using their phone or watching TV, as these activities have been affecting th",
+        "resposta": "To wind down by 9:30 pm while avoiding screens and social media, you can work on your new purple worsted weight beanie or practice drybrushing and fabric stamping for your sunset cityscape painting. You should also follow your plan to establish a dai",
+        "estava_certa_no_top5": true
+      },
+      {
+        "id": "75832dbd",
+        "pergunta": "Can you recommend some recent publications or conferences that I might find interesting?",
+        "regua": "The user would prefer suggestions related to recent research papers, articles, or conferences that focus on artificial intelligence in healthcare, particularly those that involve deep learning for medical image analysis. They would not be interested ",
+        "resposta": "To prepare for your PhD goals at the University of Edinburgh’s School of Informatics, you should study recent publications from NeurIPS, CVPR, ICML, ICLR, and ICCV, specifically focusing on multi-agent and multi-modal reinforcement learning that rela",
+        "estava_certa_no_top5": false
+      }
+    ]
+  }
+}
