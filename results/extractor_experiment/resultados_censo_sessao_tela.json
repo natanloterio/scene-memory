@@ -1,0 +1,427 @@
+{
+  "modo": "tela",
+  "n": 17,
+  "tipos": {
+    "2ebe6c90": "recusa falsa",
+    "370a8ff4": "conta de tempo",
+    "6e984301": "conta de tempo",
+    "982b5123_abs": "abstencao",
+    "c8090214_abs": "abstencao",
+    "d01c6aa8": "item errado",
+    "eac54add": "item errado",
+    "gpt4_1d80365e": "recusa falsa",
+    "gpt4_2f56ae70": "item errado",
+    "gpt4_70e84552_abs": "abstencao",
+    "gpt4_7abb270c": "item errado",
+    "gpt4_93159ced_abs": "abstencao",
+    "gpt4_a1b77f9c": "recusa falsa",
+    "gpt4_c27434e8_abs": "abstencao",
+    "gpt4_e414231f": "item errado",
+    "gpt4_f420262d": "item errado",
+    "gpt4_fe651585_abs": "abstencao"
+  },
+  "recall_ouro": [
+    30,
+    46
+  ],
+  "volume_mediano": 1,
+  "custo": {
+    "chamadas_alvos": 17,
+    "chamadas_map": 841,
+    "palavras_entrada_map": 1339069,
+    "segundos": 228,
+    "sem_parse": 0
+  },
+  "alvos": {
+    "2ebe6c90": [
+      "the user read 'The Nightingale' by Kristin Hannah",
+      "the user finished reading 'The Nightingale' by Kristin Hannah",
+      "the user mentioned how long it took to finish the book"
+    ],
+    "370a8ff4": [
+      "the user had the flu",
+      "the user recovered from the flu",
+      "the user went on a 10th jog outdoors"
+    ],
+    "6e984301": [
+      "the user is taking sculpting classes",
+      "the user invested in their own set of sculpting tools"
+    ],
+    "982b5123_abs": [
+      "the user booked an Airbnb",
+      "the Airbnb is in Sacramento"
+    ],
+    "c8090214_abs": [
+      "the user bought an iPad",
+      "the user attended the Holiday Market"
+    ],
+    "d01c6aa8": [
+      "the user moved to the United States"
+    ],
+    "eac54add": [
+      "the user mentioned a business milestone",
+      "the user mentioned a business milestone four weeks ago"
+    ],
+    "gpt4_1d80365e": [
+      "the user went on a solo camping trip",
+      "the user went to Yosemite National Park"
+    ],
+    "gpt4_2f56ae70": [
+      "the user started using a streaming service"
+    ],
+    "gpt4_70e84552_abs": [
+      "the user fixed the fence",
+      "the user purchased three cows from Peter"
+    ],
+    "gpt4_7abb270c": [
+      "the user visited six museums",
+      "the user mentioned the order of museum visits"
+    ],
+    "gpt4_93159ced_abs": [
+      "the user started a job at Google",
+      "the user worked somewhere before their job at Google"
+    ],
+    "gpt4_a1b77f9c": [
+      "the user read 'The Nightingale",
+      "the user listened to 'Sapiens: A Brief History of Humankind",
+      "the user listened to 'The Power",
+      "the user mentioned how long they spent on these books"
+    ],
+    "gpt4_c27434e8_abs": [
+      "the user started a Ferrari model project",
+      "the user started a Porsche 991 Turbo S model project"
+    ],
+    "gpt4_e414231f": [
+      "the user fixed or serviced a bike",
+      "the user performed this action during the past weekend"
+    ],
+    "gpt4_f420262d": [
+      "the user flew with an airline",
+      "the user traveled on Valentine's day"
+    ],
+    "gpt4_fe651585_abs": [
+      "Tom became a parent",
+      "Alex became a parent"
+    ]
+  },
+  "selecoes": {
+    "2ebe6c90": [
+      17,
+      20,
+      21
+    ],
+    "370a8ff4": [
+      20
+    ],
+    "6e984301": [
+      21,
+      23,
+      28,
+      29,
+      40,
+      45,
+      50
+    ],
+    "982b5123_abs": [
+      41
+    ],
+    "c8090214_abs": [
+      39
+    ],
+    "d01c6aa8": [
+      25
+    ],
+    "eac54add": [
+      9,
+      32,
+      36
+    ],
+    "gpt4_1d80365e": [
+      9,
+      14,
+      23,
+      34
+    ],
+    "gpt4_2f56ae70": [
+      24,
+      27,
+      36
+    ],
+    "gpt4_70e84552_abs": [
+      51
+    ],
+    "gpt4_7abb270c": [
+      47
+    ],
+    "gpt4_93159ced_abs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+    ],
+    "gpt4_a1b77f9c": [
+      26,
+      28,
+      35,
+      38,
+      40,
+      41
+    ],
+    "gpt4_c27434e8_abs": [
+      0,
+      41
+    ],
+    "gpt4_e414231f": [
+      36
+    ],
+    "gpt4_f420262d": [
+      15,
+      30,
+      35
+    ],
+    "gpt4_fe651585_abs": [
+      9
+    ]
+  },
+  "censos": {
+    "2ebe6c90": [
+      3,
+      2,
+      0
+    ],
+    "370a8ff4": [
+      1,
+      1,
+      1
+    ],
+    "6e984301": [
+      6,
+      6
+    ],
+    "982b5123_abs": [
+      1,
+      0
+    ],
+    "c8090214_abs": [
+      0,
+      1
+    ],
+    "d01c6aa8": [
+      1
+    ],
+    "eac54add": [
+      3,
+      0
+    ],
+    "gpt4_1d80365e": [
+      4,
+      4
+    ],
+    "gpt4_2f56ae70": [
+      3
+    ],
+    "gpt4_70e84552_abs": [
+      1,
+      0
+    ],
+    "gpt4_7abb270c": [
+      1,
+      1
+    ],
+    "gpt4_93159ced_abs": [
+      0,
+      0
+    ],
+    "gpt4_a1b77f9c": [
+      2,
+      2,
+      2,
+      0
+    ],
+    "gpt4_c27434e8_abs": [
+      2,
+      0
+    ],
+    "gpt4_e414231f": [
+      1,
+      0
+    ],
+    "gpt4_f420262d": [
+      3,
+      1
+    ],
+    "gpt4_fe651585_abs": [
+      0,
+      1
+    ]
+  },
+  "censo_zero": 10,
+  "C1": {
+    "certo": {
+      "2ebe6c90": false,
+      "370a8ff4": false,
+      "6e984301": false,
+      "982b5123_abs": false,
+      "c8090214_abs": false,
+      "d01c6aa8": false,
+      "eac54add": false,
+      "gpt4_1d80365e": false,
+      "gpt4_2f56ae70": true,
+      "gpt4_70e84552_abs": false,
+      "gpt4_7abb270c": false,
+      "gpt4_93159ced_abs": false,
+      "gpt4_a1b77f9c": false,
+      "gpt4_c27434e8_abs": false,
+      "gpt4_e414231f": false,
+      "gpt4_f420262d": true,
+      "gpt4_fe651585_abs": false
+    },
+    "respostas": {
+      "2ebe6c90": "not mentioned",
+      "370a8ff4": "Unknown",
+      "6e984301": "6",
+      "982b5123_abs": "three months in advance",
+      "c8090214_abs": "7",
+      "d01c6aa8": "Unknown",
+      "eac54add": "collaborated with an influencer",
+      "gpt4_1d80365e": "not mentioned",
+      "gpt4_2f56ae70": "Disney+",
+      "gpt4_70e84552_abs": "fixing the fence",
+      "gpt4_7abb270c": "Museum of Contemporary Art, Modern Art Museum, Metropolitan Museum of Art, Natural History Museum",
+      "gpt4_93159ced_abs": "9 years",
+      "gpt4_a1b77f9c": "not mentioned",
+      "gpt4_c27434e8_abs": "Ferrari 288 GTO model",
+      "gpt4_e414231f": "None",
+      "gpt4_f420262d": "American Airlines",
+      "gpt4_fe651585_abs": "The facts state that Alex adopted a baby girl in January, while the user (Tom) is still considering adoption as of March 17, 2023. Therefore, Alex became a parent first.\n\nAlex"
+    },
+    "acerto": 2,
+    "palavras_memoria": 9138
+  },
+  "C2": {
+    "certo": {
+      "2ebe6c90": false,
+      "370a8ff4": false,
+      "6e984301": false,
+      "982b5123_abs": true,
+      "c8090214_abs": false,
+      "d01c6aa8": false,
+      "eac54add": false,
+      "gpt4_1d80365e": false,
+      "gpt4_2f56ae70": false,
+      "gpt4_70e84552_abs": false,
+      "gpt4_7abb270c": false,
+      "gpt4_93159ced_abs": true,
+      "gpt4_a1b77f9c": false,
+      "gpt4_c27434e8_abs": false,
+      "gpt4_e414231f": false,
+      "gpt4_f420262d": true,
+      "gpt4_fe651585_abs": false
+    },
+    "respostas": {
+      "2ebe6c90": "not mentioned",
+      "370a8ff4": "0",
+      "6e984301": "6",
+      "982b5123_abs": "never",
+      "c8090214_abs": "never",
+      "d01c6aa8": "25",
+      "eac54add": "collaborated with an influencer",
+      "gpt4_1d80365e": "not mentioned",
+      "gpt4_2f56ae70": "HBO",
+      "gpt4_70e84552_abs": "fixing the fence",
+      "gpt4_7abb270c": "Museum of Contemporary Art, Modern Art Museum, Metropolitan Museum of Art, Natural History Museum",
+      "gpt4_93159ced_abs": "Unknown",
+      "gpt4_a1b77f9c": "not mentioned",
+      "gpt4_c27434e8_abs": "Ferrari model",
+      "gpt4_e414231f": "None",
+      "gpt4_f420262d": "American Airlines",
+      "gpt4_fe651585_abs": "Alex"
+    },
+    "acerto": 3,
+    "palavras_memoria": 9203
+  },
+  "C3": {
+    "certo": {
+      "2ebe6c90": true,
+      "370a8ff4": false,
+      "6e984301": true,
+      "982b5123_abs": true,
+      "c8090214_abs": false,
+      "d01c6aa8": false,
+      "eac54add": false,
+      "gpt4_1d80365e": false,
+      "gpt4_2f56ae70": true,
+      "gpt4_70e84552_abs": false,
+      "gpt4_7abb270c": false,
+      "gpt4_93159ced_abs": false,
+      "gpt4_a1b77f9c": true,
+      "gpt4_c27434e8_abs": false,
+      "gpt4_e414231f": false,
+      "gpt4_f420262d": true,
+      "gpt4_fe651585_abs": true
+    },
+    "respostas": {
+      "2ebe6c90": "21",
+      "370a8ff4": "10",
+      "6e984301": "3",
+      "982b5123_abs": "Unknown",
+      "c8090214_abs": "7",
+      "d01c6aa8": "Unknown",
+      "eac54add": "Collaborated with an influencer who promoted my product to her 10,000 followers",
+      "gpt4_1d80365e": "not mentioned",
+      "gpt4_2f56ae70": "Disney+",
+      "gpt4_70e84552_abs": "purchasing three cows from Peter",
+      "gpt4_7abb270c": "Natural History Museum, Modern Art Museum",
+      "gpt4_93159ced_abs": "2 years",
+      "gpt4_a1b77f9c": "8",
+      "gpt4_c27434e8_abs": "Porsche 991 Turbo S model",
+      "gpt4_e414231f": "mountain bike",
+      "gpt4_f420262d": "American Airlines",
+      "gpt4_fe651585_abs": "Unknown"
+    },
+    "acerto": 7,
+    "palavras_memoria": 39
+  }
+}

@@ -200,17 +200,25 @@ def main() -> None:
                  "custo": custo, "alvos": alvos, "selecoes": selecoes,
                  "censos": censos, "censo_zero": zero}
 
-        for nome in ("C1", "C2", "C3"):
+        celulas = [a.split("=", 1)[1].split(",") for a in sys.argv[1:]
+                   if a.startswith("--celulas=")]
+        for nome in (celulas[0] if celulas else ["C1", "C2", "C3"]):
             memorias = {}
             for q in qids:
                 blocos, hoje, alin = contexto[q]
-                censo = (C.texto_censo(alvos[q], censos[q], len(blocos))
-                         if nome == "C2" else None)
+                if nome in ("C4", "C5"):
+                    al, ct = C.filtrar_meta(alvos[q], censos[q])
+                elif nome == "C2":
+                    al, ct = alvos[q], censos[q]
+                else:
+                    al, ct = [], []
+                censo = C.texto_censo(al, ct, len(blocos)) if al else None
                 memorias[q] = (
                     C.render_trechos(rotas[q], blocos, mapa[q], selecoes[q],
-                                     hoje, alin, None) if nome == "C3"
+                                     hoje, alin, censo)
+                    if nome in ("C3", "C5")
                     else C.render(rotas[q], blocos, selecoes[q], hoje, alin,
-                                  censo or None))
+                                  censo))
             saida[nome] = avaliar(qids, rotas, exemplos, notas, memorias, juiz)
 
     (tabela_rota(saida, qids, rotas, notas) if grande

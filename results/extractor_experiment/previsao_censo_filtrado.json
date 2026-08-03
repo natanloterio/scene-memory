@@ -1,0 +1,38 @@
+{
+  "escrita_em": "2026-08-03, DEPOIS da tela e ANTES de rodar C4/C5",
+  "declarado_como_hipotese_derivada_dos_dados": "SIM, e por isso ela so' vale se sobreviver nas 129, onde a populacao nao foi escolhida pelo resultado. Na tela das 17 este numero nao e' evidencia — e' a propria observacao que gerou a hipotese.",
+  "o_que_a_tela_mostrou": {
+    "deteccao_do_censo": "6 de 6 — em TODAS as abstencoes o censo aponta zero na claim que o gabarito diz que falta",
+    "conversao_em_acerto": "2 de 6 — a deteccao esta perfeita e o leitor nao recusa mesmo assim",
+    "ausencia_falsa": "4 das 11 normais, e as quatro tem a mesma assinatura: a claim e' sobre o VALOR QUE A PERGUNTA PEDE, nao sobre um fato do usuario"
+  },
+  "o_conserto": "descartar do censo as claims META por regex (mentioned / how long / how many / the order of / ago / past weekend / recently / this action). Uma variavel so' em relacao ao C2: quais claims aparecem no censo. O map NAO e' re-rodado, entao a selecao e' identica.",
+  "celulas_novas": {
+    "C4": "C2 com censo filtrado (sessoes inteiras)",
+    "C5": "C3 com censo filtrado (citacoes) — combina as duas descobertas da tela"
+  },
+  "previsao_pontual": {
+    "C4_nas_17": {
+      "ponto": 5,
+      "faixa": [
+        2,
+        9
+      ]
+    },
+    "C5_nas_17": {
+      "ponto": 8,
+      "faixa": [
+        5,
+        11
+      ]
+    },
+    "C5_nas_129": {
+      "ponto": 120,
+      "faixa": [
+        108,
+        127
+      ]
+    },
+    "o_que_falsifica": "C5 nas 129 abaixo de 118 (o controle) mata a arquitetura inteira, porque a tela das 17 e' enviesada por construcao e so' as 129 valem"
+  }
+}

@@ -238,6 +238,38 @@ def render_trechos(rota: str, blocos, mapa_q, idx: list[int], hoje: str,
     return corpo[:CHARS_MAX]
 
 
+# A claim META, que e' onde o censo produz ausencia FALSA. Medido na tela das
+# 17: o censo aponta a claim certa em 6 de 6 abstencoes, e produz zero em 4 das
+# 11 normais. As quatro tem a mesma assinatura, e nao e' sobre o mundo — e'
+# sobre a pergunta:
+#
+#   "the user mentioned how long it took to finish the book"      0x
+#   "the user mentioned a business milestone four weeks ago"      0x
+#   "the user mentioned how long they spent on these books"       0x
+#   "the user performed this action during the past weekend"      0x
+#
+# Sao claims sobre o VALOR QUE A PERGUNTA PEDE, nao sobre um fato do usuario.
+# Ninguem escreve "levei 21 dias" numa conversa; escreve "comecei" e "terminei".
+# Contar essas claims e' a licenca de abstencao reinventada com o mesmo defeito
+# que ela ja' tinha em temporal: onde a resposta e' CALCULADA, tudo que fala de
+# ausencia empurra para a recusa.
+#
+# As seis claims que sustentam as abstencoes verdadeiras NAO casam com isto:
+# "the Airbnb is in Sacramento", "the user bought an iPad", "the user purchased
+# three cows from Peter", "the user started a job at Google", "the user started
+# a Porsche 991 Turbo S model project", "Tom became a parent".
+META = re.compile(
+    r"\bmentioned\b|\bhow (long|many|much)\b|\bthe order of\b|\bago\b"
+    r"|\bpast (weekend|week|month|year)\b|\blast (weekend|week|month|year)\b"
+    r"|\brecently\b|\bthis action\b", re.I)
+
+
+def filtrar_meta(alvos: list[str], contagem: list[int]):
+    """(claims, contagens) sem as claims sobre o valor que a pergunta pede."""
+    pares = [(a, c) for a, c in zip(alvos, contagem) if not META.search(a)]
+    return [p[0] for p in pares], [p[1] for p in pares]
+
+
 def texto_censo(alvos: list[str], contagem: list[int], n_sessoes: int) -> str:
     """O relatorio do censo. E' AFIRMACAO de ausencia, nao instrucao de recusa.
 
