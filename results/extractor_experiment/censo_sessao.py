@@ -214,6 +214,30 @@ def render(rota: str, blocos, idx: list[int], hoje: str, alinhadas: bool,
     return corpo[:CHARS_MAX]
 
 
+def render_trechos(rota: str, blocos, mapa_q, idx: list[int], hoje: str,
+                   alinhadas: bool, censo: str | None) -> str:
+    """PUREZA EXTREMA: so' as citacoes que o map devolveu, datadas.
+
+    O oraculo purifica ate' a SESSAO — 5.207 palavras. Isto purifica ate' a
+    FRASE, ~200. Se o gargalo e' ruido, e nao cobertura, este e' o ponto mais
+    longe que a purificacao chega antes de virar extracao (que ja' foi medida e
+    perdia para o texto cru datado).
+    """
+    partes = []
+    for i in idx:
+        trecho = str(mapa_q.get(i, {}).get("trecho") or "").strip()
+        if not trecho:
+            continue
+        data = blocos[i][1]
+        partes.append(f"[{data}] {trecho}" if alinhadas and data else trecho)
+    corpo = "\n".join(partes)
+    if rota == "temporal" and alinhadas:
+        corpo = f"Today: {hoje}\n\n{corpo}" if corpo else f"Today: {hoje}"
+    if censo:
+        corpo = f"{censo}\n\n{corpo}"
+    return corpo[:CHARS_MAX]
+
+
 def texto_censo(alvos: list[str], contagem: list[int], n_sessoes: int) -> str:
     """O relatorio do censo. E' AFIRMACAO de ausencia, nao instrucao de recusa.
 

@@ -1,0 +1,28 @@
+{
+  "escrita_em": "2026-08-03, ANTES de qualquer medicao de acerto deste braco",
+  "emenda_a": "previsao_censo_sessao.json (1ae3119), emenda (3050200), emenda2 (01a01e2)",
+  "o_que_muda": "entram DUAS celulas novas, e as duas existem por causa de numeros medidos de graca, nao por vontade de testar mais coisa",
+
+  "B2_B3_B5_pureza_sem_modelo": {
+    "o_que_e": "reduce sobre o top-k do BM25 renderizado como o oraculo (ordem original, datado em temporal), k = 2, 3 e 5",
+    "porque": "auditar_recall_ouro.py mostrou que o BM25 poe uma sessao de ouro na posicao 1 (mediana) e o ouro completo dentro do top-20 em 15 das 17. Se achar nao e' o gargalo e PARAR e', entao o corte burro em k=2 tambem para. O controle certo para 'selecao inteligente' e' 'selecao burra e pequena', nao 'sem selecao'.",
+    "custo": "51 chamadas contra 875 do map-reduce",
+    "previsao": {
+      "B2_nas_17": {"ponto": 3, "faixa": [0, 7]},
+      "B3_nas_17": {"ponto": 4, "faixa": [1, 8]},
+      "B5_nas_17": {"ponto": 4, "faixa": [1, 8]},
+      "porque": "o ouro completo cabe no top-3 em 8 das 17 e no top-5 em 9 das 17, e o oraculo converte 9. O teto de B3 e' ~8 e o de B5 ~9, com perda por ruido dentro do proprio k."
+    },
+    "o_que_isso_faz_com_o_braco_principal": "se B3 ou B5 chegar perto do C1, o map por modelo esta pagando 800 chamadas por nada e o veredito e' 'a arquitetura certa e' cortar k, nao julgar sessao'. Isso e' um resultado, nao um fracasso."
+  },
+
+  "C3_pureza_extrema": {
+    "o_que_e": "mesmo map, mesma selecao do C1, mas o reduce le' SO' as citacoes verbatim que o map devolveu, datadas — ~200 palavras em vez de 5 mil",
+    "porque": "o diagnostico virou PUREZA. O oraculo purifica ate' a sessao; isto purifica ate' a frase. E' o ponto mais longe que a purificacao chega antes de virar extracao, que ja' foi medida e perde para o texto cru datado.",
+    "custo_marginal": "17 chamadas — o map ja' esta pago",
+    "previsao": {"C3_nas_17": {"ponto": 4, "faixa": [1, 8]},
+                 "risco": "a citacao de 30 palavras corta o contexto que a aritmetica de data precisa; espero C3 pior que C1 nas 2 de conta de tempo e melhor nas de item errado"}
+  },
+
+  "a_leitura_que_isto_testa": "se PUREZA e' a variavel, o acerto deve subir monotonicamente com a queda de palavras — acervo 79 mil (0 de 17) -> top-5 -> top-2 -> oraculo 5.207 (9 de 17) -> citacoes ~200. Se o acerto NAO seguir o volume, pureza tambem nao e' a variavel, e a causa das 17 nao esta na memoria de jeito nenhum — esta no leitor. Esse seria o achado mais forte desta rodada e ele e' falsificavel aqui."
+}

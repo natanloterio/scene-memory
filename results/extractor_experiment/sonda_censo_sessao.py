@@ -200,14 +200,17 @@ def main() -> None:
                  "custo": custo, "alvos": alvos, "selecoes": selecoes,
                  "censos": censos, "censo_zero": zero}
 
-        for nome in ("C1", "C2"):
+        for nome in ("C1", "C2", "C3"):
             memorias = {}
             for q in qids:
                 blocos, hoje, alin = contexto[q]
                 censo = (C.texto_censo(alvos[q], censos[q], len(blocos))
                          if nome == "C2" else None)
-                memorias[q] = C.render(rotas[q], blocos, selecoes[q], hoje,
-                                       alin, censo or None)
+                memorias[q] = (
+                    C.render_trechos(rotas[q], blocos, mapa[q], selecoes[q],
+                                     hoje, alin, None) if nome == "C3"
+                    else C.render(rotas[q], blocos, selecoes[q], hoje, alin,
+                                  censo or None))
             saida[nome] = avaliar(qids, rotas, exemplos, notas, memorias, juiz)
 
     (tabela_rota(saida, qids, rotas, notas) if grande
