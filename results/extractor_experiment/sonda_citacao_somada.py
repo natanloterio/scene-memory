@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""CITACAO SOMADA ao acervo — o desenho que o braco do map-reduce deixou aberto.
+"""CITACAO SOMADA ao acervo — a metade que o braco do map-reduce deixou aberta.
 
-O map-reduce por sessao morreu nas tres rotas. Mas deixou um achado limpo: com a
+O map-reduce por sessao morreu nas tres rotas. Deixou um achado limpo: com a
 MESMA selecao de sessoes, o leitor faz 2/17 lendo a sessao inteira e 7/17 lendo
 a citacao que o map extraiu daquela mesma sessao. O map ACHA a frase que o
 leitor nao acha.
@@ -11,12 +11,14 @@ qualquer rota, e 91% das quebras sao resposta errada — o modo mais caro, porqu
 vem sem sinal de duvida.
 
 Esta celula testa a outra metade: as citacoes no TOPO da memoria de hoje, sem
-remover uma palavra. O map ja' esta pago, entao custa so' o leitor e o corretor.
+remover uma palavra. O renderizador e' `censo_sessao.render_acervo_com_citacoes`,
+escrito pelo proprio braco; nao reescrevo o que ja' existe. O map ja' esta pago
+nas 129, entao isto custa so' leitor e corretor.
 
 O CORTE QUE DECIDE nao e' o total, e' o acerto separado por onde a citacao veio:
-de sessao de OURO, de sessao ERRADA, ou de lugar nenhum (o map devolve zero em 7
-das 129). Se o ganho estiver so' no primeiro grupo e o dano so' no segundo, o
-mecanismo e' "somar citacao QUANDO o map tem confianca", e nao "somar citacao".
+sessao de OURO, sessao ERRADA, ou lugar nenhum. Se o ganho estiver so' no
+primeiro e o dano so' no segundo, o mecanismo e' "somar citacao QUANDO o map tem
+confianca" e nao "somar citacao".
 
 Previsao commitada ANTES em `previsao_citacao_somada.json`.
 
@@ -24,7 +26,6 @@ Uso: /home/loterio/anaconda3/bin/python3 .../sonda_citacao_somada.py [--pool=6]
 """
 from __future__ import annotations
 
-import collections
 import json
 import statistics
 import sys
@@ -35,6 +36,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 sys.path.insert(0, str(HERE))
 
+import censo_sessao as C  # noqa: E402
 import leitor as L  # noqa: E402
 import sistema as S  # noqa: E402
 from olhar_multissessao import carregar  # noqa: E402
@@ -50,52 +52,38 @@ POOL = int(next((a.split("=", 1)[1] for a in sys.argv[1:]
 
 def main() -> None:
     exemplos, notas, cru = carregar()
-    rodada = json.loads((HERE / "resultados_censo_sessao_rota_129.json").read_text(
-        encoding="utf-8"))
+    pub = json.loads((HERE / "resultados_sistema.json").read_text(encoding="utf-8"))
     base = json.loads((HERE / "resultados_k_temporal.json").read_text(
         encoding="utf-8"))["k0"]["certo"]
-
-    selecoes = rodada["selecoes"]          # {qid: [indices de sessao]}
-    alvos = rodada.get("alvos", {})
-    qids = sorted(selecoes)
+    qids = sorted(q for q, r in pub["rotas"].items() if r == "temporal")
+    rotas = {q: "temporal" for q in qids}
     print(f"rota temporal: {len(qids)} perguntas, controle (acervo) {CONTROLE}")
 
-    # ------------------------------------------------- a citacao, do cache do map
-    C = __import__("censo_sessao")
-    mapa = rodada.get("mapa") or {}
-    citacoes, sem_citacao = {}, []
-    for q in qids:
-        trechos = []
-        for i in selecoes[q]:
-            t = str((mapa.get(q, {}) or {}).get(str(i), {}).get("trecho")
-                    or (alvos.get(q, {}) or {}).get(str(i), "") or "").strip()
-            if t:
-                trechos.append(t)
-        citacoes[q] = trechos
-        if not trechos:
-            sem_citacao.append(q)
-    print(f"  citacoes: mediana {statistics.median(len(citacoes[q]) for q in qids):.0f}"
-          f", zero em {len(sem_citacao)}")
-    if len(sem_citacao) == len(qids):
-        raise SystemExit(
-            "GUARDA: nenhuma citacao foi recuperada do arquivo da rodada do map.\n"
-            f"chaves disponiveis: {list(rodada)}\n"
-            "Sem as citacoes esta celula nao existe — NAO rodei nada.")
+    # o map ja' foi pago nas 129 — isto e' releitura de cache
+    alvos, mapa, contexto, custo = C.rodar_map(exemplos, cru, qids, rotas)
+    print(f"  map: {custo['chamadas_map']} chamadas, {custo['segundos']}s, "
+          f"sem parse {custo['sem_parse']}")
 
-    # ------------------------------- a memoria: citacao NO TOPO, acervo intacto
-    memorias = {}
+    memorias, com_nota = {}, []
     for q in qids:
-        m = memoria_k(exemplos[q], cru[q], 0)
-        if m is None:
-            continue
-        acervo = m[0]
-        if citacoes[q]:
-            topo = "\n".join(f"- {t}" for t in citacoes[q])
-            memorias[q] = (f"These lines were located as relevant to the "
-                           f"question. The full record follows below them.\n"
-                           f"{topo}\n\n{acervo}")
-        else:
-            memorias[q] = acervo
+        blocos, hoje, alin = contexto[q]
+        idx = C.selecionar(mapa[q], blocos)
+        texto, tem = C.render_acervo_com_citacoes(
+            exemplos[q], cru[q], blocos, mapa[q], idx, alin)
+        memorias[q] = texto
+        if tem:
+            com_nota.append(q)
+    print(f"  com citacao no topo: {len(com_nota)} de {len(qids)}"
+          f"   sem nenhuma: {len(qids) - len(com_nota)}")
+    print(f"  palavras: mediana "
+          f"{statistics.median(len(memorias[q].split()) for q in qids):.0f}")
+
+    # GUARDA INTERNA: onde nao ha citacao, o pedido e' identico ao de hoje.
+    iguais = sum(1 for q in qids if q not in com_nota
+                 and memorias[q] == memoria_k(exemplos[q], cru[q], 0)[0])
+    fora = len(qids) - len(com_nota) - iguais
+    print(f"  guarda: {iguais} sem-citacao identicas ao de hoje"
+          + (f"   ATENCAO: {fora} divergem" if fora else ""))
 
     cli = S.cliente(TOKENS, True)
     with ThreadPoolExecutor(POOL) as pool:
@@ -112,34 +100,39 @@ def main() -> None:
 
     total = sum(certo.values())
     print(f"\n  citacao somada  {total}/{len(qids)}   {total - CONTROLE:+d}"
-          f"   previsao 118 [113, 122]")
+          f"    previsao 118 [113, 122]")
     print("  " + ("PAGA" if total >= 121 else "MORRE: nao rende 3"))
 
-    # --------------------------------------- o corte que decide: de onde veio
-    ouro = {q: set(cru[q].get("answer_session_ids", [])) for q in qids}
+    # ------------------------------------- o corte que decide: de onde veio
     grupo = {}
     for q in qids:
-        if not citacoes[q]:
+        blocos, _, _ = contexto[q]
+        idx = C.selecionar(mapa[q], blocos)
+        if q not in com_nota:
             grupo[q] = "zero citacoes"
-        else:
-            sess = {exemplos[q].units[i].session_id for i in selecoes[q]
-                    if i < len(exemplos[q].units)}
-            grupo[q] = "de ouro" if sess & ouro[q] else "de sessao errada"
+            continue
+        ouro = set(cru[q].get("answer_session_ids", []))
+        sess = {blocos[i][3] for i in idx if i < len(blocos)
+                and mapa[q].get(i, {}).get("trecho")}
+        grupo[q] = "de ouro" if sess & ouro else "de sessao errada"
+
     print(f"\n{'grupo':<20}{'n':>4}{'hoje':>7}{'somada':>8}{'delta':>7}")
+    tabela = {}
     for nome in ("de ouro", "de sessao errada", "zero citacoes"):
         g = [q for q in qids if grupo[q] == nome]
         if not g:
             continue
         a = sum(bool(base.get(q)) for q in g)
         b = sum(certo[q] for q in g)
+        tabela[nome] = [len(g), a, b]
         print(f"{nome:<20}{len(g):>4}{a:>7}{b:>8}{b - a:>+7}")
 
     destino = HERE / "resultados_citacao_somada.json"
     destino.write_text(json.dumps(
         {"controle": CONTROLE, "total": total, "n": len(qids),
-         "grupo": grupo, "certo": certo, "respostas": respostas,
-         "citacoes_por_pergunta": {q: len(v) for q, v in citacoes.items()}},
-        indent=2, ensure_ascii=False), encoding="utf-8")
+         "com_nota": len(com_nota), "guarda_identicas": iguais,
+         "por_grupo": tabela, "grupo": grupo, "certo": certo,
+         "respostas": respostas}, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nescrito em {destino.name}")
 
 

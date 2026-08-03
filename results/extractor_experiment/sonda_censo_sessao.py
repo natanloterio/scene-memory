@@ -319,8 +319,14 @@ def main() -> None:
         tabela_tela(saida, qids, tipos, exemplos)
 
     destino = HERE / f"resultados_censo_sessao_{modo}{'_129' if grande else ''}.json"
+    # FUNDE em vez de sobrescrever, e a licao ja' esta paga neste repositorio:
+    # `sonda_acervo_rotas.py` perdeu duas celulas porque a rodada seguinte foi
+    # menor. Rodar --celulas=C6 aqui apagaria C1..C5 da mesma forma.
+    anterior = (json.loads(destino.read_text(encoding="utf-8"))
+                if destino.exists() else {})
     destino.write_text(json.dumps(
-        {"modo": modo, "n": len(qids), "tipos": tipos, **extra, **saida},
+        {**anterior, "modo": modo, "n": len(qids), "tipos": tipos,
+         **extra, **saida},
         indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nescrito em {destino.name}")
 
