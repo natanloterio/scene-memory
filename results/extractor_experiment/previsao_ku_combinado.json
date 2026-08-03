@@ -1,0 +1,24 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "As duas intervencoes de KU atacam erros DIFERENTES e nunca rodaram juntas. Medido pergunta a pergunta nas quatro que sobram:\n  22d2cb42 (onde consertei o violao)   base F   recencia F   licenca F\n  9ea5eabc (viagem mais recente)       base F   recencia V   licenca F\n  3ba21379 (modelo de veiculo atual)   base V   recencia F   licenca F\n  89941a94 (outras bicicletas)         base V   recencia V   licenca F",
+
+  "os_numeros_de_cada_uma_sozinha": {"base_B": 70, "leitor_de_recencia": "70 (+0, uma virou e uma quebrou)", "licenca_v3": "74 (+6 na abstencao, -2 nas normais)"},
+
+  "desenho": "UMA celula: SYSTEM_KU (a instrucao de recencia) + LICENCA_V3, juntas, sobre a memoria da celula B. Memoria, orcamento, raciocinio e corretor identicos.",
+
+  "o_confundimento_declarado": "isto EMPILHA duas mudancas de prompt. Esta bancada ja' pagou caro por empilhar — a previsao do prompt v2 de preferencia registrou que 'prompt novo ja' custou -15 quando empilhou duas mudancas'. Nao e' um braco de uma variavel: e' um braco de composicao, e o que ele mede e' se as duas se somam ou se atrapalham.",
+
+  "previsao": {
+    "ponto": 75, "faixa": [70, 77], "de": 78,
+    "aritmetica_do_ponto": "70 de base, +6 da abstencao que a licenca compra, +1 da viagem recente que a recencia conserta, -2 do que a licenca quebra (uma delas, 3ba21379, a recencia tambem quebra, entao conta uma vez). 75.",
+    "calibracao": "75 EMPATA com a Mastra (75/78) e nao supera — para superar sao 76, o que exige que a composicao renda mais que a soma. Nao aposto nisso. A uniao teorica das duas celulas e' 76, mas uniao nao e' sistema: escolher por pergunta qual prompt usar exigiria saber a resposta."
+  },
+
+  "falsificacao": {
+    "morre_se": "< 74, ou seja pior que a licenca sozinha. Ai' as duas se atrapalham e a composicao esta descartada.",
+    "confirma_se": ">= 76, que supera a Mastra em KU e leva o terceiro indicador."
+  },
+
+  "a_ressalva_que_nao_sai": "as 78 de KU nao sao held-out e a rota delas e' por rotulo."
+}
