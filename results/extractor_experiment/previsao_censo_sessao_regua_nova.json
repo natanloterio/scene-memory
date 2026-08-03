@@ -1,0 +1,24 @@
+{
+  "escrita_em": "2026-08-03, DEPOIS do controle barato e ANTES de rodar o map-reduce",
+  "o_que_aconteceu": "as celulas de controle B2/B3/B5 — corte de k no BM25, ZERO modelo de selecao — deram 4, 5 e 3 das 17. A barra original do braco era >= 4. O CONTROLE ja' passa a barra.",
+  "porque_isso_muda_a_regua": "a barra de 4 media 'o braco faz alguma coisa'. Ela nao serve mais: o corte burro faz 5 por 51 chamadas. Um map-reduce de 875 chamadas que fizer 5 nao demonstrou mecanismo nenhum — demonstrou que qualquer memoria menor conserta essa populacao, que e' o vies declarado desde o inicio (as 17 sao, por construcao, as erradas do acervo).",
+  "regua_nova_declarada_agora": {
+    "na_tela_das_17": "C1/C2/C3 precisa bater B3 = 5. Empate NAO conta: o braco custa 17x mais chamadas.",
+    "nas_129_e_a_barra_que_decide": "o corte de k ja' foi medido nas 129 e CUSTA: k=5 da 104 contra 118 do acervo, -14. O valor do map-reduce nao e' consertar as 17 — e' conseguir a pureza SEM o dano do corte cego. A barra e' acerto nas 129 >= 121 (+3), com o dano de B3 medido na MESMA renderizacao como comparador.",
+    "veredito_de_mecanismo": "se C1 nas 17 ~ B3 nas 17 E C1 nas 129 ~ B3 nas 129, o modelo de selecao nao esta fazendo nada que um corte de k nao faca, e o braco morre por redundancia mesmo se o numero subir."
+  },
+  "previsao_pontual_do_dano_de_B3_nas_129": {
+    "ponto": 106,
+    "faixa": [
+      98,
+      114
+    ],
+    "porque": "k=5 mediu 104 em outra montagem; k=3 e' menor e a curva de k em temporal e' monotonica"
+  },
+  "vazao_medida": {
+    "pool": 32,
+    "req_por_min": 346,
+    "retentativas": 0,
+    "nota": "chamada pequena nao esbarra na cota que 12 threads de 79 mil palavras esbarram. As 875 da tela levam ~3 min; as 6.703 das 129, ~20 min."
+  }
+}
