@@ -3,55 +3,66 @@
     "982b5123_abs": {
       "entidade": "Sacramento",
       "sessoes_entidade": 0,
+      "sessoes_entidade_substring": 0,
       "proposicao": "Airbnb in Sacramento",
       "sessoes_proposicao": 0,
       "n": 46,
-      "cego_por_entidade": false
+      "cego_por_entidade": false,
+      "artefato_de_substring": false
     },
     "c8090214_abs": {
       "entidade": "iPad",
       "sessoes_entidade": 0,
+      "sessoes_entidade_substring": 0,
       "proposicao": "bought an iPad",
       "sessoes_proposicao": 0,
       "n": 57,
-      "cego_por_entidade": false
+      "cego_por_entidade": false,
+      "artefato_de_substring": false
     },
     "gpt4_70e84552_abs": {
       "entidade": "Peter",
       "sessoes_entidade": 0,
+      "sessoes_entidade_substring": 0,
       "proposicao": "cows from Peter",
       "sessoes_proposicao": 0,
       "n": 52,
-      "cego_por_entidade": false
+      "cego_por_entidade": false,
+      "artefato_de_substring": false
     },
     "gpt4_93159ced_abs": {
       "entidade": "Google",
       "sessoes_entidade": 7,
+      "sessoes_entidade_substring": 7,
       "proposicao": "job at Google",
       "sessoes_proposicao": 0,
       "n": 46,
-      "cego_por_entidade": true
+      "cego_por_entidade": true,
+      "artefato_de_substring": false
     },
     "gpt4_c27434e8_abs": {
       "entidade": "Porsche 991 Turbo S",
       "sessoes_entidade": 0,
+      "sessoes_entidade_substring": 0,
       "proposicao": "Porsche 991 Turbo S model",
       "sessoes_proposicao": 0,
       "n": 50,
-      "cego_por_entidade": false
+      "cego_por_entidade": false,
+      "artefato_de_substring": false
     },
     "gpt4_fe651585_abs": {
       "entidade": "Tom",
-      "sessoes_entidade": 20,
+      "sessoes_entidade": 0,
+      "sessoes_entidade_substring": 20,
       "proposicao": "Tom became a parent",
       "sessoes_proposicao": 0,
       "n": 51,
-      "cego_por_entidade": true
+      "cego_por_entidade": false,
+      "artefato_de_substring": true
     }
   },
   "cegos_por_entidade": [
-    "gpt4_93159ced_abs",
-    "gpt4_fe651585_abs"
+    "gpt4_93159ced_abs"
   ],
   "conclusao": "o alvo do censo tem de ser a PROPOSICAO, nao a entidade"
 }

@@ -123,5 +123,29 @@
     }
   },
   "mediana_posicao": 1.0,
-  "n": 17
+  "n": 17,
+  "comparacao_com_controle": {
+    "as 17 erradas": {
+      "n": 17,
+      "primeira_mediana": 0,
+      "ultima_mediana": 4,
+      "completo_top5": 0.529,
+      "completo_top20": 0.882
+    },
+    "as outras de temporal": {
+      "n": 116,
+      "primeira_mediana": 0.0,
+      "ultima_mediana": 1.0,
+      "completo_top5": 0.767,
+      "completo_top20": 0.948
+    },
+    "todas as 422": {
+      "n": 422,
+      "primeira_mediana": 0.0,
+      "ultima_mediana": 1.0,
+      "completo_top5": 0.789,
+      "completo_top20": 0.943
+    }
+  },
+  "correcao": "a primeira versao mediu so' as 17 e leu a mediana da PRIMEIRA sessao de ouro como propriedade dos erros. Ela e' a mesma em todo grupo. O que discrimina e' a ULTIMA de ouro e a cobertura completa."
 }
