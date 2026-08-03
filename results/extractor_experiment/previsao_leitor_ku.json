@@ -1,0 +1,25 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "KU esta em 70/78 e precisa de 76 para superar a Mastra — e' a menor lacuna com mecanismo identificado. E a rota de KU NUNCA teve leitor proprio: roda o SYSTEM do projeto, que e' o mesmo do tronco e da temporal. Todas as outras rotas ganharam prompt proprio em algum momento (enumerar v2 na contagem, recomendacao v2 na de preferencia); a categoria para a qual este projeto foi construido, nao.",
+
+  "por_que_a_lei_da_casa_preve_que_isto_pague": "seis medicoes dizem que instrucao GLOBAL custa mais do que compra, e tres dizem que instrucao COM GATILHO paga (+6 enumerar, +5 recomendacao, +3 licenca na contagem). A rota de KU e' gateada — por rotulo, o que e' uma ressalva grave para o numero, mas para ESTE braco significa que a instrucao nao pode cobrar em nenhuma outra pergunta do benchmark, por construcao. E' o caso mais limpo de gatilho que existe aqui.",
+
+  "o_que_a_instrucao_pede": "KU e' escolher qual versao de um fato vale HOJE. A memoria ja' entrega as datas — foi isso que rendeu +6 nela. O que o leitor nao recebe e' o pedido: 'os fatos podem trazer varias versoes da mesma coisa, em datas diferentes; responda com a da data MAIS RECENTE, nao com a primeira que aparecer nem com uma mistura das duas'.",
+
+  "desenho": "UMA variavel: o prompt do leitor na rota de KU. Memoria identica a celula B (fatos datados + acervo datado, 81 mil palavras, 70/78), mesmo orcamento, mesmo raciocinio, mesmo corretor oficial com template de knowledge-update.",
+
+  "controle": 70,
+
+  "previsao": {
+    "ponto": 73, "faixa": [66, 78], "de": 78,
+    "calibracao": "Aposto positivo porque o gatilho e' perfeito e a instrucao nomeia exatamente a operacao da categoria. Aposto pouco porque as 8 erradas podem nao ser de recencia — pode ser que o leitor ja' escolha a mais nova e erre por outro motivo, e nesse caso a instrucao nao tem o que consertar. Nao abri as 8 antes de escrever isto, de proposito: abrir e depois prever seria prever o resultado."
+  },
+
+  "falsificacao": {
+    "morre_se": "< 73, ou seja nao render 3. E ai' o defeito de KU nao e' de recencia e a proxima medicao e' abrir as 8 erradas uma a uma, que e' o que deveria vir antes de qualquer outro prompt.",
+    "guarda": "respostas vazias e sem parse contadas e reportadas."
+  },
+
+  "a_ressalva_que_nao_sai": "as 78 de KU nao sao held-out, e a rota delas e' por rotulo. Qualquer numero daqui vai com as duas marcas."
+}
