@@ -1,0 +1,48 @@
+{
+  "analise": "ESCOLHA DE CONFIGURACAO por indicador, recombinacao offline das celulas ja medidas, zero chamada nova",
+  "configuracoes": {
+    "sem licenca nas 422 (hoje)": {
+      "multi": 118,
+      "assistant": 56,
+      "preference": 28,
+      "user": 67,
+      "temporal": 116,
+      "ku": 76,
+      "total": 461,
+      "superados": 3
+    },
+    "licenca so em temporal": {
+      "multi": 116,
+      "assistant": 56,
+      "preference": 28,
+      "user": 68,
+      "temporal": 114,
+      "ku": 76,
+      "total": 458,
+      "superados": 3
+    },
+    "licenca so no tronco": {
+      "multi": 118,
+      "assistant": 54,
+      "preference": 28,
+      "user": 66,
+      "temporal": 119,
+      "ku": 76,
+      "total": 461,
+      "superados": 3
+    },
+    "licenca nas duas": {
+      "multi": 116,
+      "assistant": 54,
+      "preference": 28,
+      "user": 67,
+      "temporal": 117,
+      "ku": 76,
+      "total": 458,
+      "superados": 2
+    }
+  },
+  "veredito": "TRES indicadores superados em qualquer configuracao. A licenca so em temporal compra user (68, SUPERA) e vende multi-sessao (116, so iguala) — e um swap, nao um ganho. Nenhuma reconfiguracao das celulas medidas chega a quatro.",
+  "a_melhor_por_total": "sem licenca nas 422: 461/500",
+  "a_melhor_por_indicador": "empate — todas dao 3"
+}
