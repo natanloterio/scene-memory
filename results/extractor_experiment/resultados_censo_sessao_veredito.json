@@ -9,7 +9,7 @@
     "previsao_censo_sessao_regua_nova.json",
     "previsao_censo_filtrado.json"
   ],
-  "VEREDITO": "MORTO. Nenhuma das cinco celulas chega ao controle de 118 nas 129, e a barra era 121.",
+  "VEREDITO": "MORTO nas TRES rotas. Nenhuma celula chega ao controle de 118 nas 129, e fora da rota temporal o C3 quebra 21 de 60 certas (35%) para ganhar 5.",
   "as_129_da_rota_temporal": {
     "populacoes": {
       "abstencao": 6,
@@ -106,7 +106,7 @@
       "rota": 645
     },
     "chamadas_do_controle_barato": 438,
-    "total_aproximado_sem_corretor": 8600,
+    "total_aproximado_sem_corretor": 11900,
     "palavras_de_entrada_no_map": {
       "tela": 1339069,
       "rota": 10175313
@@ -117,6 +117,66 @@
       "pool_12_sustentado": "281 req/min, 351 retentativas em 6.445 chamadas",
       "pool_32_sustentado": "MORRE com 429 apos 9 tentativas"
     },
-    "tempo": "~1h30 de relogio, das 08:08 as 09:37"
+    "tempo": "~1h30 de relogio, das 08:08 as 09:37",
+    "fora_da_rota": {
+      "chamadas_de_map": 3253,
+      "palavras_entrada": 5154799
+    }
+  },
+  "fora_da_rota_temporal": {
+    "o_que_e": "amostra de 60 CERTAS de tronco e contagem (semente 42) mais os 5 alvos que o C3 conserta la'",
+    "barra_declarada_antes": "<= 1 quebra em 60 — porque o ganho disponivel e' 5 contra ~250 certas",
+    "C3": {
+      "ganho": "5/5",
+      "dano": "39/60",
+      "quebras": 21,
+      "taxa": "35%",
+      "palavras": 34
+    },
+    "C1": {
+      "ganho": "1/5",
+      "dano": "48/60",
+      "quebras": 12,
+      "taxa": "20%",
+      "palavras": 7344
+    },
+    "a_hipotese_que_isto_falsifica": "que o dano do C3 era ESPECIFICO de temporal, onde a resposta e' calculada de duas ancoras de data. E' o contrario: fora de temporal a taxa de quebra e' MAIOR (35% contra 29%). Purificar ate' a frase perde contexto em qualquer rota.",
+    "extrapolacao": "35% sobre ~250 certas = ~88 quebras contra 5 de ganho"
+  },
+  "os_tres_cortes_pedidos": {
+    "1_modo_da_quebra_nas_129": {
+      "respondeu_ERRADO": "31 de 34 (91%)",
+      "recusou": "3 (9%)",
+      "vazia": 0,
+      "leitura": "o C3 nao quebra por falta de informacao declarada — ele quebra AFIRMANDO coisa errada, que e' o modo mais caro"
+    },
+    "2_citacoes_por_pergunta": {
+      "mediana": 2,
+      "zero_em": "7 de 129",
+      "com_memoria_vazia": "o C3 acerta 0 onde hoje acertava 5 — memoria vazia e' perda garantida",
+      "por_numero_de_citacoes": {
+        "1": "18 de 31 (hoje 26)",
+        "2": "46 de 60 (hoje 59)",
+        "3": "14 de 20 (hoje 18)",
+        "4+": "8 de 11 (hoje 10)"
+      },
+      "leitura": "o dano e' distribuido, nao concentrado nas de poucas citacoes"
+    },
+    "3_contraste_previsao_de_outro_agente_NAO_se_confirma": {
+      "proxy": "marcador de contraste (but/instead/actually/ended up/however/rather than) a <=220 caracteres de um termo do gabarito, dentro das sessoes de ouro",
+      "com_contraste": "82 perguntas, 22 quebras, 27%",
+      "sem_contraste": "22 perguntas, 6 quebras, 27%",
+      "razao": "0,98x contra a previsao de >= 1,5x",
+      "nao_testavel": 14,
+      "aviso": "o primeiro proxy que tentei — contraste em qualquer lugar da sessao de ouro — casava em 118 de 118 e nao discriminava nada. O numero acima usa o proxy refinado."
+    }
+  },
+  "descasamento_de_populacao_declarado": {
+    "as_17_sao_da_CATEGORIA_temporal_reasoning_133": "so' 9 delas estao na ROTA temporal",
+    "dos_7_do_C3_so_2_estao_na_rota": [
+      "gpt4_2f56ae70",
+      "gpt4_fe651585_abs"
+    ],
+    "consequencia": "o teto do ganho do C3 na rota era 2, e ele fez exatamente 2. O -32 nao e' ganho baixo, e' dano alto."
   }
 }
