@@ -1,0 +1,35 @@
+{
+  "modelo": "vertex:gemini-2.5-pro",
+  "controle": 118,
+  "total": 9,
+  "n": 10,
+  "vazias": 0,
+  "viraram": [
+    "15745da0_abs"
+  ],
+  "quebraram": [],
+  "certo": {
+    "001be529": true,
+    "0ea62687": true,
+    "15745da0": true,
+    "15745da0_abs": true,
+    "726462e0": true,
+    "7405e8b1": true,
+    "92a0aa75": true,
+    "9aaed6a3": true,
+    "gpt4_2f91af09": true,
+    "gpt4_7fce9456": false
+  },
+  "respostas": {
+    "001be529": "Over a year",
+    "0ea62687": "2",
+    "15745da0": "three months",
+    "15745da0_abs": "Not mentioned in the facts.",
+    "726462e0": "10%",
+    "7405e8b1": "Yes",
+    "92a0aa75": "1 year and 5 months",
+    "9aaed6a3": "$0.75",
+    "gpt4_2f91af09": "23",
+    "gpt4_7fce9456": "5"
+  }
+}

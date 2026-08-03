@@ -51,6 +51,16 @@ POOL = int(next((a.split("=", 1)[1] for a in sys.argv[1:]
 # A razao de existir e' cota: o gemini-2.5-pro devolve 429 com 3 threads de 79
 # mil palavras. Chamada pequena passa — o teto e' de TOKEN por minuto.
 TELA = "--tela" in sys.argv
+
+# --cats=a,b roda so' nas categorias pedidas. Existe para uma pergunta precisa e
+# barata: a rota temporal carrega 4 perguntas de single-session-user e 6 de
+# multi-session. User esta EMPATADO com a Mastra em 67 e a unica errada dele
+# nesta rota e' uma das duas que o pro conserta; multi-session SUPERA por 2 e
+# pode perder isso. Dez chamadas decidem se o pro na rota temporal ganha um
+# indicador ou troca um pelo outro — as 119 de temporal-reasoning nao mudam
+# indicador nenhum, porque temporal esta 11 atras de qualquer jeito.
+CATS = [c for a in sys.argv[1:] if a.startswith("--cats=")
+        for c in a.split("=", 1)[1].split(",")]
 FIXA_MIN = 4          # das 17 erradas, o minimo para valer a rodada inteira
 
 
@@ -62,6 +72,8 @@ def main() -> None:
     alvos = sorted(q for q, r in pub["rotas"].items() if r == "temporal")
     if TELA:
         alvos = [q for q in alvos if not base.get(q)]
+    if CATS:
+        alvos = [q for q in alvos if notas[q]["categoria"] in CATS]
 
     memorias = {}
     for q in alvos:
@@ -124,7 +136,8 @@ def main() -> None:
     for c in sorted(n):
         print(f"    {c:<28}{a[c]:>4} -> {b[c]:<4} {b[c]-a[c]:+d}   de {n[c]}")
 
-    destino = HERE / "resultados_pro_acervo.json"
+    destino = HERE / ("resultados_pro_cats.json" if CATS
+                      else "resultados_pro_acervo.json")
     destino.write_text(json.dumps(
         {"modelo": MODELO_PRO, "controle": CONTROLE, "total": total,
          "n": len(alvos), "vazias": vazias, "viraram": viram, "quebraram": caem,
