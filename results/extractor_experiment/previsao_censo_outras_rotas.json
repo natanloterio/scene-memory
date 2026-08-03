@@ -1,0 +1,31 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar o C3 fora da rota temporal",
+  "o_que_e": "C3 (so' as citacoes do map) nos 5 alvos que ele conserta fora da rota temporal, mais uma amostra de 60 CERTAS de tronco e contagem, semente 42",
+  "a_hipotese": "o dano do C3 e' ESPECIFICO de temporal. La' 47 das 118 pedem aritmetica com duas ancoras de data, e uma citacao de 30 palavras corta uma delas — o C3 quebrou 34 de 118 (29%). Onde a resposta e' um valor ESCRITO, a citacao deveria bastar.",
+  "a_aritmetica_que_ja_quase_decide": "o ganho disponivel fora da rota temporal e' 5 perguntas. As duas rotas tem ~250 certas. Para o C3 pagar, a taxa de quebra tem de ser menor que 5/250 = 2% — na amostra de 60, NO MAXIMO UMA quebra.",
+  "barra": {
+    "vive": "<= 1 quebra em 60",
+    "zona_cinza": "2 a 3 quebras",
+    "morre": ">= 4 quebras em 60 (>= 6,7%, que extrapolado passa de 16 quebras contra 5 de ganho)"
+  },
+  "previsao_pontual": {
+    "quebras_em_60": {
+      "ponto": 9,
+      "faixa": [
+        3,
+        22
+      ]
+    },
+    "taxa": "15%, contra 29% em temporal",
+    "ganho_dos_5": {
+      "ponto": 5,
+      "faixa": [
+        3,
+        5
+      ],
+      "porque": "sao cache hit — mesma memoria, mesmo pedido da tela"
+    },
+    "veredito_esperado": "MORRE, mas a hipotese merece o numero porque se ela estiver certa o C3 vira uma configuracao de rota e nao um braco morto"
+  },
+  "o_que_isso_fecha": "se morrer aqui, o C3 esta medido nas TRES rotas e o veredito do braco inteiro fica sem buraco. Se viver, existe uma quarta configuracao por rota que ninguem tinha."
+}

@@ -56,6 +56,40 @@ def alvos_da_rota():
     return qids, {q: "temporal" for q in qids}, {}
 
 
+def alvos_das_outras_rotas(n_amostra: int = 60):
+    """Os 5 alvos do C3 que estao FORA da rota temporal, mais uma amostra das
+    CERTAS de tronco e contagem.
+
+    POR QUE ESTE RECORTE. Dos 7 que o C3 conserta na tela, so' 2 estao na rota
+    temporal — os outros 5 estao em contagem e tronco, e la' o ganho ainda nao
+    foi medido contra o dano. A hipotese e' que o dano do C3 e' ESPECIFICO de
+    temporal, onde a resposta e' calculada a partir de duas ancoras de data e
+    uma citacao de 30 palavras corta uma delas; onde a resposta e' um valor
+    ESCRITO, a citacao deveria bastar.
+
+    A ARITMETICA JA' QUASE DECIDE, e por isso a barra e' dura: o ganho
+    disponivel fora da rota temporal e' 5 perguntas, contra ~250 certas nas duas
+    rotas. Para o C3 pagar, a taxa de quebra tem de ficar abaixo de 2% — o que
+    na amostra de 60 significa NO MAXIMO UMA quebra.
+    """
+    import random  # noqa: PLC0415
+    pub = json.loads((HERE / "resultados_sistema.json").read_text(
+        encoding="utf-8"))
+    ar = json.loads((HERE / "resultados_acervo_rotas.json").read_text(
+        encoding="utf-8"))
+    tela = json.loads((HERE / "resultados_censo_sessao_tela.json").read_text(
+        encoding="utf-8"))
+    ganho = [q for q, v in tela["C3"]["certo"].items()
+             if v and pub["rotas"][q] != "temporal"]
+    certas = sorted(q for r in ("tronco", "contagem")
+                    for q, v in ar[r]["certo"].items()
+                    if v and q not in ganho)
+    amostra = random.Random(42).sample(certas, min(n_amostra, len(certas)))
+    qids = sorted(set(ganho) | set(amostra))
+    return (qids, {q: pub["rotas"][q] for q in qids},
+            {q: ("ganho" if q in ganho else "dano") for q in qids})
+
+
 def base_de(qids, rotas) -> dict:
     """O acerto de HOJE por pergunta, no arquivo da rota de cada uma."""
     kt = json.loads((HERE / "resultados_k_temporal.json").read_text(
@@ -137,13 +171,41 @@ def tabela_rota(saida, qids, rotas, notas) -> None:
               + f"     {n[cat]}")
 
 
+def tabela_outras(saida, qids, tipos, exemplos) -> None:
+    """Ganho e dano SEPARADOS. Somar os dois esconderia exatamente o efeito."""
+    ganho = [q for q in qids if tipos[q] == "ganho"]
+    dano = [q for q in qids if tipos[q] == "dano"]
+    print(f"\n{'celula':<8}{'ganho (hoje 0)':>18}{'dano (hoje ' + str(len(dano)) + ')':>20}"
+          f"{'quebras':>10}{'taxa':>8}{'palavras':>10}")
+    for nome, v in saida.items():
+        c = v["certo"]
+        g = sum(c[q] for q in ganho)
+        d = sum(c[q] for q in dano)
+        quebras = len(dano) - d
+        print(f"{nome:<8}{g:>13}/{len(ganho):<4}{d:>15}/{len(dano):<4}"
+              f"{quebras:>10}{quebras/max(len(dano),1):>8.0%}"
+              f"{v['palavras_memoria']:>10}")
+    print(f"\n  barra declarada ANTES: para o C3 pagar fora da rota temporal a"
+          f" quebra tem de ficar abaixo de 2% — no maximo UMA em {len(dano)}.")
+    print(f"  o ganho disponivel fora da rota e' {len(ganho)} perguntas contra"
+          f" ~250 certas nas duas rotas.")
+    for nome, v in saida.items():
+        for q in dano:
+            if not v["certo"][q]:
+                print(f"    {nome} QUEBROU {q}: {str(exemplos[q].query)[:62]}")
+
+
 def main() -> None:
     modo = ("vazao" if "--vazao" in sys.argv
             else "barato" if "--barato" in sys.argv
+            else "outras" if "--outras" in sys.argv
             else "rota" if "--rota" in sys.argv else "tela")
     exemplos, notas, cru = carregar()
     grande = modo == "rota" or (modo == "barato" and "--129" in sys.argv)
-    qids, rotas, tipos = alvos_da_rota() if grande else alvos_da_tela()
+    if modo == "outras":
+        qids, rotas, tipos = alvos_das_outras_rotas()
+    else:
+        qids, rotas, tipos = alvos_da_rota() if grande else alvos_da_tela()
     if modo == "vazao":
         qids = qids[:2]
     pool = next((int(a.split("=", 1)[1]) for a in sys.argv[1:]
@@ -222,8 +284,12 @@ def main() -> None:
                                   censo))
             saida[nome] = avaliar(qids, rotas, exemplos, notas, memorias, juiz)
 
-    (tabela_rota(saida, qids, rotas, notas) if grande
-     else tabela_tela(saida, qids, tipos, exemplos))
+    if modo == "outras":
+        tabela_outras(saida, qids, tipos, exemplos)
+    elif grande:
+        tabela_rota(saida, qids, rotas, notas)
+    else:
+        tabela_tela(saida, qids, tipos, exemplos)
 
     destino = HERE / f"resultados_censo_sessao_{modo}{'_129' if grande else ''}.json"
     destino.write_text(json.dumps(
