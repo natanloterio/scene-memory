@@ -118,6 +118,42 @@ A que quebrou é metade do que falta.
 | prompt de recomendação v3 (escolher detalhes + conferir o que evitar) | −2, e não consertou nenhuma das duas |
 | leitor `gemini-2.5-pro` sobre o acervo | −1 (duas viraram, três quebraram) |
 
+## Auditoria de gabarito: a parede não é do benchmark
+
+Levantei a hipótese de que parte da distância para a concorrência fosse qualidade
+de gabarito — se o gabarito não fecha com o acervo, nenhum sistema acerta, e a
+Mastra bateria na mesma parede. Foi auditado, com citação obrigatória, e **não se
+sustenta**.
+
+| balde | n |
+|---|---:|
+| alcançável | 15 |
+| ambíguo | 1 |
+| inalcançável | 1 |
+
+**Teto honesto de temporal: 132, não 133.** O alvo é 127 e superar exige 128 —
+folga de 4 sobre o teto auditado. Dezesseis dos 17 erros são falha de sistema.
+
+O único inalcançável é `370a8ff4`: gabarito 15 semanas, e a gripe é mencionada
+uma vez só (19/01) e o 10º jog uma vez só (10/04) — 81 dias, 11,57 semanas, que
+é exatamente o que o sistema respondeu. **A conta do sistema está certa e o
+gabarito não fecha.**
+
+O ambíguo é `gpt4_7abb270c`, a ordem dos seis museus: a mesma palestra, com o
+mesmo palestrante, aparece como já ocorrida em 15/01 e como recém-ocorrida em
+22/01. O gabarito escolhe uma das duas ordens que o texto não separa.
+
+**E as 12 perguntas de abstenção — 6 em temporal, 6 em knowledge-update — são
+alcançáveis sem exceção.** Em cada uma, a entidade negada tem zero ocorrências no
+acervo, ou ocorre apenas em contexto que não é o da pergunta: "Google" aparece 15
+vezes e todas são Google Docs e Drive citados pelo assistente, enquanto o emprego
+do usuário é na NovaTech; "Dr. Johnson" nunca aparece, só "Randy Johnson" numa
+tabela de camisas de beisebol; "table tennis" só aparece em fala do assistente,
+e o usuário sempre diz tênis.
+
+Isso **reforça** a conclusão de que o eixo da recusa é a causa dominante, em vez
+de aliviá-la: não há para onde empurrar a culpa.
+
 ## A leitura que une as duas
 
 Interpretação, não medição: os dois déficits são a mesma dificuldade — **saber o
