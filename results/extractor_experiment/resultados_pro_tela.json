@@ -1,0 +1,31 @@
+{
+  "n": 11,
+  "acertou": 2,
+  "barra": 4,
+  "certo": {
+    "15745da0_abs": true,
+    "370a8ff4": false,
+    "c8090214_abs": false,
+    "eac54add": false,
+    "gpt4_2f56ae70": false,
+    "gpt4_70e84552_abs": true,
+    "gpt4_7abb270c": false,
+    "gpt4_7fce9456": false,
+    "gpt4_93159ced_abs": false,
+    "gpt4_c27434e8_abs": false,
+    "gpt4_fe651585_abs": false
+  },
+  "respostas": {
+    "15745da0_abs": "Not mentioned in the facts.",
+    "370a8ff4": "11",
+    "c8090214_abs": "7",
+    "eac54add": "Collaborated with an influencer who promoted your product to her 10,000 followers, and it was a great success.",
+    "gpt4_2f56ae70": "HBO add-on on Amazon Prime Video",
+    "gpt4_70e84552_abs": "I am unable to answer this question.",
+    "gpt4_7abb270c": "Museum of Contemporary Art, Science Museum, Metropolitan Museum of Art, Museum of History, Modern Art Gallery, Natural History Museum",
+    "gpt4_7fce9456": "5",
+    "gpt4_93159ced_abs": "4 years and 9 months",
+    "gpt4_c27434e8_abs": "Ferrari model",
+    "gpt4_fe651585_abs": "Alex"
+  }
+}
