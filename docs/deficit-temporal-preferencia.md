@@ -50,6 +50,24 @@ rendeu **+6** (knowledge-update).
 Dez mecanismos foram medidos neste eixo; três pagam, e os três estão em rotas de
 valor escrito.
 
+### O par que fecha a ideia do gatilho
+
+As 14 recusas que a licença faz em temporal — 6 certas e 8 falsas — contêm este
+par:
+
+| | pergunta |
+|---|---|
+| **abstenção** | *Which project did I start first, the Ferrari model or the **Porsche 991 Turbo S** model?* |
+| **normal** | *Which show did I start watching first, **The Crown** or **Game of Thrones**?* |
+
+Mesma forma, palavra por palavra: *qual X eu comecei primeiro, A ou B?*. Na
+primeira o Porsche nunca foi mencionado e recusar é a resposta certa; na segunda
+as duas séries estão lá e recusar é erro.
+
+**Nenhum regex separa as duas**, porque a diferença não está na pergunta — está
+no acervo. É a quarta demonstração independente do mesmo fato nesta bancada
+(as outras: sub-forma de duração, data, agregação), e é a mais limpa.
+
 ### Os 8 restantes
 
 Seis de item errado e dois de aritmética. Sobre eles, seis eixos foram medidos —
