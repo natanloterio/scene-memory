@@ -1,0 +1,19 @@
+{
+  "analise": "gatilho de tempo por FORMA sobre as celulas de datar_acervo, recombinacao offline, zero chamada nova",
+  "marca": "EXPLORATORIA — o gatilho foi escrito depois de ver que datar rende +3 em temporal nas duas rotas. Vai marcado como tal e NAO entra em nenhum total.",
+  "gatilho": "mes, dia da semana, ano de quatro digitos, when/what date/how long/how often/how many <unidade>, ago/since/recently/recent/earlier/lately, last|next|this|past <periodo>, first|last time",
+  "controle_nunca_datar": 239,
+  "sempre_datar": 236,
+  "so_no_gatilho": 239,
+  "captura": {
+    "total": 77,
+    "de": 263,
+    "multi-session": 42,
+    "single-session-user": 13,
+    "temporal-reasoning": 12,
+    "single-session-assistant": 10
+  },
+  "temporais_nessas_rotas": 14,
+  "temporais_capturadas": 12,
+  "veredito": "+0. O gatilho pega 12 das 14 temporais e mais 65 perguntas de outras categorias; o dano nas 65 cancela o ganho de +6 nas 12."
+}
