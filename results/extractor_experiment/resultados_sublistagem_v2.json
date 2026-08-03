@@ -1,0 +1,2574 @@
+{
+  "n": 113,
+  "celula": "bm25 top-20, texto cru, SYSTEM_ENUMERAR_V2, 2048 tokens, sem truncagem",
+  "chamadas_novas": 0,
+  "sem_linha_answer": 0,
+  "sem_traco_nas_113": 42,
+  "linhas_de_conta": {
+    "total": 33,
+    "reprovadas": 0
+  },
+  "guarda_instrumento": {
+    "acertos_com_traco": 52,
+    "acusados": 1,
+    "fracao": 0.019230769230769232,
+    "passa": true,
+    "ids_acusados": [
+      "4adc0475"
+    ]
+  },
+  "guarda_objeto": {
+    "erros": 28,
+    "sem_traco": 9,
+    "fracao": 0.32142857142857145,
+    "passa": true
+  },
+  "braco_parou_na_guarda": false,
+  "comparaveis": 106,
+  "certos": 78,
+  "particao": {
+    "conta_falha": 0,
+    "entrada_errada": 19,
+    "sem_traco": 9
+  },
+  "particao_ids": {
+    "conta_falha": [],
+    "entrada_errada": [
+      "28dc39ac",
+      "2e6d26dc",
+      "3a704032",
+      "3fdac837",
+      "4f54b7c9",
+      "6c49646a",
+      "8e91e7d9",
+      "a9f6b44c",
+      "bf659f65",
+      "c18a7dc8",
+      "e3038f8c",
+      "eeda8a6d_abs",
+      "ef66a6e5",
+      "gpt4_194be4b3",
+      "gpt4_372c3eed",
+      "gpt4_372c3eed_abs",
+      "gpt4_7fce9456",
+      "gpt4_a56e767c",
+      "gpt4_f2262a51"
+    ],
+    "sem_traco": [
+      "09ba9854",
+      "6d550036",
+      "7024f17c",
+      "88432d0a",
+      "9ee3ecd6",
+      "c4a1ceb8",
+      "gpt4_2f8be40d",
+      "gpt4_59c863d7",
+      "gpt4_731e37d7"
+    ]
+  },
+  "conta_corrigida_daria_gold": 0,
+  "barra": {
+    "conta_falha_fracao": 0.0,
+    "morre_por_conta": false
+  },
+  "por_pergunta": {
+    "00ca467f": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 2",
+        "valor": 2.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many doctor's appointments did I go to in March?",
+      "gold": "2",
+      "resposta": "2",
+      "tem_linha_answer": true,
+      "num_resposta": 2.0,
+      "num_gold": 2.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "0100672e": {
+      "contas": [
+        {
+          "linha": "Cost per mug: $60 / 5 = $12",
+          "avaliado": 12.0,
+          "declarado": 12.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "Cost per mug: $60 / 5 = $12",
+        "valor": 12.0,
+        "avaliado_por_codigo": 12.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much did I spend on each coffee mug for my coworkers?",
+      "gold": "$12",
+      "resposta": "$12",
+      "tem_linha_answer": true,
+      "num_resposta": 12.0,
+      "num_gold": 12.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "078150f1": {
+      "contas": [
+        {
+          "linha": "250 - 200 = 50",
+          "avaliado": 50.0,
+          "declarado": 50.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "250 - 200 = 50",
+        "valor": 50.0,
+        "avaliado_por_codigo": 50.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much more money did I raise than my initial goal in the charity cycling event?",
+      "gold": "$50",
+      "resposta": "$50",
+      "tem_linha_answer": true,
+      "num_resposta": 50.0,
+      "num_gold": 50.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "09ba9854": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How much will I save by taking the train from the airport to my hotel instead of a taxi?",
+      "gold": "$50",
+      "resposta": "$170-$260",
+      "tem_linha_answer": true,
+      "num_resposta": 170.0,
+      "num_gold": 50.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "sem_traco"
+    },
+    "09ba9854_abs": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How much will I save by taking the bus from the airport to my hotel instead of a taxi?",
+      "gold": "The information provided is not enough. You did not mention how much will the bus take.",
+      "resposta": "$151-$241 USD",
+      "tem_linha_answer": true,
+      "num_resposta": 151.0,
+      "num_gold": null,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false
+    },
+    "0a995998": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many items of clothing do I need to pick up or return from a store?",
+      "gold": "3",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 3.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "0ea62687": {
+      "contas": [
+        {
+          "linha": "30 - 28 = 2",
+          "avaliado": 2.0,
+          "declarado": 2.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "30 - 28 = 2",
+        "valor": 2.0,
+        "avaliado_por_codigo": 2.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much more miles per gallon was my car getting a few months ago compared to now?",
+      "gold": "2",
+      "resposta": "2",
+      "tem_linha_answer": true,
+      "num_resposta": 2.0,
+      "num_gold": 2.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "10d9b85a": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many days did I spend attending workshops, lectures, and conferences in April?",
+      "gold": "3 days",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 3.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "1192316e": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "What is the total time it takes I to get ready and commute to work?",
+      "gold": "an hour and a half",
+      "resposta": "90 minutes",
+      "tem_linha_answer": true,
+      "num_resposta": 90.0,
+      "num_gold": null,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false
+    },
+    "129d1232": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How much money did I raise in total through all the charity events I participated in?",
+      "gold": "$5,850",
+      "resposta": "$5,850",
+      "tem_linha_answer": true,
+      "num_resposta": 5850.0,
+      "num_gold": 5850.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "157a136e": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many years older is my grandma than me?",
+      "gold": "43",
+      "resposta": "Unknown",
+      "tem_linha_answer": true,
+      "num_resposta": null,
+      "num_gold": 43.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false
+    },
+    "1a8a66a6": {
+      "contas": [
+        {
+          "linha": "1 + 1 = 2",
+          "avaliado": 2.0,
+          "declarado": 2.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "1 + 1 = 2",
+        "valor": 2.0,
+        "avaliado_por_codigo": 2.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many magazine subscriptions do I currently have?",
+      "gold": "2",
+      "resposta": "2",
+      "tem_linha_answer": true,
+      "num_resposta": 2.0,
+      "num_gold": 2.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "1c549ce4": {
+      "contas": [
+        {
+          "linha": "120 + 20 = 140",
+          "avaliado": 140.0,
+          "declarado": 140.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "120 + 20 = 140",
+        "valor": 140.0,
+        "avaliado_por_codigo": 140.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total cost of the car cover and detailing spray I purchased?",
+      "gold": "$140",
+      "resposta": "140",
+      "tem_linha_answer": true,
+      "num_resposta": 140.0,
+      "num_gold": 140.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "21d02d0d": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many fun runs did I miss in March due to work commitments?",
+      "gold": "2",
+      "resposta": "2",
+      "tem_linha_answer": true,
+      "num_resposta": 2.0,
+      "num_gold": 2.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "2311e44b": {
+      "contas": [
+        {
+          "linha": "440 - 250 = 190",
+          "avaliado": 190.0,
+          "declarado": 190.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "440 - 250 = 190",
+        "valor": 190.0,
+        "avaliado_por_codigo": 190.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many pages do I have left to read in 'The Nightingale'?",
+      "gold": "190",
+      "resposta": "190",
+      "tem_linha_answer": true,
+      "num_resposta": 190.0,
+      "num_gold": 190.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "2311e44b_abs": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many pages do I have left to read in 'Sapiens'?",
+      "gold": "The information provided is not enough. You did not mention how many paged do you have left to read in 'Sapiens'.",
+      "resposta": "Unknown",
+      "tem_linha_answer": true,
+      "num_resposta": null,
+      "num_gold": null,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false
+    },
+    "2318644b": {
+      "contas": [
+        {
+          "linha": "300 - 30 = 270",
+          "avaliado": 270.0,
+          "declarado": 270.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "300 - 30 = 270",
+        "valor": 270.0,
+        "avaliado_por_codigo": 270.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much more did I spend on accommodations per night in Hawaii compared to Tokyo?",
+      "gold": "$270",
+      "resposta": "$270",
+      "tem_linha_answer": true,
+      "num_resposta": 270.0,
+      "num_gold": 270.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "2788b940": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 5",
+        "valor": 5.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many fitness classes do I attend in a typical week?",
+      "gold": "5",
+      "resposta": "5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": 5.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "28dc39ac": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 170 hours",
+        "valor": 170.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many hours have I spent playing games in total?",
+      "gold": "140 hours",
+      "resposta": "170",
+      "tem_linha_answer": true,
+      "num_resposta": 170.0,
+      "num_gold": 140.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "2b8f3739": {
+      "contas": [
+        {
+          "linha": "20 potted herb plants sold at the Summer Solstice Market: \"$150\" from \"I just sold 20 potted herb plants at the Summer Solstice Market for $7.5 each\" (20 * 7.5 = 150).",
+          "avaliado": 150.0,
+          "declarado": 150.0,
+          "passa": true
+        },
+        {
+          "linha": "120 + 150 + 225 = 495",
+          "avaliado": 495.0,
+          "declarado": 495.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "120 + 150 + 225 = 495",
+        "valor": 495.0,
+        "avaliado_por_codigo": 495.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total amount of money I earned from selling my products at the markets?",
+      "gold": "$495",
+      "resposta": "495",
+      "tem_linha_answer": true,
+      "num_resposta": 495.0,
+      "num_gold": 495.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "2ce6a0f2": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many different art-related events did I attend in the past month?",
+      "gold": "4",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 4.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "2e6d26dc": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "COUNT: 4",
+        "valor": 4.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many babies were born to friends and family members in the last few months?",
+      "gold": "5",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 5.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "36b9f61e": {
+      "contas": [
+        {
+          "linha": "Total: 1200 + 800 + 500 = 2500",
+          "avaliado": 2500.0,
+          "declarado": 2500.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "Total: 1200 + 800 + 500 = 2500",
+        "valor": 2500.0,
+        "avaliado_por_codigo": 2500.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total amount I spent on luxury items in the past few months?",
+      "gold": "$2,500",
+      "resposta": "$2,500",
+      "tem_linha_answer": true,
+      "num_resposta": 2500.0,
+      "num_gold": 2500.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "3a704032": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 4",
+        "valor": 4.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many plants did I acquire in the last month?",
+      "gold": "3",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 3.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "3c1045c8": {
+      "contas": [
+        {
+          "linha": "32 - 29.5 = 2.5",
+          "avaliado": 2.5,
+          "declarado": 2.5,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "32 - 29.5 = 2.5",
+        "valor": 2.5,
+        "avaliado_por_codigo": 2.5
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much older am I than the average age of employees in my department?",
+      "gold": "2.5 years",
+      "resposta": "2.5",
+      "tem_linha_answer": true,
+      "num_resposta": 2.5,
+      "num_gold": 2.5,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "3fdac837": {
+      "contas": [
+        {
+          "linha": "4 + 8 = 12",
+          "avaliado": 12.0,
+          "declarado": 12.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "4 + 8 = 12",
+        "valor": 12.0,
+        "avaliado_por_codigo": 12.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total number of days I spent in Japan and Chicago?",
+      "gold": "11 days (or 12 days, if April 15th to 22nd is considered as 8 days)",
+      "resposta": "12",
+      "tem_linha_answer": true,
+      "num_resposta": 12.0,
+      "num_gold": 11.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "3fe836c9": {
+      "contas": [
+        {
+          "linha": "350,000 - 325,000 = 25,000",
+          "avaliado": 25000.0,
+          "declarado": 25000.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "350,000 - 325,000 = 25,000",
+        "valor": 25000.0,
+        "avaliado_por_codigo": 25000.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much more was the pre-approval amount than the final sale price of the house?",
+      "gold": "$25,000",
+      "resposta": "$25,000",
+      "tem_linha_answer": true,
+      "num_resposta": 25000.0,
+      "num_gold": 25000.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "46a3abf7": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 3",
+        "valor": 3.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many tanks do I currently have, including the one I set up for my friend's kid?",
+      "gold": "3",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 3.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "4adc0475": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total assists: 2",
+        "valor": 2.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total number of goals and assists I have in the recreational indoor soccer league?",
+      "gold": "5",
+      "resposta": "5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": 5.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "4bc144e2": {
+      "contas": [
+        {
+          "linha": "15 + 50 = 65",
+          "avaliado": 65.0,
+          "declarado": 65.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "15 + 50 = 65",
+        "valor": 65.0,
+        "avaliado_por_codigo": 65.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much did I spend on car wash and parking ticket?",
+      "gold": "$65",
+      "resposta": "$65",
+      "tem_linha_answer": true,
+      "num_resposta": 65.0,
+      "num_gold": 65.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "4f54b7c9": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Count: 6",
+        "valor": 6.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many antique items did I inherit or acquire from my family members?",
+      "gold": "5",
+      "resposta": "6",
+      "tem_linha_answer": true,
+      "num_resposta": 6.0,
+      "num_gold": 5.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "55241a1f": {
+      "contas": [
+        {
+          "linha": "12 + 21 = 33",
+          "avaliado": 33.0,
+          "declarado": 33.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "12 + 21 = 33",
+        "valor": 33.0,
+        "avaliado_por_codigo": 33.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total number of comments on my recent Facebook Live session and my most popular YouTube video?",
+      "gold": "33",
+      "resposta": "33",
+      "tem_linha_answer": true,
+      "num_resposta": 33.0,
+      "num_gold": 33.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "5a7937c8": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many days did I spend participating in faith-related activities in December?",
+      "gold": "3 days.",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 3.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "60036106": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 12,000",
+        "valor": 12000.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What was the total number of people reached by my Facebook ad campaign and Instagram influencer collaboration?",
+      "gold": "12,000",
+      "resposta": "12,000",
+      "tem_linha_answer": true,
+      "num_resposta": 12000.0,
+      "num_gold": 12000.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "60159905": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many dinner parties have I attended in the past month?",
+      "gold": "three",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 3.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "60472f9c": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 2",
+        "valor": 2.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many projects have I been working on simultaneously, excluding my thesis?",
+      "gold": "2",
+      "resposta": "2",
+      "tem_linha_answer": true,
+      "num_resposta": 2.0,
+      "num_gold": 2.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "60bf93ed": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many days did it take for my laptop backpack to arrive after I bought it?",
+      "gold": "5 days. 6 days (including the last day) is also acceptable.",
+      "resposta": "5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": 5.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "60bf93ed_abs": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many days did it take for my iPad case to arrive after I bought it?",
+      "gold": "The information provided is not enough. You did not mention buying an iPad case.",
+      "resposta": "5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": null,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false
+    },
+    "61f8c8f8": {
+      "contas": [
+        {
+          "linha": "45 minutes - 35 minutes = 10 minutes",
+          "avaliado": 10.0,
+          "declarado": 10.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "45 minutes - 35 minutes = 10 minutes",
+        "valor": 10.0,
+        "avaliado_por_codigo": 10.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much faster did I finish the 5K run compared to my previous year's time?",
+      "gold": "10 minutes",
+      "resposta": "10 minutes",
+      "tem_linha_answer": true,
+      "num_resposta": 10.0,
+      "num_gold": 10.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "6456829e": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many plants did I initially plant for tomatoes and cucumbers?",
+      "gold": "8",
+      "resposta": "8",
+      "tem_linha_answer": true,
+      "num_resposta": 8.0,
+      "num_gold": 8.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "6456829e_abs": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many plants did I initially plant for tomatoes and chili peppers?",
+      "gold": "The information provided is not enough. You mentioned planting 5 plants for tomatoes but you did not mention chili peppers.",
+      "resposta": "5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": 5.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "67e0d0f2": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "What is the total number of online courses I've completed?",
+      "gold": "20",
+      "resposta": "20",
+      "tem_linha_answer": true,
+      "num_resposta": 20.0,
+      "num_gold": 20.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "681a1674": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 2",
+        "valor": 2.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many Marvel movies did I re-watch?",
+      "gold": "2",
+      "resposta": "2",
+      "tem_linha_answer": true,
+      "num_resposta": 2.0,
+      "num_gold": 2.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "6c49646a": {
+      "contas": [
+        {
+          "linha": "160 + 1,800 + 1,200 = 3,160",
+          "avaliado": 3160.0,
+          "declarado": 3160.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "160 + 1,800 + 1,200 = 3,160",
+        "valor": 3160.0,
+        "avaliado_por_codigo": 3160.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total distance I covered in my four road trips?",
+      "gold": "3,000 miles",
+      "resposta": "3,160",
+      "tem_linha_answer": true,
+      "num_resposta": 3160.0,
+      "num_gold": 3000.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": true,
+      "balde": "entrada_errada"
+    },
+    "6cb6f249": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 17 days",
+        "valor": 17.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many days did I take social media breaks in total?",
+      "gold": "17 days",
+      "resposta": "17",
+      "tem_linha_answer": true,
+      "num_resposta": 17.0,
+      "num_gold": 17.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "6d550036": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many projects have I led or am currently leading?",
+      "gold": "2",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 2.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "sem_traco"
+    },
+    "7024f17c": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many hours of jogging and yoga did I do last week?",
+      "gold": "0.5 hours",
+      "resposta": "6.5 hours",
+      "tem_linha_answer": true,
+      "num_resposta": 6.5,
+      "num_gold": 0.5,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "sem_traco"
+    },
+    "720133ac": {
+      "contas": [
+        {
+          "linha": "25 + 50 = 75",
+          "avaliado": 75.0,
+          "declarado": 75.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "25 + 50 = 75",
+        "valor": 75.0,
+        "avaliado_por_codigo": 75.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total cost of Lola's vet visit and flea medication?",
+      "gold": "$75",
+      "resposta": "$75",
+      "tem_linha_answer": true,
+      "num_resposta": 75.0,
+      "num_gold": 75.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "77eafa52": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How much more did I have to pay for the trip after the initial quote?",
+      "gold": "$300",
+      "resposta": "$300",
+      "tem_linha_answer": true,
+      "num_resposta": 300.0,
+      "num_gold": 300.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "80ec1f4f": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total count: 2",
+        "valor": 2.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many different museums or galleries did I visit in the month of February?",
+      "gold": "2",
+      "resposta": "2",
+      "tem_linha_answer": true,
+      "num_resposta": 2.0,
+      "num_gold": 2.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "80ec1f4f_abs": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many different museums or galleries did I visit in December?",
+      "gold": "0. You did not mention visitng any museum in December",
+      "resposta": "0",
+      "tem_linha_answer": true,
+      "num_resposta": 0.0,
+      "num_gold": 0.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "81507db6": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 3",
+        "valor": 3.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many graduation ceremonies have I attended in the past three months?",
+      "gold": "3",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 3.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "85fa3a3f": {
+      "contas": [
+        {
+          "linha": "Total: 15 + 5 + 10 + 20 = 50",
+          "avaliado": 50.0,
+          "declarado": 50.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "Total: 15 + 5 + 10 + 20 = 50",
+        "valor": 50.0,
+        "avaliado_por_codigo": 50.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total cost of the new food bowl, measuring cup, dental chews, and flea and tick collar I got for Max?",
+      "gold": "$50",
+      "resposta": "$50",
+      "tem_linha_answer": true,
+      "num_resposta": 50.0,
+      "num_gold": 50.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "87f22b4a": {
+      "contas": [
+        {
+          "linha": "40 dozen * $3 = $120",
+          "avaliado": 120.0,
+          "declarado": 120.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "40 dozen * $3 = $120",
+        "valor": 120.0,
+        "avaliado_por_codigo": 120.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much have I made from selling eggs this month?",
+      "gold": "$120",
+      "resposta": "$120",
+      "tem_linha_answer": true,
+      "num_resposta": 120.0,
+      "num_gold": 120.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "88432d0a": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many times did I bake something in the past two weeks?",
+      "gold": "4",
+      "resposta": "1",
+      "tem_linha_answer": true,
+      "num_resposta": 1.0,
+      "num_gold": 4.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "sem_traco"
+    },
+    "88432d0a_abs": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many times did I bake egg tarts in the past two weeks?",
+      "gold": "The information provided is not enough. You did not mention baking egg tarts.",
+      "resposta": "0",
+      "tem_linha_answer": true,
+      "num_resposta": 0.0,
+      "num_gold": null,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": true,
+      "matcher": false
+    },
+    "8979f9ec": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 8",
+        "valor": 8.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total number of lunch meals I got from the chicken fajitas and lentil soup?",
+      "gold": "8 meals",
+      "resposta": "8",
+      "tem_linha_answer": true,
+      "num_resposta": 8.0,
+      "num_gold": 8.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "8cf4d046": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "What is the average GPA of my undergraduate and graduate studies?",
+      "gold": "3.83",
+      "resposta": "3.83",
+      "tem_linha_answer": true,
+      "num_resposta": 3.83,
+      "num_gold": 3.83,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "8e91e7d9": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 1",
+        "valor": 1.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total number of siblings I have?",
+      "gold": "4",
+      "resposta": "1",
+      "tem_linha_answer": true,
+      "num_resposta": 1.0,
+      "num_gold": 4.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "9aaed6a3": {
+      "contas": [
+        {
+          "linha": "$75 x 0.01 = $0.75",
+          "avaliado": 0.75,
+          "declarado": 0.75,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "$75 x 0.01 = $0.75",
+        "valor": 0.75,
+        "avaliado_por_codigo": 0.75
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much cashback did I earn at SaveMart last Thursday?",
+      "gold": "$0.75",
+      "resposta": "$0.75",
+      "tem_linha_answer": true,
+      "num_resposta": 0.75,
+      "num_gold": 0.75,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "9d25d4e0": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many pieces of jewelry did I acquire in the last two months?",
+      "gold": "3",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 3.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "9ee3ecd6": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many points do I need to earn to redeem a free skincare product at Sephora?",
+      "gold": "100",
+      "resposta": "300",
+      "tem_linha_answer": true,
+      "num_resposta": 300.0,
+      "num_gold": 100.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "sem_traco"
+    },
+    "a08a253f": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many days a week do I attend fitness classes?",
+      "gold": "4 days.",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 4.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "a3332713": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: $200",
+        "valor": 200.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total amount I spent on gifts for my coworker and brother?",
+      "gold": "$200",
+      "resposta": "$200",
+      "tem_linha_answer": true,
+      "num_resposta": 200.0,
+      "num_gold": 200.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "a346bb18": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many minutes did I exceed my target time by in the marathon?",
+      "gold": "12",
+      "resposta": "12",
+      "tem_linha_answer": true,
+      "num_resposta": 12.0,
+      "num_gold": 12.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "a4996e51": {
+      "contas": [
+        {
+          "linha": "40 + 10 = 50",
+          "avaliado": 50.0,
+          "declarado": 50.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "40 + 10 = 50",
+        "valor": 50.0,
+        "avaliado_por_codigo": 50.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many hours do I work in a typical week during peak campaign seasons?",
+      "gold": "50",
+      "resposta": "50",
+      "tem_linha_answer": true,
+      "num_resposta": 50.0,
+      "num_gold": 50.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "a9f6b44c": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 3",
+        "valor": 3.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many bikes did I service or plan to service in March?",
+      "gold": "2",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 2.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "aae3761f": {
+      "contas": [
+        {
+          "linha": "6 + 4 + 5 = 15",
+          "avaliado": 15.0,
+          "declarado": 15.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "6 + 4 + 5 = 15",
+        "valor": 15.0,
+        "avaliado_por_codigo": 15.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many hours in total did I spend driving to my three road trip destinations combined?",
+      "gold": "15 hours for getting to the three destinations (or 30 hours for the round trip)",
+      "resposta": "15",
+      "tem_linha_answer": true,
+      "num_resposta": 15.0,
+      "num_gold": 15.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "b3c15d39": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many days did it take for me to receive the new remote shutter release after I ordered it?",
+      "gold": "5 days. 6 days (including the last day) is also acceptable.",
+      "resposta": "5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": 5.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "b5ef892d": {
+      "contas": [
+        {
+          "linha": "Total: 3 + 5 = 8",
+          "avaliado": 8.0,
+          "declarado": 8.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "Total: 3 + 5 = 8",
+        "valor": 8.0,
+        "avaliado_por_codigo": 8.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many days did I spend on camping trips in the United States this year?",
+      "gold": "8 days.",
+      "resposta": "8",
+      "tem_linha_answer": true,
+      "num_resposta": 8.0,
+      "num_gold": 8.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "ba358f49": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many years will I be when my friend Rachel gets married?",
+      "gold": "33",
+      "resposta": "33",
+      "tem_linha_answer": true,
+      "num_resposta": 33.0,
+      "num_gold": 33.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "bb7c3b45": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How much did I save on the Jimmy Choo heels?",
+      "gold": "$300",
+      "resposta": "$300",
+      "tem_linha_answer": true,
+      "num_resposta": 300.0,
+      "num_gold": 300.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "bc149d6b": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 70 pounds",
+        "valor": 70.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total weight of the new feed I purchased in the past two months?",
+      "gold": "70 pounds",
+      "resposta": "70",
+      "tem_linha_answer": true,
+      "num_resposta": 70.0,
+      "num_gold": 70.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "bf659f65": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 2",
+        "valor": 2.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many music albums or EPs have I purchased or downloaded?",
+      "gold": "3",
+      "resposta": "2",
+      "tem_linha_answer": true,
+      "num_resposta": 2.0,
+      "num_gold": 3.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "c18a7dc8": {
+      "contas": [
+        {
+          "linha": "34 - 25 = 9",
+          "avaliado": 9.0,
+          "declarado": 9.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "34 - 25 = 9",
+        "valor": 9.0,
+        "avaliado_por_codigo": 9.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many years older am I than when I graduated from college?",
+      "gold": "7",
+      "resposta": "9",
+      "tem_linha_answer": true,
+      "num_resposta": 9.0,
+      "num_gold": 7.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "c2ac3c61": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 5",
+        "valor": 5.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many online courses have I completed in total?",
+      "gold": "5",
+      "resposta": "5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": 5.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "c4a1ceb8": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many different types of citrus fruits have I used in my cocktail recipes?",
+      "gold": "3",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 3.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "sem_traco"
+    },
+    "cc06de0d": {
+      "contas": [
+        {
+          "linha": "$12 - $6 = $6",
+          "avaliado": 6.0,
+          "declarado": 6.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "$12 - $6 = $6",
+        "valor": 6.0,
+        "avaliado_por_codigo": 6.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "For my daily commute, how much more expensive was the taxi ride compared to the train fare?",
+      "gold": "$6",
+      "resposta": "$6",
+      "tem_linha_answer": true,
+      "num_resposta": 6.0,
+      "num_gold": 6.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "d23cf73b": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many different cuisines have I learned to cook or tried out in the past few months?",
+      "gold": "4",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 4.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "d3ab962e": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "What is the total distance of the hikes I did on two consecutive weekends?",
+      "gold": "8 miles",
+      "resposta": "8 miles",
+      "tem_linha_answer": true,
+      "num_resposta": 8.0,
+      "num_gold": 8.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "d6062bb9": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 1,998",
+        "valor": 1998.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total number of views on my most popular videos on YouTube and TikTok?",
+      "gold": "1,998",
+      "resposta": "1,998",
+      "tem_linha_answer": true,
+      "num_resposta": 1998.0,
+      "num_gold": 1998.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "d682f1a2": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many different types of food delivery services have I used recently?",
+      "gold": "3",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 3.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "d851d5ba": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: $3,750",
+        "valor": 3750.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much money did I raise for charity in total?",
+      "gold": "$3,750",
+      "resposta": "$3,750",
+      "tem_linha_answer": true,
+      "num_resposta": 3750.0,
+      "num_gold": 3750.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "e25c3b8d": {
+      "contas": [
+        {
+          "linha": "500 - 200 = 300",
+          "avaliado": 300.0,
+          "declarado": 300.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "500 - 200 = 300",
+        "valor": 300.0,
+        "avaliado_por_codigo": 300.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much did I save on the designer handbag at TK Maxx?",
+      "gold": "$300",
+      "resposta": "$300",
+      "tem_linha_answer": true,
+      "num_resposta": 300.0,
+      "num_gold": 300.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "e3038f8c": {
+      "contas": [
+        {
+          "linha": "Total: 1 + 5 + 25 + 12 + 57 = 100",
+          "avaliado": 100.0,
+          "declarado": 100.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "Total: 1 + 5 + 25 + 12 + 57 = 100",
+        "valor": 100.0,
+        "avaliado_por_codigo": 100.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many rare items do I have in total?",
+      "gold": "99",
+      "resposta": "100",
+      "tem_linha_answer": true,
+      "num_resposta": 100.0,
+      "num_gold": 99.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "e56a43b9": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How much discount will I get on my next purchase at FreshMart?",
+      "gold": "$5",
+      "resposta": "$5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": 5.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "e5ba910e_abs": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "What is the total cost of my recently purchased headphones and the iPad?",
+      "gold": "The information provided is not enough. You mentioned purchasing a headphone, but you did not mention the iPad.",
+      "resposta": "$378",
+      "tem_linha_answer": true,
+      "num_resposta": 378.0,
+      "num_gold": null,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false
+    },
+    "e831120c": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many weeks did it take me to watch all the Marvel Cinematic Universe movies and the main Star Wars films?",
+      "gold": "3.5 weeks",
+      "resposta": "3.5",
+      "tem_linha_answer": true,
+      "num_resposta": 3.5,
+      "num_gold": 3.5,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "edced276": {
+      "contas": [
+        {
+          "linha": "Total: 5 + 10 = 15",
+          "avaliado": 15.0,
+          "declarado": 15.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "Total: 5 + 10 = 15",
+        "valor": 15.0,
+        "avaliado_por_codigo": 15.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many days did I spend in total traveling in Hawaii and in New York City?",
+      "gold": "15 days",
+      "resposta": "15",
+      "tem_linha_answer": true,
+      "num_resposta": 15.0,
+      "num_gold": 15.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "edced276_abs": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total days: 10",
+        "valor": 10.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many days did I spend in total traveling in Hawaii and in Seattle?",
+      "gold": "The information provided is not enough. You mentioned traveling for 10 days in Hawaii but did not mention abything about the trip to Seattle.",
+      "resposta": "10",
+      "tem_linha_answer": true,
+      "num_resposta": 10.0,
+      "num_gold": 10.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "eeda8a6d": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 17",
+        "valor": 17.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many fish are there in total in both of my aquariums?",
+      "gold": "17",
+      "resposta": "17",
+      "tem_linha_answer": true,
+      "num_resposta": 17.0,
+      "num_gold": 17.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "eeda8a6d_abs": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 16",
+        "valor": 16.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many fish are there in my 30-gallon tank?",
+      "gold": "The information provided is not enough. You did not mention that you have a 30-gallon tank.",
+      "resposta": "16",
+      "tem_linha_answer": true,
+      "num_resposta": 16.0,
+      "num_gold": 30.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "ef66a6e5": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Count: 3",
+        "valor": 3.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many sports have I played competitively in the past?",
+      "gold": "two",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 2.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "ef9cf60a": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: $300",
+        "valor": 300.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much did I spend on gifts for my sister?",
+      "gold": "$300",
+      "resposta": "$300",
+      "tem_linha_answer": true,
+      "num_resposta": 300.0,
+      "num_gold": 300.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "efc3f7c2": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How much earlier do I wake up on Fridays compared to other weekdays?",
+      "gold": "30 minutes",
+      "resposta": "30 minutes",
+      "tem_linha_answer": true,
+      "num_resposta": 30.0,
+      "num_gold": 30.0,
+      "transcricao_ok": false,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "f0e564bc": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "The total amount spent is $1,300.",
+        "valor": 1300.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total amount I spent on the designer handbag and high-end skincare products?",
+      "gold": "$1,300",
+      "resposta": "$1,300",
+      "tem_linha_answer": true,
+      "num_resposta": 1300.0,
+      "num_gold": 1300.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "f35224e0": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 27",
+        "valor": 27.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the total number of episodes I've listened to from 'How I Built This' and 'My Favorite Murder'?",
+      "gold": "27",
+      "resposta": "27",
+      "tem_linha_answer": true,
+      "num_resposta": 27.0,
+      "num_gold": 27.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "gpt4_15e38248": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 4",
+        "valor": 4.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many pieces of furniture did I buy, assemble, sell, or fix in the past few months?",
+      "gold": "4",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 4.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "gpt4_194be4b3": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 3",
+        "valor": 3.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many musical instruments do I currently own?",
+      "gold": "I currently own 4 musical instruments. I've had the Fender Stratocaster electric guitar for 5 years, the Yamaha FG800 acoustic guitar for 8 years, the 5-piece Pearl Export drum set for an unspecified amount of time, and the Korg B1 piano for 3 years.",
+      "resposta": "3",
+      "tem_linha_answer": true,
+      "num_resposta": 3.0,
+      "num_gold": 4.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "gpt4_2f8be40d": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many weddings have I attended in this year?",
+      "gold": "I attended three weddings. The couples were Rachel and Mike, Emily and Sarah, and Jen and Tom.",
+      "resposta": "1",
+      "tem_linha_answer": true,
+      "num_resposta": 1.0,
+      "num_gold": 3.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "sem_traco"
+    },
+    "gpt4_2f91af09": {
+      "contas": [
+        {
+          "linha": "Total: 1 + 17 + 5 = 23",
+          "avaliado": 23.0,
+          "declarado": 23.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "Total: 1 + 17 + 5 = 23",
+        "valor": 23.0,
+        "avaliado_por_codigo": 23.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many total pieces of writing have I completed since I started writing again three weeks ago, including short stories, poems, and pieces for the writing challenge?",
+      "gold": "23",
+      "resposta": "23",
+      "tem_linha_answer": true,
+      "num_resposta": 23.0,
+      "num_gold": 23.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "gpt4_31ff4165": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 4",
+        "valor": 4.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many health-related devices do I use in a day?",
+      "gold": "4",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 4.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "gpt4_372c3eed": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total years: 8",
+        "valor": 8.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many years in total did I spend in formal education from high school to the completion of my Bachelor's degree?",
+      "gold": "10 years",
+      "resposta": "8",
+      "tem_linha_answer": true,
+      "num_resposta": 8.0,
+      "num_gold": 10.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "gpt4_372c3eed_abs": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total years: 8",
+        "valor": 8.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many years in total did I spend in formal education from high school to the completion of my Master's degree?",
+      "gold": "The information provided is not enough. You mentioned 4 years in high school (2010-2014), 2 years at PCC (2014-2016), and 4 years at UCLA (2016-2020). But you didn't mention the number of years you spend getting the Master's degree",
+      "resposta": "8",
+      "tem_linha_answer": true,
+      "num_resposta": 8.0,
+      "num_gold": 4.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "gpt4_59c863d7": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How many model kits have I worked on or bought?",
+      "gold": "I have worked on or bought five model kits. The scales of the models are: Revell F-15 Eagle (scale not mentioned), Tamiya 1/48 scale Spitfire Mk.V, 1/16 scale German Tiger I tank, 1/72 scale B-29 bomber, and 1/24 scale '69 Camaro.",
+      "resposta": "5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": -15.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "sem_traco"
+    },
+    "gpt4_731e37d7": {
+      "contas": [],
+      "final": null,
+      "conta_interna_ok": true,
+      "tem_traco": false,
+      "pergunta": "How much total money did I spend on attending workshops in the last four months?",
+      "gold": "$720",
+      "resposta": "$220",
+      "tem_linha_answer": true,
+      "num_resposta": 220.0,
+      "num_gold": 720.0,
+      "transcricao_ok": false,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "sem_traco"
+    },
+    "gpt4_7fce9456": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 4",
+        "valor": 4.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many properties did I view before making an offer on the townhouse in the Brookside neighborhood?",
+      "gold": "I viewed four properties before making an offer on the townhouse in the Brookside neighborhood. The reasons I didn't make an offer on them were: the kitchen of the bungalow needed serious renovation, the property in Cedar Creek was out of my budget, the noise from the highway was a deal-breaker for the 1-bedroom condo, and my offer on the 2-bedroom condo was rejected due to a higher bid.",
+      "resposta": "4",
+      "tem_linha_answer": true,
+      "num_resposta": 4.0,
+      "num_gold": 1.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "gpt4_a56e767c": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "COUNT: 2",
+        "valor": 2.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many movie festivals that I attended?",
+      "gold": "I attended four movie festivals.",
+      "resposta": "2",
+      "tem_linha_answer": true,
+      "num_resposta": 2.0,
+      "num_gold": 4.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    },
+    "gpt4_ab202e7f": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 5",
+        "valor": 5.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many kitchen items did I replace or fix?",
+      "gold": "I replaced or fixed five items: the kitchen faucet, the kitchen mat, the toaster, the coffee maker, and the kitchen shelves.",
+      "resposta": "5",
+      "tem_linha_answer": true,
+      "num_resposta": 5.0,
+      "num_gold": 5.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "gpt4_d12ceb0e": {
+      "contas": [
+        {
+          "linha": "32 + 55 + 58 + 75 + 78 = 298",
+          "avaliado": 298.0,
+          "declarado": 298.0,
+          "passa": true
+        },
+        {
+          "linha": "298 / 5 = 59.6",
+          "avaliado": 59.6,
+          "declarado": 59.6,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "298 / 5 = 59.6",
+        "valor": 59.6,
+        "avaliado_por_codigo": 59.6
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "What is the average age of me, my parents, and my grandparents?",
+      "gold": "59.6",
+      "resposta": "59.6",
+      "tem_linha_answer": true,
+      "num_resposta": 59.6,
+      "num_gold": 59.6,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "gpt4_d84a3211": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 185",
+        "valor": 185.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How much total money have I spent on bike-related expenses since the start of the year?",
+      "gold": "$185",
+      "resposta": "185",
+      "tem_linha_answer": true,
+      "num_resposta": 185.0,
+      "num_gold": 185.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": true,
+      "balde": "certo"
+    },
+    "gpt4_e05b82a6": {
+      "contas": [
+        {
+          "linha": "3 + 3 + 1 + 3 = 10",
+          "avaliado": 10.0,
+          "declarado": 10.0,
+          "passa": true
+        }
+      ],
+      "final": {
+        "tipo": "conta",
+        "linha": "3 + 3 + 1 + 3 = 10",
+        "valor": 10.0,
+        "avaliado_por_codigo": 10.0
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many times did I ride rollercoasters across all the events I attended from July to October?",
+      "gold": "10 times",
+      "resposta": "10",
+      "tem_linha_answer": true,
+      "num_resposta": 10.0,
+      "num_gold": 10.0,
+      "transcricao_ok": true,
+      "nota_v1": true,
+      "nota_v2": true,
+      "matcher": false,
+      "balde": "certo"
+    },
+    "gpt4_f2262a51": {
+      "contas": [],
+      "final": {
+        "tipo": "total",
+        "linha": "Total: 1",
+        "valor": 1.0,
+        "avaliado_por_codigo": null
+      },
+      "conta_interna_ok": true,
+      "tem_traco": true,
+      "pergunta": "How many different doctors did I visit?",
+      "gold": "I visited three different doctors: a primary care physician, an ENT specialist, and a dermatologist.",
+      "resposta": "1",
+      "tem_linha_answer": true,
+      "num_resposta": 1.0,
+      "num_gold": 3.0,
+      "transcricao_ok": true,
+      "nota_v1": false,
+      "nota_v2": false,
+      "matcher": false,
+      "balde": "entrada_errada"
+    }
+  }
+}
