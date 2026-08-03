@@ -107,12 +107,42 @@ sessão inteira erra. Já se sabia que não era seleção de sessão — o BM25 
 ouro em posição mediana 0 em **todos** os grupos, inclusive nos erros. O que
 faltava isolar era **localização dentro da sessão**.
 
-**Ressalva que decide:** a tela mede o que conserta, não o que quebra. E há
-descasamento de população — as 17 são erradas da *categoria* (133); a *rota* tem
-129 com 118 certas, e **só 2 dos 7 estão nela**. A previsão de dano, commitada
-antes em `ee195ea`: **31 quebras [16, 52]** nas 118, porque 76 delas precisam de
-**duas âncoras** e o map escolhe mediana de 2 sessões de ~50, com recall de ouro
-de 70%.
+### E ele morreu nas três rotas
+
+| célula | rota temporal (129) | fora dela (60 sorteadas) |
+|---|---:|---:|
+| controle | 118 | — |
+| C1 (map, sessões inteiras) | 104 | 12 quebras (20%) |
+| **C3 (só as citações)** | **86 (−32)** | **21 quebras (35%)** |
+| B5 (top-5 do BM25, **zero** chamadas) | 103 | — |
+
+**A previsão commitada antes acertou:** previu 89 e 31 quebras, deu 86 e 34. E o
+"virou 2" é o **teto** da rota, não decepção — o C3 pegou os dois únicos alvos
+que estavam lá e ainda assim perdeu 32.
+
+**Três mortes independentes:**
+
+1. **Redundância** — C1 dá 104 e B5 dá 103. Seis mil chamadas de seleção fazem o
+   que cortar `k` faz de graça. Era o critério de morte declarado antes.
+2. **A hipótese de salvamento falsificada pelo próprio autor** — o dano não é
+   específico de temporal; fora dela é **maior** (35% contra 29%). Ganho de 5
+   contra ~88 quebras extrapoladas.
+3. **O modo de falha é o mais caro** — **91% das quebras são resposta errada**,
+   só 9% recusa. E em 7 de 129 o map devolve **zero citações**: ali o C3 acerta 0
+   onde hoje acerta 5.
+
+**A previsão distintiva do contraste falhou:** com contraste 27%, sem contraste
+27%, razão **0,98x** contra ≥1,5x previstos. (E o primeiro proxy casava em 118 de
+118 — não discriminava nada; o número acima usa contraste a ≤220 caracteres do
+gabarito.)
+
+**O que sobrevive é o achado, não a arquitetura.** Com a **mesma seleção**: sessão
+inteira dá 2/17, a citação daquela mesma sessão dá 7/17. O map é preciso e
+conservador — recall de ouro 81%, mediana de 1 a 2 sessões de 50 — **acha a frase
+e perde a segunda âncora**.
+
+**O desenho não medido, para quem for atrás:** citação **somada** ao contexto, não
+no lugar dele. Custo do braço inteiro: ~11.900 chamadas, 16,7 M palavras, ~2h.
 
 ### Auditoria de gabarito: a parede não é do benchmark
 
