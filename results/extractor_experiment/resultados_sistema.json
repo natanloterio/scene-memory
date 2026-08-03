@@ -1,4 +1,5 @@
 {
+  "_AVISO": "ESTE ARQUIVO NAO E O ESTADO ATUAL. E a configuracao de 375/422, anterior ao acervo inteiro. O estado de hoje e 461/500 e sai de estado_atual.py, que remonta de resultados_k_temporal.json:k0 + resultados_acervo_rotas.json + resultados_ku_combinado.json. Usar este arquivo como linha de base infla o delta — ja aconteceu.",
   "certo": {
     "001be529": true,
     "00ca467f": true,
