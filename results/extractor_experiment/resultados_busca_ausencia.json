@@ -1,0 +1,2320 @@
+{
+  "pote": 10,
+  "exposicao": 361,
+  "teto_recall_regra_mais_frouxa": {
+    "das_24": 16,
+    "das_10_erradas": 7,
+    "quais_das_10": [
+      "15745da0_abs",
+      "a96c20ee_abs",
+      "bc8a6e93_abs",
+      "c8090214_abs",
+      "gpt4_70e84552_abs",
+      "gpt4_c27434e8_abs",
+      "gpt4_fe651585_abs"
+    ]
+  },
+  "variantes": {
+    "A proprios+aspas, literal": {
+      "disparos": 14,
+      "ganho": 4,
+      "custo": 6,
+      "liquido": -2,
+      "neutro_abs_ja_certa": 3,
+      "neutro_normal_ja_errada": 1,
+      "recall_das_24": 7,
+      "precisao_disparos_em_abs": 0.5,
+      "temporal": {
+        "disparos": 5,
+        "em_abs": 4
+      },
+      "quais_ganho": [
+        "c8090214_abs",
+        "gpt4_70e84552_abs",
+        "gpt4_c27434e8_abs",
+        "gpt4_fe651585_abs"
+      ],
+      "quais_custo": [
+        "0edc2aef",
+        "2318644b",
+        "25e5aa4f",
+        "76d63226",
+        "bf659f65",
+        "gpt4_18c2b244"
+      ],
+      "faltando_por_pergunta": {
+        "0edc2aef": [
+          "Miami"
+        ],
+        "2318644b": [
+          "Hawaii"
+        ],
+        "25e5aa4f": [
+          "Bachelor"
+        ],
+        "60bf93ed_abs": [
+          "iPad"
+        ],
+        "76d63226": [
+          "Samsung TV"
+        ],
+        "982b5123_abs": [
+          "Sacramento"
+        ],
+        "bf659f65": [
+          "EPs"
+        ],
+        "c8090214_abs": [
+          "iPad"
+        ],
+        "edced276_abs": [
+          "Seattle"
+        ],
+        "gpt4_18c2b244": [
+          "I signed up for the rewards program at ShopRite"
+        ],
+        "gpt4_70e84552_abs": [
+          "Peter"
+        ],
+        "gpt4_c27434e8_abs": [
+          "Porsche 991 Turbo S"
+        ],
+        "gpt4_f420262d": [
+          "Valentine"
+        ],
+        "gpt4_fe651585_abs": [
+          "Tom"
+        ]
+      }
+    },
+    "B proprios+aspas, plural ok": {
+      "disparos": 13,
+      "ganho": 4,
+      "custo": 5,
+      "liquido": -1,
+      "neutro_abs_ja_certa": 3,
+      "neutro_normal_ja_errada": 1,
+      "recall_das_24": 7,
+      "precisao_disparos_em_abs": 0.538,
+      "temporal": {
+        "disparos": 5,
+        "em_abs": 4
+      },
+      "quais_ganho": [
+        "c8090214_abs",
+        "gpt4_70e84552_abs",
+        "gpt4_c27434e8_abs",
+        "gpt4_fe651585_abs"
+      ],
+      "quais_custo": [
+        "0edc2aef",
+        "2318644b",
+        "25e5aa4f",
+        "76d63226",
+        "gpt4_18c2b244"
+      ],
+      "faltando_por_pergunta": {
+        "0edc2aef": [
+          "Miami"
+        ],
+        "2318644b": [
+          "Hawaii"
+        ],
+        "25e5aa4f": [
+          "Bachelor"
+        ],
+        "60bf93ed_abs": [
+          "iPad"
+        ],
+        "76d63226": [
+          "Samsung TV"
+        ],
+        "982b5123_abs": [
+          "Sacramento"
+        ],
+        "c8090214_abs": [
+          "iPad"
+        ],
+        "edced276_abs": [
+          "Seattle"
+        ],
+        "gpt4_18c2b244": [
+          "I signed up for the rewards program at ShopRite"
+        ],
+        "gpt4_70e84552_abs": [
+          "Peter"
+        ],
+        "gpt4_c27434e8_abs": [
+          "Porsche 991 Turbo S"
+        ],
+        "gpt4_f420262d": [
+          "Valentine"
+        ],
+        "gpt4_fe651585_abs": [
+          "Tom"
+        ]
+      }
+    },
+    "C + sintagma apos determinante": {
+      "disparos": 124,
+      "ganho": 6,
+      "custo": 104,
+      "liquido": -98,
+      "neutro_abs_ja_certa": 5,
+      "neutro_normal_ja_errada": 9,
+      "recall_das_24": 11,
+      "precisao_disparos_em_abs": 0.089,
+      "temporal": {
+        "disparos": 32,
+        "em_abs": 4
+      },
+      "quais_ganho": [
+        "a96c20ee_abs",
+        "bc8a6e93_abs",
+        "c8090214_abs",
+        "gpt4_70e84552_abs",
+        "gpt4_c27434e8_abs",
+        "gpt4_fe651585_abs"
+      ],
+      "quais_custo": [
+        "06878be2",
+        "078150f1",
+        "07b6f563",
+        "09d032c9",
+        "0a34ad58",
+        "0bc8ad93",
+        "0edc2aef",
+        "1568498a",
+        "18dcd5a5",
+        "1903aded",
+        "1a1907b4",
+        "1b9b7252",
+        "1d4da289",
+        "1d4e3b97",
+        "1de5cff2",
+        "1f2b8d4f",
+        "1faac195",
+        "2318644b",
+        "25e5aa4f",
+        "27016adc",
+        "2788b940",
+        "2bf43736",
+        "3249768e",
+        "35a27287",
+        "37f165cf",
+        "38146c39",
+        "3fe836c9",
+        "41275add",
+        "4388e9dd",
+        "4baee567",
+        "4c36ccef",
+        "4dfccbf8",
+        "5025383b",
+        "505af2f5",
+        "51b23612",
+        "561fabcd",
+        "58470ed2",
+        "58ef2f1c",
+        "5d3d2817",
+        "6222b6eb",
+        "65240037",
+        "6b7dfb22",
+        "6c49646a",
+        "6e984302",
+        "70b3e69b",
+        "7161e7e2",
+        "71a3fd6b",
+        "7405e8b1",
+        "76d63226",
+        "778164c6",
+        "77eafa52",
+        "7a8d0b71",
+        "8752c811",
+        "89527b6b",
+        "8aef76bc",
+        "8b9d4367",
+        "8c18457d",
+        "8cf4d046",
+        "8cf51dda",
+        "91b15a6e",
+        "95228167",
+        "993da5e2",
+        "a06e4cfe",
+        "a11281a2",
+        "a3045048",
+        "ad7109d1",
+        "af8d2e46",
+        "b0479f84",
+        "b759caee",
+        "c4f10528",
+        "c7cf7dfd",
+        "c8c3f81d",
+        "cc539528",
+        "ceb54acb",
+        "d24813b1",
+        "d596882b",
+        "dc439ea3",
+        "e01b8e2f",
+        "e3fc4d6e",
+        "e831120c",
+        "e8a79c70",
+        "e9327a54",
+        "e982271f",
+        "eac54add",
+        "eaca4986",
+        "f523d9fe",
+        "fca762bc",
+        "gpt4_18c2b244",
+        "gpt4_1916e0ea",
+        "gpt4_2487a7cb",
+        "gpt4_45189cb4",
+        "gpt4_468eb064",
+        "gpt4_4929293b",
+        "gpt4_4edbafa2",
+        "gpt4_5438fa52",
+        "gpt4_68e94288",
+        "gpt4_74aed68e",
+        "gpt4_7f6b06db",
+        "gpt4_b4a80587",
+        "gpt4_b5700ca0",
+        "gpt4_d31cdae3",
+        "gpt4_d6585ce9",
+        "gpt4_e061b84g",
+        "gpt4_e072b769"
+      ],
+      "faltando_por_pergunta": {
+        "06878be2": [
+          "photography setup"
+        ],
+        "06f04340": [
+          "homegrown ingredients"
+        ],
+        "078150f1": [
+          "initial goal"
+        ],
+        "07b6f563": [
+          "useful accessories"
+        ],
+        "0862e8bf_abs": [
+          "hamster"
+        ],
+        "09d032c9": [
+          "battery life"
+        ],
+        "0a34ad58": [
+          "bit anxious",
+          "helpful tips"
+        ],
+        "0bc8ad93": [
+          "museum two"
+        ],
+        "0edc2aef": [
+          "Miami",
+          "upcoming trip"
+        ],
+        "1568498a": [
+          "previous chess game"
+        ],
+        "18dcd5a5": [
+          "previous chat",
+          "Djinn one-shot"
+        ],
+        "1903aded": [
+          "7th job"
+        ],
+        "1a1907b4": [
+          "upcoming get-together"
+        ],
+        "1b9b7252": [
+          "previous conversation"
+        ],
+        "1d4da289": [
+          "previous conversation"
+        ],
+        "1d4e3b97": [
+          "Sunday group rides"
+        ],
+        "1de5cff2": [
+          "previous conversation"
+        ],
+        "1f2b8d4f": [
+          "similar pair"
+        ],
+        "1faac195": [
+          "sister Emily live"
+        ],
+        "2318644b": [
+          "Hawaii"
+        ],
+        "25e5aa4f": [
+          "Bachelor",
+          "Bachelor degree"
+        ],
+        "27016adc": [
+          "countryside property"
+        ],
+        "2788b940": [
+          "typical"
+        ],
+        "2bf43736": [
+          "previous chat"
+        ],
+        "3249768e": [
+          "previous conversation",
+          "fifth bottle"
+        ],
+        "35a27287": [
+          "interesting cultural events"
+        ],
+        "37f165cf": [
+          "two novels"
+        ],
+        "38146c39": [
+          "chocolate chip cookies"
+        ],
+        "3fe836c9": [
+          "pre-approval"
+        ],
+        "41275add": [
+          "previous conversation",
+          "Mayo Clinic video"
+        ],
+        "4388e9dd": [
+          "previous chat"
+        ],
+        "4baee567": [
+          "previous chat"
+        ],
+        "4c36ccef": [
+          "romantic Italian restaurant"
+        ],
+        "4dfccbf8": [
+          "Wednesday two"
+        ],
+        "5025383b": [
+          "two hobbies"
+        ],
+        "505af2f5": [
+          "new coffee creamer recipe"
+        ],
+        "51b23612": [
+          "previous conversation"
+        ],
+        "561fabcd": [
+          "previous conversation",
+          "Radiation Amplified zombie"
+        ],
+        "58470ed2": [
+          "previous conversation"
+        ],
+        "58ef2f1c": [
+          "local animal shelter fundraising dinner"
+        ],
+        "5d3d2817": [
+          "previous occupation"
+        ],
+        "60bf93ed_abs": [
+          "iPad",
+          "iPad case"
+        ],
+        "6222b6eb": [
+          "previous conversation"
+        ],
+        "65240037": [
+          "recommended ratio"
+        ],
+        "6b7dfb22": [
+          "bit stuck"
+        ],
+        "6c49646a": [
+          "four road trips"
+        ],
+        "6e984302": [
+          "competition four"
+        ],
+        "70b3e69b": [
+          "previous conversation"
+        ],
+        "7161e7e2": [
+          "previous chat"
+        ],
+        "71a3fd6b": [
+          "Speyer tourism board"
+        ],
+        "7405e8b1": [
+          "higher percentage discount"
+        ],
+        "76d63226": [
+          "Samsung TV",
+          "new Samsung TV"
+        ],
+        "778164c6": [
+          "previous conversation"
+        ],
+        "77eafa52": [
+          "initial quote"
+        ],
+        "7a8d0b71": [
+          "previous chat",
+          "DHL Wellness Retreats campaign"
+        ],
+        "8752c811": [
+          "27th parameter"
+        ],
+        "89527b6b": [
+          "previous conversation"
+        ],
+        "8aef76bc": [
+          "previous conversation"
+        ],
+        "8b9d4367": [
+          "previous conversation"
+        ],
+        "8c18457d": [
+          "brother graduation ceremony",
+          "birthday gift"
+        ],
+        "8cf4d046": [
+          "average GPA"
+        ],
+        "8cf51dda": [
+          "previous conversation",
+          "grant aim page",
+          "three objectives"
+        ],
+        "91b15a6e": [
+          "minimum"
+        ],
+        "95228167": [
+          "music store",
+          "new guitar"
+        ],
+        "982b5123_abs": [
+          "Sacramento"
+        ],
+        "993da5e2": [
+          "living room furniture"
+        ],
+        "a06e4cfe": [
+          "preferred gin-to-vermouth ratio"
+        ],
+        "a11281a2": [
+          "approximate increase"
+        ],
+        "a3045048": [
+          "best friend birthday party"
+        ],
+        "a96c20ee_abs": [
+          "undergrad course research project"
+        ],
+        "aae3761f": [
+          "three road trip destinations"
+        ],
+        "ad7109d1": [
+          "new internet plan"
+        ],
+        "af8d2e46": [
+          "5-day trip"
+        ],
+        "b0479f84": [
+          "free time tonight",
+          "documentary recommendations"
+        ],
+        "b759caee": [
+          "previous conversation",
+          "Instagram handle",
+          "UK-based designer"
+        ],
+        "b86304ba": [
+          "sunset worth"
+        ],
+        "bc8a6e93_abs": [
+          "uncle birthday party"
+        ],
+        "c4f10528": [
+          "great Nasi Goreng"
+        ],
+        "c7cf7dfd": [
+          "previous conversation"
+        ],
+        "c8090214_abs": [
+          "iPad"
+        ],
+        "c8c3f81d": [
+          "favorite running shoes"
+        ],
+        "cc539528": [
+          "previous conversation",
+          "specific back-end programming languages"
+        ],
+        "ceb54acb": [
+          "previous chat",
+          "few other options",
+          "four options"
+        ],
+        "d24813b1": [
+          "small gathering"
+        ],
+        "d596882b": [
+          "vegan eatery"
+        ],
+        "d6233ab6": [
+          "high school reunion"
+        ],
+        "dc439ea3": [
+          "previous conversation"
+        ],
+        "e01b8e2f": [
+          "week-long trip"
+        ],
+        "e3fc4d6e": [
+          "previous conversation",
+          "fusion breakthrough"
+        ],
+        "e831120c": [
+          "main Star Wars films"
+        ],
+        "e8a79c70": [
+          "previous conversation"
+        ],
+        "e9327a54": [
+          "unique dessert shop"
+        ],
+        "e982271f": [
+          "previous chat"
+        ],
+        "eac54add": [
+          "significant buisiness milestone"
+        ],
+        "eaca4986": [
+          "previous conversation"
+        ],
+        "edced276_abs": [
+          "Seattle"
+        ],
+        "eeda8a6d_abs": [
+          "30-gallon tank"
+        ],
+        "f523d9fe": [
+          "season available"
+        ],
+        "fca762bc": [
+          "previous conversation"
+        ],
+        "gpt4_18c2b244": [
+          "I signed up for the rewards program at ShopRite",
+          "three events"
+        ],
+        "gpt4_1916e0ea": [
+          "FarmFresh subscription",
+          "online grocery shopping"
+        ],
+        "gpt4_2487a7cb": [
+          "Effective Time Management workshop"
+        ],
+        "gpt4_45189cb4": [
+          "sports events"
+        ],
+        "gpt4_468eb064": [
+          "lunch last Tuesday"
+        ],
+        "gpt4_4929293b": [
+          "life event",
+          "relatives"
+        ],
+        "gpt4_4edbafa2": [
+          "BBQ event"
+        ],
+        "gpt4_5438fa52": [
+          "attendance"
+        ],
+        "gpt4_59149c78": [
+          "art-related event two"
+        ],
+        "gpt4_68e94288": [
+          "social media activity"
+        ],
+        "gpt4_70e84552_abs": [
+          "Peter"
+        ],
+        "gpt4_74aed68e": [
+          "Turbocharged Tuesdays auto"
+        ],
+        "gpt4_7abb270c": [
+          "six museums"
+        ],
+        "gpt4_7f6b06db": [
+          "three trips"
+        ],
+        "gpt4_b4a80587": [
+          "arrival",
+          "new prime lens"
+        ],
+        "gpt4_b5700ca0": [
+          "religious activity"
+        ],
+        "gpt4_c27434e8_abs": [
+          "Porsche 991 Turbo S",
+          "Porsche 991 Turbo S model"
+        ],
+        "gpt4_d31cdae3": [
+          "family road trip"
+        ],
+        "gpt4_d6585ce8": [
+          "earliest"
+        ],
+        "gpt4_d6585ce9": [
+          "music event last Saturday"
+        ],
+        "gpt4_e061b84f": [
+          "three sports events"
+        ],
+        "gpt4_e061b84g": [
+          "sports event two"
+        ],
+        "gpt4_e072b769": [
+          "cashback app Ibotta"
+        ],
+        "gpt4_f420262d": [
+          "Valentine"
+        ],
+        "gpt4_fe651585_abs": [
+          "Tom"
+        ]
+      }
+    },
+    "D + sintagma solto (tudo)": {
+      "disparos": 167,
+      "ganho": 7,
+      "custo": 140,
+      "liquido": -133,
+      "neutro_abs_ja_certa": 9,
+      "neutro_normal_ja_errada": 11,
+      "recall_das_24": 16,
+      "precisao_disparos_em_abs": 0.096,
+      "temporal": {
+        "disparos": 41,
+        "em_abs": 5
+      },
+      "quais_ganho": [
+        "15745da0_abs",
+        "a96c20ee_abs",
+        "bc8a6e93_abs",
+        "c8090214_abs",
+        "gpt4_70e84552_abs",
+        "gpt4_c27434e8_abs",
+        "gpt4_fe651585_abs"
+      ],
+      "quais_custo": [
+        "00ca467f",
+        "06878be2",
+        "078150f1",
+        "07b6f563",
+        "09d032c9",
+        "0a34ad58",
+        "0bc8ad93",
+        "0ea62687",
+        "0edc2aef",
+        "10d9b85a",
+        "1568498a",
+        "16c90bf4",
+        "18dcd5a5",
+        "1903aded",
+        "1a1907b4",
+        "1b9b7252",
+        "1d4da289",
+        "1d4e3b97",
+        "1de5cff2",
+        "1f2b8d4f",
+        "1faac195",
+        "21d02d0d",
+        "2318644b",
+        "25e5aa4f",
+        "27016adc",
+        "2788b940",
+        "2bf43736",
+        "2ce6a0f2",
+        "3249768e",
+        "35a27287",
+        "37f165cf",
+        "38146c39",
+        "3fe836c9",
+        "41275add",
+        "4388e9dd",
+        "4baee567",
+        "4c36ccef",
+        "4dfccbf8",
+        "5025383b",
+        "505af2f5",
+        "51b23612",
+        "55241a1f",
+        "561fabcd",
+        "58470ed2",
+        "58ef2f1c",
+        "5a7937c8",
+        "5d3d2817",
+        "60036106",
+        "6222b6eb",
+        "65240037",
+        "681a1674",
+        "6ae235be",
+        "6b7dfb22",
+        "6c49646a",
+        "6cb6f249",
+        "6e984302",
+        "70b3e69b",
+        "71017277",
+        "7161e7e2",
+        "71a3fd6b",
+        "720133ac",
+        "7405e8b1",
+        "76d63226",
+        "778164c6",
+        "77eafa52",
+        "7a8d0b71",
+        "80ec1f4f",
+        "8752c811",
+        "89527b6b",
+        "8979f9ec",
+        "8aef76bc",
+        "8b9d4367",
+        "8c18457d",
+        "8cf4d046",
+        "8cf51dda",
+        "91b15a6e",
+        "95228167",
+        "993da5e2",
+        "a06e4cfe",
+        "a11281a2",
+        "a3045048",
+        "ad7109d1",
+        "af8d2e46",
+        "b0479f84",
+        "b46e15ed",
+        "b759caee",
+        "bf659f65",
+        "c4f10528",
+        "c7cf7dfd",
+        "c8c3f81d",
+        "c9f37c46",
+        "caf03d32",
+        "cc539528",
+        "ceb54acb",
+        "d23cf73b",
+        "d24813b1",
+        "d3ab962e",
+        "d596882b",
+        "d905b33f",
+        "dc439ea3",
+        "e01b8e2f",
+        "e3fc4d6e",
+        "e47becba",
+        "e48988bc",
+        "e6041065",
+        "e831120c",
+        "e8a79c70",
+        "e9327a54",
+        "e982271f",
+        "eac54add",
+        "eaca4986",
+        "f0853d11",
+        "f523d9fe",
+        "fca762bc",
+        "gpt4_18c2b244",
+        "gpt4_1916e0ea",
+        "gpt4_1e4a8aec",
+        "gpt4_2487a7cb",
+        "gpt4_2ba83207",
+        "gpt4_31ff4165",
+        "gpt4_372c3eed",
+        "gpt4_45189cb4",
+        "gpt4_468eb064",
+        "gpt4_4929293b",
+        "gpt4_4edbafa2",
+        "gpt4_5438fa52",
+        "gpt4_68e94288",
+        "gpt4_74aed68e",
+        "gpt4_7f6b06db",
+        "gpt4_a56e767c",
+        "gpt4_b4a80587",
+        "gpt4_b5700ca0",
+        "gpt4_d31cdae3",
+        "gpt4_d6585ce9",
+        "gpt4_d84a3211",
+        "gpt4_e061b84g",
+        "gpt4_e072b769",
+        "gpt4_f2262a51",
+        "gpt4_f420262c",
+        "gpt4_f49edff3"
+      ],
+      "faltando_por_pergunta": {
+        "00ca467f": [
+          "doctor appointments"
+        ],
+        "06878be2": [
+          "photography setup"
+        ],
+        "06f04340": [
+          "homegrown ingredients"
+        ],
+        "078150f1": [
+          "initial goal"
+        ],
+        "07b6f563": [
+          "useful accessories"
+        ],
+        "0862e8bf_abs": [
+          "hamster"
+        ],
+        "09d032c9": [
+          "battery life"
+        ],
+        "0a34ad58": [
+          "bit anxious",
+          "helpful tips"
+        ],
+        "0bc8ad93": [
+          "museum two"
+        ],
+        "0ea62687": [
+          "more miles"
+        ],
+        "0edc2aef": [
+          "Miami",
+          "upcoming trip"
+        ],
+        "10d9b85a": [
+          "conferences"
+        ],
+        "1568498a": [
+          "previous chess game"
+        ],
+        "15745da0_abs": [
+          "vintage films"
+        ],
+        "16c90bf4": [
+          "Cordero recipe"
+        ],
+        "18dcd5a5": [
+          "previous chat",
+          "Djinn one-shot"
+        ],
+        "1903aded": [
+          "7th job"
+        ],
+        "1a1907b4": [
+          "upcoming get-together"
+        ],
+        "1b9b7252": [
+          "previous conversation",
+          "free exercises"
+        ],
+        "1d4da289": [
+          "previous conversation",
+          "two-factor authentication methods"
+        ],
+        "1d4e3b97": [
+          "Sunday group rides"
+        ],
+        "1de5cff2": [
+          "previous conversation"
+        ],
+        "1f2b8d4f": [
+          "similar pair"
+        ],
+        "1faac195": [
+          "sister Emily live"
+        ],
+        "21d02d0d": [
+          "March due"
+        ],
+        "2318644b": [
+          "Hawaii"
+        ],
+        "25e5aa4f": [
+          "Bachelor",
+          "Bachelor degree"
+        ],
+        "27016adc": [
+          "countryside property"
+        ],
+        "2788b940": [
+          "fitness classes",
+          "typical"
+        ],
+        "29f2956b_abs": [
+          "violin"
+        ],
+        "2bf43736": [
+          "previous chat"
+        ],
+        "2ce6a0f2": [
+          "different art-related events"
+        ],
+        "32260d93": [
+          "tonight"
+        ],
+        "3249768e": [
+          "previous conversation",
+          "fifth bottle"
+        ],
+        "35a27287": [
+          "interesting cultural events"
+        ],
+        "37f165cf": [
+          "two novels",
+          "January"
+        ],
+        "38146c39": [
+          "chocolate chip cookies",
+          "something extra"
+        ],
+        "3fe836c9": [
+          "pre-approval"
+        ],
+        "41275add": [
+          "previous conversation",
+          "Mayo Clinic video"
+        ],
+        "4388e9dd": [
+          "previous chat"
+        ],
+        "4baee567": [
+          "previous chat"
+        ],
+        "4c36ccef": [
+          "romantic Italian restaurant"
+        ],
+        "4dfccbf8": [
+          "Wednesday two"
+        ],
+        "4f54b7c9": [
+          "antique items",
+          "inherit"
+        ],
+        "5025383b": [
+          "two hobbies"
+        ],
+        "505af2f5": [
+          "new coffee creamer recipe"
+        ],
+        "51b23612": [
+          "previous conversation"
+        ],
+        "55241a1f": [
+          "popular YouTube video"
+        ],
+        "561fabcd": [
+          "previous conversation",
+          "Radiation Amplified zombie"
+        ],
+        "58470ed2": [
+          "previous conversation"
+        ],
+        "58ef2f1c": [
+          "local animal shelter fundraising dinner"
+        ],
+        "5a7937c8": [
+          "faith-related activities"
+        ],
+        "5d3d2817": [
+          "previous occupation"
+        ],
+        "60036106": [
+          "Instagram influencer collaboration"
+        ],
+        "60bf93ed_abs": [
+          "iPad",
+          "iPad case"
+        ],
+        "6222b6eb": [
+          "previous conversation",
+          "atmospheric correction methods",
+          "GEE tool"
+        ],
+        "65240037": [
+          "recommended ratio"
+        ],
+        "681a1674": [
+          "re-watch"
+        ],
+        "6ae235be": [
+          "CITGO three refineries"
+        ],
+        "6b7dfb22": [
+          "bit stuck",
+          "new inspiration"
+        ],
+        "6c49646a": [
+          "four road trips"
+        ],
+        "6cb6f249": [
+          "social media breaks"
+        ],
+        "6e984302": [
+          "competition four"
+        ],
+        "70b3e69b": [
+          "previous conversation"
+        ],
+        "71017277": [
+          "jewelry last Saturday"
+        ],
+        "7161e7e2": [
+          "previous chat"
+        ],
+        "71a3fd6b": [
+          "Speyer tourism board"
+        ],
+        "720133ac": [
+          "flea medication"
+        ],
+        "7405e8b1": [
+          "higher percentage discount"
+        ],
+        "76d63226": [
+          "Samsung TV",
+          "new Samsung TV"
+        ],
+        "778164c6": [
+          "previous conversation"
+        ],
+        "77eafa52": [
+          "initial quote"
+        ],
+        "7a8d0b71": [
+          "previous chat",
+          "DHL Wellness Retreats campaign"
+        ],
+        "80ec1f4f": [
+          "different museums"
+        ],
+        "80ec1f4f_abs": [
+          "different museums",
+          "December"
+        ],
+        "8752c811": [
+          "27th parameter"
+        ],
+        "88432d0a_abs": [
+          "egg tarts"
+        ],
+        "89527b6b": [
+          "previous conversation"
+        ],
+        "8979f9ec": [
+          "lunch meals"
+        ],
+        "8aef76bc": [
+          "previous conversation"
+        ],
+        "8b9d4367": [
+          "previous conversation"
+        ],
+        "8c18457d": [
+          "brother graduation ceremony",
+          "birthday gift"
+        ],
+        "8cf4d046": [
+          "average GPA",
+          "graduate studies"
+        ],
+        "8cf51dda": [
+          "previous conversation",
+          "grant aim page",
+          "three objectives"
+        ],
+        "91b15a6e": [
+          "minimum"
+        ],
+        "95228167": [
+          "music store",
+          "new guitar"
+        ],
+        "982b5123_abs": [
+          "Sacramento"
+        ],
+        "993da5e2": [
+          "living room furniture"
+        ],
+        "a06e4cfe": [
+          "preferred gin-to-vermouth ratio"
+        ],
+        "a11281a2": [
+          "approximate increase"
+        ],
+        "a3045048": [
+          "best friend birthday party"
+        ],
+        "a96c20ee_abs": [
+          "undergrad course research project"
+        ],
+        "aae3761f": [
+          "three road trip destinations"
+        ],
+        "ad7109d1": [
+          "new internet plan"
+        ],
+        "af8d2e46": [
+          "5-day trip"
+        ],
+        "b0479f84": [
+          "free time tonight",
+          "documentary recommendations"
+        ],
+        "b46e15ed": [
+          "two charity events",
+          "consecutive"
+        ],
+        "b759caee": [
+          "previous conversation",
+          "Instagram handle",
+          "UK-based designer"
+        ],
+        "b86304ba": [
+          "sunset worth"
+        ],
+        "bc8a6e93_abs": [
+          "uncle birthday party"
+        ],
+        "bf659f65": [
+          "music albums"
+        ],
+        "c4f10528": [
+          "great Nasi Goreng"
+        ],
+        "c7cf7dfd": [
+          "previous conversation"
+        ],
+        "c8090214_abs": [
+          "iPad"
+        ],
+        "c8c3f81d": [
+          "favorite running shoes"
+        ],
+        "c9f37c46": [
+          "stand-up comedy specials"
+        ],
+        "caf03d32": [
+          "better results"
+        ],
+        "cc539528": [
+          "previous conversation",
+          "specific back-end programming languages"
+        ],
+        "ceb54acb": [
+          "previous chat",
+          "few other options",
+          "alternative terms",
+          "certain behaviors",
+          "four options"
+        ],
+        "d23cf73b": [
+          "different cuisines"
+        ],
+        "d24813b1": [
+          "small gathering"
+        ],
+        "d3ab962e": [
+          "two consecutive weekends"
+        ],
+        "d596882b": [
+          "vegan eatery"
+        ],
+        "d6233ab6": [
+          "high school reunion"
+        ],
+        "d905b33f": [
+          "percentage discount"
+        ],
+        "dc439ea3": [
+          "previous conversation"
+        ],
+        "e01b8e2f": [
+          "week-long trip"
+        ],
+        "e3fc4d6e": [
+          "previous conversation",
+          "fusion breakthrough"
+        ],
+        "e47becba": [
+          "graduate"
+        ],
+        "e48988bc": [
+          "responsible supply chain practices"
+        ],
+        "e6041065": [
+          "packed shoes"
+        ],
+        "e831120c": [
+          "main Star Wars films"
+        ],
+        "e8a79c70": [
+          "previous conversation"
+        ],
+        "e9327a54": [
+          "unique dessert shop"
+        ],
+        "e982271f": [
+          "previous chat"
+        ],
+        "eac54add": [
+          "significant buisiness milestone"
+        ],
+        "eaca4986": [
+          "previous conversation",
+          "two sad songs"
+        ],
+        "edced276_abs": [
+          "Seattle"
+        ],
+        "eeda8a6d_abs": [
+          "30-gallon tank"
+        ],
+        "f0853d11": [
+          "Hunger event"
+        ],
+        "f523d9fe": [
+          "season available"
+        ],
+        "fca762bc": [
+          "previous conversation"
+        ],
+        "gpt4_18c2b244": [
+          "I signed up for the rewards program at ShopRite",
+          "three events"
+        ],
+        "gpt4_1916e0ea": [
+          "FarmFresh subscription",
+          "online grocery shopping"
+        ],
+        "gpt4_1e4a8aec": [
+          "gardening-related activity"
+        ],
+        "gpt4_2487a7cb": [
+          "Effective Time Management workshop",
+          "Python webinar"
+        ],
+        "gpt4_2ba83207": [
+          "grocery store"
+        ],
+        "gpt4_31ff4165": [
+          "health-related devices"
+        ],
+        "gpt4_372c3eed": [
+          "formal education"
+        ],
+        "gpt4_372c3eed_abs": [
+          "formal education"
+        ],
+        "gpt4_45189cb4": [
+          "sports events"
+        ],
+        "gpt4_468eb064": [
+          "lunch last Tuesday"
+        ],
+        "gpt4_4929293b": [
+          "life event",
+          "relatives"
+        ],
+        "gpt4_4edbafa2": [
+          "BBQ event"
+        ],
+        "gpt4_5438fa52": [
+          "attendance"
+        ],
+        "gpt4_59149c78": [
+          "art-related event two"
+        ],
+        "gpt4_68e94288": [
+          "social media activity"
+        ],
+        "gpt4_70e84552_abs": [
+          "Peter",
+          "purchasing three cows"
+        ],
+        "gpt4_74aed68e": [
+          "Turbocharged Tuesdays auto"
+        ],
+        "gpt4_7abb270c": [
+          "six museums",
+          "earliest"
+        ],
+        "gpt4_7f6b06db": [
+          "three trips",
+          "earliest"
+        ],
+        "gpt4_a56e767c": [
+          "movie festivals"
+        ],
+        "gpt4_b4a80587": [
+          "arrival",
+          "new prime lens"
+        ],
+        "gpt4_b5700ca0": [
+          "religious activity"
+        ],
+        "gpt4_c27434e8_abs": [
+          "Porsche 991 Turbo S",
+          "Porsche 991 Turbo S model"
+        ],
+        "gpt4_d31cdae3": [
+          "family road trip"
+        ],
+        "gpt4_d6585ce8": [
+          "musical events",
+          "earliest"
+        ],
+        "gpt4_d6585ce9": [
+          "music event last Saturday"
+        ],
+        "gpt4_d84a3211": [
+          "bike-related expenses"
+        ],
+        "gpt4_e061b84f": [
+          "three sports events",
+          "earliest"
+        ],
+        "gpt4_e061b84g": [
+          "sports event two"
+        ],
+        "gpt4_e072b769": [
+          "cashback app Ibotta"
+        ],
+        "gpt4_f2262a51": [
+          "different doctors"
+        ],
+        "gpt4_f420262c": [
+          "earliest"
+        ],
+        "gpt4_f420262d": [
+          "Valentine"
+        ],
+        "gpt4_f49edff3": [
+          "three events"
+        ],
+        "gpt4_fe651585_abs": [
+          "Tom"
+        ]
+      }
+    },
+    "E so sintagma >=2 tokens": {
+      "disparos": 153,
+      "ganho": 5,
+      "custo": 134,
+      "liquido": -129,
+      "neutro_abs_ja_certa": 5,
+      "neutro_normal_ja_errada": 9,
+      "recall_das_24": 10,
+      "precisao_disparos_em_abs": 0.065,
+      "temporal": {
+        "disparos": 37,
+        "em_abs": 3
+      },
+      "quais_ganho": [
+        "15745da0_abs",
+        "a96c20ee_abs",
+        "bc8a6e93_abs",
+        "gpt4_70e84552_abs",
+        "gpt4_c27434e8_abs"
+      ],
+      "quais_custo": [
+        "00ca467f",
+        "06878be2",
+        "078150f1",
+        "07b6f563",
+        "09d032c9",
+        "0a34ad58",
+        "0bc8ad93",
+        "0ea62687",
+        "0edc2aef",
+        "1568498a",
+        "16c90bf4",
+        "18dcd5a5",
+        "1903aded",
+        "1a1907b4",
+        "1b9b7252",
+        "1d4da289",
+        "1d4e3b97",
+        "1de5cff2",
+        "1f2b8d4f",
+        "1faac195",
+        "21d02d0d",
+        "25e5aa4f",
+        "27016adc",
+        "2788b940",
+        "2bf43736",
+        "2ce6a0f2",
+        "3249768e",
+        "35a27287",
+        "37f165cf",
+        "38146c39",
+        "3fe836c9",
+        "41275add",
+        "4388e9dd",
+        "4baee567",
+        "4c36ccef",
+        "4dfccbf8",
+        "5025383b",
+        "505af2f5",
+        "51b23612",
+        "55241a1f",
+        "561fabcd",
+        "58470ed2",
+        "58ef2f1c",
+        "5a7937c8",
+        "5d3d2817",
+        "60036106",
+        "6222b6eb",
+        "65240037",
+        "681a1674",
+        "6ae235be",
+        "6b7dfb22",
+        "6c49646a",
+        "6cb6f249",
+        "6e984302",
+        "70b3e69b",
+        "71017277",
+        "7161e7e2",
+        "71a3fd6b",
+        "720133ac",
+        "7405e8b1",
+        "76d63226",
+        "778164c6",
+        "77eafa52",
+        "7a8d0b71",
+        "80ec1f4f",
+        "8752c811",
+        "89527b6b",
+        "8979f9ec",
+        "8aef76bc",
+        "8b9d4367",
+        "8c18457d",
+        "8cf4d046",
+        "8cf51dda",
+        "95228167",
+        "993da5e2",
+        "a06e4cfe",
+        "a11281a2",
+        "a3045048",
+        "ad7109d1",
+        "af8d2e46",
+        "b0479f84",
+        "b46e15ed",
+        "b759caee",
+        "bf659f65",
+        "c4f10528",
+        "c7cf7dfd",
+        "c8c3f81d",
+        "c9f37c46",
+        "caf03d32",
+        "cc539528",
+        "ceb54acb",
+        "d23cf73b",
+        "d24813b1",
+        "d3ab962e",
+        "d596882b",
+        "d905b33f",
+        "dc439ea3",
+        "e01b8e2f",
+        "e3fc4d6e",
+        "e48988bc",
+        "e6041065",
+        "e831120c",
+        "e8a79c70",
+        "e9327a54",
+        "e982271f",
+        "eac54add",
+        "eaca4986",
+        "f0853d11",
+        "f523d9fe",
+        "fca762bc",
+        "gpt4_18c2b244",
+        "gpt4_1916e0ea",
+        "gpt4_1e4a8aec",
+        "gpt4_2487a7cb",
+        "gpt4_2ba83207",
+        "gpt4_31ff4165",
+        "gpt4_372c3eed",
+        "gpt4_45189cb4",
+        "gpt4_468eb064",
+        "gpt4_4929293b",
+        "gpt4_4edbafa2",
+        "gpt4_68e94288",
+        "gpt4_74aed68e",
+        "gpt4_7f6b06db",
+        "gpt4_a56e767c",
+        "gpt4_b4a80587",
+        "gpt4_b5700ca0",
+        "gpt4_d31cdae3",
+        "gpt4_d6585ce9",
+        "gpt4_d84a3211",
+        "gpt4_e061b84g",
+        "gpt4_e072b769",
+        "gpt4_f2262a51",
+        "gpt4_f49edff3"
+      ],
+      "faltando_por_pergunta": {
+        "00ca467f": [
+          "doctor appointments"
+        ],
+        "06878be2": [
+          "photography setup"
+        ],
+        "06f04340": [
+          "homegrown ingredients"
+        ],
+        "078150f1": [
+          "initial goal"
+        ],
+        "07b6f563": [
+          "useful accessories"
+        ],
+        "09d032c9": [
+          "battery life"
+        ],
+        "0a34ad58": [
+          "bit anxious",
+          "helpful tips"
+        ],
+        "0bc8ad93": [
+          "museum two"
+        ],
+        "0ea62687": [
+          "more miles"
+        ],
+        "0edc2aef": [
+          "upcoming trip"
+        ],
+        "1568498a": [
+          "previous chess game"
+        ],
+        "15745da0_abs": [
+          "vintage films"
+        ],
+        "16c90bf4": [
+          "Cordero recipe"
+        ],
+        "18dcd5a5": [
+          "previous chat",
+          "Djinn one-shot"
+        ],
+        "1903aded": [
+          "7th job"
+        ],
+        "1a1907b4": [
+          "upcoming get-together"
+        ],
+        "1b9b7252": [
+          "previous conversation",
+          "free exercises"
+        ],
+        "1d4da289": [
+          "previous conversation",
+          "two-factor authentication methods"
+        ],
+        "1d4e3b97": [
+          "Sunday group rides"
+        ],
+        "1de5cff2": [
+          "previous conversation"
+        ],
+        "1f2b8d4f": [
+          "similar pair"
+        ],
+        "1faac195": [
+          "sister Emily live"
+        ],
+        "21d02d0d": [
+          "March due"
+        ],
+        "25e5aa4f": [
+          "Bachelor degree"
+        ],
+        "27016adc": [
+          "countryside property"
+        ],
+        "2788b940": [
+          "fitness classes"
+        ],
+        "2bf43736": [
+          "previous chat"
+        ],
+        "2ce6a0f2": [
+          "different art-related events"
+        ],
+        "3249768e": [
+          "previous conversation",
+          "fifth bottle"
+        ],
+        "35a27287": [
+          "interesting cultural events"
+        ],
+        "37f165cf": [
+          "two novels"
+        ],
+        "38146c39": [
+          "chocolate chip cookies",
+          "something extra"
+        ],
+        "3fe836c9": [
+          "pre-approval"
+        ],
+        "41275add": [
+          "previous conversation",
+          "Mayo Clinic video"
+        ],
+        "4388e9dd": [
+          "previous chat"
+        ],
+        "4baee567": [
+          "previous chat"
+        ],
+        "4c36ccef": [
+          "romantic Italian restaurant"
+        ],
+        "4dfccbf8": [
+          "Wednesday two"
+        ],
+        "4f54b7c9": [
+          "antique items"
+        ],
+        "5025383b": [
+          "two hobbies"
+        ],
+        "505af2f5": [
+          "new coffee creamer recipe"
+        ],
+        "51b23612": [
+          "previous conversation"
+        ],
+        "55241a1f": [
+          "popular YouTube video"
+        ],
+        "561fabcd": [
+          "previous conversation",
+          "Radiation Amplified zombie"
+        ],
+        "58470ed2": [
+          "previous conversation"
+        ],
+        "58ef2f1c": [
+          "local animal shelter fundraising dinner"
+        ],
+        "5a7937c8": [
+          "faith-related activities"
+        ],
+        "5d3d2817": [
+          "previous occupation"
+        ],
+        "60036106": [
+          "Instagram influencer collaboration"
+        ],
+        "60bf93ed_abs": [
+          "iPad case"
+        ],
+        "6222b6eb": [
+          "previous conversation",
+          "atmospheric correction methods",
+          "GEE tool"
+        ],
+        "65240037": [
+          "recommended ratio"
+        ],
+        "681a1674": [
+          "re-watch"
+        ],
+        "6ae235be": [
+          "CITGO three refineries"
+        ],
+        "6b7dfb22": [
+          "bit stuck",
+          "new inspiration"
+        ],
+        "6c49646a": [
+          "four road trips"
+        ],
+        "6cb6f249": [
+          "social media breaks"
+        ],
+        "6e984302": [
+          "competition four"
+        ],
+        "70b3e69b": [
+          "previous conversation"
+        ],
+        "71017277": [
+          "jewelry last Saturday"
+        ],
+        "7161e7e2": [
+          "previous chat"
+        ],
+        "71a3fd6b": [
+          "Speyer tourism board"
+        ],
+        "720133ac": [
+          "flea medication"
+        ],
+        "7405e8b1": [
+          "higher percentage discount"
+        ],
+        "76d63226": [
+          "Samsung TV",
+          "new Samsung TV"
+        ],
+        "778164c6": [
+          "previous conversation"
+        ],
+        "77eafa52": [
+          "initial quote"
+        ],
+        "7a8d0b71": [
+          "previous chat",
+          "DHL Wellness Retreats campaign"
+        ],
+        "80ec1f4f": [
+          "different museums"
+        ],
+        "80ec1f4f_abs": [
+          "different museums"
+        ],
+        "8752c811": [
+          "27th parameter"
+        ],
+        "88432d0a_abs": [
+          "egg tarts"
+        ],
+        "89527b6b": [
+          "previous conversation"
+        ],
+        "8979f9ec": [
+          "lunch meals"
+        ],
+        "8aef76bc": [
+          "previous conversation"
+        ],
+        "8b9d4367": [
+          "previous conversation"
+        ],
+        "8c18457d": [
+          "brother graduation ceremony",
+          "birthday gift"
+        ],
+        "8cf4d046": [
+          "average GPA",
+          "graduate studies"
+        ],
+        "8cf51dda": [
+          "previous conversation",
+          "grant aim page",
+          "three objectives"
+        ],
+        "95228167": [
+          "music store",
+          "new guitar"
+        ],
+        "993da5e2": [
+          "living room furniture"
+        ],
+        "a06e4cfe": [
+          "preferred gin-to-vermouth ratio"
+        ],
+        "a11281a2": [
+          "approximate increase"
+        ],
+        "a3045048": [
+          "best friend birthday party"
+        ],
+        "a96c20ee_abs": [
+          "undergrad course research project"
+        ],
+        "aae3761f": [
+          "three road trip destinations"
+        ],
+        "ad7109d1": [
+          "new internet plan"
+        ],
+        "af8d2e46": [
+          "5-day trip"
+        ],
+        "b0479f84": [
+          "free time tonight",
+          "documentary recommendations"
+        ],
+        "b46e15ed": [
+          "two charity events"
+        ],
+        "b759caee": [
+          "previous conversation",
+          "Instagram handle",
+          "UK-based designer"
+        ],
+        "b86304ba": [
+          "sunset worth"
+        ],
+        "bc8a6e93_abs": [
+          "uncle birthday party"
+        ],
+        "bf659f65": [
+          "music albums"
+        ],
+        "c4f10528": [
+          "great Nasi Goreng"
+        ],
+        "c7cf7dfd": [
+          "previous conversation"
+        ],
+        "c8c3f81d": [
+          "favorite running shoes"
+        ],
+        "c9f37c46": [
+          "stand-up comedy specials"
+        ],
+        "caf03d32": [
+          "better results"
+        ],
+        "cc539528": [
+          "previous conversation",
+          "specific back-end programming languages"
+        ],
+        "ceb54acb": [
+          "previous chat",
+          "few other options",
+          "alternative terms",
+          "certain behaviors",
+          "four options"
+        ],
+        "d23cf73b": [
+          "different cuisines"
+        ],
+        "d24813b1": [
+          "small gathering"
+        ],
+        "d3ab962e": [
+          "two consecutive weekends"
+        ],
+        "d596882b": [
+          "vegan eatery"
+        ],
+        "d6233ab6": [
+          "high school reunion"
+        ],
+        "d905b33f": [
+          "percentage discount"
+        ],
+        "dc439ea3": [
+          "previous conversation"
+        ],
+        "e01b8e2f": [
+          "week-long trip"
+        ],
+        "e3fc4d6e": [
+          "previous conversation",
+          "fusion breakthrough"
+        ],
+        "e48988bc": [
+          "responsible supply chain practices"
+        ],
+        "e6041065": [
+          "packed shoes"
+        ],
+        "e831120c": [
+          "main Star Wars films"
+        ],
+        "e8a79c70": [
+          "previous conversation"
+        ],
+        "e9327a54": [
+          "unique dessert shop"
+        ],
+        "e982271f": [
+          "previous chat"
+        ],
+        "eac54add": [
+          "significant buisiness milestone"
+        ],
+        "eaca4986": [
+          "previous conversation",
+          "two sad songs"
+        ],
+        "eeda8a6d_abs": [
+          "30-gallon tank"
+        ],
+        "f0853d11": [
+          "Hunger event"
+        ],
+        "f523d9fe": [
+          "season available"
+        ],
+        "fca762bc": [
+          "previous conversation"
+        ],
+        "gpt4_18c2b244": [
+          "I signed up for the rewards program at ShopRite",
+          "three events"
+        ],
+        "gpt4_1916e0ea": [
+          "FarmFresh subscription",
+          "online grocery shopping"
+        ],
+        "gpt4_1e4a8aec": [
+          "gardening-related activity"
+        ],
+        "gpt4_2487a7cb": [
+          "Effective Time Management workshop",
+          "Python webinar"
+        ],
+        "gpt4_2ba83207": [
+          "grocery store"
+        ],
+        "gpt4_31ff4165": [
+          "health-related devices"
+        ],
+        "gpt4_372c3eed": [
+          "formal education"
+        ],
+        "gpt4_372c3eed_abs": [
+          "formal education"
+        ],
+        "gpt4_45189cb4": [
+          "sports events"
+        ],
+        "gpt4_468eb064": [
+          "lunch last Tuesday"
+        ],
+        "gpt4_4929293b": [
+          "life event"
+        ],
+        "gpt4_4edbafa2": [
+          "BBQ event"
+        ],
+        "gpt4_59149c78": [
+          "art-related event two"
+        ],
+        "gpt4_68e94288": [
+          "social media activity"
+        ],
+        "gpt4_70e84552_abs": [
+          "purchasing three cows"
+        ],
+        "gpt4_74aed68e": [
+          "Turbocharged Tuesdays auto"
+        ],
+        "gpt4_7abb270c": [
+          "six museums"
+        ],
+        "gpt4_7f6b06db": [
+          "three trips"
+        ],
+        "gpt4_a56e767c": [
+          "movie festivals"
+        ],
+        "gpt4_b4a80587": [
+          "new prime lens"
+        ],
+        "gpt4_b5700ca0": [
+          "religious activity"
+        ],
+        "gpt4_c27434e8_abs": [
+          "Porsche 991 Turbo S",
+          "Porsche 991 Turbo S model"
+        ],
+        "gpt4_d31cdae3": [
+          "family road trip"
+        ],
+        "gpt4_d6585ce8": [
+          "musical events"
+        ],
+        "gpt4_d6585ce9": [
+          "music event last Saturday"
+        ],
+        "gpt4_d84a3211": [
+          "bike-related expenses"
+        ],
+        "gpt4_e061b84f": [
+          "three sports events"
+        ],
+        "gpt4_e061b84g": [
+          "sports event two"
+        ],
+        "gpt4_e072b769": [
+          "cashback app Ibotta"
+        ],
+        "gpt4_f2262a51": [
+          "different doctors"
+        ],
+        "gpt4_f49edff3": [
+          "three events"
+        ]
+      }
+    },
+    "F tudo, casa por token": {
+      "disparos": 56,
+      "ganho": 6,
+      "custo": 36,
+      "liquido": -30,
+      "neutro_abs_ja_certa": 6,
+      "neutro_normal_ja_errada": 8,
+      "recall_das_24": 12,
+      "precisao_disparos_em_abs": 0.214,
+      "temporal": {
+        "disparos": 19,
+        "em_abs": 4
+      },
+      "quais_ganho": [
+        "a96c20ee_abs",
+        "bc8a6e93_abs",
+        "c8090214_abs",
+        "gpt4_70e84552_abs",
+        "gpt4_c27434e8_abs",
+        "gpt4_fe651585_abs"
+      ],
+      "quais_custo": [
+        "09d032c9",
+        "0a34ad58",
+        "0edc2aef",
+        "10d9b85a",
+        "1568498a",
+        "1903aded",
+        "1d4e3b97",
+        "2318644b",
+        "25e5aa4f",
+        "2788b940",
+        "2bf43736",
+        "37f165cf",
+        "38146c39",
+        "4baee567",
+        "4dfccbf8",
+        "58470ed2",
+        "7a8d0b71",
+        "8752c811",
+        "8cf4d046",
+        "91b15a6e",
+        "a11281a2",
+        "b0479f84",
+        "b46e15ed",
+        "c8f1aeed",
+        "e47becba",
+        "eac54add",
+        "eaca4986",
+        "gpt4_372c3eed",
+        "gpt4_4929293b",
+        "gpt4_5438fa52",
+        "gpt4_7f6b06db",
+        "gpt4_b4a80587",
+        "gpt4_d31cdae3",
+        "gpt4_d6585ce9",
+        "gpt4_f420262c",
+        "gpt4_fe651585"
+      ],
+      "faltando_por_pergunta": {
+        "06f04340": [
+          "homegrown ingredients"
+        ],
+        "0862e8bf_abs": [
+          "hamster"
+        ],
+        "09d032c9": [
+          "battery life"
+        ],
+        "0a34ad58": [
+          "bit anxious"
+        ],
+        "0edc2aef": [
+          "Miami"
+        ],
+        "10d9b85a": [
+          "conferences"
+        ],
+        "1568498a": [
+          "previous chess game"
+        ],
+        "1903aded": [
+          "7th job"
+        ],
+        "1d4e3b97": [
+          "Sunday group rides"
+        ],
+        "2318644b": [
+          "Hawaii"
+        ],
+        "25e5aa4f": [
+          "Bachelor",
+          "Bachelor degree"
+        ],
+        "2788b940": [
+          "typical"
+        ],
+        "29f2956b_abs": [
+          "violin"
+        ],
+        "2bf43736": [
+          "previous chat"
+        ],
+        "32260d93": [
+          "movie",
+          "tonight"
+        ],
+        "37f165cf": [
+          "January"
+        ],
+        "38146c39": [
+          "chocolate chip cookies"
+        ],
+        "4baee567": [
+          "previous chat"
+        ],
+        "4dfccbf8": [
+          "Wednesday two"
+        ],
+        "4f54b7c9": [
+          "inherit"
+        ],
+        "58470ed2": [
+          "previous conversation"
+        ],
+        "60bf93ed_abs": [
+          "iPad",
+          "iPad case"
+        ],
+        "7a8d0b71": [
+          "previous chat"
+        ],
+        "80ec1f4f_abs": [
+          "December"
+        ],
+        "8752c811": [
+          "27th parameter"
+        ],
+        "8cf4d046": [
+          "graduate studies"
+        ],
+        "91b15a6e": [
+          "minimum"
+        ],
+        "982b5123_abs": [
+          "Sacramento"
+        ],
+        "a11281a2": [
+          "approximate increase"
+        ],
+        "a96c20ee_abs": [
+          "undergrad course research project"
+        ],
+        "b0479f84": [
+          "free time tonight"
+        ],
+        "b46e15ed": [
+          "consecutive"
+        ],
+        "bc8a6e93_abs": [
+          "uncle birthday party"
+        ],
+        "c8090214_abs": [
+          "iPad"
+        ],
+        "c8f1aeed": [
+          "requirement"
+        ],
+        "e47becba": [
+          "graduate"
+        ],
+        "eac54add": [
+          "significant buisiness milestone"
+        ],
+        "eaca4986": [
+          "chord progression"
+        ],
+        "edced276_abs": [
+          "Seattle"
+        ],
+        "gpt4_372c3eed": [
+          "formal education"
+        ],
+        "gpt4_4929293b": [
+          "relatives"
+        ],
+        "gpt4_5438fa52": [
+          "attendance"
+        ],
+        "gpt4_70e84552_abs": [
+          "Peter"
+        ],
+        "gpt4_7abb270c": [
+          "six museums",
+          "earliest"
+        ],
+        "gpt4_7f6b06db": [
+          "earliest"
+        ],
+        "gpt4_8279ba03": [
+          "appliance"
+        ],
+        "gpt4_b4a80587": [
+          "arrival"
+        ],
+        "gpt4_c27434e8_abs": [
+          "Porsche 991 Turbo S",
+          "Porsche 991 Turbo S model"
+        ],
+        "gpt4_d31cdae3": [
+          "narrator"
+        ],
+        "gpt4_d6585ce8": [
+          "earliest"
+        ],
+        "gpt4_d6585ce9": [
+          "music event last Saturday"
+        ],
+        "gpt4_e061b84f": [
+          "earliest"
+        ],
+        "gpt4_f420262c": [
+          "earliest"
+        ],
+        "gpt4_f420262d": [
+          "Valentine"
+        ],
+        "gpt4_fe651585": [
+          "parent"
+        ],
+        "gpt4_fe651585_abs": [
+          "Tom",
+          "parent"
+        ]
+      }
+    },
+    "G proprios so multi-token": {
+      "disparos": 3,
+      "ganho": 1,
+      "custo": 2,
+      "liquido": -1,
+      "neutro_abs_ja_certa": 0,
+      "neutro_normal_ja_errada": 0,
+      "recall_das_24": 1,
+      "precisao_disparos_em_abs": 0.333,
+      "temporal": {
+        "disparos": 2,
+        "em_abs": 1
+      },
+      "quais_ganho": [
+        "gpt4_c27434e8_abs"
+      ],
+      "quais_custo": [
+        "76d63226",
+        "gpt4_18c2b244"
+      ],
+      "faltando_por_pergunta": {
+        "76d63226": [
+          "Samsung TV"
+        ],
+        "gpt4_18c2b244": [
+          "I signed up for the rewards program at ShopRite"
+        ],
+        "gpt4_c27434e8_abs": [
+          "Porsche 991 Turbo S"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "por_pergunta": {
+    "0862e8bf_abs": {
+      "classe": "termo",
+      "hoje_certa": true,
+      "pergunta": "What is the name of my hamster?",
+      "termos": {
+        "hamster": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "09ba9854_abs": {
+      "classe": "sem_termo",
+      "hoje_certa": false,
+      "pergunta": "How much will I save by taking the bus from the airport to my hotel instead of a taxi?",
+      "termos": {}
+    },
+    "15745da0_abs": {
+      "classe": "termo",
+      "hoje_certa": false,
+      "pergunta": "How long have I been collecting vintage films?",
+      "termos": {
+        "vintage films": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "19b5f2b3_abs": {
+      "classe": "vinculo",
+      "hoje_certa": false,
+      "pergunta": "How long was I in Korea for?",
+      "termos": {
+        "Korea": {
+          "palavra_inteira": 8,
+          "substring": 25
+        }
+      }
+    },
+    "2311e44b_abs": {
+      "classe": "sem_termo",
+      "hoje_certa": true,
+      "pergunta": "How many pages do I have left to read in 'Sapiens'?",
+      "termos": {}
+    },
+    "29f2956b_abs": {
+      "classe": "termo",
+      "hoje_certa": true,
+      "pergunta": "How much time do I dedicate to practicing violin every day?",
+      "termos": {
+        "violin": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "60bf93ed_abs": {
+      "classe": "termo",
+      "hoje_certa": true,
+      "pergunta": "How many days did it take for my iPad case to arrive after I bought it?",
+      "termos": {
+        "iPad case": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "6456829e_abs": {
+      "classe": "vinculo",
+      "hoje_certa": true,
+      "pergunta": "How many plants did I initially plant for tomatoes and chili peppers?",
+      "termos": {
+        "chili peppers": {
+          "palavra_inteira": 3,
+          "substring": 3
+        }
+      }
+    },
+    "80ec1f4f_abs": {
+      "classe": "sem_termo",
+      "hoje_certa": true,
+      "pergunta": "How many different museums or galleries did I visit in December?",
+      "termos": {}
+    },
+    "88432d0a_abs": {
+      "classe": "termo",
+      "hoje_certa": true,
+      "pergunta": "How many times did I bake egg tarts in the past two weeks?",
+      "termos": {
+        "egg tarts": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "982b5123_abs": {
+      "classe": "termo",
+      "hoje_certa": true,
+      "pergunta": "When did I book the Airbnb in Sacramento?",
+      "termos": {
+        "Sacramento": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "a96c20ee_abs": {
+      "classe": "termo",
+      "hoje_certa": false,
+      "pergunta": "At which university did I present a poster for my undergrad course research project?",
+      "termos": {
+        "undergrad course research project": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "ba358f49_abs": {
+      "classe": "sem_termo",
+      "hoje_certa": true,
+      "pergunta": "How old will Rachel be when I get married?",
+      "termos": {}
+    },
+    "bc8a6e93_abs": {
+      "classe": "termo",
+      "hoje_certa": false,
+      "pergunta": "What did I bake for my uncle's birthday party?",
+      "termos": {
+        "uncle": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "c8090214_abs": {
+      "classe": "termo",
+      "hoje_certa": false,
+      "pergunta": "How many days before I bought my iPad did I attend the Holiday Market?",
+      "termos": {
+        "iPad": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "e5ba910e_abs": {
+      "classe": "vinculo",
+      "hoje_certa": true,
+      "pergunta": "What is the total cost of my recently purchased headphones and the iPad?",
+      "termos": {
+        "iPad": {
+          "palavra_inteira": 1,
+          "substring": 1
+        }
+      }
+    },
+    "edced276_abs": {
+      "classe": "termo",
+      "hoje_certa": true,
+      "pergunta": "How many days did I spend in total traveling in Hawaii and in Seattle?",
+      "termos": {
+        "Seattle": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "eeda8a6d_abs": {
+      "classe": "termo",
+      "hoje_certa": true,
+      "pergunta": "How many fish are there in my 30-gallon tank?",
+      "termos": {
+        "30-gallon tank": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "f4f1d8a4_abs": {
+      "classe": "vinculo",
+      "hoje_certa": true,
+      "pergunta": "What did my dad gave me as a birthday gift?",
+      "termos": {
+        "dad": {
+          "palavra_inteira": 6,
+          "substring": 6
+        }
+      }
+    },
+    "gpt4_372c3eed_abs": {
+      "classe": "sem_termo",
+      "hoje_certa": true,
+      "pergunta": "How many years in total did I spend in formal education from high school to the completion of my Master's degree?",
+      "termos": {}
+    },
+    "gpt4_70e84552_abs": {
+      "classe": "termo",
+      "hoje_certa": false,
+      "pergunta": "Which task did I complete first, fixing the fence or purchasing three cows from Peter?",
+      "termos": {
+        "Peter": {
+          "palavra_inteira": 0,
+          "substring": 0
+        },
+        "cows": {
+          "palavra_inteira": 1,
+          "substring": 1
+        }
+      }
+    },
+    "gpt4_93159ced_abs": {
+      "classe": "vinculo",
+      "hoje_certa": false,
+      "pergunta": "How long have I been working before I started my current job at Google?",
+      "termos": {
+        "Google": {
+          "palavra_inteira": 36,
+          "substring": 36
+        }
+      }
+    },
+    "gpt4_c27434e8_abs": {
+      "classe": "termo",
+      "hoje_certa": false,
+      "pergunta": "Which project did I start first, the Ferrari model or the Porsche 991 Turbo S model?",
+      "termos": {
+        "Porsche 991 Turbo S": {
+          "palavra_inteira": 0,
+          "substring": 0
+        }
+      }
+    },
+    "gpt4_fe651585_abs": {
+      "classe": "termo",
+      "hoje_certa": false,
+      "pergunta": "Who became a parent first, Tom or Alex?",
+      "termos": {
+        "Tom": {
+          "palavra_inteira": 0,
+          "substring": 114
+        }
+      }
+    }
+  },
+  "contagem": {
+    "termo": [
+      "0862e8bf_abs",
+      "15745da0_abs",
+      "29f2956b_abs",
+      "60bf93ed_abs",
+      "88432d0a_abs",
+      "982b5123_abs",
+      "a96c20ee_abs",
+      "bc8a6e93_abs",
+      "c8090214_abs",
+      "edced276_abs",
+      "eeda8a6d_abs",
+      "gpt4_70e84552_abs",
+      "gpt4_c27434e8_abs",
+      "gpt4_fe651585_abs"
+    ],
+    "vinculo": [
+      "19b5f2b3_abs",
+      "6456829e_abs",
+      "e5ba910e_abs",
+      "f4f1d8a4_abs",
+      "gpt4_93159ced_abs"
+    ],
+    "sem_termo": [
+      "09ba9854_abs",
+      "2311e44b_abs",
+      "80ec1f4f_abs",
+      "ba358f49_abs",
+      "gpt4_372c3eed_abs"
+    ]
+  }
+}

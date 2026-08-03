@@ -1,0 +1,272 @@
+{
+  "campea (nome proprio ausente)": {
+    "disparos": 9,
+    "em_abs": 7,
+    "ganho": 4,
+    "custo": 1,
+    "liquido": 3,
+    "precisao": 0.778,
+    "quais_ganho": [
+      "c8090214_abs",
+      "gpt4_70e84552_abs",
+      "gpt4_c27434e8_abs",
+      "gpt4_fe651585_abs"
+    ],
+    "quais_custo": [
+      "25e5aa4f"
+    ],
+    "faltando": {
+      "25e5aa4f": [
+        "Bachelor"
+      ],
+      "60bf93ed_abs": [
+        "iPad"
+      ],
+      "982b5123_abs": [
+        "Sacramento"
+      ],
+      "c8090214_abs": [
+        "iPad"
+      ],
+      "edced276_abs": [
+        "Seattle"
+      ],
+      "gpt4_70e84552_abs": [
+        "Peter"
+      ],
+      "gpt4_c27434e8_abs": [
+        "Porsche 991 Turbo S"
+      ],
+      "gpt4_f420262d": [
+        "Valentine"
+      ],
+      "gpt4_fe651585_abs": [
+        "Tom"
+      ]
+    }
+  },
+  "H token isolado, sem filtro": {
+    "disparos": 30,
+    "em_abs": 12,
+    "ganho": 6,
+    "custo": 14,
+    "liquido": -8,
+    "precisao": 0.4,
+    "quais_ganho": [
+      "a96c20ee_abs",
+      "bc8a6e93_abs",
+      "c8090214_abs",
+      "gpt4_70e84552_abs",
+      "gpt4_c27434e8_abs",
+      "gpt4_fe651585_abs"
+    ],
+    "quais_custo": [
+      "10d9b85a",
+      "1903aded",
+      "25e5aa4f",
+      "37f165cf",
+      "4dfccbf8",
+      "8752c811",
+      "91b15a6e",
+      "b46e15ed",
+      "eac54add",
+      "gpt4_5438fa52",
+      "gpt4_7f6b06db",
+      "gpt4_b4a80587",
+      "gpt4_d6585ce9",
+      "gpt4_f420262c"
+    ],
+    "faltando": {
+      "0862e8bf_abs": [
+        "hamster"
+      ],
+      "10d9b85a": [
+        "conferences"
+      ],
+      "1903aded": [
+        "7th"
+      ],
+      "25e5aa4f": [
+        "bachelor"
+      ],
+      "29f2956b_abs": [
+        "violin"
+      ],
+      "37f165cf": [
+        "january"
+      ],
+      "4dfccbf8": [
+        "wednesday"
+      ],
+      "60bf93ed_abs": [
+        "ipad"
+      ],
+      "80ec1f4f_abs": [
+        "december"
+      ],
+      "8752c811": [
+        "27th"
+      ],
+      "91b15a6e": [
+        "minimum"
+      ],
+      "982b5123_abs": [
+        "sacramento"
+      ],
+      "a96c20ee_abs": [
+        "undergrad"
+      ],
+      "b46e15ed": [
+        "consecutive"
+      ],
+      "bc8a6e93_abs": [
+        "uncle"
+      ],
+      "c8090214_abs": [
+        "ipad"
+      ],
+      "eac54add": [
+        "buisiness"
+      ],
+      "edced276_abs": [
+        "seattle"
+      ],
+      "gpt4_5438fa52": [
+        "attendance"
+      ],
+      "gpt4_70e84552_abs": [
+        "peter"
+      ],
+      "gpt4_7abb270c": [
+        "earliest",
+        "six"
+      ],
+      "gpt4_7f6b06db": [
+        "earliest"
+      ],
+      "gpt4_b4a80587": [
+        "arrival"
+      ],
+      "gpt4_c27434e8_abs": [
+        "991",
+        "Porsche 991 Turbo S",
+        "porsche"
+      ],
+      "gpt4_d6585ce8": [
+        "earliest"
+      ],
+      "gpt4_d6585ce9": [
+        "saturday"
+      ],
+      "gpt4_e061b84f": [
+        "earliest"
+      ],
+      "gpt4_f420262c": [
+        "earliest"
+      ],
+      "gpt4_f420262d": [
+        "valentine"
+      ],
+      "gpt4_fe651585_abs": [
+        "tom"
+      ]
+    }
+  },
+  "H token isolado, sem data/ordinal": {
+    "disparos": 20,
+    "em_abs": 11,
+    "ganho": 6,
+    "custo": 7,
+    "liquido": -1,
+    "precisao": 0.55,
+    "quais_ganho": [
+      "a96c20ee_abs",
+      "bc8a6e93_abs",
+      "c8090214_abs",
+      "gpt4_70e84552_abs",
+      "gpt4_c27434e8_abs",
+      "gpt4_fe651585_abs"
+    ],
+    "quais_custo": [
+      "10d9b85a",
+      "25e5aa4f",
+      "91b15a6e",
+      "b46e15ed",
+      "eac54add",
+      "gpt4_5438fa52",
+      "gpt4_b4a80587"
+    ],
+    "faltando": {
+      "0862e8bf_abs": [
+        "hamster"
+      ],
+      "10d9b85a": [
+        "conferences"
+      ],
+      "25e5aa4f": [
+        "bachelor"
+      ],
+      "29f2956b_abs": [
+        "violin"
+      ],
+      "60bf93ed_abs": [
+        "ipad"
+      ],
+      "91b15a6e": [
+        "minimum"
+      ],
+      "982b5123_abs": [
+        "sacramento"
+      ],
+      "a96c20ee_abs": [
+        "undergrad"
+      ],
+      "b46e15ed": [
+        "consecutive"
+      ],
+      "bc8a6e93_abs": [
+        "uncle"
+      ],
+      "c8090214_abs": [
+        "ipad"
+      ],
+      "eac54add": [
+        "buisiness"
+      ],
+      "edced276_abs": [
+        "seattle"
+      ],
+      "gpt4_5438fa52": [
+        "attendance"
+      ],
+      "gpt4_70e84552_abs": [
+        "peter"
+      ],
+      "gpt4_7abb270c": [
+        "six"
+      ],
+      "gpt4_b4a80587": [
+        "arrival"
+      ],
+      "gpt4_c27434e8_abs": [
+        "991",
+        "Porsche 991 Turbo S",
+        "porsche"
+      ],
+      "gpt4_f420262d": [
+        "valentine"
+      ],
+      "gpt4_fe651585_abs": [
+        "tom"
+      ]
+    }
+  },
+  "bootstrap_campea": {
+    "liquido": 3,
+    "ci90": [
+      0,
+      7
+    ],
+    "p_nao_positivo": 0.1264
+  }
+}

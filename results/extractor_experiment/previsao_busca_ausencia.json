@@ -1,0 +1,49 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar qualquer medicao",
+
+  "a_proposta": "Verificar ausencia com busca literal/embedding, nao com o modelo. Extrair da pergunta os candidatos a entidade SEM LLM (sequencias capitalizadas, termos entre aspas, sintagmas apos the/my/a) e recusar se alguma entidade nao aparecer no acervo.",
+
+  "de_onde_vem": "dos 48 falsos positivos do conferente v2, em 33 (69%) a coisa que ele diz faltar esta ESCRITA na memoria palavra por palavra. Ele falha em ACHAR, nao em raciocinar. Se o modo de falha e' de BUSCA, uma busca deveria ser melhor que o modelo — e' o argumento inteiro do braco.",
+
+  "linha_de_base_medida_hoje": {
+    "sistema": "resultados_sistema.json, 375/422",
+    "abstencoes_ja_certas": 14,
+    "o_pote": 10,
+    "as_10_erradas_por_rota": {"temporal": 5, "tronco": 3, "contagem": 1, "temporal(15745da0)": 1},
+    "licenca_em_temporal": "14 recusas / 6 certas = 43% de precisao, 100% de recall",
+    "conferente_v2": "96% de recall, 20% de falso positivo"
+  },
+
+  "contabilidade_declarada": {
+    "ganho": "das 10 perguntas _abs hoje ERRADAS, em quantas a regra dispara (dispara = passamos a recusar = acerto)",
+    "custo": "das perguntas NAO-_abs hoje CERTAS, em quantas a regra dispara (dispara = passamos a recusar = erro novo)",
+    "neutro": "disparo nas 14 _abs ja certas (nao muda nada) e nas nao-_abs ja erradas (nao muda nada)",
+    "liquido": "ganho - custo"
+  },
+
+  "a_barra": {
+    "vale_implementar": "liquido >= +4 E ganho >= 5 das 10",
+    "vale_continuar_investigando": "liquido entre +2 e +3",
+    "morto": "liquido <= 0",
+    "precisao_minima": "dos disparos totais, >= 67% em perguntas _abs — abaixo disso nao bate o que a licenca ja faz sozinha (43% em temporal, 64% no tronco, 86% em KU)",
+    "comparacao_direta_em_temporal": "a licenca faz 14 recusas para 6 certas. A busca precisa fazer MENOS recusas para as MESMAS 6, ou as mesmas 14 para MAIS de 6."
+  },
+
+  "previsao_pontual": {
+    "ganho_das_10": {"ponto": 5, "faixa": [3, 8]},
+    "custo_nas_ja_certas": {"ponto": 12, "faixa": [3, 40]},
+    "liquido": {"ponto": -7, "faixa": [-37, 5]},
+    "veredito_esperado": "MORTO ou no maximo 'continuar investigando'"
+  },
+
+  "o_raciocinio_da_previsao": "duas forcas opostas. (1) A favor: entre as 10 do pote ha' entidade nomeada e literalmente ausente em pelo menos Korea, Porsche 991 Turbo S, Tom, iPad, Peter/cows, uncle, vintage films — parece facil. (2) Contra: o acervo tem ~78 mil palavras. Nessa escala quase toda palavra isolada aparece por acaso, entao o teste so' discrimina no nivel de SINTAGMA ('vintage films', 'undergrad course research project') — e sintagma de pergunta quase nunca aparece verbatim no acervo, nem nas perguntas normais. Espero que a mesma regra que pega o Porsche dispare em dezenas de perguntas respondiveis. Se existir um ponto de operacao com sintagma longo o bastante para discriminar e curto o bastante para casar, ele e' estreito.",
+
+  "o_que_derrubaria_o_braco_independente_do_numero": "metade do pote nao tem entidade ausente nenhuma: em 'How many pages do I have left to read in Sapiens?' o Sapiens ESTA no acervo e o que falta e' o valor derivado; idem 'quanto economizo com o onibus', 'quantos anos de mestrado', 'quantos museus em dezembro'. Para essas a busca nao tem sinal por construcao — sao o mesmo caso que o conferente v2 tentou proibir por prompt. O teto de RECALL da busca literal e' o subconjunto 'entidade nomeada ausente', e ele precisa ser contado antes de qualquer regra.",
+
+  "regras_do_teste": [
+    "zero chamadas a LLM/Vertex",
+    "controle = TODAS as 398 nao-_abs, nao amostra",
+    "reportar a fronteira de variantes, nao so' a melhor",
+    "se nenhuma variante bater a barra, o veredito e' negativo e fica registrado"
+  ]
+}

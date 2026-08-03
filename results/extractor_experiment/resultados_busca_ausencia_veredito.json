@@ -1,0 +1,124 @@
+{
+  "medido_em": "2026-08-03",
+  "previsao": "previsao_busca_ausencia.json, escrita antes",
+  "chamadas_de_modelo": 0,
+  "a_regra_campea": {
+    "entidade": "termo entre aspas + sequencia capitalizada (inclui camelCase tipo iPad), cortada por pontuacao, sem palavra interrogativa/generica/mes/dia",
+    "casamento": "todos os tokens de conteudo dentro de uma janela de 8 palavras; prefixo tolerado a partir de 4 letras; recuo para singular/plural",
+    "acervo": "texto inteiro (turnos do usuario E do assistente)",
+    "acao": "se alguma entidade nao aparece, responder 'not mentioned'",
+    "codigo": "busca_ausencia.py; medicao em varrer_busca_ausencia.py e fechar_busca_ausencia.py"
+  },
+  "matriz_de_confusao": {
+    "todas_as_422": {
+      "TP": 7,
+      "FN": 17,
+      "FP": 3,
+      "TN": 395,
+      "precisao": 0.7,
+      "recall": 0.29
+    },
+    "sem_rota_de_recomendacao_392": {
+      "TP": 7,
+      "FN": 17,
+      "FP": 2,
+      "TN": 366,
+      "precisao": 0.78,
+      "recall": 0.29
+    },
+    "so_temporal_129": {
+      "TP": 4,
+      "FN": 2,
+      "FP": 0,
+      "TN": 123,
+      "precisao": 1.0,
+      "recall": 0.67
+    },
+    "fora_da_amostra_ku_78": {
+      "disparos": 1,
+      "em_abs": 1,
+      "ganho": 0,
+      "custo": 0
+    }
+  },
+  "contabilidade_de_placar": {
+    "ganho": 4,
+    "custo": 1,
+    "liquido": 3,
+    "bootstrap_ci90": [
+      0,
+      7
+    ],
+    "p_liquido_nao_positivo": 0.126,
+    "so_temporal": {
+      "ganho": 4,
+      "custo": 0,
+      "liquido": 4
+    },
+    "as_4_viradas": [
+      "c8090214_abs",
+      "gpt4_70e84552_abs",
+      "gpt4_c27434e8_abs",
+      "gpt4_fe651585_abs"
+    ],
+    "o_custo": "25e5aa4f — 'Where did I complete my Bachelor's degree' e o acervo diz 'i completed my undergrad in cs from ucla'",
+    "as_4_ja_foram_corrigidas": "em resultados_licenca_acervo.json as quatro tem resposta 'not mentioned' e certo=true pelo corretor oficial. O ganho nao depende de o corretor aceitar a recusa — ja' aceitou, verbatim."
+  },
+  "comparacao": {
+    "licenca_em_temporal": "14 recusas, 6 certas, precisao 43%",
+    "conferente_v2": "recall 96%, falso positivo 20%",
+    "busca_em_temporal": "4 recusas, 4 certas, precisao 100%, recall 4 de 6",
+    "leitura": "a busca troca recall por precisao. Ela nao substitui a licenca; ela e' o unico mecanismo medido nesta bancada que recusa em temporal sem custo."
+  },
+  "censo_termo_ou_vinculo": {
+    "medido_em": "censo_termo_ou_vinculo.py, resultados_censo_termo_ou_vinculo.json",
+    "pergunta": "nas 24 _abs, o que o gabarito diz faltar e' um TERMO que nao ocorre, ou um VINCULO entre termo presente e evento ausente?",
+    "das_24": {
+      "termo_ausente": 14,
+      "vinculo_ausente": 5,
+      "nenhum_termo_nomeado": 5
+    },
+    "das_10_do_pote": {
+      "termo_ausente": 7,
+      "vinculo_ausente": 2,
+      "nenhum_termo_nomeado": 1
+    },
+    "os_2_de_vinculo": {
+      "19b5f2b3_abs": "'korea' 8 vezes como palavra inteira (+17 'korean'); o usuario planeja ir a Coreia do Sul",
+      "gpt4_93159ced_abs": "'google' 36 vezes, todas Google Photos/Drive/Calendar/Sheets"
+    },
+    "correcao_de_um_numero_do_censo_alheio": "'Tom' NAO e' caso de vinculo. Palavra inteira: 0 ocorrencias. As ~20 (aqui 114) sao substring — custom 23, customizable 18, customer 17, tomatoes 11, ottoman 6, tomorrow 2. Contado por palavra inteira, gpt4_fe651585_abs e' termo ausente, a regra dispara nela e o corretor oficial ja' validou a recusa.",
+    "direcao_do_erro": "o caso de vinculo produz FALSO NEGATIVO: a regra ve o termo, nao dispara, nao cobra nada. Ele encolhe o premio; nao cria dano. O que cobra sao os falsos positivos, e esses vem de sinonimo e morfologia, nao de vinculo."
+  },
+  "o_teto_do_metodo": {
+    "pote_estimado_pelo_lead": 10,
+    "endereçavel_por_busca_literal": 7,
+    "alcancado_pela_campea_sem_custo_extra": 4,
+    "cego_por_construcao": 3,
+    "cego_por_construcao_quais": {
+      "19b5f2b3_abs": "VINCULO — 'korea' 8 vezes palavra inteira; o usuario planeja ir a Coreia do Sul e nunca foi",
+      "gpt4_93159ced_abs": "VINCULO — 'google' 36 vezes, todas Google Photos/Drive/Calendar",
+      "09ba9854_abs": "SEM TERMO — bus, airport, hotel, taxi todos presentes; falta o PRECO do onibus"
+    },
+    "termo_ausente_que_a_campea_nao_alcanca": {
+      "15745da0_abs": "'vintage films' 0 ocorrencias como bigrama, mas 'vintage' 17 e 'film' 67 isolados",
+      "bc8a6e93_abs": "'uncle' 0; o acervo tem festa da SOBRINHA",
+      "a96c20ee_abs": "'undergrad' 0; o acervo tem poster de TESE",
+      "por_que": "os tres sao substantivo comum em minuscula, fora do que 'sequencia capitalizada + termo entre aspas' extrai"
+    },
+    "o_preco_de_afrouxar": "a variante que dispara por token de conteudo isolado alcanca esses dois — ganho 6 — mas cobra 7 falsos e da liquido -1, mesmo depois de vetar mes, dia da semana e ordinal. Os falsos sao 'conferences', 'minimum', 'consecutive', 'attendance', 'arrival', 'buisiness' (erro de digitacao NA PERGUNTA) e 'bachelor'."
+  },
+  "por_que_embedding_nao_salva": "os 3 cegos e os 3 de extracao falham todos porque existe no acervo uma coisa SEMANTICAMENTE VIZINHA da que a pergunta nomeia — Google Drive por emprego no Google, Coreia planejada por Coreia visitada, cameras vintage por filmes vintage, festa da sobrinha por festa do tio, poster de tese por poster de graduacao. Casamento mais frouxo so' pode aumentar a taxa de 'achei', que e' a direcao errada em todos eles. Embedding ajudaria num unico lugar: o falso positivo 'Bachelor's' vs 'undergrad'. Vale 1 ponto no maximo, e o cache atual nao cobre vetor por entidade.",
+  "veredito_contra_a_barra_declarada": {
+    "vale_implementar (liq>=+4 E ganho>=5)": false,
+    "vale_continuar (liq +2 a +3)": true,
+    "precisao >= 67%": true,
+    "menos_recusas_para_as_mesmas_6_em_temporal": false,
+    "resumo": "fica na faixa do meio, e o censo termo/vinculo nao muda isso. O premio endereçavel por busca literal e' 7 dos 10 (nao 10), e o alcancado sem estragar a precisao e' 4. O que limita nao e' o problema do vinculo, que vale 2 e falha de graca; e' a EXTRACAO: os 3 casos de termo ausente que faltam (vintage films, uncle, undergrad) sao sintagma comum em minuscula, e alcanca-los custa 6 recusas falsas para ganhar 2 — liquido -1."
+  },
+  "o_que_e_frouxo_nesta_medicao": [
+    "n minusculo: 4 viradas e 1 quebra. O CI90 do liquido encosta em zero (P(liq<=0)=12,6%).",
+    "o desenho (que entidade, que janela, que rota excluir) foi escolhido olhando as 422. So' as 78 de KU sao fora da amostra, e la' a regra dispara uma vez — pouco para confirmar a taxa de custo.",
+    "gpt4_f420262d ('Valentine') dispara e hoje e' neutro porque ja' esta errada. No dia em que o sistema acertar essa pergunta, a regra passa a custar."
+  ]
+}
