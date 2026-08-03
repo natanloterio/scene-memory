@@ -1,0 +1,34 @@
+{
+  "escrita_em": "2026-08-03, ANTES de rodar (e commitada antes)",
+
+  "de_onde_vem": "A rota de contagem, sobre o acervo, da' 15 recusas: 9 certas e SEIS FALSAS. As seis sao valor calculado, sem excecao — 'quanto a mais gastei por noite', 'quantos dias levei para terminar o livro', 'total de dias no Japao e em Chicago', 'quantas camisas levei', 'quantas semanas ao todo lendo'. E o gabarito de todas esta' calculavel a partir da memoria.",
+
+  "o_que_isso_vale_por_categoria": "as seis sao 3 de temporal, 2 de multi-sessao e 1 de single-session-user. A de user e' 'How many shirts did I pack for my 5-day trip to Costa Rica?', e user esta em 67 de 70 precisando de 68 para superar a Mastra. Uma pergunta.",
+
+  "a_licao_de_KU_que_da_a_forma": "a licenca sozinha em KU custava 2 nas normais; com a instrucao de recencia junto, custou ZERO. As duas perguntas que ela quebrava eram aquelas em que havia o que responder e ela empurrava para a recusa. A instrucao de recencia nao era um conserto, era uma PROTECAO — dizia o que fazer em vez de recusar. Aqui a protecao equivalente e' a clausula de valor derivado da LICENCA_V3.",
+
+  "o_que_ja_foi_medido_contra": "a LICENCA_V3 rodou hoje de manha na rota de contagem e deu -2: recuperou 2 das 8 recusas falsas, nao quebrou nenhuma das 10 certas, e perdeu 4 difusos nas outras 117. Rodou sobre a memoria de TOP-20 DENSO. Agora a memoria e' o acervo inteiro, e a condicao de memoria ja' inverteu veredito TRES vezes hoje: k sobre fato comprimido contra texto cru, texto cru sem data contra datado em KU, e a licenca solta que morre em temporal e paga em KU.",
+
+  "desenho": "UMA variavel: SYSTEM_ENUMERAR_V2 + LICENCA_V3 no lugar de SYSTEM_ENUMERAR_V2 + LICENCA, na rota de contagem, sobre a memoria de acervo. Tudo o mais identico byte a byte.",
+
+  "controle": {"total": 117, "recusas_certas": 9, "recusas_falsas": 6, "outras": 120},
+
+  "previsao": {
+    "recupera_das_6_falsas": {"ponto": 4, "faixa": [2, 6]},
+    "mantem_das_9_certas": {"ponto": 9, "faixa": [7, 9]},
+    "dano_nas_outras_120": {"ponto": 0, "faixa": [-4, 1]},
+    "total": {"ponto": 120, "faixa": [114, 124], "de": 135},
+    "calibracao": "A clausula tem historico bom no alvo e ruim no difuso: em duas medicoes ela acertou exatamente o que mirava (+2 nas recusas falsas, 24 de 72 falsos limpos no conferente) e nas duas o difuso comeu o ganho. O que mudou e' a memoria. Ponto +3 e faixa que cruza o zero."
+  },
+
+  "falsificacao": {
+    "morre_se": "<= 117, o total da rota nao subir.",
+    "guarda_dura": "perder 3 ou mais das 9 recusas certas mata o braco mesmo com o total subindo — seria trocar acerto de abstencao por acerto de contagem.",
+    "o_que_importa_para_a_META": "mesmo um total plano vale se a recusa falsa de user for recuperada sem que multi-sessao caia abaixo de 117 nem assistant abaixo de 54. Isso vai reportado por categoria, separado do total da rota."
+  },
+
+  "regras_de_leitura_declaradas_antes": [
+    "corretor OFICIAL; as tres populacoes separadas; por categoria tambem",
+    "135 perguntas: nada abaixo de 3 vira conclusao no total da rota, mas o efeito por CATEGORIA e' o que decide indicador"
+  ]
+}
