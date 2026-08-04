@@ -4,12 +4,27 @@
 relatório recontados por pergunta nesta sessão e a régua unificada em V3 dos dois lados.
 
 Atualização 2026-08-04: as DUAS recomendações únicas do dia foram executadas.
-teto_multi_133 (previsão bfb3ed3, resultado 3933f4a): teto 115 = hoje, hipótese
+teto_multi_133 (previsão bfb3ed3, resultado 3933f4a): teto 115 = hoje-e2e, hipótese
 morta pela barra, com um confundimento declarado (licença de abstenção ausente
 no lado do teto). teto_multi_licenca (previsão 6d75031, resultado 35159bc)
 fechou o confundimento com uma variável: teto 117/133, ainda abaixo da barra de
 120 — **a morte é definitiva e multi-session sai da lista de alvos sem
-asterisco**. A seção 5 traz a sucessora: cobrar o +4 já medido de temporal.
+asterisco**.
+
+**RETRATAÇÃO (2026-08-04, mesma sessão): este relatório usava a LINHA DE BASE
+ERRADA — e uma primeira versão da seção 5 de hoje (f4f30b5) recomendou integrar
+um ganho JÁ INTEGRADO.** O "hoje" de todas as comparações acima é a e2e 361/422
+(2688ca8, 08-02 18:36), mas `estado_atual.py` (e1a5053/89c4ae1, 08-03 08:31 —
+ANTES deste relatório ser escrito às 16:59) define o estado canônico com guarda:
+**461/500**, acervo inteiro em TODAS as rotas (temporal = `k_temporal[k0]`, as
+demais = `acervo_rotas`), multi-session **118/133**, temporal **116/133**, e o
+aviso explícito de que usar a config anterior como base já custou um delta 86
+pontos inflado. A frase "acervo ainda NÃO integrado ao sistema" (seções 3/4)
+descrevia a e2e, não o canônico. As medições de teto de hoje não mudam (a
+comparação com a e2e estava pré-registrada), e a leitura de multi-session fica
+até mais forte: canônico 118 contra teto 117 — o sistema JÁ ENCOSTA no teto de
+oráculo (viradas 5/6, piso). A seção 5 foi reescrita: antes de qualquer braço
+novo, a régua do relatório precisa migrar para a linha de base canônica.
 
 **O total das 422 SUBIU.** Sob régua V2 fixa dos dois lados, o roteador levou as 422 de
 235 para 311 (+76 perguntas, barra de +12; 595d4bd). Com a fase do leitor montada por
@@ -33,7 +48,7 @@ Régua: **corretor V3 dos dois lados de cada linha** (sistema = e2e por pergunta
 V3; tetos = campo `depois` de `resultados_corretor_v3.json`, por_braco). Sem teto medido
 ao lado, o número não entra na tabela.
 
-| Categoria | Hoje (e2e, 2688ca8) | Teto de oráculo (V3) | Folga | Braço do teto |
+| Categoria | Hoje (e2e ANTERIOR, 2688ca8 — ver retratação no topo) | Teto de oráculo (V3) | Folga | Braço do teto |
 |---|---:|---:|---:|---|
 | temporal-reasoning (133) | 113/133 = 85% | 123/133 = 92% | 10 perguntas | teto_quatro/cru_pensando (eed23c0, regrad. a27676d) |
 | multi-session (133) | 115/133 = 86% | 117/133 = 88% (corte: [115, 118]) | 2 perguntas (piso de 1-2) | teto_multi_licenca (35159bc; base sem licença 115, 3933f4a) |
@@ -44,6 +59,15 @@ ao lado, o número não entra na tabela.
 
 Notas obrigatórias:
 
+- **A coluna "Hoje" desta tabela é a config ANTERIOR.** O canônico
+  (`resultados_estado_atual.json`, acervo em todas as rotas) por categoria:
+  multi-session **118**/133, temporal **116**/133, user **67**/70, assistant
+  **56**/56, preference **28**/30, KU **76**/78 — total 461/500. As folgas contra
+  os tetos leem-se de lá: temporal 123−116 = **7**; user 66−67 = **−1** (acima do
+  teto, piso); preference 28 contra teto 15 — o teto de preference foi medido com
+  o leitor do PROJETO e o canônico usa SYSTEM_RECOMENDACAO_V2: aquele teto está
+  OBSOLETO para o leitor atual, não é evidência de nada. A migração completa da
+  tabela é parte da recomendação da seção 5.
 - **multi-session 133: teto medido DUAS vezes em 2026-08-04, e a segunda fecha o
   confundimento da primeira.** Braço base (bfb3ed3→3933f4a, protocolo teto_quatro sem
   licença): 115 = hoje, com cancelação exata por baixo (+7 nas 121 respondíveis, −7 nas
@@ -210,26 +234,28 @@ Sob V3, mesma régua dos dois lados:
 
 ## 5. Recomendação única
 
-As duas recomendações do dia foram executadas e fecharam multi-session (itens 28 e
-29). A sucessora não é braço novo: é COBRAR um ganho já medido que nunca entrou no
-sistema. O acervo inteiro na rota temporal pagou +4 na rota isolada (114→118 em 129,
-62adc63) e está parado fora do sistema desde 2026-08-02. Integrar e re-medir a e2e é
-o maior retorno já validado do mapa — temporal é a única categoria com folga acima do
-piso (10 perguntas até o teto de 123).
+A versão anterior desta seção (f4f30b5, `acervo_temporal_e2e`) está RETRATADA: pedia
+integrar o acervo na rota temporal, e o estado canônico (`estado_atual.py`, 461/500)
+já o conta integrado — a premissa "nunca integrado" veio da linha de base errada, e a
+previsão nunca foi executada. O que falta de verdade não é braço: é RÉGUA. Este
+relatório inteiro compara contra a e2e de um sistema que já não é o atual, e o
+repositório mantém duas verdades (e2e 361/422 como "sistema medido numa passada";
+envelope canônico 461/500 como união de células por rota, com guarda e rotas
+conferidas). A recomendação é fechar essa bifurcação de uma vez:
 
 ```json
 {
-  "nome": "acervo_temporal_e2e",
-  "de_onde_vem": "o braco do acervo inteiro na rota temporal (62adc63) pagou +4 na rota isolada (114->118 em 129) e NUNCA foi integrado: a e2e de 2688ca8 roda a rota temporal com texto cru DATADO top-20 BM25. A secao 4 lista BUSCA como um dos tres enderecos da folga de temporal, e este e o unico pedaco dela ja medido e nao cobrado.",
-  "hipotese": "trocar top-20 por acervo inteiro na rota temporal do sistema leva o ganho isolado para dentro da e2e: o total das 422 sobe da ordem de +4, sem custo nas outras rotas (que nao mudam).",
-  "risco_declarado": "o ganho isolado pode nao sobreviver ao sistema: o roteador manda para a rota temporal um conjunto diferente das 129 do braco isolado, e o custo de roteamento ja medido e real (temporal 118 isolada -> 113 no sistema). Risco de contexto: o acervo inteiro e maior que o top-20; se aparecer MAX_TOKENS ou corte de contexto, reportar antes de concluir. Se o total nao subir, o braco morre e o endereco da folga temporal volta para DESPACHO e MEDIDOR.",
+  "nome": "e2e_canonica",
+  "de_onde_vem": "estado_atual.py (89c4ae1) define o canonico 461/500 como UNIAO de celulas de quatro sondas — rotas conferidas contra o roteador real, zero divergencias — mas nenhuma rodada UNICA do sistema com as configs canonicas (acervo inteiro em todas as rotas, CHARS_MAX 700k) existe. A distincao sistema-vs-envelope e a que 2688ca8 declarou importante: 'todo estado publicado antes era envelope'. Alem disso este relatorio compara tetos contra a e2e anterior; a tabela da secao 1 precisa migrar o 'hoje' para o canonico.",
+  "hipotese": "sistema.py com K=acervo e CHARS_MAX 700k reproduz o envelope canonico quase inteiro do cache (as memorias das celulas tem o mesmo fingerprint): 461/500 confirmado como numero de SISTEMA, e qualquer divergencia entre a passada unica e o envelope e achado — despacho ou cache lido errado.",
+  "risco_declarado": "se as memorias montadas por sistema.py nao baterem byte a byte com as das sondas (ordem do BM25, renderizacao, teto de corte), o cache nao e lido, o custo sobe de ~zero para ~500 chamadas e qualquer diferenca vira confundimento de sorteio. Verificar com --dry ANTES: a contagem de cache-hits e a guarda. Se a passada unica der abaixo de 461, reportar as viradas por rota antes de concluir qualquer coisa.",
   "previsao": {
-    "ponto": "365/422 = 87%",
-    "faixa": [361, 369]
+    "ponto": "461/500 = 92%",
+    "faixa": [458, 461]
   },
-  "falsificacao": "a integracao MORRE se o total das 422 subir menos de +3 sobre 361 (piso de 1-2 declarado) OU se qualquer outra categoria cair mais de 2. Guardas: as rotas nao-temporais devem vir 100% do cache (zero chamada nova fora da rota temporal — verificavel por contagem de cache); vazias e sem-nota exigido 0; finish_reason vigiado.",
-  "regras_de_leitura_declaradas_antes": "corretor V3 dos dois lados; matcher lado a lado; as mesmas 422, nenhuma exclusao; comparacao por pergunta contra resultados_e2e.json (viradas nos dois lados, por rota); nenhuma conclusao de diferenca de 1-2 perguntas.",
-  "custo": "~129-158 chamadas de leitor novas (so a rota temporal muda de memoria; o resto vem do cache) + corretor das mesmas; minutos. Muda sistema.py (results/extractor_experiment/), zero toque em scene_memory/ e benchmark_testing/."
+  "falsificacao": "a leitura 'o canonico e um numero de sistema' MORRE se a passada unica ficar abaixo de 458/500 (3+ perguntas de divergencia = acima do piso) — ai o envelope superestima o sistema e a tabela tem de usar o numero da passada, nao o do envelope. Guardas: dry-run com contagem de cache-hits antes de rodar; vazias e sem-nota exigido 0; finish_reason vigiado; a guarda de estado_atual.py continua valendo para o envelope.",
+  "regras_de_leitura_declaradas_antes": "corretor V3; matcher lado a lado; as 500 (422 + 78 KU), nenhuma exclusao; comparacao por pergunta contra resultados_estado_atual.json, viradas por rota; nenhuma conclusao de diferenca de 1-2 perguntas. Junto, a tabela da secao 1 migra o 'hoje' para o canonico (docs, custo zero).",
+  "custo": "se o cache casar: ~zero chamadas novas, minutos de parede. Se nao casar: ate ~500 leitor + ~500 corretor, e ai PARAR e reportar em vez de pagar — o objetivo e reconciliar regua, nao pagar uma e2e nova as cegas. Muda sistema.py (results/extractor_experiment/), zero toque em scene_memory/ e benchmark_testing/."
 }
 ```
 
