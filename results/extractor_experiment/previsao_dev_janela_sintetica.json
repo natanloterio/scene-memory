@@ -1,0 +1,13 @@
+{
+  "nome": "dev_janela_sintetica",
+  "de_onde_vem": "o foco por data ganhou as 2 do gap e perdeu 1 (janela 96% do acervo); escolher o cap olhando as 10 do held-out seria dredging (declarado em f57274d). Este e' o instrumento EXTERNO: sondas sinteticas de consulta-por-data com gabarito POR CONSTRUCAO (a sessao-alvo e' escolhida por codigo; a nota e' mecanica: a sessao com maior sobreposicao de tokens da resposta tem de ser a alvo), sobre 20 haystacks temporais FORA das 10 capturadas. Nenhum gabarito do benchmark e' usado.",
+  "hipotese": "a acuracia focada degrada so quando a janela deixa de encolher: mantem-se >= a do acervo cheio ate ~70% e cai perto de ~90%. O cap sai do instrumento, nao do held-out.",
+  "risco_declarado": "a sonda sintetica mede consulta-por-data direta, um proxy mais facil que ancoras derivadas; se nao houver separacao entre 70% e 90% (ambas mantem ou ambas caem), o instrumento nao decide e o braco v3 NAO acontece — fica registrado que o cap nao e escolhivel sem dredging. A nota mecanica e' generosa e barulhenta; 20 sondas por condicao dao resolucao de ~1/20.",
+  "previsao": {
+    "ponto": "acerto: cheio ~60%, f50 ~85%, f70 ~80%, f90 ~65%",
+    "regra_de_decisao": "cap = a maior fracao testada cujo acerto focado >= acerto do acervo cheio nas MESMAS sondas. Se f90 >= cheio, cap = 0.9; senao se f70 >= cheio, cap = 0.7; senao se f50 >= cheio, cap = 0.5; senao SEM cap e sem braco v3."
+  },
+  "falsificacao": "o braco v3 (aplicar o cap as 10 capturadas) so acontece se o instrumento decidir um cap; a integracao do v3 exige >= +2 sobre 473 e nenhum superado abaixo do limiar. Guardas: sondas e sessoes-alvo escolhidas por regra deterministica ANTES de qualquer chamada; vazias/finish vigiados; a nota mecanica publicada por sonda.",
+  "regras_de_leitura_declaradas_antes": "20 haystacks = os 20 primeiros qids temporais (ordem lexicografica) fora das 10 capturadas, com datas alinhadas e sessao-alvo com turno de usuario e data unica; sessao-alvo = indice md5(qid) % n, avancando ate satisfazer os criterios; janela por expansao simetrica de dias ate atingir a fracao; leitor da rota temporal (SYSTEM_PROJETO, think 8192).",
+  "custo": "80 chamadas de leitor (20 sondas x 4 condicoes; a condicao cheia e' cara ~79k palavras) + zero juiz (nota mecanica); ~10-15 min."
+}
