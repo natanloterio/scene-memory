@@ -108,7 +108,7 @@ ultrapassou, o teto está OBSOLETO e a célula diz isso em vez de fingir folga.
 | Categoria | Sistema (canônico) | Teto oficial (08-02) | Leitura | Alvo Mastra |
 |---|---:|---:|---|---:|
 | temporal-reasoning (133) | 120/133 = 90% (gate de ausência, 682d4a1) | 128/133 gateado (custo zero, 2 tetos complementares) | folga 8 | 128 — no fio do teto |
-| multi-session (133) | 118/133 = 89% | **não existe** (só contagem: 97/113) | pendência: re-julgar teto_multi_licenca sob o oficial (~266 juiz) | 117 — **SUPERADO** |
+| multi-session (133) | 118/133 = 89% | 116/133 (juiz oficial nos 2 braços, braço 31) | sistema 2 ACIMA do teto (piso) | 117 — **SUPERADO** |
 | single-session-user (70) | 67/70 = 96% | 65/70 | sistema ACIMA do teto: teto obsoleto | 68 (falta 1) |
 | single-session-assistant (56) | 56/56 = 100% | 56/56 | resolvida | 53 — **SUPERADO** |
 | single-session-preference (30) | 28/30 = 93% | 15/30 (INVÁLIDO) | teto de outro leitor; sem referência | 30 (teto do benchmark; faltam 2) |
@@ -249,6 +249,12 @@ Da campanha da META (2026-08-04, seção 4-bis):
     `not mentioned` passam no juiz oficial. Sistema 461→**465/500**, temporal
     116→**120**, guarda e passada única atualizadas no mesmo commit (682d4a1),
     zero viradas.
+
+36. **acervo_usuario_temporal** — FALSIFICADO: memória só-usuário (10,6k palavras,
+    7,5× menor) dá 122→121 na rota (−1): ganhou 0, perdeu 1 cuja evidência mora
+    num turno do assistente. Barra (≤123) disparou; guardas verdes. Com este,
+    TODOS os mecanismos baratos de leitura em contexto longo estão falsificados —
+    o gap temporal 120→128 é pesquisa, não colheita.
 
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
