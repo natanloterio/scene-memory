@@ -1,7 +1,7 @@
 {
   "n": 129,
   "antes": 118,
-  "depois": 122,
+  "depois": 123,
   "disparos": [
     "c8090214_abs",
     "gpt4_70e84552_abs",
@@ -60,7 +60,7 @@
     "dcfa8644": true,
     "e4e14d04": true,
     "eac54adc": true,
-    "eac54add": false,
+    "eac54add": true,
     "f0853d11": true,
     "gpt4_0a05b494": true,
     "gpt4_0b2f1d21": true,
@@ -150,7 +150,7 @@
     "08f4fc43": "30",
     "0bb5a684": "7",
     "0bc8ad92": "5",
-    "0bc8ad93": "not",
+    "0bc8ad93": "Not mentioned",
     "0db4c65d": "18 days",
     "0ea62687": "2",
     "15745da0": "three months",
@@ -191,7 +191,7 @@
     "dcfa8644": "14",
     "e4e14d04": "2 weeks",
     "eac54adc": "19 days",
-    "eac54add": "Collaborated with an influencer who promoted my product to her 10,000 followers.",
+    "eac54add": "signing a contract with my first client",
     "f0853d11": "14",
     "gpt4_0a05b494": "The woman selling jam at the farmer's market",
     "gpt4_0b2f1d21": "the malfunction of the stand mixer",
@@ -275,5 +275,6 @@
     "gpt4_fa19884d": "m also interested in exploring different genres of music and discovering new artists. I recently discovered a bluegrass band that features a banjo player and started enjoying their music today.\"\nWait, I'm looking at the assistant's response to the *second* bluegrass question.\n\"1. Bill Monroe\"\n\"2. Flatt & Scruggs\"\n\"3. The Stanley Brothers\"\n...\n\"4. Punch Brothers\"\n...\n\nWait, I'm looking for a name.\nIs it possible the \"bluegrass band\" is \"Punch Brothers\"?\nThe user mentions \"Punch Brothers\" in the second assistant response.\nBut the user doesn't say they started listening to them.\n\nWait, let me look at the [2023/03/31] entry for \"bluegrass\" again.\nIs there any other name?\nWait, I see:\n\"I'm also interested in exploring different genres of music and discovering new artists. I recently discovered a bluegrass band that features a banjo player and started enjoying their music today.\"\nWait, I'm looking at the assistant's response to the *second* bluegrass question.\n\"1. Bill Monroe\"\n\"2. Flatt & Scruggs\"\n\"3. The Stanley Brothers\"\n...\n\"4. Punch Brothers\"\n...\n\nWait, I'm looking for a name.\nIs it possible the \"bluegrass band\" is \"Béla Fleck\"?\nThe user mentions \"Béla Fleck\" in the second assistant response.\nBut",
     "gpt4_fe651585": "Alex",
     "gpt4_fe651585_abs": "not mentioned"
-  }
+  },
+  "o_que_e": "rota temporal canonica: gate de ausencia + FOCO POR DATA (foco_data.py, cap do instrumento sintetico)"
 }

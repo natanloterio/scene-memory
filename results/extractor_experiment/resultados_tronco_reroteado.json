@@ -1,7 +1,7 @@
 {
   "o_que_e": "rota tronco canonica com o RE-ROTEIO TEMPORAL (previsao_reroteio_temporal.json): 10 perguntas de forma temporal (when did i / how old was i / past-last weekend / dia de calendario) lidas na config temporal datada + gate.",
   "n": 128,
-  "acerto": 125,
+  "acerto": 126,
   "reroteadas": [
     "51c32626",
     "58ef2f1c",
@@ -142,7 +142,7 @@
     "gpt4_9a159967": true,
     "gpt4_b5700ca0": true,
     "gpt4_e414231f": true,
-    "gpt4_f420262d": false
+    "gpt4_f420262d": true
   },
   "respostas": {
     "0862e8bf": "Luna",
@@ -272,6 +272,6 @@
     "gpt4_9a159967": "United Airlines",
     "gpt4_b5700ca0": "Episcopal Church",
     "gpt4_e414231f": "road bike",
-    "gpt4_f420262d": "not mentioned"
+    "gpt4_f420262d": "American Airlines"
   }
 }

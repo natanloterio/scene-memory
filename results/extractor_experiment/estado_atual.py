@@ -91,18 +91,23 @@ TETO_DO_BENCHMARK = {"single-session-preference"}
 # (previsao_recusa_verificada_datada.json): +5, user SUPERA (68).
 # 2026-08-04 (3): 470 -> 473 com o RE-ROTEIO TEMPORAL no tronco
 # (previsao_reroteio_temporal.json): +3, zero perdas, temporal 126.
-ESPERADO_TOTAL = 473
+# 2026-08-04 (4): 473 -> 475 com o FOCO POR DATA (foco_data.py, cap 0.9
+# do instrumento SINTETICO — previsao_foco_data_v3.json): temporal 128
+# SUPERA a Mastra.
+ESPERADO_TOTAL = 475
 ESPERADO_N = 500
 ESPERADO_CATEGORIA = {
     "multi-session": 119, "single-session-assistant": 56,
     "single-session-user": 68, "single-session-preference": 28,
-    "temporal-reasoning": 126, "knowledge-update": 76,
+    "temporal-reasoning": 128, "knowledge-update": 76,
 }
 # 2026-08-04 (2): a variante move junto com o veto da contagem (+5):
 # 460 -> 465, user 68 -> 69, temporal 114 -> 117.
-# 2026-08-04 (3): move junto com o re-roteio (+3): 465 -> 468, temporal 120.
-ESPERADO_VARIANTE_PRO = {"total": 468, "single-session-user": 69,
-                         "temporal-reasoning": 120, "superados": 4}
+# 2026-08-04 (4): a variante troca a fonte temporal inteira, entao so o
+# ganho do TRONCO (f420262d) a move: 468 -> 469. A guarda pegou a conta
+# de cabeca errada (+2) antes de escrever — e' para isso que ela existe.
+ESPERADO_VARIANTE_PRO = {"total": 469, "single-session-user": 69,
+                         "temporal-reasoning": 121, "superados": 4}
 
 
 def _celula(arquivo: str, celula: str | None) -> dict:

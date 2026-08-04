@@ -1,0 +1,38 @@
+{
+ "certo_final": {
+  "0bc8ad93": true,
+  "4dfccbf8": true,
+  "6e984302": true,
+  "eac54add": true,
+  "gpt4_1e4a8aec": true,
+  "gpt4_59149c78": true,
+  "gpt4_68e94288": true,
+  "gpt4_8279ba03": true,
+  "gpt4_e061b84g": true,
+  "gpt4_f420262d": true
+ },
+ "origem": {
+  "0bc8ad93": "foco (v1)",
+  "4dfccbf8": "foco (v1)",
+  "6e984302": "foco (v1)",
+  "eac54add": "foco (v1)",
+  "gpt4_1e4a8aec": "foco (v1)",
+  "gpt4_59149c78": "sem foco (cap)",
+  "gpt4_68e94288": "foco (v1)",
+  "gpt4_8279ba03": "foco (v1)",
+  "gpt4_e061b84g": "foco (v1)",
+  "gpt4_f420262d": "foco (v1)"
+ },
+ "saldo": 2,
+ "respostas_v1": {
+  "0bc8ad93": "Not mentioned",
+  "4dfccbf8": "ukulele lessons",
+  "6e984302": "modeling tool set, a wire cutter, and a sculpting mat",
+  "eac54add": "signing a contract with my first client",
+  "gpt4_1e4a8aec": "planted 12 new tomato saplings",
+  "gpt4_68e94288": "#PlankChallenge",
+  "gpt4_8279ba03": "smoker",
+  "gpt4_e061b84g": "company's annual charity soccer tournament",
+  "gpt4_f420262d": "American Airlines"
+ }
+}

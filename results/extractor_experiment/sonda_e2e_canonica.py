@@ -47,6 +47,7 @@ import leitor as L  # noqa: E402
 import sistema as S  # noqa: E402
 import sistema_ku as KU  # noqa: E402
 from cache_paths import cliente_de  # noqa: E402
+from foco_data import memoria_focada  # noqa: E402
 from integrar_busca_ausencia import regra  # noqa: E402
 from olhar_multissessao import carregar  # noqa: E402
 from sonda_acervo_rotas import memoria_acervo  # noqa: E402
@@ -90,7 +91,11 @@ def montar() -> tuple[dict, dict, dict, list, dict]:
             r = "temporal"
         rotas[q] = r
         if r == "temporal":
-            m = memoria_k(exemplos[q], cru[q], 0)
+            # FOCO POR DATA (2026-08-04 (4), foco_data.py): ancora computavel
+            # + janela <= cap do instrumento sintetico -> memoria focada.
+            m_foco = memoria_focada(exemplos[q], cru[q])
+            m = (m_foco, False) if m_foco is not None else memoria_k(
+                exemplos[q], cru[q], 0)
         else:
             m = memoria_acervo(r, exemplos[q], denso)
         if m is None:
@@ -147,9 +152,16 @@ def main() -> None:
     # O GATE DE AUSENCIA na rota temporal (politica B integrada em 2026-08-04,
     # previsao_ausencia_temporal.json): onde a regra dispara, 'not mentioned'
     # SEM leitor. Computado antes da rodada para ficar visivel no log.
+    # PRECEDENCIA: o foco por data vem ANTES do gate de entidade — a ancora
+    # computavel prova que o PERIODO existe no acervo; a ausencia da palavra
+    # ('Valentine') nao e ausencia do evento naquele dia. E' a ordem das
+    # celulas integradas.
+    focadas = {q for q in qids if rotas[q] == "temporal"
+               and memoria_focada(exemplos[q], cru[q]) is not None}
     gateadas = {q for q in qids if rotas[q] == "temporal"
-                and regra(exemplos[q])}
-    print(f"gate de ausencia (rota temporal): {len(gateadas)} disparos")
+                and q not in focadas and regra(exemplos[q])}
+    print(f"foco por data: {len(focadas)}; gate de ausencia: "
+          f"{len(gateadas)} disparos")
 
     # A RECUSA VERIFICADA na rota contagem (2026-08-04 (2),
     # previsao_recusa_verificada_datada.json): recusa so' vale confirmada pelo

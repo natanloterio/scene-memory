@@ -2,19 +2,19 @@
   "o_que_e": "estado atual do sistema, por pergunta, nas 500. NAO use resultados_sistema.json como linha de base: ele e' a configuracao anterior, 375/422.",
   "gerado_por": "estado_atual.py",
   "guarda": {
-    "total": 473,
+    "total": 475,
     "por_categoria": {
       "multi-session": 119,
       "single-session-assistant": 56,
       "single-session-user": 68,
       "single-session-preference": 28,
-      "temporal-reasoning": 126,
+      "temporal-reasoning": 128,
       "knowledge-update": 76
     },
     "variante_pro": {
-      "total": 468,
+      "total": 469,
       "single-session-user": 69,
-      "temporal-reasoning": 120,
+      "temporal-reasoning": 121,
       "superados": 4
     },
     "efeito": "o script levanta e nao escreve se nao bater"
@@ -29,7 +29,7 @@
   },
   "totais": {
     "total": [
-      473,
+      475,
       500
     ],
     "por_categoria": {
@@ -54,7 +54,7 @@
         70
       ],
       "temporal-reasoning": [
-        126,
+        128,
         133
       ]
     }
@@ -63,7 +63,8 @@
     "knowledge-update",
     "multi-session",
     "single-session-assistant",
-    "single-session-user"
+    "single-session-user",
+    "temporal-reasoning"
   ],
   "por_rota": {
     "contagem": [
@@ -79,24 +80,24 @@
       30
     ],
     "temporal": [
-      122,
+      123,
       129
     ],
     "tronco": [
-      125,
+      126,
       128
     ]
   },
   "variante_pro_em_temporal": {
     "onde": "resultados_pro_acervo.json",
-    "total": 468,
+    "total": 469,
     "por_categoria": {
       "knowledge-update": 76,
       "multi-session": 119,
       "single-session-assistant": 56,
       "single-session-preference": 28,
       "single-session-user": 69,
-      "temporal-reasoning": 120
+      "temporal-reasoning": 121
     },
     "superados": [
       "knowledge-update",
@@ -291,7 +292,7 @@
     },
     "0bc8ad93": {
       "certo": true,
-      "resposta": "not",
+      "resposta": "Not mentioned",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
       "origem": "resultados_ausencia_temporal.json"
@@ -2677,8 +2678,8 @@
       "origem": "resultados_ausencia_temporal.json"
     },
     "eac54add": {
-      "certo": false,
-      "resposta": "Collaborated with an influencer who promoted my product to her 10,000 followers.",
+      "certo": true,
+      "resposta": "signing a contract with my first client",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
       "origem": "resultados_ausencia_temporal.json"
@@ -3566,8 +3567,8 @@
       "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_f420262d": {
-      "certo": false,
-      "resposta": "not mentioned",
+      "certo": true,
+      "resposta": "American Airlines",
       "rota": "tronco",
       "categoria": "temporal-reasoning",
       "origem": "resultados_tronco_reroteado.json"
