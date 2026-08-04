@@ -107,13 +107,13 @@ ultrapassou, o teto está OBSOLETO e a célula diz isso em vez de fingir folga.
 
 | Categoria | Sistema (canônico) | Teto oficial (08-02) | Leitura | Alvo Mastra |
 |---|---:|---:|---|---:|
-| temporal-reasoning (133) | 123/133 = 92% (gate + recusa verificada, 3ca68ad) | 128/133 gateado | folga 5 | 128 — no fio do teto |
+| temporal-reasoning (133) | 126/133 = 95% (+ re-roteio, c0d7d84) | 128/133 gateado | folga 2 | 128 — faltam 2 |
 | multi-session (133) | 119/133 = 89% | 116/133 (braço 31) | sistema 3 ACIMA do teto | 117 — **SUPERADO** |
 | single-session-user (70) | 68/70 = 97% (3ca68ad) | 65/70 | sistema ACIMA do teto: teto obsoleto | 68 — **SUPERADO** |
 | single-session-assistant (56) | 56/56 = 100% | 56/56 | resolvida | 53 — **SUPERADO** |
 | single-session-preference (30) | 28/30 = 93% | 15/30 (INVÁLIDO) | teto de outro leitor; sem referência | 30 (teto do benchmark; faltam 2) |
 | knowledge-update (78) | 76/78 = 97% | sem teto | — | 75 — **SUPERADO** |
-| **TOTAL** | **470/500 = 94%** (3ca68ad) — acima da SOMA dos alvos (468) | | | |
+| **TOTAL** | **473/500 = 95%** (c0d7d84) — acima da SOMA dos alvos (468) | | | |
 
 ---
 
@@ -288,6 +288,21 @@ Da campanha da META (2026-08-04, seção 4-bis):
     transfere; ajustar o confirmador após ver os casos seria pós-hoc. Linha
     encerrada.
 
+42. **reroteio_temporal — INTEGRADO (c0d7d84): 470→473/500, temporal 126.** O
+    conserto do falso negativo do roteador: 4 formas temporais genéricas
+    capturam 10 perguntas do tronco; na config datada, ganhou 3 e perdeu ZERO
+    (as 6 certas em risco, 4 de user, todas mantidas).
+
+43. **foco_data_temporal (v1)** — ganha as 2 do gap (`eac54add`, `gpt4_f420262d`,
+    via janela de ±10 dias na data-alvo computada por código) e perde 1
+    (`gpt4_59149c78`, "janela" de 52/54 sessões): +1 no piso, integração
+    RECUSADA pela barra.
+
+44. **foco_data v2 (teto de janela 1/3)** — FALSIFICADO (+1): o teto derruba o
+    foco até de `eac54add`. Varrer o limiar até fechar seria escolher parâmetro
+    olhando o resultado sobre n=10 — **a linha PARA aqui por disciplina**, com o
+    dredging nomeado como o risco que ele é.
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -340,16 +355,16 @@ cada mecanismo:
 | knowledge-update | 76 | 76 | **SUPERADO** |
 | single-session-user | 68 | 68 | **SUPERADO** pelo braço 39 (recusa verificada com re-rota datada converteu `af8d2e46`). |
 | single-session-preference | 28 | 30 | faltam 2. `195a1a1b` (borda de rubrica, juiz não-determinístico, a1f7dde) e `75832dbd` (erro real de foco: recomendou RL em vez de IA-saúde). |
-| temporal-reasoning | 123 | 128 | faltam 5. Teto gateado 128 (braço 33). Gate de ausência (+4, braço 35) e recusa verificada (+3, braço 39) integrados. O que resta são erros DUROS de leitura (ordem de museus, recência de streaming, milestone) — mecanismos baratos esgotados (braços 36, 37, 40, 41). |
+| temporal-reasoning | 126 | 128 | faltam 2: `gpt4_2f56ae70` (recência de streaming — o teto também a erra por pouco) e 1 flutuante. O foco por data ganhou as 2 âncoras e devolveu 1 (braços 43-44); o que resta não tem mecanismo sem dredging. |
 
-Estado após os braços 32-41: **4 de 6 superados, total 470/500 — acima da soma dos
-alvos da Mastra (468)**. A pista do braço 37 virou o braço 39 e fechou user. O que
-resta: temporal +5 (erros duros de leitura; ~15 mecanismos falsificados, incluindo
-as linhas de gate/licença/veto agora exauridas em todas as rotas) e preference +2
-(sem instrumento: juiz não-determinístico, teto inválido). As duas frentes são
-pesquisa aberta ou decisão de contrato — não há mais degrau barato com mecanismo
-documentado. A decisão entre continuar a pesquisa, aceitar 4-5 de 6, ou abrir o
-contrato de pontuação de preference é do dono do projeto, não de um braço.
+Estado após os braços 32-44: **4 de 6 superados, total 473/500 — acima da soma dos
+alvos da Mastra (468)**. Temporal está a 2 do alvo (126→128) e preference a 2
+(28→30). O ponto de parada é metodológico, não de esforço: as últimas linhas
+(braços 43-44) morreram exatamente na fronteira onde o próximo passo seria tunar
+parâmetros olhando o held-out — o dredging que destruiria a validade de tudo que
+foi medido. Fechar as 4 perguntas restantes exige ou pesquisa com validação
+externa (outro conjunto de desenvolvimento) ou decisão de contrato (preference).
+Essa decisão é do dono do projeto, não de um braço.
 
 ---
 
