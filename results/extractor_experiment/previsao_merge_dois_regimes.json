@@ -1,0 +1,16 @@
+{
+  "nome": "merge_dois_regimes",
+  "de_onde_vem": "a tensao de dois regimes em recomendacao esta DEMONSTRADA pelos bracos 47-49: o render datado fecha as perguntas de estado recente (195a1a1b, 75832dbd) e perde a de preferencia duravel (b6025781); o sem-datas, o inverso. Nenhum render unico carrega os dois regimes. O merge explicito — gerar dos DOIS renders (ambos pagos em cache) e fundir num passo final que preserva os detalhes pessoais dos dois lados — e' a resposta de arquitetura a uma tensao de dois regimes, nao um ajuste a uma pergunta.",
+  "hipotese": "o merge preserva o que cada rascunho tem de especifico: as 27 que ambos acertam se mantem, e as 3 criticas fecham porque o detalhe decisivo de cada uma existe em pelo menos um rascunho. Preference 30/30 por maioria-de-5.",
+  "risco_declarado": "o merge pode diluir detalhe (o modo de morte dos bracos de prompt: 'reduziram o detalhe pessoal nomeado') ou alongar alem do que a rubrica tolera. DECLARADO ANTES: este e' o ULTIMO braco de preference desta sessao, qualquer que seja o desfecho — um segundo seria o inicio da roleta de configs. Se der 29 ou menos, publica-se e a campanha encerra em 5/6 + 29/30.",
+  "previsao": {
+    "ponto": "29/30",
+    "faixa": [
+      27,
+      30
+    ]
+  },
+  "falsificacao": "a INTEGRACAO acontece APENAS com 30/30 por maioria-de-5 sementes (o instrumento dos bracos 48-49) E nenhuma outra categoria tocada. 29 ou menos: publica e a config datada (29/30) fica. Guardas: os dois rascunhos vem do cache (zero re-sorteio dos componentes); 30 chamadas de merge + julgamento por votacao; vazias/finish vigiados; viradas por pergunta.",
+  "regras_de_leitura_declaradas_antes": "merge com think=8192, system unico declarado no script; os 30 pares de rascunhos identicos aos das celulas publicadas; julgamento maioria-de-5 (sementes 42, 101-104), o mesmo instrumento ja usado nesta rota.",
+  "custo": "30 chamadas de merge + 150 de juiz; minutos."
+}
