@@ -1,0 +1,16 @@
+{
+  "nome": "integracao_datada_sob_votacao",
+  "de_onde_vem": "a barra do braco 47 ('so 30/30 integra') foi declarada sob a crenca de juiz-moeda (a1f7dde: 22% numa borderline) — em que +1 seria ruido. O diagnostico de votacao (pre-registrado, previsao propria que PREVIA instabilidade) a falsificou: unanimidade 5/5 nos 60 pares, canonica 28/30 e datada 29/30 ESTAVEIS. Sob o instrumento novo, +1 nao e ruido de juiz — e conteudo (as viradas sao explicaveis caso a caso: pos-operatorio nomeado, interesse recente, ponte de proteina perdida). E' o mesmo movimento que o repositorio fez ao re-julgar tetos sob o juiz oficial: a decisao re-medida sob instrumento melhor, num braco novo com barra propria.",
+  "hipotese": "a config datada domina a canonica na rota recomendacao (29 > 28, unanime) e nao toca nenhuma outra categoria: integra-se, total 475 -> 476, preference 28 -> 29 — a 1 do teto do benchmark.",
+  "risco_declarado": "TRANSPARENCIA: os numeros ja foram vistos (28 vs 29, unanimes); esta previsao registra a DECISAO e sua justificativa, nao uma aposta cega. O que a integracao NAO faz: fechar a meta (29 < 30). O caso aberto fica nomeado: b6025781 quer a ponte de 'variacao de proteina' que a config datada perdeu — e qualquer mexida de prompt para recupera-la seria overfit de uma pergunta.",
+  "previsao": {
+    "ponto": "total 476/500, preference 29/30",
+    "faixa": [
+      476,
+      476
+    ]
+  },
+  "falsificacao": "a INTEGRACAO nao acontece se a dominancia nao for unanime nas 5 sementes (e ja e: 29>28 com 60/60 vereditos estaveis) ou se qualquer outra categoria mudar. A passada unica com datas na rota recomendacao tem de reproduzir o canonico novo com zero viradas.",
+  "regras_de_leitura_declaradas_antes": "celula da rota recomendacao substituida pela datada (braco 47); estado_atual ESPERADO 476/preference 29 no mesmo commit; e2e canonica ganha datas no render da rota recomendacao.",
+  "custo": "zero chamadas novas; segundos."
+}
