@@ -1,0 +1,19 @@
+{
+  "nome": "teto_temporal_licenca",
+  "de_onde_vem": "a meta (superar a Mastra em todos os indicadores, definida 2026-08-04) precisa de temporal 128/133. O teto oficial medido (teto_oficial.py, 08-02) e' 124 — SEM licenca, com 5 _abs entre os 9 fora-de-alcance: o oraculo forca resposta na armadilha e o template oficial de abstencao recusa. E' a mesma estrutura que o teto_multi_licenca fechou hoje em multi-session. Os mecanismos de SISTEMA para abstencao estao todos falsificados (licenca solta 115, gateada 118 = empate, busca de ausencia max 121, bb98bb1/748ef22/51e58b6); a pergunta que sobra e' se o ALVO e' sequer alcancavel com evidencia perfeita E abstencao permitida.",
+  "hipotese": "com texto cru das sessoes de ouro DATADO + SYSTEM_PROJETO + LICENCA_V3 + raciocinio, sob o juiz oficial, o teto de temporal passa de 124 — as 5 _abs entram — e a meta continua alcancavel em construcao (teto >= 128).",
+  "risco_declarado": "dois lados. (a) A licenca com evidencia ouro pode custar respondiveis (em multi custou 5 de 121 com a licenca velha; a V3 tem clausula de valor derivado e temporal e' cheio de valor derivado — datas somadas — onde a clausula importa). (b) Mesmo ganhando as 5 _abs, 124 + 5 - custo = pode ficar abaixo de 128. Se o teto vier < 128, o alvo temporal esta ACIMA do teto por construcao e a meta completa nao fecha por evidencia+abstencao — sobra gabarito/medidor ou aceitar 5 de 6 indicadores. Resultado igualmente publicavel, e e' o que a memoria 'limite meu, nao do benchmark' manda medir antes de declarar impossivel.",
+  "previsao": {
+    "ponto": "128/133 = 96%",
+    "faixa": [123, 130]
+  },
+  "falsificacao": "a leitura 'a meta e' alcancavel em construcao' MORRE se o teto com licenca ficar <= 127/133. MEDICAO QUEBRADA (nunca teto) se vier abaixo de 116/133, o sistema canonico de hoje. Guardas do protocolo teto_quatro: vazias e sem-nota exigido 0; longas > 60 palavras <= 15%; finish_reason das chamadas novas vigiado — MAX_TOKENS invalida ate' se explicar o corte.",
+  "regras_de_leitura_declaradas_antes": "juiz OFICIAL primario (a regua da meta e do teto de 124), template de abstencao nas _abs; substring_match_relaxed lado a lado, nunca primario; as mesmas 133 temporais, nenhuma exclusao; memoria importada de sonda_teto_quatro.memoria_de com com_data=True (D2 identico); LICENCA_V3 importada de sonda_licenca_v3 — zero string remontada; nenhuma conclusao de diferenca de 1-2 perguntas.",
+  "custo": "133 chamadas de leitor (cache frio, system novo — dry-run confirmou 0 hits) + ~133 de juiz; minutos. Zero mudanca em scene_memory/, zero toque em benchmark_testing/.",
+  "verificado_antes_no_dry_run_custo_zero": {
+    "n": 133,
+    "palavras_memoria_media": 5207,
+    "memorias_vazias": 0,
+    "cache_hits_do_leitor": 0
+  }
+}
