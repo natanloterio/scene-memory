@@ -1,0 +1,16 @@
+{
+  "nome": "recomendacao_datada",
+  "de_onde_vem": "preference esta em 28/30 e o alvo e o teto do benchmark (30/30). A errada REAL (75832dbd) pede 'recent publications' — recencia — e a rota recomendacao le acervo BM25 SEM DATAS: o SYSTEM instrui 'use the MOST RECENT' sobre uma memoria que embaralha o tempo. Datar o render nunca foi tentado nesta rota (temporal +30, contagem -4 — soma zero POR ROTA, licao 2). A outra errada (195a1a1b) e borderline de INSTRUMENTO: o juiz aprova a mesma resposta em 22% das passadas (a1f7dde).",
+  "hipotese": "com datas no render (uma variavel), a resposta de 75832dbd foca o interesse mais recente (saude/imagem medica) e o juiz aprova (rubrica especifica, nao-borderline). O desfecho de 195a1a1b e ESTOCASTICO pelo instrumento e vira o que a UNICA rodada der — sem re-julgamento, sem selecao.",
+  "risco_declarado": "as 28 certas ganham respostas novas e julgamentos novos: borderlines desconhecidas podem cair. O juiz da categoria e instavel por medicao (tres redacoes: 12%/34%/31%). QUALQUER resultado desta rodada carrega a ressalva de instrumento — se der 30/30, o relatorio dira 'nesta rodada de julgamento', nunca um numero estavel. Uma rodada so: repetir ate aprovar seria loteria e nao acontece.",
+  "previsao": {
+    "ponto": "29/30 (75832dbd vira; 195a1a1b mantem-se reprovada com ~78%)",
+    "faixa": [
+      26,
+      30
+    ]
+  },
+  "falsificacao": "a INTEGRACAO acontece APENAS com 30/30 E zero quedas entre as 28 — o unico desfecho util a meta e acima do ruido de +-1-2 do juiz. 29 ou menos: publica-se o resultado e a config atual fica. Guardas: uma variavel (datas no render + Today, como na rota temporal); leitor e orcamento identicos; vazias/finish vigiados; juiz oficial, uma passada.",
+  "regras_de_leitura_declaradas_antes": "as mesmas 30 da rota recomendacao; memoria = acervo BM25 datado ([AAAA/MM/DD] por sessao, Today no topo); viradas por pergunta; o carater estocastico do juiz declarado em cada leitura.",
+  "custo": "~30 chamadas de leitor (cache frio, render novo) + 30 de juiz; minutos."
+}
