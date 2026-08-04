@@ -3,6 +3,11 @@
 2026-08-03. Substitui o consolidado de 2026-08-02 (34d0dc7), com os números daquele
 relatório recontados por pergunta nesta sessão e a régua unificada em V3 dos dois lados.
 
+Atualização 2026-08-04: a recomendação única da seção 5 foi EXECUTADA (previsão
+bfb3ed3, resultado 3933f4a). O teto das 133 multi-session entrou na tabela, a
+hipótese de folga morreu pela barra, e a seção 5 traz a sucessora — a variante
+que fecha o único confundimento declarado da medição.
+
 **O total das 422 SUBIU.** Sob régua V2 fixa dos dois lados, o roteador levou as 422 de
 235 para 311 (+76 perguntas, barra de +12; 595d4bd). Com a fase do leitor montada por
 rota, a PRIMEIRA medição ponta a ponta deu **361/422 = 86% sob régua V3** (previsão
@@ -28,6 +33,7 @@ ao lado, o número não entra na tabela.
 | Categoria | Hoje (e2e, 2688ca8) | Teto de oráculo (V3) | Folga | Braço do teto |
 |---|---:|---:|---:|---|
 | temporal-reasoning (133) | 113/133 = 85% | 123/133 = 92% | 10 perguntas | teto_quatro/cru_pensando (eed23c0, regrad. a27676d) |
+| multi-session (133) | 115/133 = 86% | 115/133 = 86% | 0 — encostou (+0) | teto_multi_133/sonda_teto_multi (3933f4a) |
 | multi-session · contagem (113) | 98/113 = 87% | 97/113 = 86% | 0 — encostou (+1, piso) | teto_contagem/texto_cru_pensando (regrad. a27676d) |
 | single-session-user (70) | 63/70 = 90% | 66/70 = 94% | 3 perguntas | teto_quatro/cru_pensando |
 | single-session-assistant (56) | 56/56 = 100% | 55/56 = 98% (pensando); 56/56 (cru) | 0 — resolvida (dif. de 1 = piso) | teto_quatro |
@@ -35,9 +41,16 @@ ao lado, o número não entra na tabela.
 
 Notas obrigatórias:
 
-- **multi-session 133 completas fica FORA da tabela pela regra**: a e2e faz 115/133 =
-  86%, mas o **teto das 133 nunca foi medido** — só o do subconjunto contagem. É o
-  único buraco do mapa, e é a recomendação da seção 5.
+- **multi-session 133: teto medido em 2026-08-04** (previsão bfb3ed3 ANTES, resultado
+  3933f4a; guardas todas verdes). O teto veio IGUAL ao hoje, e a estrutura por baixo é
+  uma cancelação exata (análise secundária, não pré-registrada): nas 121 não-`_abs` o
+  teto é 112 contra 105 de hoje (+7 reais); nas 12 `_abs`, 3 contra 10 (−7) — evidência
+  ouro destrói a abstenção, o leitor vê material relacionado e força um número. **Um
+  confundimento declarado**: a sonda usou o enumerar v2 SEM a licença de abstenção
+  (receita literal do teto_quatro, pré-registrada), mas o sistema de hoje na rota
+  contagem usa enumerar v2 COM licença (`sistema.py:259`) — o lado do teto teve leitor
+  mais fraco exatamente nas 12 `_abs`. Limite aritmético do efeito: +9 (teto até 124).
+  A seção 5 é a variante que fecha isso.
 - A linha da contagem é um RECORTE das 133, não soma com ela. O sistema (98) ficou 1
   acima do teto de oráculo (97) — diferença no piso de ruído (1 em 122); a leitura é
   "encostou", nunca "superou".
@@ -135,6 +148,16 @@ Da fase do leitor e do pós-e2e (lidos do git, não do handoff):
     competição por espaço.
 27. **Seletor de FOCO em temporal** (bd7dea9): 0 acertos em 11 contra barra de 4.
 
+Da sessão de 2026-08-04:
+
+28. **Hipótese "existe folga real em multi-session além da contagem"** (teto_multi_133,
+    previsão bfb3ed3, resultado 3933f4a). Barra: teto > 120/133. Medido: **115/133 —
+    igual ao hoje, +0**. A previsão da seção 5 (125, faixa [120,129]) errou por cima em
+    10 e saiu da própria faixa; a aritmética declarada ANTES no bfb3ed3 (máximo ~117 com
+    a contagem cacheada em 97) foi o que segurou. Ressalva no mesmo commit: o resultado
+    vale sob o protocolo pré-registrado (sem licença de abstenção); a variante com o
+    leitor completo de hoje é a recomendação da seção 5.
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -148,9 +171,13 @@ replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0
 
 Sob V3, mesma régua dos dois lados:
 
-- **multi-session (133): folga DESCONHECIDA.** Hoje 86% (115/133, e2e) com 18 erradas
-  e nenhuma referência de quanto é alcançável — o teto nunca foi medido. Endereço:
-  MAPA, antes de qualquer tratamento. É a recomendação única (seção 5).
+- **multi-session (133): folga zero AGREGADA, medida** (3933f4a). Teto 115 = hoje 115.
+  Por baixo, +7 nas 121 respondíveis (endereço: LEITURA — contar certo com evidência
+  perfeita; os 9 fora-de-alcance S são todos número errado, coerente com fc30810: o
+  erro é de entrada da lista, não de soma) e −7 nas 12 `_abs` (endereço: MEDIDOR/
+  LICENÇA — o protocolo do teto proíbe abstenção; 9 dos 18 fora-de-alcance são M2).
+  O único confundimento declarado (licença ausente no lado do teto) é o que a seção 5
+  fecha; até lá, multi-session NÃO é alvo de tratamento.
 - **temporal-reasoning: 10 perguntas até 123.** Endereço repartido em três: BUSCA — o
   acervo inteiro na rota isolada paga +4 (62adc63), medido e não integrado; DESPACHO —
   perguntas roubadas da rota de casa pelo gatilho de forma (o preço de existir como
@@ -173,23 +200,29 @@ Sob V3, mesma régua dos dois lados:
 
 ## 5. Recomendação única
 
-Medir o teto de oráculo das multi-session 133 — a única categoria sem teto, a maior do
-benchmark, e a única linha que este relatório teve de deixar fora da própria tabela.
-Toda outra categoria mensurável está encostada no teto ou a ≤ 10 perguntas dele.
+A recomendação anterior (teto_multi_133) foi EXECUTADA em 2026-08-04 e a hipótese
+morreu pela barra — item 28 da seção 3. Sobra dela exatamente UM fio solto, e a
+recomendação nova é fechá-lo em vez de abrir frente nova: o teto das 133 foi medido
+com o leitor SEM a licença de abstenção que o sistema de hoje tem na rota contagem
+(`sistema.py:259`), e as 12 `_abs` — onde o teto perde 7 — são o lugar exato onde essa
+diferença age. Enquanto esse confundimento estiver aberto, "multi-session está no
+teto" é uma conclusão com asterisco; fechado, ou a categoria sai da lista de alvos em
+definitivo, ou reabre com folga medida. O próximo alvo em qualquer dos dois desfechos
+já está mapeado: temporal (folga 10, seção 4).
 
 ```json
 {
-  "nome": "teto_multi_133",
-  "de_onde_vem": "multi-session e a unica categoria sem teto: e2e faz 115/133 = 86% (2688ca8) e a referencia existe so para o subconjunto contagem (97/113 sob V3, teto_contagem/texto_cru_pensando em resultados_corretor_v3.json). A regra do relatorio — sem teto ao lado, o numero nao entra na tabela — deixou a maior categoria fora da propria tabela. Protocolo: o mesmo do teto_quatro (eed23c0), evidencia das sessoes de ouro + raciocinio.",
-  "hipotese": "com evidencia perfeita, o teto das 133 fica materialmente acima de hoje — existe folga real a perseguir em multi-session alem do subconjunto contagem, que ja encostou (98 vs 97).",
-  "risco_declarado": "o subconjunto contagem ja esta no teto; se as 20 nao-contagem tambem estiverem, o teto vem baixo e a hipotese morre — resultado igualmente publicavel: multi-session sai da lista de alvos e o proximo alvo vira temporal (folga 10). Risco de instrumento: parte das 18 erradas pode ser gabarito/medidor, como nos outros tetos; classificar M1-M4 antes de olhar acertos.",
+  "nome": "teto_multi_licenca",
+  "de_onde_vem": "teto_multi_133 (3933f4a) deu 115/133 = hoje, com confundimento declarado no proprio commit: o lado do teto usou SYSTEM_ENUMERAR_V2 puro (receita pre-registrada do teto_quatro) e o sistema de hoje usa SYSTEM_ENUMERAR_V2 + LICENCA na rota contagem (sistema.py:259). O corte por _abs mostra o efeito: teto 3/12 contra 10/12 de hoje nas _abs, e +7 do teto nas 121 respondiveis. Limite aritmetico do confundimento: +9, teto ate 124 — acima da barra de 120 que matou a hipotese.",
+  "hipotese": "com o leitor COMPLETO de hoje (enumerar v2 + licenca) e evidencia ouro, as _abs voltam e o teto das 133 fica acima de 120 — a folga real de multi-session estava mascarada pelo protocolo sem licenca, nao ausente.",
+  "risco_declarado": "a licenca pode nao pagar com evidencia ouro: com so as sessoes de ouro na frente, 'nao ha mencao explicita' fica mais dificil de afirmar do que com a busca imperfeita de hoje — e a licenca ja custou -15 em 156 quando mal aplicada. Se o teto com licenca ficar <= 120, a morte da hipotese original vira DEFINITIVA, multi-session sai da lista de alvos sem asterisco, e o alvo passa a ser temporal (folga 10). Resultado igualmente publicavel.",
   "previsao": {
-    "ponto": "125/133 = 94%",
-    "faixa": [120, 129]
+    "ponto": "121/133 = 91%",
+    "faixa": [116, 124]
   },
-  "falsificacao": "a hipotese MORRE se o teto for <= 120/133 — folga <= 5 perguntas, da ordem do que despacho e piso ja explicam, e multi-session deixa de ser alvo de tratamento. MEDICAO QUEBRADA (nunca 'teto') se vier abaixo de 115/133, o acerto de hoje. Guardas do protocolo teto_quatro: braco invalido se mais de 15% das respostas passarem de 60 palavras; respostas vazias e gradings sem nota contados e reportados (exigido 0); finish_reason vigiado — MAX_TOKENS invalida o braco ate se explicar o corte.",
-  "regras_de_leitura_declaradas_antes": "corretor V3 dos dois lados (o hoje ja esta em V3 por pergunta na e2e); substring_match_relaxed lado a lado, nunca primario; as mesmas 133 da e2e, nenhuma exclusao; fora-de-alcance classificados M1-M4 como no teto_quatro; nenhuma conclusao de diferenca de 1-2 perguntas.",
-  "custo": "~133 chamadas de leitor (evidencia ouro, com raciocinio) + ~133 de corretor, sem cache previo; minutos, nao horas; zero mudanca em scene_memory/ e zero toque em benchmark_testing/."
+  "falsificacao": "a hipotese MORRE se o teto com licenca for <= 120/133 — o mesmo limiar pre-registrado do teto_multi_133, sem ajuste. MEDICAO QUEBRADA (nunca 'teto') se vier abaixo de 115/133. Guardas identicas ao teto_multi_133: vazias e sem-nota exigido 0, longas <= 15%, sem_linha_answer reportado, finish_reason vigiado. Reportar as viradas nos DOIS lados (o que a licenca ganha nas _abs e o que custa nas respondiveis), nunca so o saldo.",
+  "regras_de_leitura_declaradas_antes": "corretor V3 dos dois lados; substring_match_relaxed lado a lado, nunca primario; as mesmas 133, nenhuma exclusao; unica variavel contra teto_multi_133 e a LICENCA no system da rota contagem (uma variavel por braco, licao 3); fora-de-alcance M1-M4; nenhuma conclusao de diferenca de 1-2 perguntas.",
+  "custo": "o system muda, entao o cache do leitor e frio: ~133 chamadas de leitor + ~133 de corretor; minutos, nao horas; zero mudanca em scene_memory/ e zero toque em benchmark_testing/."
 }
 ```
 
