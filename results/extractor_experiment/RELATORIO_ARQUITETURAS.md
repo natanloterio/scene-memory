@@ -224,6 +224,13 @@ Da sessão de 2026-08-04:
     barra de 458 não disparou. O canônico é número de SISTEMA na régua oficial, e a
     tabela 1-bis existe por causa deste braço.
 
+31. **juiz_oficial_teto_multi** — PAGOU e fechou a última comparação entre réguas:
+    o juiz oficial dá **116/133 nos DOIS braços** de teto (base 115→116, a `_abs`
+    que o template oficial de abstenção aceita; licença 117→116, recusa correta do
+    rascunho MAX_TOKENS `3fdac837` que o V3 aceitava). Previsão [113,121]: dentro.
+    Na mesma régua, enfim: **sistema 118 vs teto de oráculo 116 — o canônico está
+    2 ACIMA do próprio teto** (piso). Multi-session fechada nas duas réguas.
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -263,31 +270,39 @@ Sob V3, mesma régua dos dois lados:
 
 ---
 
+## 4-bis. A META (2026-08-04): superar a Mastra em todos os indicadores
+
+Meta definida pelo usuário. Superar = alvo+1 (`estado_atual.py:ALVO`); em preference
+o alvo É o teto do benchmark (30/30), empatar conta. O placar e o estado MEDIDO de
+cada mecanismo:
+
+| Indicador | Hoje | Precisa | Situação |
+|---|---:|---:|---|
+| multi-session | 118 | 117 | **SUPERADO** — e 2 acima do teto de oráculo (braço 31) |
+| single-session-assistant | 56 | 54 | **SUPERADO** |
+| knowledge-update | 76 | 76 | **SUPERADO** |
+| single-session-user | 67 | 68 | falta 1. As 3 erradas: 2 `_abs` (rotas sem licença) + 1 recusa indevida da licença da contagem. Mecanismos: licença solta vira `15745da0_abs` mas perde 9 respondíveis na rota (748ef22); gateada = empate; pro-em-temporal vira mas custa temporal −2; busca-ausência derruba user 67→66 (bb98bb1). **Todos falsificados.** |
+| single-session-preference | 28 | 30 | faltam 2. `195a1a1b` (borda de rubrica, juiz não-determinístico, a1f7dde) e `75832dbd` (erro real de foco: recomendou RL em vez de IA-saúde). |
+| temporal-reasoning | 116 | 128 | faltam 12. **Alvo 4 ACIMA do teto oficial (124, sem licença).** Sistema: licença solta 115, gateada 118 (empate), busca-ausência máx 121 (bb98bb1). O gargalo aritmético da meta. |
+
+A abstenção resistiu a sete mecanismos de sistema; o que decide a viabilidade da meta
+é o TETO de temporal com licença — braço em execução (seção 5). Se < 128, o alvo
+temporal é inalcançável por evidência+abstenção e a meta completa exige gabarito/
+medidor ou aceita 5 de 6.
+
+---
+
 ## 5. Recomendação única
 
 Histórico do dia: `acervo_temporal_e2e` (f4f30b5) RETRATADA sem execução — premissa
 falsa da linha de base errada. `e2e_canonica` (601c9a2) EXECUTADA e PAGOU: 461/500,
-zero viradas, braço 30. O que sobra de sujo no mapa é UMA comparação: multi-session
-tem teto medido só em V3 (117/133, braço 29) e sistema canônico só na régua oficial
-(118/133) — "118 vs 117" atravessa réguas. As respostas do oráculo já estão pagas;
-falta só o juiz oficial passar nelas. Fechado isso, temporal (folga 8 na tabela
-1-bis) vira o único alvo em qualquer régua.
+zero viradas, braço 30. `juiz_oficial_teto_multi` EXECUTADA e PAGOU: braço 31,
+multi-session fechada nas duas réguas. Em execução: `teto_temporal_licenca`
+(previsão própria commitada antes) — a medição que decide a viabilidade da meta.
 
-```json
-{
-  "nome": "juiz_oficial_teto_multi",
-  "de_onde_vem": "o teto das 133 multi-session existe so em V3 (teto_multi_133 = 115, teto_multi_licenca = 117; bracos 28 e 29), e o sistema canonico so na regua oficial (118, tabela 1-bis). A comparacao '118 vs 117' atravessa reguas — a emenda de 601c9a2 a declarou indicativa e deixou o re-julgamento como pendencia. As respostas dos dois bracos de oraculo ja estao pagas em cache; falta so o juiz oficial (a mesma config recuperada por impressao digital em teto_oficial.py: system vazio, user=prompt, 256 tokens, think=False).",
-  "hipotese": "sob o juiz oficial os tetos ficam da ordem dos de V3 (delta de regua nas outras categorias foi 0 a 2), o teto oficial das 133 fica <= 121, e multi-session confirma FECHADA nas duas reguas — com o canonico (118) ja acima do alvo Mastra (117).",
-  "risco_declarado": "o juiz oficial pode divergir mais em multi-session que nas outras categorias (contagem contra gabarito que enumera e o furo historico das reguas). Se o teto oficial vier bem acima de 121, multi-session REABRE na regua oficial — resultado igualmente publicavel, e a tabela 1-bis ganha a folga medida.",
-  "previsao": {
-    "ponto": "teto oficial das 133 = 117 (licenca) e 115 (base)",
-    "faixa": [113, 121]
-  },
-  "falsificacao": "a leitura 'multi-session fechada' REABRE na regua oficial apenas se o teto oficial da licenca passar de 121 (hoje canonico 118 + 3, acima do piso). Guardas: gradings sem nota exigido 0; os dois bracos re-julgados com o MESMO juiz; viradas V3-vs-oficial reportadas por pergunta, nunca so o saldo.",
-  "regras_de_leitura_declaradas_antes": "juiz oficial identico ao de teto_oficial.py (fingerprint conferido); as mesmas 133 dos bracos 28/29, nenhuma exclusao; zero chamada de leitor — braco invalido se qualquer resposta for re-gerada; nenhuma conclusao de diferenca de 1-2 perguntas.",
-  "custo": "~266 chamadas curtas de juiz (133 por braco), parte com cache; minutos. Zero leitor, zero mudanca em scene_memory/, zero toque em benchmark_testing/."
-}
-```
+A previsão do braço em execução está em `previsao_teto_temporal_licenca.json`
+(commitada ANTES da rodada, com o dry-run de custo zero). Barra: a leitura "a meta
+é alcançável em construção" morre se o teto com licença ficar ≤ 127/133.
 
 ---
 
