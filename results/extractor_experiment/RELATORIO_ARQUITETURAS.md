@@ -107,13 +107,13 @@ ultrapassou, o teto está OBSOLETO e a célula diz isso em vez de fingir folga.
 
 | Categoria | Sistema (canônico) | Teto oficial (08-02) | Leitura | Alvo Mastra |
 |---|---:|---:|---|---:|
-| temporal-reasoning (133) | 116/133 = 87% | 124/133 | folga 8 — o único alvo restante | 128 (acima do teto) |
+| temporal-reasoning (133) | 120/133 = 90% (gate de ausência, 682d4a1) | 128/133 gateado (custo zero, 2 tetos complementares) | folga 8 | 128 — no fio do teto |
 | multi-session (133) | 118/133 = 89% | **não existe** (só contagem: 97/113) | pendência: re-julgar teto_multi_licenca sob o oficial (~266 juiz) | 117 — **SUPERADO** |
 | single-session-user (70) | 67/70 = 96% | 65/70 | sistema ACIMA do teto: teto obsoleto | 68 (falta 1) |
 | single-session-assistant (56) | 56/56 = 100% | 56/56 | resolvida | 53 — **SUPERADO** |
 | single-session-preference (30) | 28/30 = 93% | 15/30 (INVÁLIDO) | teto de outro leitor; sem referência | 30 (teto do benchmark; faltam 2) |
 | knowledge-update (78) | 76/78 = 97% | sem teto | — | 75 — **SUPERADO** |
-| **TOTAL** | **461/500 = 92%** | | | |
+| **TOTAL** | **465/500 = 93%** (682d4a1) | | | |
 
 ---
 
@@ -231,6 +231,25 @@ Da sessão de 2026-08-04:
     Na mesma régua, enfim: **sistema 118 vs teto de oráculo 116 — o canônico está
     2 ACIMA do próprio teto** (piso). Multi-session fechada nas duas réguas.
 
+Da campanha da META (2026-08-04, seção 4-bis):
+
+32. **teto_temporal_licenca** — a hipótese "a meta fecha por licença" MORREU pela
+    barra (≤127): teto 125/133 (guardas verdes; 6/6 `_abs` entram, ~5 respondíveis
+    saem por recusa indevida). Previsão 128 [123,130]: na faixa, abaixo do ponto.
+33. **teto_temporal_gateado** (custo zero) — PAGOU: com o gate real da política B
+    escolhendo entre os dois braços de oráculo, teto **128/133 = o alvo exato**, nas
+    duas células (acervo e ouro). União (seletor perfeito): 131. A meta é viável em
+    construção — sem margem.
+34. **gate com sintagmas** — FALSIFICADO com estrondo: vira a `_abs` de user (68)
+    e destrói temporal (120→93 na política B; janela estrita piora). Sintagma cru
+    dispara falso em massa; a direção declarada pelo repo (proposição, 3050200)
+    continua sendo a única aberta para o gate.
+35. **ausencia_temporal** (integração da política B, julgada) — PAGOU no ponto:
+    o gate dispara em exatamente 4 da rota temporal, todas `_abs`, os 4
+    `not mentioned` passam no juiz oficial. Sistema 461→**465/500**, temporal
+    116→**120**, guarda e passada única atualizadas no mesmo commit (682d4a1),
+    zero viradas.
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -283,26 +302,43 @@ cada mecanismo:
 | knowledge-update | 76 | 76 | **SUPERADO** |
 | single-session-user | 67 | 68 | falta 1. As 3 erradas: 2 `_abs` (rotas sem licença) + 1 recusa indevida da licença da contagem. Mecanismos: licença solta vira `15745da0_abs` mas perde 9 respondíveis na rota (748ef22); gateada = empate; pro-em-temporal vira mas custa temporal −2; busca-ausência derruba user 67→66 (bb98bb1). **Todos falsificados.** |
 | single-session-preference | 28 | 30 | faltam 2. `195a1a1b` (borda de rubrica, juiz não-determinístico, a1f7dde) e `75832dbd` (erro real de foco: recomendou RL em vez de IA-saúde). |
-| temporal-reasoning | 116 | 128 | faltam 12. **Alvo 4 ACIMA do teto oficial (124, sem licença).** Sistema: licença solta 115, gateada 118 (empate), busca-ausência máx 121 (bb98bb1). O gargalo aritmético da meta. |
+| temporal-reasoning | 120 | 128 | faltam 8. Teto gateado 128 (braço 33) — a meta é viável EM CONSTRUÇÃO, no fio. O gate de ausência entrou no sistema (+4, braço 35). O gap restante é LEITURA em contexto longo: acervo 79k palavras contra 5k do ouro. |
 
-A abstenção resistiu a sete mecanismos de sistema; o que decide a viabilidade da meta
-é o TETO de temporal com licença — braço em execução (seção 5). Se < 128, o alvo
-temporal é inalcançável por evidência+abstenção e a meta completa exige gabarito/
-medidor ou aceita 5 de 6.
+Estado após os braços 32-35: a meta é viável em construção (teto gateado = 128,
+exatamente o alvo, sem margem — 1 pergunta é ruído). As três frentes restantes são
+pesquisa, não colheita: temporal +8 (leitura em contexto longo; map-reduce, denso,
+pro e censo já falsificados), user +1 (todo mecanismo medido quebra mais do que
+paga), preference +2 (sem instrumento: juiz não-determinístico e teto inválido).
 
 ---
 
 ## 5. Recomendação única
 
-Histórico do dia: `acervo_temporal_e2e` (f4f30b5) RETRATADA sem execução — premissa
-falsa da linha de base errada. `e2e_canonica` (601c9a2) EXECUTADA e PAGOU: 461/500,
-zero viradas, braço 30. `juiz_oficial_teto_multi` EXECUTADA e PAGOU: braço 31,
-multi-session fechada nas duas réguas. Em execução: `teto_temporal_licenca`
-(previsão própria commitada antes) — a medição que decide a viabilidade da meta.
+Histórico do dia (todos com previsão antes): braços 28-35 executados; retratação da
+`acervo_temporal_e2e` sem execução; sistema em **465/500** com o gate de ausência
+integrado. A frente que decide a meta é temporal +8, e o gap é LEITURA em contexto
+longo. Os mecanismos falsificados de leitura estão listados; o que segue é a única
+hipótese com mecanismo novo e não-testado: **~85% das palavras do acervo são turnos
+do ASSISTENTE** (medido em busca_ausencia.acervo_texto: "'Korea' aparece 25 vezes
+num acervo em que o usuário nunca foi à Korea"), a degradação por comprimento medida
+é −11 em 79k palavras, e as respostas de temporal são sobre o que o USUÁRIO fez.
+Um acervo datado SÓ do usuário corta ~85% do ruído mantendo a evidência.
 
-A previsão do braço em execução está em `previsao_teto_temporal_licenca.json`
-(commitada ANTES da rodada, com o dry-run de custo zero). Barra: a leitura "a meta
-é alcançável em construção" morre se o teto com licença ficar ≤ 127/133.
+```json
+{
+  "nome": "acervo_usuario_temporal",
+  "de_onde_vem": "a rota temporal le 79k palavras e o teto com evidencia ouro (5k) e' 124-125: o gap de ~5 perguntas do sistema (120) ao teto e' degradacao por comprimento, nao cobertura (acervo inteiro = cobertura 100%). busca_ausencia.acervo_texto ja mediu que ~85% das palavras sao do assistente, que fala de tudo; as perguntas temporais sao sobre eventos do usuario. Mecanismo: mesma cobertura de evidencia com ~1/7 das palavras.",
+  "hipotese": "a rota temporal com acervo datado SO-USUARIO paga >= +3 na rota (122 -> 125+) sem quebrar as ganhas, aproximando temporal do teto gateado (128).",
+  "risco_declarado": "datas e contexto podem morar nos turnos do assistente (confirmacoes, resumos com data); se a evidencia de algumas perguntas so existir la, o braco perde o que o acervo inteiro ganha. O filtro _TURNO_USUARIO pode falhar em sessoes sem marcacao de falante — memorias vazias contadas e reportadas. Se pagar < +3 ou quebrar mais do que ganha, morre e a frente de temporal fica sem mecanismo barato — ai a meta so avanca por pesquisa longa, e isso e' dito com todas as letras.",
+  "previsao": {
+    "ponto": "rota temporal 125/129",
+    "faixa": [119, 127]
+  },
+  "falsificacao": "morre se a rota ficar <= 123/129 (+1 sobre o atual 122 e' piso). Guardas: gate de ausencia mantido identico (os 4 disparos ficam); vazias e sem-nota 0; finish_reason vigiado; viradas nos dois lados por pergunta.",
+  "regras_de_leitura_declaradas_antes": "juiz oficial; as mesmas 129 da rota temporal; UMA variavel contra o sistema atual — o texto de cada sessao vira so os turnos do usuario (busca_ausencia._TURNO_USUARIO, importado), com as MESMAS datas no render; nenhuma conclusao de 1-2.",
+  "custo": "~125 chamadas de leitor (cache frio, memoria nova) + juiz; minutos."
+}
+```
 
 ---
 
