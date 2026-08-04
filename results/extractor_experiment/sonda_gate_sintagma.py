@@ -45,10 +45,11 @@ ALVO = {"multi-session": 116, "single-session-assistant": 53,
         "temporal-reasoning": 127, "knowledge-update": 75}
 
 
-def dispara(exemplo, tipos) -> list[str]:
+def dispara(exemplo, tipos, tolerante: bool = True) -> list[str]:
     acervo = acervo_texto(exemplo.units, False)
     return [e.texto for e in extrai(exemplo.query, True, False)
-            if e.tipo in tipos and not presente_janela(e.texto, acervo, 8)]
+            if e.tipo in tipos
+            and not presente_janela(e.texto, acervo, 8, tolerante)]
 
 
 def main() -> None:
@@ -63,9 +64,12 @@ def main() -> None:
     politicas = {"B so temporal": lambda q: rota[q] == "temporal",
                  "A todas menos ku": lambda q: rota[q] != "ku"}
 
-    for nome_t, tipos in (("v1 {aspas,proprio}", TIPOS_V1),
-                          ("v2 {+sintagma}", TIPOS_V2)):
-        gate = {q: bool(dispara(exemplos[q], tipos)) for q in certo}
+    celulas = (("v1 {aspas,proprio}", TIPOS_V1, True),
+               ("v2 {+sintagma}", TIPOS_V2, True),
+               ("v1 ESTRITO", TIPOS_V1, False),
+               ("v2 ESTRITO", TIPOS_V2, False))
+    for nome_t, tipos, tol in celulas:
+        gate = {q: bool(dispara(exemplos[q], tipos, tol)) for q in certo}
         for nome_p, aplica in politicas.items():
             novo = {q: (q.endswith("_abs") if (gate[q] and aplica(q))
                         else bool(certo[q])) for q in certo}
