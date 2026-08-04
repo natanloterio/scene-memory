@@ -1,0 +1,37 @@
+{
+  "nome": "teto_multi_133",
+  "de_onde_vem": "multi-session e a unica categoria sem teto: e2e faz 115/133 = 86% (2688ca8) e a referencia existe so para o subconjunto contagem (97/113 sob V3, teto_contagem/texto_cru_pensando em resultados_corretor_v3.json). A regra do relatorio — sem teto ao lado, o numero nao entra na tabela — deixou a maior categoria fora da propria tabela. Protocolo: o mesmo do teto_quatro (eed23c0), evidencia das sessoes de ouro + raciocinio.",
+  "hipotese": "com evidencia perfeita, o teto das 133 fica materialmente acima de hoje — existe folga real a perseguir em multi-session alem do subconjunto contagem, que ja encostou (98 vs 97).",
+  "risco_declarado": "o subconjunto contagem ja esta no teto; se as 20 nao-contagem tambem estiverem, o teto vem baixo e a hipotese morre — resultado igualmente publicavel: multi-session sai da lista de alvos e o proximo alvo vira temporal (folga 10). Risco de instrumento: parte das 18 erradas pode ser gabarito/medidor, como nos outros tetos; classificar M1-M4 antes de olhar acertos.",
+  "previsao": {
+    "ponto": "125/133 = 94%",
+    "faixa": [120, 129]
+  },
+  "falsificacao": "a hipotese MORRE se o teto for <= 120/133 — folga <= 5 perguntas, da ordem do que despacho e piso ja explicam, e multi-session deixa de ser alvo de tratamento. MEDICAO QUEBRADA (nunca 'teto') se vier abaixo de 115/133, o acerto de hoje. Guardas do protocolo teto_quatro: braco invalido se mais de 15% das respostas passarem de 60 palavras; respostas vazias e gradings sem nota contados e reportados (exigido 0); finish_reason vigiado — MAX_TOKENS invalida o braco ate se explicar o corte.",
+  "regras_de_leitura_declaradas_antes": "corretor V3 dos dois lados (o hoje ja esta em V3 por pergunta na e2e); substring_match_relaxed lado a lado, nunca primario; as mesmas 133 da e2e, nenhuma exclusao; fora-de-alcance classificados M1-M4 como no teto_quatro; nenhuma conclusao de diferenca de 1-2 perguntas.",
+  "custo": "~133 chamadas de leitor (evidencia ouro, com raciocinio) + ~133 de corretor, sem cache previo; minutos, nao horas; zero mudanca em scene_memory/ e zero toque em benchmark_testing/.",
+
+  "proveniencia": "os campos acima sao o JSON da secao 5 de RELATORIO_ARQUITETURAS.md, VERBATIM, ja commitado antes desta sessao em 17c184c. Os campos abaixo sao a instrumentacao desta rodada, declarados ANTES de qualquer chamada de modelo.",
+
+  "desvios_declarados_antes_da_rodada": {
+    "D1_leitor_por_rota": "o leitor e' o DE HOJE de cada rota, nao um leitor unico: as perguntas de contagem (regex AGREGACAO) vao para SYSTEM_ENUMERAR_V2 + extrair_resposta — a receita EXATA de sonda_teto_contagem, entao o cache do leitor reproduz o braco publicado — e as nao-contagem vao para o SYSTEM do projeto (D1 do teto_quatro). Um teto tem que limitar o sistema de hoje, e o sistema de hoje (e2e, 115/133) despacha por forma de pergunta.",
+    "D2_sem_data": "texto cru puro, sem [AAAA/MM/DD] e sem 'Today:'. Datas em multi-sessao custaram -3 e -9 (licao 2) e o sistema de hoje nao data esta categoria.",
+    "D3_orcamento": "8192 tokens de saida com think=True, braco unico com raciocinio (o custo declarado acima e' de um braco). Confundimento declarado: 256 tokens no benchmark completo — 'teto menos hoje' nao e' puramente evidencia.",
+    "corretor": "leitor.corrigir com SYSTEM_CORRETOR (V3), cliente sem think, 2048 tokens — o mesmo dos irmaos. A chave de cache deriva do pedido real (request_fingerprint), entao gradings V2 antigos NAO sao lidos como V3.",
+    "hoje_por_pergunta": "resultados_e2e.json['certo'] restrito as 133 — recontado no dry-run: 115/133, identico ao apendice do relatorio."
+  },
+
+  "verificado_antes_no_dry_run_custo_zero": {
+    "n": 133,
+    "rota_contagem": 113,
+    "rota_projeto": 20,
+    "hoje_e2e_v3": 115,
+    "palavras_memoria_media": 5924,
+    "memorias_vazias": 0,
+    "respostas_do_leitor_ja_em_cache": 114,
+    "chamadas_novas_de_leitor": 19,
+    "nota": "o custo real fica ABAIXO do declarado na secao 5: a rota contagem reproduz o braco texto_cru_pensando do cache por construcao (fingerprint identico)."
+  },
+
+  "aritmetica_declarada_antes": "com o subteto da contagem publicado em 97/113 e apenas 20 perguntas na rota projeto, o maximo aritmetico do teto e' ~117-118 se a contagem reproduzir o cache — ABAIXO da barra de 120. A previsao (125, faixa [120,129]) so sobrevive se a contagem re-medida vier bem acima de 97, o que o cache torna improvavel. Declaro antes de rodar: o desfecho esperado por aritmetica e' a hipotese MORRER pela barra de <= 120, exatamente o cenario que o risco_declarado ja chama de igualmente publicavel. Nada na barra, no alvo ou no subconjunto foi alterado por esta observacao."
+}
