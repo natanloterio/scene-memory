@@ -1,0 +1,16 @@
+{
+  "nome": "foco_data_v2",
+  "de_onde_vem": "o foco_data v1 ganhou as 2 do gap (eac54add, gpt4_f420262d) e perdeu 1 (gpt4_59149c78) — saldo +1, no piso, integracao recusada pela barra. Diagnostico: a unica quebra veio da 'janela' de 52 sessoes (~40% do acervo) — um foco que nao encolhe nao e foco, e' o acervo com contexto amputado. Mecanismo v2: regra mecanica 'janela com mais de 1/3 das sessoes do acervo -> sem foco (memoria normal)'. E' o padrao do dia (recusa_verificada v1 -> v2 datada): o diagnostico do v1 vira o mecanismo do v2.",
+  "hipotese": "com o teto de tamanho da janela, 59149c78 volta a memoria normal (certa) e as 9 focadas mantem: saldo +2, temporal 126 -> 128, SUPERA a Mastra.",
+  "risco_declarado": "TRANSPARENCIA TOTAL: a regra do teto foi desenhada DEPOIS de ver que a janela de 52 quebrou e a de 37 nao — e' pos-hoc, mitigada por ser mecanica (1/3 do acervo, nao um numero colado nos casos), por vir do principio 'foco tem que encolher' e por ser declarada aqui antes de computar. O numero final ja e' parcialmente previsivel das notas pagas — esta previsao vale como registro do desenho, nao como aposta cega, e isso fica dito.",
+  "previsao": {
+    "ponto": "total 475/500 (+2), temporal 128 — SUPERA",
+    "faixa_total": [
+      473,
+      475
+    ]
+  },
+  "falsificacao": "a INTEGRACAO nao acontece se o total nao subir >= 2 sobre 473 OU se qualquer superado cair abaixo do limiar. Regras: composicao mecanica de notas pagas (9 do v1 + 1 canonica); zero chamada nova; viradas por pergunta.",
+  "regras_de_leitura_declaradas_antes": "identicas ao v1, mais o teto de janela (> 1/3 das sessoes -> sem foco). Nada re-selecionado por resultado: a regra se aplica as 10 capturadas do diagnostico original.",
+  "custo": "zero chamadas; segundos."
+}

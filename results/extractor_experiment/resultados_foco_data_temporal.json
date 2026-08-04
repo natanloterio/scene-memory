@@ -1,0 +1,45 @@
+{
+ "capturadas": [
+  "0bc8ad93",
+  "4dfccbf8",
+  "6e984302",
+  "eac54add",
+  "gpt4_1e4a8aec",
+  "gpt4_59149c78",
+  "gpt4_68e94288",
+  "gpt4_8279ba03",
+  "gpt4_e061b84g",
+  "gpt4_f420262d"
+ ],
+ "certo_novo": {
+  "0bc8ad93": true,
+  "4dfccbf8": true,
+  "6e984302": true,
+  "eac54add": true,
+  "gpt4_1e4a8aec": true,
+  "gpt4_59149c78": false,
+  "gpt4_68e94288": true,
+  "gpt4_8279ba03": true,
+  "gpt4_e061b84g": true,
+  "gpt4_f420262d": true
+ },
+ "respostas_novas": {
+  "0bc8ad93": "Not mentioned",
+  "4dfccbf8": "ukulele lessons",
+  "6e984302": "modeling tool set, a wire cutter, and a sculpting mat",
+  "eac54add": "signing a contract with my first client",
+  "gpt4_1e4a8aec": "planted 12 new tomato saplings",
+  "gpt4_59149c78": "City Art Museum",
+  "gpt4_68e94288": "#PlankChallenge",
+  "gpt4_8279ba03": "smoker",
+  "gpt4_e061b84g": "company's annual charity soccer tournament",
+  "gpt4_f420262d": "American Airlines"
+ },
+ "ganhou": [
+  "eac54add",
+  "gpt4_f420262d"
+ ],
+ "perdeu": [
+  "gpt4_59149c78"
+ ]
+}
