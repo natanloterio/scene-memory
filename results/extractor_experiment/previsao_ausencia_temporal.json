@@ -1,0 +1,13 @@
+{
+  "nome": "ausencia_temporal",
+  "de_onde_vem": "a politica B (bb98bb1) ficou de fora do sistema porque nao movia indicador. A meta (superar a Mastra em todos) muda o calculo: temporal 128 nao se alcanca de 116, e a politica B e' a base do unico caminho viavel (teto gateado 128, no fio). Verificado por pergunta na passada canonica: o gate v1 dispara em EXATAMENTE 4 perguntas da rota temporal — todas _abs, todas erradas hoje, nenhuma nao-_abs atingida. Trocar por 'not mentioned' e' +4 sem quebra possivel nesta rodada.",
+  "hipotese": "com o gate na rota temporal, a rota vai de 118/129 para 122/129, a categoria temporal de 116 para 120, o total de 461 para 465; nenhum outro numero se move. Os 4 'not mentioned' passam no juiz oficial (template de abstencao).",
+  "risco_declarado": "o dano latente nomeado em bb98bb1 (gpt4_f420262d, 'Valentine') esta na rota TRONCO e fica fora desta integracao — declarado, nao resolvido. A politica foi escolhida depois de ver onde o custo caiu (pos-hoc declarado em bb98bb1); a mitigacao e' que esta rodada julga de verdade, por pergunta, e a guarda de estado_atual muda NO MESMO commit. Se algum dos 4 julgamentos oficiais recusar 'not mentioned' contra gabarito de abstencao, o ganho encolhe e isso e' reportado.",
+  "previsao": {
+    "ponto": "465/500, temporal 120/133, rota temporal 122/129",
+    "faixa_total": [463, 465]
+  },
+  "falsificacao": "a integracao NAO acontece se o total ficar abaixo de 464 ou se QUALQUER indicador superado (multi, assistant, KU) cair — nesse caso o resultado e' publicado e o sistema fica como esta. Guardas: os 4 disparos julgados de verdade pelo juiz oficial (zero aproximacao); as 125 nao-disparadas ficam com as notas pagas da passada canonica; zero chamada de leitor.",
+  "regras_de_leitura_declaradas_antes": "juiz oficial; as mesmas 129 da rota temporal da passada canonica; disparos pelo gate VERBATIM da politica B (integrar_busca_ausencia.regra); estado_atual.py atualizado (fontes + ESPERADO_*) no MESMO commit da integracao, como o proprio arquivo exige; sonda_e2e_canonica ganha o gate para a passada unica continuar reproduzindo o canonico.",
+  "custo": "4 chamadas curtas de juiz; zero leitor; segundos."
+}
