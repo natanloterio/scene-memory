@@ -50,9 +50,11 @@ def etiquetas(qid: str, gold: str, certo: bool, casador: bool) -> list[str]:
 
 
 def main() -> None:
+    licenca = "--licenca" in sys.argv
     exemplos, _, _ = carregar()
-    d = json.loads((HERE / "resultados_teto_multi_133.json").read_text(
-        encoding="utf-8"))
+    nome = ("resultados_teto_multi_licenca" if licenca
+            else "resultados_teto_multi_133")
+    d = json.loads((HERE / f"{nome}.json").read_text(encoding="utf-8"))
     erradas = sorted(q for q, v in d["certo"].items() if not v)
     conta = {"M1": 0, "M2": 0, "M3": 0, "M4": 0, "S": 0}
     print(f"multi-session: teto {d['teto']}/{d['n']} = {d['teto']/d['n']:.0%}, "
@@ -85,7 +87,7 @@ def main() -> None:
           f"M1 {conta['M1']} M2 {conta['M2']} M3 {conta['M3']} M4 {conta['M4']}   "
           f"medidor {uniao} = {resumo['fracao_medidor']:.0%}   "
           f"so' sistema {conta['S']}")
-    (HERE / "resultados_teto_multi_133_auditoria.json").write_text(
+    (HERE / f"{nome}_auditoria.json").write_text(
         json.dumps(resumo, indent=2, ensure_ascii=False), encoding="utf-8")
 
 

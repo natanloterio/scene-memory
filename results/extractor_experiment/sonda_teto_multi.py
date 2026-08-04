@@ -27,9 +27,13 @@ gradings sem nota exigido 0; sem_linha_answer reportado na rota contagem;
 finish_reason registrado em toda chamada NOVA (fora do cache) — MAX_TOKENS
 invalida o braco ate' se explicar o corte.
 
-Uso: /home/loterio/anaconda3/bin/python3 .../sonda_teto_multi.py [--dry]
+Uso: /home/loterio/anaconda3/bin/python3 .../sonda_teto_multi.py [--dry] [--licenca]
      --dry monta as memorias e reporta contagens e acertos de cache,
      sem UMA chamada de modelo.
+     --licenca e' o braco teto_multi_licenca (previsao em af4e927): a UNICA
+     variavel contra o braco base e' a LICENCA de abstencao no system da rota
+     contagem — exatamente o leitor de hoje (sistema.py LEITOR['contagem']).
+     Escreve em resultados_teto_multi_licenca.json.
 """
 from __future__ import annotations
 
@@ -47,6 +51,7 @@ sys.path.insert(0, str(HERE))
 import leitor as L  # noqa: E402
 from olhar_multissessao import carregar  # noqa: E402
 from sonda_enumerar import AGREGACAO, SYSTEM_ENUMERAR_V2, extrair_resposta  # noqa: E402
+from sonda_escada import LICENCA  # noqa: E402
 
 from scene_memory.eval.e2e import substring_match_relaxed as match  # noqa: E402
 from scene_memory.reader.clients import make_client, set_token_budget  # noqa: E402
@@ -78,6 +83,7 @@ def memoria_de(exemplo, cru_item) -> str:
 
 def main() -> None:
     dry = "--dry" in sys.argv
+    licenca = "--licenca" in sys.argv
     exemplos, notas, cru = carregar()
     alvos = sorted(q for q, n in notas.items() if n["categoria"] == CATEGORIA)
     rota = {q: ("contagem" if AGREGACAO.search(str(exemplos[q].query))
@@ -110,7 +116,11 @@ def main() -> None:
         print(f"  {len(vazias)} memorias vazias (abstencao sem sessao de "
               f"evidencia declarada): {vazias}")
 
-    sistema_de = {"contagem": SYSTEM_ENUMERAR_V2, "projeto": SYSTEM_PROJETO}
+    sistema_de = {"contagem": SYSTEM_ENUMERAR_V2 + (LICENCA if licenca else ""),
+                  "projeto": SYSTEM_PROJETO}
+    if licenca:
+        print("  braco teto_multi_licenca: LICENCA de abstencao no system da "
+              "rota contagem — unica variavel contra o braco base")
     local = threading.local()
 
     def _cli(pensar):
@@ -203,7 +213,8 @@ def main() -> None:
         print("  BARRA DE VALIDADE ROMPIDA: teto abaixo do sistema de hoje — "
               "MEDICAO QUEBRADA, nunca 'teto'")
 
-    destino = HERE / "resultados_teto_multi_133.json"
+    destino = HERE / ("resultados_teto_multi_licenca.json" if licenca
+                      else "resultados_teto_multi_133.json")
     destino.write_text(json.dumps({
         "n": n, "hoje": h, "teto": t, "matcher": m,
         "por_rota": por_rota,

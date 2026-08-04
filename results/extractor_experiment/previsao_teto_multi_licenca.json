@@ -1,0 +1,15 @@
+{
+  "nome": "teto_multi_licenca",
+  "de_onde_vem": "teto_multi_133 (3933f4a) deu 115/133 = hoje, com confundimento declarado no proprio commit: o lado do teto usou SYSTEM_ENUMERAR_V2 puro (receita pre-registrada do teto_quatro) e o sistema de hoje usa SYSTEM_ENUMERAR_V2 + LICENCA na rota contagem (sistema.py:259). O corte por _abs mostra o efeito: teto 3/12 contra 10/12 de hoje nas _abs, e +7 do teto nas 121 respondiveis. Limite aritmetico do confundimento: +9, teto ate 124 — acima da barra de 120 que matou a hipotese.",
+  "hipotese": "com o leitor COMPLETO de hoje (enumerar v2 + licenca) e evidencia ouro, as _abs voltam e o teto das 133 fica acima de 120 — a folga real de multi-session estava mascarada pelo protocolo sem licenca, nao ausente.",
+  "risco_declarado": "a licenca pode nao pagar com evidencia ouro: com so as sessoes de ouro na frente, 'nao ha mencao explicita' fica mais dificil de afirmar do que com a busca imperfeita de hoje — e a licenca ja custou -15 em 156 quando mal aplicada. Se o teto com licenca ficar <= 120, a morte da hipotese original vira DEFINITIVA, multi-session sai da lista de alvos sem asterisco, e o alvo passa a ser temporal (folga 10). Resultado igualmente publicavel.",
+  "previsao": {
+    "ponto": "121/133 = 91%",
+    "faixa": [116, 124]
+  },
+  "falsificacao": "a hipotese MORRE se o teto com licenca for <= 120/133 — o mesmo limiar pre-registrado do teto_multi_133, sem ajuste. MEDICAO QUEBRADA (nunca 'teto') se vier abaixo de 115/133. Guardas identicas ao teto_multi_133: vazias e sem-nota exigido 0, longas <= 15%, sem_linha_answer reportado, finish_reason vigiado. Reportar as viradas nos DOIS lados (o que a licenca ganha nas _abs e o que custa nas respondiveis), nunca so o saldo.",
+  "regras_de_leitura_declaradas_antes": "corretor V3 dos dois lados; substring_match_relaxed lado a lado, nunca primario; as mesmas 133, nenhuma exclusao; unica variavel contra teto_multi_133 e a LICENCA no system da rota contagem (uma variavel por braco, licao 3); fora-de-alcance M1-M4; nenhuma conclusao de diferenca de 1-2 perguntas.",
+  "custo": "o system muda, entao o cache do leitor e frio: ~133 chamadas de leitor + ~133 de corretor; minutos, nao horas; zero mudanca em scene_memory/ e zero toque em benchmark_testing/.",
+
+  "proveniencia": "os campos acima sao o JSON da secao 5 de RELATORIO_ARQUITETURAS.md em af4e927, VERBATIM, commitado antes desta rodada. Instrumentacao: sonda_teto_multi.py --licenca, que muda UMA linha do braco base — o system da rota contagem vira SYSTEM_ENUMERAR_V2 + LICENCA (importada de sonda_escada, o mesmo objeto que sistema.py usa). Rota projeto, memoria, orcamento, corretor e guardas identicos ao braco base bfb3ed3/3933f4a."
+}
