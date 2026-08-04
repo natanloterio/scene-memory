@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""A PASSADA UNICA do sistema canonico — as 500, uma rodada, uma regua.
+
+O estado canonico (461/500, estado_atual.py) e' um ENVELOPE: uniao de celulas
+de quatro sondas, rotas conferidas contra o roteador real. A distincao que
+2688ca8 declarou importante — "todo estado publicado antes era envelope" —
+nunca foi fechada para ele: nao existe uma rodada UNICA do sistema com as
+configs canonicas. Este script a faz, e a hipotese e' que ela sai quase toda
+do cache: cada memoria e' montada pela FUNCAO DA SONDA DE ORIGEM, importada
+(licao do repositorio: montar a string em dois lugares e' como se le o cache
+errado em silencio), entao o fingerprint de cada pedido ja' tem resposta paga.
+
+AS CONFIGS CANONICAS, por rota (as fontes de estado_atual.py):
+  temporal      memoria_k(k=0) de sonda_k_temporal — acervo DATADO, BM25
+  contagem      memoria_acervo de sonda_acervo_rotas — acervo na ordem densa
+  recomendacao  memoria_acervo — acervo na ordem BM25
+  tronco        memoria_acervo — acervo na ordem BM25
+  ku            fatos (extract_uniao) + acervo datado, leitor SYSTEM_KU +
+                LICENCA_V3 — a celula --combinado de sonda_licenca_ku
+
+Leitores: S.LEITOR por rota (licenca na contagem, recomendacao v2). Corretor:
+o OFICIAL do LongMemEval (S.corrigir_oficial) — a regua do canonico e dos
+alvos da Mastra, NAO a V3 do relatorio de exploracao.
+
+GUARDAS: dry-run conta cache-hits ANTES (a previsao manda PARAR e reportar se
+o cache nao casar, em vez de pagar uma e2e as cegas); vazias e sem-nota
+reportados; perguntas sem memoria (sem datas alinhadas / extracao ausente)
+contam como ERRO, nunca somem. Comparacao por pergunta contra
+resultados_estado_atual.json, com viradas por rota.
+
+Uso: /home/loterio/anaconda3/bin/python3 .../sonda_e2e_canonica.py [--dry]
+"""
+from __future__ import annotations
+
+import collections
+import importlib
+import json
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+sys.path.insert(0, str(HERE))
+
+import leitor as L  # noqa: E402
+import sistema as S  # noqa: E402
+import sistema_ku as KU  # noqa: E402
+from cache_paths import cliente_de  # noqa: E402
+from olhar_multissessao import carregar  # noqa: E402
+from sonda_acervo_rotas import memoria_acervo  # noqa: E402
+from sonda_k_temporal import memoria_k  # noqa: E402
+from sonda_ku_acervo import CHARS_MAX as KU_CHARS_MAX  # noqa: E402
+from sonda_ku_acervo import acervo_datado  # noqa: E402
+from sonda_leitor_ku import SYSTEM_KU  # noqa: E402
+from sonda_licenca_v3 import LICENCA_V3  # noqa: E402
+from sonda_enumerar import extrair_resposta  # noqa: E402
+
+from scene_memory import datasets  # noqa: E402
+
+CANONICO = HERE / "resultados_estado_atual.json"
+BRUTO = HERE.parents[1] / "data" / "lme_raw" / "longmemeval_s.json"
+TOKENS_KU = 8192
+
+
+def montar() -> tuple[dict, dict, dict, list]:
+    """(memorias, rotas, exemplos, fora) das 500 — zero chamada de LEITOR.
+
+    A extracao de fatos do KU le' o proprio cache; com ele pago, zero rede.
+    """
+    exemplos, notas, cru = carregar()
+    denso = S.Denso()
+    memorias, rotas, fora = {}, {}, []
+
+    for q in sorted(notas):
+        r = S.rota(str(exemplos[q].query))
+        rotas[q] = r
+        if r == "temporal":
+            m = memoria_k(exemplos[q], cru[q], 0)
+        else:
+            m = memoria_acervo(r, exemplos[q], denso)
+        if m is None:
+            fora.append(q)
+            continue
+        memorias[q] = m[0]
+
+    ku_ex = {e.id: e for e in datasets.load("lme_ku_s")}
+    cru_s = {i["question_id"]: i
+             for i in json.loads(BRUTO.read_text(encoding="utf-8"))}
+    cli_ex = cliente_de(KU.MODELO, 32768, False)
+    mod = importlib.import_module("extract_uniao")
+    diretorio = next(HERE.glob(
+        "cache-extract_uniao.*-vertex_gemini-3-flash-preview"))
+    for q, exemplo in sorted(ku_ex.items()):
+        rotas[q] = "ku"
+        item = cru_s.get(q, {})
+        acervo = acervo_datado(exemplo, item)
+        fatos = KU.memoria_ku(exemplo, item, cli_ex, mod, diretorio, "fatos")
+        if acervo is None or fatos is None:
+            fora.append(q)
+            continue
+        memorias[q] = (fatos + "\n---\n" + acervo[0])[:KU_CHARS_MAX]
+
+    exemplos.update(ku_ex)
+    return memorias, rotas, exemplos, fora
+
+
+def pedido_de(rota: str, memoria: str, pergunta: str):
+    """(cliente, system) do pedido canonico desta rota — um lugar so'."""
+    if rota == "ku":
+        return S.cliente(TOKENS_KU, True), SYSTEM_KU + LICENCA_V3
+    cli, system, _user = S.pedido(rota, memoria, pergunta)
+    return cli, system
+
+
+def main() -> None:
+    dry = "--dry" in sys.argv
+    memorias, rotas, exemplos, fora = montar()
+    qids = sorted(memorias)
+    print(f"{len(qids)} perguntas com memoria, {len(fora)} fora "
+          f"(contam como erro): {fora}")
+
+    hits = 0
+    for q in qids:
+        cli, system = pedido_de(rotas[q], memorias[q], str(exemplos[q].query))
+        user = L.user_leitor(memorias[q], str(exemplos[q].query))
+        hits += L._cache(L.CACHE_RESPOSTA, cli, system, user).exists()
+    print(f"cache do leitor: {hits}/{len(qids)} pagos, "
+          f"{len(qids) - hits} chamadas novas")
+    if dry:
+        return
+
+    def responder(q: str) -> str:
+        cli, system = pedido_de(rotas[q], memorias[q], str(exemplos[q].query))
+        bruto = L._chamar(L.CACHE_RESPOSTA, cli, system,
+                          L.user_leitor(memorias[q], str(exemplos[q].query)))
+        if rotas[q] == "contagem":
+            return extrair_resposta(bruto)[0]
+        return (bruto or "").strip()
+
+    with ThreadPoolExecutor(12) as pool:
+        respostas = dict(zip(qids, pool.map(responder, qids)))
+
+    cru_cat = {i["question_id"]: i["question_type"]
+               for i in json.loads(BRUTO.read_text(encoding="utf-8"))}
+    juiz = S.cliente(256, False)
+    with ThreadPoolExecutor(12) as pool:
+        certo = dict(zip(qids, pool.map(
+            lambda q: S.corrigir_oficial(
+                juiz, cru_cat.get(q, "knowledge-update"), q,
+                str(exemplos[q].query), str(exemplos[q].gold_answer),
+                respostas[q]), qids)))
+    for q in fora:
+        certo[q] = False
+
+    vazias = sum(1 for r in respostas.values() if not r)
+    total = sum(bool(v) for v in certo.values())
+    canonico = json.loads(CANONICO.read_text(encoding="utf-8"))["perguntas"]
+
+    print(f"\nguarda: vazias {vazias}")
+    print(f"\nPASSADA UNICA: {total}/{len(certo)}   "
+          f"envelope canonico: 461/500")
+    viradas = collections.Counter()
+    detalhe = []
+    for q in sorted(certo):
+        e, p = bool(canonico[q]["certo"]), bool(certo[q])
+        if e != p:
+            viradas[(rotas.get(q, "?"), "perdeu" if e else "ganhou")] += 1
+            detalhe.append(f"  {q} {rotas.get(q)} "
+                           f"{'envelope' if e else 'passada'} certa")
+    print(f"viradas contra o envelope: {sum(viradas.values())}")
+    for (r, lado), n in sorted(viradas.items()):
+        print(f"  {r:<14}{lado}: {n}")
+    for linha in detalhe[:40]:
+        print(linha)
+
+    por_cat = collections.Counter()
+    n_cat = collections.Counter()
+    for q, v in certo.items():
+        c = cru_cat.get(q, "knowledge-update")
+        n_cat[c] += 1
+        por_cat[c] += bool(v)
+    print(f"\n{'categoria':<28}{'passada':>10}{'envelope':>10}")
+    env_cat = collections.Counter()
+    for q, d in canonico.items():
+        env_cat[d["categoria"]] += bool(d["certo"])
+    for c in sorted(n_cat):
+        print(f"{c:<28}{f'{por_cat[c]}/{n_cat[c]}':>10}{env_cat[c]:>10}")
+
+    (HERE / "resultados_e2e_canonica.json").write_text(json.dumps({
+        "total": total, "n": len(certo), "envelope": 461,
+        "cache_hits_antes": hits, "chamadas_novas": len(qids) - hits,
+        "vazias": vazias, "fora": fora,
+        "viradas": {f"{r}:{lado}": n for (r, lado), n in viradas.items()},
+        "certo": {q: bool(v) for q, v in certo.items()},
+        "respostas": respostas, "rotas": rotas,
+        "por_categoria": {c: [por_cat[c], n_cat[c]] for c in n_cat},
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+    print("\nescrito em resultados_e2e_canonica.json")
+
+
+if __name__ == "__main__":
+    main()

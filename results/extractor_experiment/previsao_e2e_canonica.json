@@ -1,0 +1,22 @@
+{
+  "nome": "e2e_canonica",
+  "de_onde_vem": "estado_atual.py (89c4ae1) define o canonico 461/500 como UNIAO de celulas de quatro sondas — rotas conferidas contra o roteador real, zero divergencias — mas nenhuma rodada UNICA do sistema com as configs canonicas (acervo inteiro em todas as rotas) existe. A distincao sistema-vs-envelope e a que 2688ca8 declarou importante: 'todo estado publicado antes era envelope'.",
+  "hipotese": "a passada unica com as memorias montadas pelas FUNCOES DAS SONDAS DE ORIGEM (importadas, nao copiadas) reproduz o envelope canonico do cache: 461/500 confirmado como numero de SISTEMA, e qualquer divergencia entre a passada e o envelope e achado — despacho ou cache lido errado.",
+  "risco_declarado": "se as memorias nao baterem byte a byte com as das sondas, o cache nao e lido e o custo sobe de ~zero para ~500 chamadas — nesse caso PARAR e reportar, nao pagar as cegas. Risco residual mesmo com cache 100%: o corretor pode ter gradings nao pagos para pares (prompt, resposta) que nunca passaram pelo caminho oficial; sao chamadas curtas de juiz, baratas.",
+  "previsao": {
+    "ponto": "461/500 = 92%",
+    "faixa": [458, 461]
+  },
+  "falsificacao": "a leitura 'o canonico e um numero de sistema' MORRE se a passada unica ficar abaixo de 458/500 (3+ perguntas de divergencia = acima do piso) — ai o envelope superestima o sistema e a tabela tem de usar o numero da passada, nao o do envelope. Guardas: dry-run com contagem de cache-hits antes de rodar; vazias reportadas; perguntas sem memoria contam como erro, nunca somem; a guarda de estado_atual.py continua valendo para o envelope.",
+  "regras_de_leitura_declaradas_antes": "corretor OFICIAL do LongMemEval (corrigir_oficial) — a regua do canonico e dos alvos da Mastra; NAO a V3 do relatorio de exploracao. Correcao declarada ANTES de rodar: a versao 9261ed2 da secao 5 dizia 'corretor V3' por engano — descoberto ao conferir no codigo qual juiz cada fonte do canonico usou (k_temporal, acervo_rotas e licenca_ku usam todos S.corrigir_oficial). As 500 (422 + 78 KU), nenhuma exclusao; comparacao por pergunta contra resultados_estado_atual.json, viradas por rota; nenhuma conclusao de diferenca de 1-2 perguntas.",
+  "custo": "com o cache casando: ~zero chamadas de leitor, so juiz eventual; minutos. Se nao casar: parar e reportar. Zero mudanca em scene_memory/, zero toque em benchmark_testing/, resultados_sistema.json e estado_atual intactos.",
+
+  "verificado_antes_no_dry_run_custo_zero": {
+    "n": 500,
+    "memorias_montadas": 500,
+    "fora": 0,
+    "cache_hits_do_leitor": 500,
+    "chamadas_novas_de_leitor": 0,
+    "nota": "as montagens importadas das sondas de origem casam byte a byte: os 500 pedidos do leitor ja tem resposta paga. A rodada real so pode gastar juiz."
+  }
+}

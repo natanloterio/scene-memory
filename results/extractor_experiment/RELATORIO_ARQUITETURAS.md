@@ -21,10 +21,16 @@ demais = `acervo_rotas`), multi-session **118/133**, temporal **116/133**, e o
 aviso explícito de que usar a config anterior como base já custou um delta 86
 pontos inflado. A frase "acervo ainda NÃO integrado ao sistema" (seções 3/4)
 descrevia a e2e, não o canônico. As medições de teto de hoje não mudam (a
-comparação com a e2e estava pré-registrada), e a leitura de multi-session fica
-até mais forte: canônico 118 contra teto 117 — o sistema JÁ ENCOSTA no teto de
-oráculo (viradas 5/6, piso). A seção 5 foi reescrita: antes de qualquer braço
-novo, a régua do relatório precisa migrar para a linha de base canônica.
+comparação com a e2e estava pré-registrada). **Emenda na mesma sessão: a
+bifurcação é de RÉGUA além de baseline.** O canônico inteiro é corrigido pelo
+corretor OFICIAL do LongMemEval (`corrigir_oficial` — as três fontes conferidas
+no código; é a régua dos alvos da Mastra, e `teto_oficial.py` existe exatamente
+porque comparar alvo oficial com teto V2/V3 é régua diferente nos dois lados),
+enquanto este relatório está em V3. "Canônico 118 contra teto 117" atravessa as
+duas réguas e vale só como indicativo; a comparação limpa exigiria re-julgar os
+tetos de hoje sob o oficial (~266 chamadas de juiz com cache — pendência
+explícita, não número). A seção 5 foi reescrita: antes de qualquer braço novo,
+fechar a passada única do sistema canônico na régua DELE.
 
 **O total das 422 SUBIU.** Sob régua V2 fixa dos dois lados, o roteador levou as 422 de
 235 para 311 (+76 perguntas, barra de +12; 595d4bd). Com a fase do leitor montada por
@@ -254,7 +260,7 @@ conferidas). A recomendação é fechar essa bifurcação de uma vez:
     "faixa": [458, 461]
   },
   "falsificacao": "a leitura 'o canonico e um numero de sistema' MORRE se a passada unica ficar abaixo de 458/500 (3+ perguntas de divergencia = acima do piso) — ai o envelope superestima o sistema e a tabela tem de usar o numero da passada, nao o do envelope. Guardas: dry-run com contagem de cache-hits antes de rodar; vazias e sem-nota exigido 0; finish_reason vigiado; a guarda de estado_atual.py continua valendo para o envelope.",
-  "regras_de_leitura_declaradas_antes": "corretor V3; matcher lado a lado; as 500 (422 + 78 KU), nenhuma exclusao; comparacao por pergunta contra resultados_estado_atual.json, viradas por rota; nenhuma conclusao de diferenca de 1-2 perguntas. Junto, a tabela da secao 1 migra o 'hoje' para o canonico (docs, custo zero).",
+  "regras_de_leitura_declaradas_antes": "corretor OFICIAL do LongMemEval (corrigir_oficial) — a regua do canonico e das celulas dele; NAO a V3 deste relatorio (correcao declarada antes de rodar: a versao 9261ed2 desta secao dizia V3 por engano, descoberto ao conferir qual juiz cada fonte do canonico usou). As 500 (422 + 78 KU), nenhuma exclusao; comparacao por pergunta contra resultados_estado_atual.json, viradas por rota; nenhuma conclusao de diferenca de 1-2 perguntas. Junto, a tabela da secao 1 migra o 'hoje' para o canonico (docs, custo zero).",
   "custo": "se o cache casar: ~zero chamadas novas, minutos de parede. Se nao casar: ate ~500 leitor + ~500 corretor, e ai PARAR e reportar em vez de pagar — o objetivo e reconciliar regua, nao pagar uma e2e nova as cegas. Muda sistema.py (results/extractor_experiment/), zero toque em scene_memory/ e benchmark_testing/."
 }
 ```
