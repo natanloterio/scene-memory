@@ -70,7 +70,7 @@ BRUTO = HERE.parents[1] / "data" / "lme_raw" / "longmemeval_s.json"
 # julgados de verdade): k0 + 'not mentioned' onde a regra dispara.
 FONTES = [
     ("resultados_ausencia_temporal.json", None, "temporal"),
-    ("resultados_acervo_rotas.json", "tronco", "tronco"),
+    ("resultados_tronco_reroteado.json", None, "tronco"),
     ("resultados_contagem_vetada.json", None, "contagem"),
     ("resultados_acervo_rotas.json", "recomendacao", "recomendacao"),
     ("resultados_ku_combinado.json", None, "ku"),
@@ -89,17 +89,20 @@ TETO_DO_BENCHMARK = {"single-session-preference"}
 # nenhuma outra nota tocada — previsao_ausencia_temporal.json).
 # 2026-08-04 (2): 465 -> 470 com a RECUSA VERIFICADA na rota contagem
 # (previsao_recusa_verificada_datada.json): +5, user SUPERA (68).
-ESPERADO_TOTAL = 470
+# 2026-08-04 (3): 470 -> 473 com o RE-ROTEIO TEMPORAL no tronco
+# (previsao_reroteio_temporal.json): +3, zero perdas, temporal 126.
+ESPERADO_TOTAL = 473
 ESPERADO_N = 500
 ESPERADO_CATEGORIA = {
     "multi-session": 119, "single-session-assistant": 56,
     "single-session-user": 68, "single-session-preference": 28,
-    "temporal-reasoning": 123, "knowledge-update": 76,
+    "temporal-reasoning": 126, "knowledge-update": 76,
 }
 # 2026-08-04 (2): a variante move junto com o veto da contagem (+5):
 # 460 -> 465, user 68 -> 69, temporal 114 -> 117.
-ESPERADO_VARIANTE_PRO = {"total": 465, "single-session-user": 69,
-                         "temporal-reasoning": 117, "superados": 4}
+# 2026-08-04 (3): move junto com o re-roteio (+3): 465 -> 468, temporal 120.
+ESPERADO_VARIANTE_PRO = {"total": 468, "single-session-user": 69,
+                         "temporal-reasoning": 120, "superados": 4}
 
 
 def _celula(arquivo: str, celula: str | None) -> dict:

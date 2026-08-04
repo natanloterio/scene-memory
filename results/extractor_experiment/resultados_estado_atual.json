@@ -2,19 +2,19 @@
   "o_que_e": "estado atual do sistema, por pergunta, nas 500. NAO use resultados_sistema.json como linha de base: ele e' a configuracao anterior, 375/422.",
   "gerado_por": "estado_atual.py",
   "guarda": {
-    "total": 470,
+    "total": 473,
     "por_categoria": {
       "multi-session": 119,
       "single-session-assistant": 56,
       "single-session-user": 68,
       "single-session-preference": 28,
-      "temporal-reasoning": 123,
+      "temporal-reasoning": 126,
       "knowledge-update": 76
     },
     "variante_pro": {
-      "total": 465,
+      "total": 468,
       "single-session-user": 69,
-      "temporal-reasoning": 117,
+      "temporal-reasoning": 120,
       "superados": 4
     },
     "efeito": "o script levanta e nao escreve se nao bater"
@@ -29,7 +29,7 @@
   },
   "totais": {
     "total": [
-      470,
+      473,
       500
     ],
     "por_categoria": {
@@ -54,7 +54,7 @@
         70
       ],
       "temporal-reasoning": [
-        123,
+        126,
         133
       ]
     }
@@ -83,20 +83,20 @@
       129
     ],
     "tronco": [
-      122,
+      125,
       128
     ]
   },
   "variante_pro_em_temporal": {
     "onde": "resultados_pro_acervo.json",
-    "total": 465,
+    "total": 468,
     "por_categoria": {
       "knowledge-update": 76,
       "multi-session": 119,
       "single-session-assistant": 56,
       "single-session-preference": 28,
       "single-session-user": 69,
-      "temporal-reasoning": 117
+      "temporal-reasoning": 120
     },
     "superados": [
       "knowledge-update",
@@ -203,14 +203,14 @@
       "resposta": "Luna",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "0862e8bf_abs": {
       "certo": true,
       "resposta": "Not mentioned",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "08e075c7": {
       "certo": true,
@@ -238,7 +238,7 @@
       "resposta": "20%",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "09ba9854": {
       "certo": true,
@@ -371,7 +371,7 @@
       "resposta": "45 minutes each way",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "1192316e": {
       "certo": true,
@@ -392,7 +392,7 @@
       "resposta": "28. Kg3",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "15745da0": {
       "certo": true,
@@ -420,7 +420,7 @@
       "resposta": "pilsner or lager",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "184da446": {
       "certo": true,
@@ -448,7 +448,7 @@
       "resposta": "Transcriptionist",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "195a1a1b": {
       "certo": false,
@@ -462,14 +462,14 @@
       "resposta": "two weeks",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "19b5f2b3_abs": {
       "certo": true,
       "resposta": "I have not visited Korea yet; I am currently planning a trip there for July.",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "1a1907b4": {
       "certo": true,
@@ -490,7 +490,7 @@
       "resposta": "Mindful.org",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "1c0ddc50": {
       "certo": true,
@@ -518,7 +518,7 @@
       "resposta": "biometric authentication or one-time passwords (OTP)",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "1d4e3b97": {
       "certo": true,
@@ -539,28 +539,28 @@
       "resposta": "Veja",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "1e043500": {
       "certo": true,
       "resposta": "Summer Vibes",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "1f2b8d4f": {
       "certo": true,
       "resposta": "$750",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "1faac195": {
       "certo": true,
       "resposta": "Denver",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "2133c1b5": {
       "certo": true,
@@ -623,7 +623,7 @@
       "resposta": "UCLA",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "2698e78f": {
       "certo": true,
@@ -651,7 +651,7 @@
       "resposta": "10%",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "2788b940": {
       "certo": true,
@@ -665,7 +665,7 @@
       "resposta": "MusicTheory.net",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "28dc39ac": {
       "certo": true,
@@ -707,7 +707,7 @@
       "resposta": "Chapter 4 of Book 1",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "2c63a862": {
       "certo": true,
@@ -763,7 +763,7 @@
       "resposta": "Absinthe",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "352ab8bd": {
       "certo": true,
@@ -784,7 +784,7 @@
       "resposta": "bronchitis",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "36b9f61e": {
       "certo": true,
@@ -812,7 +812,7 @@
       "resposta": "January: 440\nMarch: 416",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "38146c39": {
       "certo": true,
@@ -833,7 +833,7 @@
       "resposta": "University of Melbourne",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "3ba21379": {
       "certo": true,
@@ -854,21 +854,21 @@
       "resposta": "Coffee Shop (City)",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "3e321797": {
       "certo": true,
       "resposta": "10 minutes",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "3f1e9474": {
       "certo": true,
       "resposta": "Sarah",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "3fdac837": {
       "certo": true,
@@ -889,14 +889,14 @@
       "resposta": "Irish and Italian",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "41275add": {
       "certo": true,
       "resposta": "\"How to Sit Properly at a Desk to Avoid Back Pain\" by the Mayo Clinic: <https://www.youtube.com/watch?v=UfOvNlX9Hh0>",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "41698283": {
       "certo": true,
@@ -917,7 +917,7 @@
       "resposta": "untidy, stained white shirt",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "45dc21b6": {
       "certo": true,
@@ -938,7 +938,7 @@
       "resposta": "GR-90",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "4adc0475": {
       "certo": true,
@@ -973,7 +973,7 @@
       "resposta": "Roscioli",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "4d6b87c8": {
       "certo": true,
@@ -1008,14 +1008,14 @@
       "resposta": "Xfinity Center",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "5025383b": {
       "certo": true,
       "resposta": "Cooking and photography",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "505af2f5": {
       "certo": true,
@@ -1036,21 +1036,21 @@
       "resposta": "Target",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "51b23612": {
       "certo": true,
       "resposta": "Nu, pogodi!",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "51c32626": {
       "certo": true,
       "resposta": "February 1st",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "54026fce": {
       "certo": true,
@@ -1078,14 +1078,14 @@
       "resposta": "Fissionator",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "577d4d32": {
       "certo": true,
       "resposta": "7 pm",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "57f827a0": {
       "certo": true,
@@ -1099,7 +1099,7 @@
       "resposta": "2014",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "5831f84d": {
       "certo": true,
@@ -1113,21 +1113,21 @@
       "resposta": "The Library is a sphere whose exact center is any one of its hexagons and whose circumference is inaccessible.",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "58bf7951": {
       "certo": true,
       "resposta": "The Glass Menagerie",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "58ef2f1c": {
       "certo": true,
       "resposta": "Valentine's Day",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "59524333": {
       "certo": true,
@@ -1162,7 +1162,7 @@
       "resposta": "marketing specialist",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "5e1b23de": {
       "certo": true,
@@ -1225,7 +1225,7 @@
       "resposta": "Japanese short-grain rice",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "618f13b2": {
       "certo": true,
@@ -1246,7 +1246,7 @@
       "resposta": "6S",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "6456829e": {
       "certo": true,
@@ -1267,7 +1267,7 @@
       "resposta": "1:10",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "6613b389": {
       "certo": true,
@@ -1281,7 +1281,7 @@
       "resposta": "Yellow dress and a pair of earrings to match",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "67e0d0f2": {
       "certo": true,
@@ -1323,14 +1323,14 @@
       "resposta": "Serenity Yoga",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "6ae235be": {
       "certo": true,
       "resposta": "Atmospheric distillation, Fluid catalytic cracking (FCC), Alkylation, Hydrotreating",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "6aeb4375": {
       "certo": true,
@@ -1400,7 +1400,7 @@
       "resposta": "lighter shade of gray",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "7024f17c": {
       "certo": true,
@@ -1414,7 +1414,7 @@
       "resposta": "Manolo García",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "71017276": {
       "certo": true,
@@ -1442,14 +1442,14 @@
       "resposta": "8 am - 4 pm (Day Shift)",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "71a3fd6b": {
       "certo": true,
       "resposta": "+49 (0) 62 32 / 14 23 - 0",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "720133ac": {
       "certo": true,
@@ -1477,7 +1477,7 @@
       "resposta": "9 AM",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "7401057b": {
       "certo": true,
@@ -1505,7 +1505,7 @@
       "resposta": "Golden Retriever",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "75832dbd": {
       "certo": false,
@@ -1526,14 +1526,14 @@
       "resposta": "55-inch",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "778164c6": {
       "certo": true,
       "resposta": "Grilled Snapper with Mango Salsa",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "77eafa52": {
       "certo": true,
@@ -1561,7 +1561,7 @@
       "resposta": "International Budget Hostel",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "7e974930": {
       "certo": true,
@@ -1610,7 +1610,7 @@
       "resposta": "Roscioli",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "852ce960": {
       "certo": true,
@@ -1624,14 +1624,14 @@
       "resposta": "18",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "8550ddae": {
       "certo": true,
       "resposta": "lavender gin fizz",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "85fa3a3f": {
       "certo": true,
@@ -1645,21 +1645,21 @@
       "resposta": "IKEA",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "86f00804": {
       "certo": true,
       "resposta": "The Seven Husbands of Evelyn Hugo",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "8752c811": {
       "certo": true,
       "resposta": "Sound effects (e.g., ambient, diegetic, non-diegetic, etc.)",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "87f22b4a": {
       "certo": true,
@@ -1687,7 +1687,7 @@
       "resposta": "blue",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "8979f9ec": {
       "certo": true,
@@ -1715,7 +1715,7 @@
       "resposta": "Philips LED bulb",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "8a2466db": {
       "certo": true,
@@ -1729,14 +1729,14 @@
       "resposta": "Mod Podge",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "8b9d4367": {
       "certo": true,
       "resposta": "Jaipur Rugs",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "8c18457d": {
       "certo": true,
@@ -1757,7 +1757,7 @@
       "resposta": "1. To identify molecular subtypes of endometrial cancer using a combination of genomic and transcriptomic approaches.\n2. To investigate the clinical and biological significance of the identified molecular subtypes, including their association with patient outcomes and response to therapy.\n3. To develop biomarkers for the early detection and prognosis of endometrial cancer based on the identified molecular subtypes.",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "8e91e7d9": {
       "certo": true,
@@ -1778,7 +1778,7 @@
       "resposta": "Data Science",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "8fb83627": {
       "certo": true,
@@ -1792,7 +1792,7 @@
       "resposta": "$5,150",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "92a0aa75": {
       "certo": true,
@@ -1813,7 +1813,7 @@
       "resposta": "4 hours",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "95228167": {
       "certo": true,
@@ -1837,11 +1837,11 @@
       "origem": "resultados_ausencia_temporal.json"
     },
     "982b5123_abs": {
-      "certo": false,
-      "resposta": "three months in advance",
+      "certo": true,
+      "resposta": "not mentioned",
       "rota": "tronco",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "993da5e2": {
       "certo": true,
@@ -1904,7 +1904,7 @@
       "resposta": "3:1",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "a08a253f": {
       "certo": true,
@@ -1918,14 +1918,14 @@
       "resposta": "100",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "a1cc6108": {
       "certo": true,
       "resposta": "11",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "a1eacc2a": {
       "certo": true,
@@ -1974,7 +1974,7 @@
       "resposta": "Patagonia and Southwest Airlines",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "a4996e51": {
       "certo": true,
@@ -1988,7 +1988,7 @@
       "resposta": "Dark Souls 3 DLC",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "a89d7624": {
       "certo": true,
@@ -2002,14 +2002,14 @@
       "resposta": "Harvard University",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "a96c20ee_abs": {
       "certo": false,
       "resposta": "Harvard University",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "a9f6b44c": {
       "certo": true,
@@ -2030,14 +2030,14 @@
       "resposta": "LIV",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "ad7109d1": {
       "certo": true,
       "resposta": "500 Mbps",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "af082822": {
       "certo": true,
@@ -2093,7 +2093,7 @@
       "resposta": "rare blue Snaggletooth action figure",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "b3c15d39": {
       "certo": true,
@@ -2142,7 +2142,7 @@
       "resposta": "@jessica_poole_jewellery",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "b86304ba": {
       "certo": true,
@@ -2170,7 +2170,7 @@
       "resposta": "Unknown",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "ba61f0b9": {
       "certo": true,
@@ -2205,14 +2205,14 @@
       "resposta": "lemon blueberry cake",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "bc8a6e93_abs": {
       "certo": false,
       "resposta": "lemon blueberry cake",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "bcbe585f": {
       "certo": true,
@@ -2233,7 +2233,7 @@
       "resposta": "Trader Joe's",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "c18a7dc8": {
       "certo": true,
@@ -2247,7 +2247,7 @@
       "resposta": "6:30 pm",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "c2ac3c61": {
       "certo": true,
@@ -2275,14 +2275,14 @@
       "resposta": "Miss Bee Providore",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "c5e8278d": {
       "certo": true,
       "resposta": "Johnson",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "c6853660": {
       "certo": true,
@@ -2296,7 +2296,7 @@
       "resposta": "Nostalgia",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "c7dc5443": {
       "certo": true,
@@ -2324,14 +2324,14 @@
       "resposta": "Nike",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "c8f1aeed": {
       "certo": true,
       "resposta": "Pennsylvania",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "c960da58": {
       "certo": true,
@@ -2359,7 +2359,7 @@
       "resposta": "5 hours",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "cc06de0d": {
       "certo": true,
@@ -2373,7 +2373,7 @@
       "resposta": "Ruby, Python, PHP, Node.js, SQL, and Java",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "cc5ded98": {
       "certo": true,
@@ -2394,7 +2394,7 @@
       "resposta": "Spotify",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "ce6d2d27": {
       "certo": true,
@@ -2408,7 +2408,7 @@
       "resposta": "1. Sexual fixations\n2. Problematic sexual behaviors\n3. Sexual impulsivity\n4. Compulsive sexuality",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "cf22b7bf": {
       "certo": true,
@@ -2418,11 +2418,11 @@
       "origem": "resultados_ku_combinado.json"
     },
     "d01c6aa8": {
-      "certo": false,
-      "resposta": "15",
+      "certo": true,
+      "resposta": "27",
       "rota": "tronco",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "d23cf73b": {
       "certo": true,
@@ -2450,14 +2450,14 @@
       "resposta": "Grand Ballroom",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "d596882b": {
       "certo": true,
       "resposta": "By Chloe",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "d6062bb9": {
       "certo": true,
@@ -2499,7 +2499,7 @@
       "resposta": "20%",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "dad224aa": {
       "certo": true,
@@ -2520,14 +2520,14 @@
       "resposta": "Hoop Dance",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "dccbc061": {
       "certo": true,
       "resposta": "staunch atheist",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "dcfa8644": {
       "certo": true,
@@ -2541,7 +2541,7 @@
       "resposta": "2 AM",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "dfde3500": {
       "certo": true,
@@ -2555,7 +2555,7 @@
       "resposta": "Hawaii",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "e25c3b8d": {
       "certo": true,
@@ -2576,21 +2576,21 @@
       "resposta": "Dr. Arati Prabhakar",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "e47becba": {
       "certo": true,
       "resposta": "Business Administration",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "e48988bc": {
       "certo": true,
       "resposta": "Patagonia",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "e493bb7c": {
       "certo": true,
@@ -2625,7 +2625,7 @@
       "resposta": "40%",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "e61a7584": {
       "certo": true,
@@ -2660,14 +2660,14 @@
       "resposta": "The Sugar Factory",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "e982271f": {
       "certo": true,
       "resposta": "Revolution Hall",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "eac54adc": {
       "certo": true,
@@ -2688,7 +2688,7 @@
       "resposta": "C D E F G A B A G F E D C",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "eace081b": {
       "certo": true,
@@ -2786,21 +2786,21 @@
       "resposta": "my sister",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "f4f1d8a4_abs": {
       "certo": true,
       "resposta": "I'm sorry, but the provided facts do not contain any information about a gift from your dad. The facts mention a stand mixer given to you by your sister for your birthday, but there is no mention of a gift from your dad.",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "f523d9fe": {
       "certo": true,
       "resposta": "doc martin",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "f685340e": {
       "certo": true,
@@ -2821,7 +2821,7 @@
       "resposta": "a sports store downtown",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "f9e8c073": {
       "certo": true,
@@ -2835,7 +2835,7 @@
       "resposta": "24 hours",
       "rota": "tronco",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "fca70973": {
       "certo": true,
@@ -2849,14 +2849,14 @@
       "resposta": "Memrise",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "fea54f57": {
       "certo": true,
       "resposta": "Evolution",
       "rota": "tronco",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "gpt4_0a05b494": {
       "certo": true,
@@ -2975,14 +2975,14 @@
       "resposta": "Thrive Market",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "gpt4_2c50253f": {
       "certo": true,
       "resposta": "6:45 AM",
       "rota": "tronco",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "gpt4_2d58bcd6": {
       "certo": true,
@@ -3129,7 +3129,7 @@
       "resposta": "TikTok",
       "rota": "tronco",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "gpt4_59149c77": {
       "certo": true,
@@ -3157,7 +3157,7 @@
       "resposta": "white Adidas sneakers",
       "rota": "tronco",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "gpt4_61e13b3c": {
       "certo": true,
@@ -3374,7 +3374,7 @@
       "resposta": "United Airlines",
       "rota": "tronco",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "gpt4_a1b77f9c": {
       "certo": true,
@@ -3430,7 +3430,7 @@
       "resposta": "Episcopal Church",
       "rota": "tronco",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "gpt4_b5700ca9": {
       "certo": true,
@@ -3538,11 +3538,11 @@
       "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_e414231f": {
-      "certo": false,
-      "resposta": "mountain bike",
+      "certo": true,
+      "resposta": "road bike",
       "rota": "tronco",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "gpt4_ec93e27f": {
       "certo": true,
@@ -3567,10 +3567,10 @@
     },
     "gpt4_f420262d": {
       "certo": false,
-      "resposta": "United Airlines",
+      "resposta": "not mentioned",
       "rota": "tronco",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[tronco]"
+      "origem": "resultados_tronco_reroteado.json"
     },
     "gpt4_f49edff3": {
       "certo": true,

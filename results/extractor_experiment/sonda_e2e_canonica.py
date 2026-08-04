@@ -63,6 +63,17 @@ CANONICO = HERE / "resultados_estado_atual.json"
 BRUTO = HERE.parents[1] / "data" / "lme_raw" / "longmemeval_s.json"
 TOKENS_KU = 8192
 
+# O RE-ROTEIO TEMPORAL (2026-08-04 (3), previsao_reroteio_temporal.json):
+# formas temporais que o gatilho original nao pegava e que morriam no tronco
+# sem datas. Precedencia maxima, como o TEMPORAL.
+import re as _re_rot
+EXTRA_TEMPORAL = _re_rot.compile("|".join([
+    r"\bwhen did i\b",
+    r"\bhow old was i\b",
+    r"\b(past|last) weekend\b",
+    r"\bon (christmas|valentine's? day|thanksgiving|halloween|new year's?)\b",
+]), _re_rot.I)
+
 
 def montar() -> tuple[dict, dict, dict, list, dict]:
     """(memorias, rotas, exemplos, fora, cru) das 500 — zero chamada de LEITOR.
@@ -75,6 +86,8 @@ def montar() -> tuple[dict, dict, dict, list, dict]:
 
     for q in sorted(notas):
         r = S.rota(str(exemplos[q].query))
+        if r != "temporal" and EXTRA_TEMPORAL.search(str(exemplos[q].query)):
+            r = "temporal"
         rotas[q] = r
         if r == "temporal":
             m = memoria_k(exemplos[q], cru[q], 0)

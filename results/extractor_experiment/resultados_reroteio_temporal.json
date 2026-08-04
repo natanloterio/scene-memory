@@ -1,0 +1,44 @@
+{
+ "capturadas": [
+  "51c32626",
+  "58ef2f1c",
+  "853b0a1d",
+  "8550ddae",
+  "982b5123_abs",
+  "a1cc6108",
+  "a82c026e",
+  "d01c6aa8",
+  "gpt4_e414231f",
+  "gpt4_f420262d"
+ ],
+ "certo_novo": {
+  "51c32626": true,
+  "58ef2f1c": true,
+  "853b0a1d": true,
+  "8550ddae": true,
+  "982b5123_abs": true,
+  "a1cc6108": true,
+  "a82c026e": true,
+  "d01c6aa8": true,
+  "gpt4_e414231f": true,
+  "gpt4_f420262d": false
+ },
+ "respostas_novas": {
+  "51c32626": "February 1st",
+  "58ef2f1c": "Valentine's Day",
+  "853b0a1d": "18",
+  "8550ddae": "lavender gin fizz",
+  "982b5123_abs": "not mentioned",
+  "a1cc6108": "11",
+  "a82c026e": "Dark Souls 3 DLC",
+  "d01c6aa8": "27",
+  "gpt4_e414231f": "road bike",
+  "gpt4_f420262d": "not mentioned"
+ },
+ "ganhou": [
+  "982b5123_abs",
+  "d01c6aa8",
+  "gpt4_e414231f"
+ ],
+ "perdeu": []
+}
