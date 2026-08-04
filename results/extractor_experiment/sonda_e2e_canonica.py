@@ -112,11 +112,10 @@ def montar() -> tuple[dict, dict, dict, list, dict]:
             m = (m_foco, False) if m_foco is not None else memoria_k(
                 exemplos[q], cru[q], 0)
         elif r == "recomendacao":
-            # RENDER DATADO na recomendacao (2026-08-04 (5), integrada sob o
-            # instrumento de votacao): mesmas sessoes BM25, com [data] e Today.
-            m = memoria_recomendacao_datada(exemplos[q], cru[q])
-            if m is None:
-                m = memoria_acervo(r, exemplos[q], denso)
+            # MERGE DE DOIS REGIMES (2026-08-04 (6)): a memoria base e' a SEM
+            # datas (rascunho A); o render datado vira o rascunho B e a fusao
+            # acontece no responder.
+            m = memoria_acervo(r, exemplos[q], denso)
         else:
             m = memoria_acervo(r, exemplos[q], denso)
         if m is None:
@@ -143,6 +142,15 @@ def montar() -> tuple[dict, dict, dict, list, dict]:
 
     exemplos.update(ku_ex)
     return memorias, rotas, exemplos, fora, cru
+
+
+SYSTEM_MERGE = (
+    "You are finalizing a recommendation for the user. Below are two drafts "
+    "built from the user's own history. Write ONE final answer in at most "
+    "three sentences that keeps the SPECIFIC personal details from BOTH "
+    "drafts that fit the request — the named objects, ingredients, plans, "
+    "constraints and stated preferences — and avoids anything the user said "
+    "they do not want. Do NOT add generic advice that any person would get.")
 
 
 def pedido_de(rota: str, memoria: str, pergunta: str):
@@ -206,6 +214,22 @@ def main() -> None:
         cli, system = pedido_de(rotas[q], memorias[q], str(exemplos[q].query))
         bruto = L._chamar(L.CACHE_RESPOSTA, cli, system,
                           L.user_leitor(memorias[q], str(exemplos[q].query)))
+        if rotas[q] == "recomendacao":
+            # MERGE DE DOIS REGIMES (2026-08-04 (6)): rascunho sem datas
+            # (memoria padrao, este bruto) + rascunho datado + fusao.
+            rascunho_a = (bruto or "").strip()
+            m2 = memoria_recomendacao_datada(exemplos[q], cru[q])
+            if m2 is None:
+                return rascunho_a
+            cli2, system2 = pedido_de("recomendacao", m2[0], str(exemplos[q].query))
+            rascunho_b = (L._chamar(L.CACHE_RESPOSTA, cli2, system2,
+                          L.user_leitor(m2[0], str(exemplos[q].query))) or "").strip()
+            user_m = (f"Request: {exemplos[q].query}\n\n"
+                      f"Draft A:\n{rascunho_a}\n\n"
+                      f"Draft B:\n{rascunho_b}\n\nFinal answer:")
+            cli3 = S.cliente(8192, True)
+            return (L._chamar(L.CACHE_RESPOSTA, cli3, SYSTEM_MERGE, user_m)
+                    or "").strip()
         if rotas[q] != "contagem":
             return (bruto or "").strip()
         resposta = extrair_resposta(bruto)[0]

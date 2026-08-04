@@ -2,17 +2,17 @@
   "o_que_e": "estado atual do sistema, por pergunta, nas 500. NAO use resultados_sistema.json como linha de base: ele e' a configuracao anterior, 375/422.",
   "gerado_por": "estado_atual.py",
   "guarda": {
-    "total": 476,
+    "total": 477,
     "por_categoria": {
       "multi-session": 119,
       "single-session-assistant": 56,
       "single-session-user": 68,
-      "single-session-preference": 29,
+      "single-session-preference": 30,
       "temporal-reasoning": 128,
       "knowledge-update": 76
     },
     "variante_pro": {
-      "total": 470,
+      "total": 471,
       "single-session-user": 69,
       "temporal-reasoning": 121,
       "superados": 4
@@ -29,7 +29,7 @@
   },
   "totais": {
     "total": [
-      476,
+      477,
       500
     ],
     "por_categoria": {
@@ -46,7 +46,7 @@
         56
       ],
       "single-session-preference": [
-        29,
+        30,
         30
       ],
       "single-session-user": [
@@ -76,7 +76,7 @@
       78
     ],
     "recomendacao": [
-      29,
+      30,
       30
     ],
     "temporal": [
@@ -90,12 +90,12 @@
   },
   "variante_pro_em_temporal": {
     "onde": "resultados_pro_acervo.json",
-    "total": 470,
+    "total": 471,
     "por_categoria": {
       "knowledge-update": 76,
       "multi-session": 119,
       "single-session-assistant": 56,
-      "single-session-preference": 29,
+      "single-session-preference": 30,
       "single-session-user": 69,
       "temporal-reasoning": 121
     },
@@ -152,10 +152,10 @@
     },
     "06878be2": {
       "certo": true,
-      "resposta": "To complement your Sony A7R IV and 24-70mm f/2.8 lens, you should look for a durable Peak Design or Think Tank backpack that can safely house your new Godox V1 flash and its protective hard case. Since you are considering the Gitzo GT3543LS tripod, adding a compatible GH3382QD ball head will utilize its G-Lock Ultra system, while an Anker PowerCore 20000 PD will provide the USB-C power your camera needs. Finally, a dedicated lens cleaning kit with a soft microfiber cloth will help you maintain your Sony glass without the streaks or scratches you want to avoid.",
+      "resposta": "To complement your Sony A7R IV and 24-70mm f/2.8 lens, pair the Gitzo GT3543LS tripod with a GH3382QD ball head to utilize the G-Lock Ultra system and store your gear in a durable Peak Design or Think Tank backpack. Enhance your Godox V1 flash with the AK-R1 magnetic accessory kit and ensure your setup stays powered via USB-C with an Anker PowerCore 20000 PD. Finally, use a professional lens cleaning kit with a blower bulb and microfiber cloth to maintain your optics without the streaks or scratches you want to avoid.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "06db6396": {
       "certo": true,
@@ -166,10 +166,10 @@
     },
     "06f04340": {
       "certo": true,
-      "resposta": "You should serve grilled chicken or fish alongside a healthy quinoa salad featuring your homegrown cherry tomatoes and peppers, seasoned with the fresh basil and mint you have been harvesting. This meal anchors in your successful roasted vegetable and mixed greens salad with vinaigrette and can be paired with a selection from the new wine shop on Main Street. For dessert, use your fancy new espresso machine to complement the batch of homemade granola you recently perfected.",
+      "resposta": "For your mom's 60th birthday, serve grilled chicken or fish with a healthy quinoa salad, roasted vegetables, and mixed greens with vinaigrette, incorporating your homegrown cherry tomatoes, peppers, basil, and mint. Pair the meal with a selection from the new wine shop on Main Street and serve your lemon blueberry poppy seed cake with blueberry lemon glaze alongside your perfected homemade granola. Use your fancy new espresso machine to make lattes or cappuccinos for the family and decorate the table with daffodils or tulips.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "07741c44": {
       "certo": true,
@@ -194,10 +194,10 @@
     },
     "07b6f563": {
       "certo": true,
-      "resposta": "To protect your **iPhone 13 Pro**, you should consider a **tempered glass screen protector** from **Zagg** or **Spigen** to replace your cracked one and a durable **OtterBox wallet case** for secure card storage. To achieve the cable-free convenience you desire, I suggest upgrading your current **Best Buy power bank** to a **Qi-certified wireless charging power bank**. These specific choices will provide the high-quality protection and modern functionality you have been researching for your device.",
+      "resposta": "To replace the cracked screen protector on your iPhone 13 Pro, I recommend a tempered glass option from Zagg or Spigen. You should choose the rugged OtterBox wallet case for card storage or a Nomad leather case if you prefer to avoid bulk. Finally, upgrade your current Best Buy power bank to a Qi-certified wireless model from Anker or Mophie to achieve the cable-free convenience you desire.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "0862e8bf": {
       "certo": true,
@@ -257,17 +257,17 @@
     },
     "09d032c9": {
       "certo": true,
-      "resposta": "As a software engineer at a Silicon Valley startup who live streams on YouTube and Instagram, you should utilize your portable power bank during your 30-40 minute commute and while tracking your jogging or cycling sessions. Keep your phone on your wireless charging pad while you are busy knitting, prepping your vegan Sunday lunches, or using habit-tracking apps to ensure it stays charged for your trip to Denver and your frequent Delta flights as a Gold Medallion member. This will be essential for your upcoming move to Edinburgh for university and navigating your London layover on August 15th without running out of power.",
+      "resposta": "As a software engineer at a Silicon Valley startup who live streams and uses habit-tracking apps, keep your phone on your wireless charging pad while knitting or prepping vegan Sunday lunches and monitor background processes during your 30-40 minute commute. This is vital for your upcoming trips to Denver and Japan, your Delta Gold Medallion flights, and your August 15th move to Edinburgh via London where you'll need power for university updates and coordinating with Rachel for the August 20th party. To avoid a \"rookie mistake\" like your forgotten belt in Chicago, ensure you utilize the portable power bank you recently organized in your tech travel case during your commute and while tracking jogging or cycling sessions.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "0a34ad58": {
       "certo": true,
-      "resposta": "To manage your anxiety while staying at the **Park Hyatt Tokyo**, use your **Suica card** to travel from **Narita Airport** to **Shinjuku Station** via the **N'EX** or **Keisei Skyliner** (transferring at **Ueno**), and keep your routes to **Tsukiji Fish Market** (via **Shimbashi** and **Tsukijishijo**), **Tokyo Tower**, and your **Nikko National Park** tour (via **Utsunomiya**) organized in the **TripIt app**. Your **Suica card** will also handle transit to shopping in **Harajuku**, **Omotesando**, and **Ginza**, though you can also utilize the hotel's **airport shuttle** for a more direct transfer. Since you are tracking 10,000 steps on your **Fitbit**, you can easily walk to nearby **Shinjuku** spots like **Isetan**, **Odakyu**, **Lumine**, **Tokyu Hands**, and **Takashimaya** to meet your daily goal.",
+      "resposta": "Use your Suica card for the Narita Express, Keisei Skyliner (transferring at Ueno), or airport shuttle to reach the Park Hyatt Tokyo, and keep your routes to Tsukiji Fish Market (via Shimbashi and Tsukijishijo), Tokyo Tower, and Nikko National Park (via Utsunomiya) organized in your TripIt app. To meet your 10,000-step Fitbit goal, walk to Shinjuku landmarks like Isetan, Tokyu Hands, Odakyu, Lumine, and Takashimaya, or use the Suica for transit to Harajuku, Omotesando, and Ginza. Manage travel anxiety by maintaining your yoga practice with Adriene and monitoring your sleep quality on your Fitbit while navigating the JR Yamanote Line and Shinkansen.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "0a995998": {
       "certo": true,
@@ -341,10 +341,10 @@
     },
     "0edc2aef": {
       "certo": true,
-      "resposta": "As a 55+ marketing professional for a Dubai real estate company who values unique features like rooftop pools, I recommend a Miami hotel like the W South Beach that offers a private balcony with a hot tub, a skyline view, and a spa for your $100 credit preference, similar to your \"Space Needle Romance Package\" at The Edgewater Hotel. Ensure the location is near tennis courts for your Sunday morning matches, has space for your yoga and walking routine, and provides a healthy room service breakfast to match your previous dietary requests. This choice will accommodate your plan to pack light (only 3-4 tops, 2-3 bottoms, and 2-2.5 pairs of shoes), decanted toiletries, and snacks in your new backpack-style carry-on, helping you avoid the overpacking mistakes you made on your New York City and Chicago trips while avoiding full-sized toiletries.",
+      "resposta": "I recommend the W Miami for its 50th-floor pool and skyline views perfect for your street photography, proximity to Crandon Park for Sunday morning tennis, and scenic routes for your Trek Emonda. This stay mirrors your \"Space Needle Romance Package\" at The Edgewater with a spa for your $100 credit and healthy room service breakfasts, fitting your lifestyle as a 55+ marketing professional for a Dubai real estate firm. The location supports your yoga and walking routine while allowing you to pack light in your backpack-style carry-on with 3-4 tops, 2-3 bottoms, 2-2.5 pairs of shoes, snacks, and decanted toiletries to avoid your previous overpacking in NYC and Chicago.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "0f05491a": {
       "certo": true,
@@ -453,10 +453,10 @@
     },
     "195a1a1b": {
       "certo": true,
-      "resposta": "To wind down by 9:30 pm while managing your post-operative abdominal discomfort, you can spend your evening knitting your purple beanie or painting your sunset cityscape using the fabric stamping and drybrushing techniques you've recently mastered. You could also use this time for your journaling habit, perhaps revising the winter walk poem you started in February or updating the memory book for your upcoming trip to the lake town. Finally, avoid social media distractions by engaging in a guided \"Body Scan\" meditation on Insight Timer or the \"Sleep\" session on Headspace to prepare for rest while wearing your required compression stockings.",
+      "resposta": "To wind down by 9:30 pm while managing post-operative abdominal discomfort and wearing your compression stockings, you can work on your purple worsted weight beanie, tend to your Green Space succulents and herbs, or practice drybrushing and fabric stamping for your sunset cityscape painting. You could also update your lake town memory book or write in your dream journal and the poetry journal you’ve been filling since January 15th to revise your February winter walk poem and track your vivid dreams. To avoid screens and social media, practice gentle yoga to maintain your flexibility or follow your plan for a daily guided imagery practice using Insight Timer, Calm, or Headspace for a \"Body Scan\" or \"Sleep\" session to help process your emotions.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "19b5f2b3": {
       "certo": true,
@@ -474,10 +474,10 @@
     },
     "1a1907b4": {
       "certo": true,
-      "resposta": "Since you want to avoid the classic cocktails from your mixology class, you should serve the Pimm's Cup with a Twist using Hendrick's gin and muddled cucumber slices for better texture. Use the Ruby Red Grapefruit simple syrup you selected to balance the sweetness and create a pink hue, then serve it in a Collins glass to showcase your garnishes. This unique combination will be more visually appealing and flavorful than the classic Pimm's Cup you have made recently.",
+      "resposta": "To help you unwind after your busy week of meetings and late Friday night, I suggest serving the Pimm's Cup with a Twist using Hendrick's gin and muddled cucumber slices, which offers a unique alternative to the classic cocktails from your mixology class. Use the Ruby Red Grapefruit simple syrup you selected to balance sweetness with bitterness and achieve the specific pink hue and layered presentation you planned for your get-together. Serving this in a Collins glass will showcase your garnishes and provide a more visually appealing result than the classic Pimm's Cup you made recently.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "1a8a66a6": {
       "certo": true,
@@ -495,10 +495,10 @@
     },
     "1c0ddc50": {
       "certo": true,
-      "resposta": "Leaving at 7:30 am for your 40-minute hybrid bike commute from 123 Oak St to 456 Main St allows you to listen to the history and science podcasts you enjoy, like \"Hardcore History\" or \"Radiolab,\" instead of wasting time on social media or email. You can also use the peaceful creek path portion of your route to practice the mindful breathing and Headspace meditations you use to manage your anxiety. This routine helps you avoid the crowded Monday bus while staying entertained with inspiring stories like \"How I Built This\" or the historical concepts from \"Guns, Germs, and Steel.\"\n\n![commute](https://source.unsplash.com/1280x720/?bicycle,commute)",
+      "resposta": "Leaving at 7:30 am for your 40-minute hybrid bike commute from 123 Oak St to 456 Main St allows you to listen to \"Hardcore History,\" \"Radiolab,\" or \"How I Built This\" along the creek path instead of wasting time on social media or email. To manage anxiety regarding your 5-day report deadline, use the Headspace app for mindful breathing during your 7:45 am bus rides or while cycling to ensure you reach the office by 8:30 am. You can also stay entertained and avoid the crowded Monday bus chaos by listening to the \"Guns, Germs, and Steel\" audiobook or \"Stuff You Should Know.\"",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "1c549ce4": {
       "certo": true,
@@ -523,17 +523,17 @@
     },
     "1d4e3b97": {
       "certo": true,
-      "resposta": "The improved performance is largely due to the new chain and cassette you installed on February 1st, which you are now monitoring with your new Garmin bike computer. Additionally, your recent 35-minute personal record in the \"Run for the Cure\" and your core work with planks and Russian twists have significantly boosted the endurance and stability needed for your 20-mile rides.",
+      "resposta": "Your improved performance on 20-mile Sunday rides is driven by the new chain and cassette installed on February 1st, which you are now monitoring with your new Garmin bike computer. Additionally, your 35-minute \"Run for the Cure\" personal record and core work with planks and Russian twists have significantly boosted the cardiovascular endurance and stability needed to leverage these mechanical upgrades. These combined factors allow you to better utilize your bike's increased efficiency and responsiveness during your group sessions.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "1da05512": {
       "certo": true,
-      "resposta": "Since your three-year-old laptop is slowing down and you are planning to buy a new MacBook Air or Intel-based laptop soon, you should buy a NAS device now to establish a secure, high-capacity central backup for both your new computer and your Samsung Galaxy S22 Ultra. A beginner-friendly model like the Synology DiskStation DS218j or WD My Cloud EX2 Ultra will provide the encryption and access control you need while offering more convenience than your current external hard drive. This ensures your data is protected and organized before you transition to your new devices.",
+      "resposta": "Since your three-year-old laptop is slowing down and you recently launched your business on February 10th, buying a NAS like the Synology DS218j or WD My Cloud EX2 Ultra now provides the encryption and access control needed for your Python projects and vintage camera collection, including your 1960s Canon rangefinder photos. It offers a more convenient central backup for your Samsung Galaxy S22 Ultra and future MacBook Air or Intel-based laptop than your current external drive, especially before your trips to Paris and Vogelsang High Sierra Camp. Integrating a 2-bay or 4-bay system now will streamline your digital life just as effectively as your new pegboard and storage ottoman have organized your sports gear and living room layout.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "1de5cff2": {
       "certo": true,
@@ -754,10 +754,10 @@
     },
     "32260d93": {
       "certo": true,
-      "resposta": "Since you binged the \"Crime Junkie\" podcast in five days and are an aspiring stand-up comedian who enjoys John Mulaney’s \"Kid Gorgeous,\" I recommend the true crime series *Mindhunter* or Hasan Minhaj's *Homecoming King*. Given your fascination with the Great Sphinx and ancient Egypt from the history museum lectures, you might also enjoy the documentary *Secrets of the Saqqara Tomb* while you pack your Nikon D500 for your upcoming Yellowstone photography trip. These choices perfectly blend your interests in investigative storytelling, stand-up craft, and ancient civilizations as you prepare for your move to a bigger home with a dedicated office and backyard.",
+      "resposta": "To prepare for your comedy writing workshop this Friday, you should watch Hasan Minhaj’s *Homecoming King*, which mirrors the storytelling you admired in John Mulaney’s *Kid Gorgeous* and your aspirations as a stand-up comedian. Given your five-day binge of *Crime Junkie* and interest in the Great Sphinx and Ancient Egypt from the history museum lectures, I recommend *Mindhunter* or the documentaries *Secrets of the Pharaohs* and *Secrets of the Saqqara Tomb*. These are perfect for your flight to Denver today or while packing your Nikon D500 for Yellowstone, reflecting your analytical background as a PCC and UCLA computer science graduate moving into a new home with a dedicated office and backyard.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "3249768e": {
       "certo": true,
@@ -775,10 +775,10 @@
     },
     "35a27287": {
       "certo": true,
-      "resposta": "Since you are staying in Medellín for a few weeks, you should check the upcoming schedule at the local theater company where you saw *Hamlet* or visit the Mercado Minorista to explore the Colombian dishes you discussed with your tutor, Juan. You can also ask the staff at your local language school and the community center where you take watercolor classes about any language exchange events or festivals similar to the one you volunteered at last month. These specific locations are your best bet for finding the cultural exchange and language diversity you are looking for this weekend.",
+      "resposta": "While staying in Medellín, visit the Mercado Minorista to source ingredients for your Nigerian and Mozambican dinner party or check the theater where you saw *Hamlet* for new cultural performances. You should also visit your language school or the community center where you take watercolor classes to find language exchange meetups to practice the Spanish you've been learning with Juan. These venues often host festivals similar to the one you volunteered at last month, offering a great chance to discuss your recent Hawaii trip and diverse cultural interests.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "36580ce8": {
       "certo": true,
@@ -817,10 +817,10 @@
     },
     "38146c39": {
       "certo": true,
-      "resposta": "Since you found that **turbinado sugar** adds a rich flavor to your baking, try using it in your cookies along with **flaky sea salt** or **espresso** to enhance the profile even further. You might also consider incorporating **muscovado sugar** for the intense flavor you liked or adding **walnuts** or **pecans**, which you recently discussed for your carrot cake. Finally, try **browning the butter** to achieve the deep, caramel notes you were looking for in your other recipes.",
+      "resposta": "Incorporate the turbinado sugar you found adds rich flavor along with dark chocolate, flaky sea salt, or espresso to enhance the profile. To achieve the intense flavor you liked in your frosting and the crunch from your carrot cake, try using muscovado sugar and mixing in walnuts or pecans. Finally, brown your butter to capture the deep, caramel notes you were seeking in your other recent recipes.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "3a704032": {
       "certo": true,
@@ -1020,10 +1020,10 @@
     },
     "505af2f5": {
       "certo": true,
-      "resposta": "To enhance your current creamer of almond milk, vanilla extract, and honey while continuing to reduce sugar and save money, try adding unsweetened cocoa powder or spices like cinnamon and nutmeg for a low-carb flavor boost. You can also incorporate protein-rich additions like hemp seeds to support your new strength training routine, purchasing these items at Target with your 5% RedCard discount. This approach helps you avoid sugary options while still earning Starbucks stars during your usual coffee supply restock.",
+      "resposta": "To enhance your almond milk, vanilla, and honey creamer while reducing sugar, swap the honey for monk fruit and add unsweetened cocoa powder, cinnamon, nutmeg, or cardamom. Support your Tuesday through Friday strength training by blending in collagen peptides, protein powder, or hemp seeds, or try a spring-inspired version using fresh mint from your garden or Lemon Ginger flavors. Purchase these ingredients via Target in-store pickup with your RedCard to save money and earn Starbucks stars on your coffee supplies.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "50635ada": {
       "certo": true,
@@ -1055,10 +1055,10 @@
     },
     "54026fce": {
       "certo": true,
-      "resposta": "Since you miss watercooler conversations while working from home, you should proceed with your plan for **virtual coffee breaks** on a **regular schedule** using a **reliable video conferencing platform**. You can ensure team buy-in by introducing the idea in your next **team meeting** as a collaborative suggestion, while being careful not to dominate the discussion so everyone feels comfortable. To keep the atmosphere social, you suggested implementing **ground rules** such as \"no work talk\" and keeping the conversation \"light and casual.\"",
+      "resposta": "As a Toronto Metropolitan University student working from home, you should implement your plan for virtual coffee breaks on a regular schedule to recreate the watercooler conversations you miss. Present this as a collaborative suggestion in your next team meeting—being careful not to dominate the discussion—using a reliable video conferencing platform and your proposed ground rules of \"no work talk\" and keeping topics \"light and casual.\" This approach will help you maintain these professional connections as you prepare for your upcoming move to Melbourne to study at the University of Melbourne.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "545bd2b5": {
       "certo": true,
@@ -1090,10 +1090,10 @@
     },
     "57f827a0": {
       "certo": true,
-      "resposta": "When rearranging, position your new walnut dresser with its satin finish, brass accents, and simple knobs to avoid blocking the 20-foot Wi-Fi path from your Asus RT-AC68U router to your laptop and smart speaker. Place your Amazon Echo Show and self-help book near your bed to support your 10 PM \"do not disturb\" routine, 20-30 minute nightly reading, and 6:45 AM wake-up time. Finally, implement your cable management plan behind your computer and TV to clear a dedicated space for your Star Wars action figures and 1893 Morgan dollar in its NGC Signature Series case.",
+      "resposta": "Position your mid-century modern walnut dresser—featuring a satin finish, brass accents, and simple knobs—to avoid obstructing the 20-foot Wi-Fi path from your Asus RT-AC68U router to your laptop and smart speaker. Organize your bedside with your Amazon Echo Show, self-help book, and new earbuds to maintain your 10 PM \"do not disturb\" routine, 20-30 minute nightly reading, and 6:45 AM wake-up. Finally, implement your cable management plan behind your computer and TV to clear a dedicated display area for your Star Wars action figures and 1893 Morgan dollar in its NGC Signature Series case.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "5809eb10": {
       "certo": true,
@@ -1356,10 +1356,10 @@
     },
     "6b7dfb22": {
       "certo": true,
-      "resposta": "To find new inspiration for your 30-day painting challenge, use your palette knives to capture the textures of the basil and rosemary in your balcony herb garden or the intricate details of your Spider-Man, Lord of the Rings, Star Wars, and Prince of Persia collectibles. You could also paint scenes from your upcoming travels to the Alhambra in Spain and Shibuya in Japan, or use your new apartment studio to depict the 1962 Gibson J-45 you inherited, your ukulele, your harmonica, and the graduation photos you are currently scanning. Incorporating the Buddhist concept of impermanence into these subjects, or even the rustic barn aesthetic from Jen and Tom's wedding, can provide a fresh perspective for your realistic flower studies and upcycled denim projects.",
+      "resposta": "To reignite your 30-day challenge in your new studio, use palette knives and Golden or Liquitex acrylics to apply impasto textures to realistic paintings of Luna, your inherited 1962 Gibson J-45, your balcony herbs, or your Spider-Man, Star Wars, Lord of the Rings, and Prince of Persia collectibles. Draw from the architecture of your upcoming trips to the Alhambra and Shibuya, scenes from the MCU, or the rustic barn aesthetic from Jen and Tom’s wedding to influence your realistic flower studies, upcycled denim projects, and depictions of your Asics Gel-Kayano shoes, roasted chickpeas, ukulele, harmonica, and scanned graduation photos. Schedule these sessions in Todoist alongside your morning meditation and weekly reviews, applying the Buddhist concept of impermanence to focus on the creative process rather than the stress of pricing your art for online sale.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "6c49646a": {
       "certo": true,
@@ -1510,17 +1510,17 @@
     },
     "75832dbd": {
       "certo": true,
-      "resposta": "To support your goal of joining the **University of Edinburgh** as an AI researcher, you should follow the latest multi-agent and multi-modal reinforcement learning publications from **NeurIPS**, **ICML**, and **ICLR**, particularly those by **Dr. Stefano V. Albrecht** that build on your **Rover** and **EXA** projects. For your professional work in medical image analysis and your **Nano Neural Interfaces** research on **C. elegans**, you should look for upcoming **IEEE** and **ACM** conferences that focus on explainable AI and multi-modal fusion. Finally, the **CVPR** and **ICCV** conferences offer research relevant to your **Fresh Earth Ecosystem** and your deep learning model for detecting plastic waste from aerial images.",
+      "resposta": "To support your PhD goals at the University of Edinburgh, follow multi-agent and multi-modal reinforcement learning research from NeurIPS, ICML, and ICLR, specifically Dr. Stefano V. Albrecht’s work relevant to your Rover, EXA, and Fresh Earth Ecosystem projects. You should also target IEEE and ACM conferences for your medical image analysis and Nano Neural Interfaces research on C. elegans, which utilize your patented AI algorithm (US11205041B2) and deep learning models for detecting plastic waste. Finally, consider attending AdeptiCon or Nova Open to enhance your miniature painting Instagram campaign and local workshops to further your skills with your Nikon Z6.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "75f70248": {
       "certo": true,
-      "resposta": "Your living room is likely the source of your sneezing due to dander from your cat that sheds a lot and dust from refinishing your old oak coffee table, both of which can settle in your reupholstered Victorian-era armchair. You may also be reacting to pollen brought in after taking 200 photos of blooming flowers and trees at the park with your Canon EOS R6. To help, you should follow through with your plan to get a spider or snake plant in a well-draining planter and use a high-suction vacuum like the Dyson Ball Animal 2 to clean the area.",
+      "resposta": "Your sneezing is likely triggered by dust from refinishing your old oak coffee table and dander from your cat that sheds a lot, which can settle in your reupholstered Victorian-era armchair or the vents of your flickering TV. You may also be reacting to pollen brought in after taking 200 photos of blooming flowers and trees at the park with your Canon EOS R6. To help, follow through with your plan to add a spider or snake plant in well-draining potting mix and use your Dyson Ball Animal 2 to clean the area.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "76d63226": {
       "certo": true,
@@ -1720,10 +1720,10 @@
     },
     "8a2466db": {
       "certo": true,
-      "resposta": "Since you enjoy using **Adobe Premiere Pro**, I recommend the **Premiere Bro** and **Video Copilot** YouTube channels to help you master the **Lumetri Color Panel** features we discussed, such as **Color Match**, the **Creative panel**, **Color Wheels**, and the **\"Toe\" and \"Shoulder\" controls**. You should also explore **LinkedIn Learning** or **Skillshare** for advanced courses on using the **Curves panel** to achieve a **cinematic look** while avoiding the **Legacy Color Grading tools**. These resources are perfect for a beginner looking to gain the precise, technical control you need for your video projects.",
+      "resposta": "To achieve a cinematic look with your Nikon D750 and Canon 24-70mm f/2.8 lens, use Adobe's official tutorials, LinkedIn Learning, or Skillshare to master Adobe Premiere Pro features like the Curves panel, Color Match, and the Creative panel while avoiding Legacy Color Grading tools. I also recommend the Premiere Bro and Video Copilot YouTube channels for technical depth on the Lumetri Color Panel, specifically for using Color Wheels and \"Toe\" and \"Shoulder\" controls. These resources will provide the precise control you need as a beginner to master the advanced settings you have been studying.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "8aef76bc": {
       "certo": true,
@@ -1818,10 +1818,10 @@
     },
     "95228167": {
       "certo": true,
-      "resposta": "Since you are upgrading from a **Fender Stratocaster** to a **Gibson Les Paul**, carefully compare the **heavier weight** and **thicker neck profile** against your current setup to ensure comfort for **rock and blues**. Look for a model with **coil-tap or coil-splitting** to maintain the versatility needed for **Open D tuning** and delicate **fingerpicking** like \"Blackbird.\" Finally, test the **humbuckers** to ensure they provide the warm, full sustain you desire for **heavy metal and southern rock**.",
+      "resposta": "When replacing your Fender Stratocaster with a Gibson Les Paul, evaluate how the heavier mahogany body and thicker neck profile accommodate your fingerpicking for \"Blackbird\" and the higher action needed for Open D tuning. Look for models with coil-tap or coil-splitting features to maintain tonal brightness while testing the humbuckers for the warm sustain required for your rock, blues, heavy metal, and southern rock interests.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "95bcc1c8": {
       "certo": true,
@@ -1993,10 +1993,10 @@
     },
     "a89d7624": {
       "certo": true,
-      "resposta": "Since you enjoyed seeing The Killers at Red Rocks Amphitheater, you should explore the Denver music scene at the Ogden Theatre or grab BBQ at Wayne's Smoke Shack or GQue BBQ. To stay on track with your 5 km goal, use the city's hilly trails for the hill repeats you've been planning or find a local class to continue the yoga routine you enjoy with Rachel. You might also visit a quiet park to practice the meditation and gratitude you've been exploring, perhaps while reading one of the historical fiction novels about ancient Greece or Rome that you find fascinating.",
+      "resposta": "Catch a show at the Ogden, Bluebird, or Red Rocks—where you saw The Killers—and browse vinyl at Twist & Shout Records before grabbing BBQ at Wayne’s Smoke Shack or GQue BBQ, perhaps requesting a stage-view table at Ship Rock Grille. Stay on track with your 5 km goal using Denver’s hilly trails for repeats or find a yoga class to continue your routine with Rachel, then practice meditation and gratitude while reading your historical fiction novels about ancient Greece or Rome in a quiet park. Use your mix-and-match clothing strategy and versatile scarf as a blanket for the flight, ensuring you bring your portable charger and watch power bank for photos.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "a96c20ee": {
       "certo": true,
@@ -2056,10 +2056,10 @@
     },
     "afdc33df": {
       "certo": true,
-      "resposta": "To keep your kitchen tidy, use dividers in your new utensil holder to clear the countertops and label sections similarly to how you organized your 50 WhatsApp groups. Maintain your garbage disposal with baking soda, vinegar, ice, and rock salt to prevent odors, and fix the slight leak in your kitchen faucet to stop water from reaching the scratches on your granite countertop. Finally, use coasters and cutting boards when preparing your Mushroom Bolognese or Quinoa Breakfast Bowl to protect the granite surface from further damage.",
+      "resposta": "Organize your new utensil holder with dividers and labels—similar to your 50 WhatsApp groups—to clear the granite countertops and protect them with coasters and cutting boards when preparing your Mushroom Bolognese or Quinoa Breakfast Bowl. Fix the leaky faucet to prevent water from reaching the scratches near the sink, which you can treat using stone soap or mineral oil. Maintain your garbage disposal by grinding ice and rock salt with lemon pieces, baking soda, and vinegar to eliminate odors and keep the system running smoothly.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "affe2881": {
       "certo": true,
@@ -2077,10 +2077,10 @@
     },
     "b0479f84": {
       "certo": true,
-      "resposta": "Since you finished \"Our Planet\" and are specifically interested in nature and wildlife, you should watch \"Dynasties\" on Netflix to see the character-driven family dynamics of animals like lions and penguins. You might also enjoy \"Chasing Coral\" to learn more about the importance of reefs before your potential eco-tourism trip to Belize. It’s a perfect choice for tonight while you snack on some almonds or those fruit kebabs with strawberries and blueberries you've been opting for to avoid sugary snacks.",
+      "resposta": "Since you enjoyed \"Our Planet\" and \"Free Solo,\" you should watch \"Dynasties\" to explore the social dynamics of lions and penguins or \"Chasing Coral\" to learn about reef conservation before your Belize eco-tourism trip. These picks align with your landscape photography hobby focused on Yellowstone and your upcoming trip to Tokyo and Osaka, for which \"Wild Japan\" would be as gripping as \"Tiger King\" or \"Lupin.\" Enjoy these tonight while snacking on your almonds or strawberry and blueberry fruit kebabs, sticking to your preference for avoiding sugary snacks.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "b29f3365": {
       "certo": true,
@@ -2132,11 +2132,11 @@
       "origem": "resultados_ku_combinado.json"
     },
     "b6025781": {
-      "certo": false,
-      "resposta": "You could prepare the lentil or mushroom bolognese over quinoa paired with roasted sweet potatoes seasoned with your fresh rosemary, or try the chicken fajitas and Mexican-inspired vegetable dishes you planned. Incorporate the fresh basil and tomatoes from your garden into your recipes, and don't forget to make a batch of customized homemade granola for snacks. You might also enjoy batch-cooking the Texas-style BBQ brisket using your beef broth and red wine water pan method with aromatics like onions and garlic, or making the double-fried sweet potato fries you wanted to replicate from the gastropub.",
+      "certo": true,
+      "resposta": "Meal prep the lentil or mushroom bolognese over quinoa paired with your fresh rosemary roasted sweet potatoes, roasted broccoli, sautéed greens, and garden-fresh basil and tomatoes. You can also prepare the tender chicken fajitas with Mexican-inspired vegetables or the Texas-style brisket smoked with a water pan of beef broth, red wine, onions, and garlic. Finally, bake a batch of your customized homemade granola and use the double-frying method to replicate the crispy gastropub sweet potato fries you enjoyed.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "b759caee": {
       "certo": true,
@@ -2350,10 +2350,10 @@
     },
     "caf03d32": {
       "certo": true,
-      "resposta": "To ensure your \"slow cooker\" results are as \"delicious\" as your \"beef stew,\" use a \"thermometer\" to hit the 180°F and 110°F marks for your \"cashew-based yogurt\" and use a \"low heat setting\" to prevent scorching. Since you are \"overwhelmed\" and \"struggling to get back on track\" during your \"three-month transition\" to your \"new accounting job\" and \"Sunday comedy workshops,\" try \"automated\" \"plant-based\" recipes like \"Lentil Curry\" or \"Black Bean Chili\" to maintain your \"vegan\" goals. Properly \"soaking\" \"1 cup of cashews\" for four hours and blending with \"1/2 cup water\" before \"straining\" through a \"cheesecloth\" and \"incubating for 8-12 hours\" will help you achieve the \"smooth consistency\" you desire while you \"journal\" to manage your \"stress.\"",
+      "resposta": "To replicate the success of your beef stew and prevent the bacteria or inconsistent results you worried about, use a thermometer to hit 180°F and 110°F marks and a low heat setting instead of just waiting 2-3 hours. For your vegan goals, soak 1 cup of cashews for four hours, blend with 1/2 cup water, strain through cheesecloth, and incubate for 8-12 hours to ensure your cashew-based yogurt, lentil curry, and black bean chili are smooth show-stoppers for your food blog and dinner party for ten. These automated steps will help you get back on track and manage stress through journaling and Sunday comedy workshops while you navigate the three-month transition to your new accounting job.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "caf9ead2": {
       "certo": true,
@@ -2434,10 +2434,10 @@
     },
     "d24813b1": {
       "certo": true,
-      "resposta": "Since your lemon poppyseed cake was a hit for a colleague before, you should bake the lemon lavender pound cake using your dried lavender buds, granulated and brown sugar, and lemon zest and juice. You could also make chewy chocolate chip cookies or a healthier oatmeal raisin version incorporating the almonds and walnuts you've been snacking on. If you want to use your new Bed Bath & Beyond slow cooker, try making the chocolate lava cake or apple cider donuts you were considering.",
+      "resposta": "Since your lemon poppyseed cake was a hit before, bake the lemon lavender pound cake using your dried lavender buds, granulated and brown sugar, and lemon zest and juice. You could also offer chewy chocolate chip cookies made with room temperature butter and both white and brown sugar, oatmeal raisin cookies with your almonds and walnuts, or use your Bed Bath & Beyond slow cooker for chocolate lava cake or apple cider donuts. Serve these on your storage ottoman tray in your rearranged living room while guests relax on your cozy couch with its plush pillows and blankets.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "d3ab962e": {
       "certo": true,
@@ -2469,10 +2469,10 @@
     },
     "d6233ab6": {
       "certo": true,
-      "resposta": "Attending your reunion is a great idea to celebrate your happy memories of the debate team and AP Economics while catching up with old friends who are now starting their careers. You can use the vulnerability you've been practicing with your partner to discuss your life as an Economics major and recent highlights, like seeing Khalid at the Greek Theatre with Sophia. Just remember to log your travel expenses in Mint or YNAB to keep your budget on track after your recent Gucci handbag splurge.",
+      "resposta": "Attending your reunion is a wonderful way to reconnect with your roots and happy high school experiences on the debate team and in AP Economics now that you are an Economics major, which may provide comfort after the tough day you had at your grandma’s funeral on February 15th, especially if you share the gratitude journal habit you developed while practicing vulnerability and interdependence with your partner. You can catch up with old friends starting their careers and share your life as a solicitor with ten years of experience in construction law, utilizing the focus gained from your February social media break to enjoy the event in person while discussing highlights like seeing Khalid at the Greek Theatre with Sophia. Just be sure to log your travel expenses in the Mint and YNAB budget you created to keep your budget on track following your recent Gucci handbag splurge.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "d682f1a2": {
       "certo": true,
@@ -2840,10 +2840,10 @@
     },
     "fca70973": {
       "certo": true,
-      "resposta": "Since you recently visited **Disneyland**, **Knott's Berry Farm**, **Six Flags Magic Mountain**, and **Universal Studios Hollywood**, you should return for **Halloween-themed events** like **Knott's Scary Farm** or **Halloween Horror Nights**. I suggest booking the **VIP Experience's Gourmet Buffet** and **Behind-the-Scenes Tour** at **Universal** online to enjoy unique food and insider access while searching for **Marvel Legends** and **Funko POP!** figures for your collection. On your drive from **Portland**, you can track your **fuel efficiency** and use your **messaging apps** to respond to your mom’s 7:15 am message before your 7:30 am **alarm** starts your day.",
+      "resposta": "Return to Disneyland, Knott's, Six Flags, or Universal for Halloween events like Oogie Boogie Bash, Knott's Scary Farm, or Halloween Horror Nights to enjoy unique food you've been researching, like the Pumpkin Beignets and Mummy Dogs you mentioned, while searching for Marvel Legends and Funko POP! figures for your collection. Book the Universal VIP Experience online for the Gourmet Buffet and Behind-the-Scenes Tour of the makeup and special effects departments to gain insider access, using credit card points for your travel from Portland. On your drive, track your fuel efficiency and use your messaging apps to respond to your mom’s 7:15 am message before your 7:30 am alarm starts your day.",
       "rota": "recomendacao",
       "categoria": "single-session-preference",
-      "origem": "resultados_recomendacao_datada_celula.json"
+      "origem": "resultados_recomendacao_merge_celula.json"
     },
     "fca762bc": {
       "certo": true,
