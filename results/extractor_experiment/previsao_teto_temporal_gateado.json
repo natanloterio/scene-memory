@@ -1,0 +1,14 @@
+{
+  "nome": "teto_temporal_gateado",
+  "de_onde_vem": "o teto sem licenca (124, teto_oficial cru_pensando) e o teto com licenca (125, teto_temporal_licenca) se complementam: o primeiro perde as 6 _abs, o segundo perde 5 respondiveis por recusa indevida. A intersecao dos inalcancaveis e' 2 (6e984301, gpt4_7abb270c) — o leitor acerta individualmente 131/133. O que falta e' o mecanismo que decide quando abster, e ele existe em producao: a regra de busca literal de ausencia (integrar_busca_ausencia.regra, politica B). Custo zero: as notas oficiais dos dois bracos ja estao pagas; o gate e' codigo.",
+  "hipotese": "com o gate tudo-a-favor (sobre o texto OURO) o teto gateado passa de 128 e a meta segue viavel em construcao; o gate real (sobre o acervo) fica abaixo disso, e a diferenca entre as duas celulas e' o preco da imprecisao do gate — o proximo alvo de sistema.",
+  "risco_declarado": "o censo por entidade e' cego em 2 das 6 _abs (3050200) — se a cegueira persistir na regra da politica B, G-ouro perde essas 2 e fica em ~128 no fio ou abaixo. Se G-ouro < 128, a meta nao fecha nem com gate perfeito-de-evidencia sobre este leitor, e a unica porta restante e' outro leitor (pro) ou aceitar 5/6. Resultado igualmente publicavel.",
+  "previsao": {
+    "ponto": "G-ouro 129, G-acervo 125",
+    "faixa_G_ouro": [126, 131],
+    "faixa_G_acervo": [122, 127]
+  },
+  "falsificacao": "a leitura 'a meta segue viavel em construcao' MORRE se G-ouro < 128. Regras: as notas por pergunta vem EXCLUSIVAMENTE dos dois bracos ja commitados (zero chamada de modelo, zero re-julgamento); a uniao e' reportada como oraculo de selecao e NUNCA como teto; nenhuma conclusao de diferenca de 1-2 perguntas.",
+  "regras_de_leitura_declaradas_antes": "juiz oficial dos dois lados (ambos os bracos ja estao nessa regua); as mesmas 133, nenhuma exclusao; o gate e' a regra VERBATIM da politica B (importada, nao copiada), com a unica variacao declarada sendo o texto onde ela procura (acervo vs ouro).",
+  "custo": "zero chamadas de modelo; segundos."
+}
