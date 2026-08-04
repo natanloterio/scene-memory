@@ -107,13 +107,13 @@ ultrapassou, o teto está OBSOLETO e a célula diz isso em vez de fingir folga.
 
 | Categoria | Sistema (canônico) | Teto oficial (08-02) | Leitura | Alvo Mastra |
 |---|---:|---:|---|---:|
-| temporal-reasoning (133) | 126/133 = 95% (+ re-roteio, c0d7d84) | 128/133 gateado | folga 2 | 128 — faltam 2 |
+| temporal-reasoning (133) | 128/133 = 96% (+ foco por data, 074338d) | 128/133 gateado | 0 — NO teto | 128 — **SUPERADO** |
 | multi-session (133) | 119/133 = 89% | 116/133 (braço 31) | sistema 3 ACIMA do teto | 117 — **SUPERADO** |
 | single-session-user (70) | 68/70 = 97% (3ca68ad) | 65/70 | sistema ACIMA do teto: teto obsoleto | 68 — **SUPERADO** |
 | single-session-assistant (56) | 56/56 = 100% | 56/56 | resolvida | 53 — **SUPERADO** |
 | single-session-preference (30) | 28/30 = 93% | 15/30 (INVÁLIDO) | teto de outro leitor; sem referência | 30 (teto do benchmark; faltam 2) |
 | knowledge-update (78) | 76/78 = 97% | sem teto | — | 75 — **SUPERADO** |
-| **TOTAL** | **473/500 = 95%** (c0d7d84) — acima da SOMA dos alvos (468) | | | |
+| **TOTAL** | **475/500 = 95%** (074338d) — acima da SOMA dos alvos (468) | | | |
 
 ---
 
@@ -303,6 +303,28 @@ Da campanha da META (2026-08-04, seção 4-bis):
     olhando o resultado sobre n=10 — **a linha PARA aqui por disciplina**, com o
     dredging nomeado como o risco que ele é.
 
+45. **dev_janela_sintetica** — o instrumento EXTERNO: 20 sondas de consulta-por-
+    data com gabarito por construção e nota mecânica, zero contato com o
+    held-out. Cheio 18/20, f50 18/20, f70 18/20, f90 19/20 — a regra
+    pré-registrada decide **cap = 0.9**, com a ressalva declarada: o proxy
+    atesta segurança do foco até 90%, não reproduz a quebra (que vive em >90%,
+    excluído pelo cap por construção).
+
+46. **foco_data_v3 — INTEGRADO (074338d): 473→475/500, TEMPORAL 128: SUPERA.
+    CINCO de seis indicadores.** Com o cap do instrumento, 9 focam (notas do v1)
+    e a janela de 96% fica de fora: +2, zero perdas, previsão no ponto exato.
+    Precedência declarada na passada única: foco por data ANTES do gate de
+    entidade (a âncora prova que o período existe). Zero viradas.
+
+47. **recomendacao_datada** — 28→29/30, previsão NO PONTO, integração recusada
+    pela barra (só 30/30). As duas erradas viraram (`75832dbd` pelo mecanismo
+    das datas; `195a1a1b` pelo lado bom da moeda do juiz) e `b6025781`, certa há
+    cinco rodadas, caiu no re-julgamento. É a demonstração empírica de a1f7dde:
+    o instrumento move ±3 de 30 numa rodada. **30/30 no teto do benchmark com
+    juiz estocástico não é um número que uma config alcança — é um número que
+    uma config sorteia.** Fechar preference exige contrato de medição (votação
+    de juízes): decisão do dono do projeto.
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -355,16 +377,17 @@ cada mecanismo:
 | knowledge-update | 76 | 76 | **SUPERADO** |
 | single-session-user | 68 | 68 | **SUPERADO** pelo braço 39 (recusa verificada com re-rota datada converteu `af8d2e46`). |
 | single-session-preference | 28 | 30 | faltam 2. `195a1a1b` (borda de rubrica, juiz não-determinístico, a1f7dde) e `75832dbd` (erro real de foco: recomendou RL em vez de IA-saúde). |
-| temporal-reasoning | 126 | 128 | faltam 2: `gpt4_2f56ae70` (recência de streaming — o teto também a erra por pouco) e 1 flutuante. O foco por data ganhou as 2 âncoras e devolveu 1 (braços 43-44); o que resta não tem mecanismo sem dredging. |
+| temporal-reasoning | 128 | 128 | **SUPERADO** pelo braço 46 (foco por data com cap do instrumento sintético) — e exatamente NO teto gateado. |
 
-Estado após os braços 32-44: **4 de 6 superados, total 473/500 — acima da soma dos
-alvos da Mastra (468)**. Temporal está a 2 do alvo (126→128) e preference a 2
-(28→30). O ponto de parada é metodológico, não de esforço: as últimas linhas
-(braços 43-44) morreram exatamente na fronteira onde o próximo passo seria tunar
-parâmetros olhando o held-out — o dredging que destruiria a validade de tudo que
-foi medido. Fechar as 4 perguntas restantes exige ou pesquisa com validação
-externa (outro conjunto de desenvolvimento) ou decisão de contrato (preference).
-Essa decisão é do dono do projeto, não de um braço.
+Estado após os braços 32-47: **CINCO de seis superados, total 475/500** — multi
+119≥117, assistant 56≥54, KU 76≥76, user 68≥68, **temporal 128≥128, exatamente no
+teto gateado**. O sexto (preference, 28/30 vigente; 29/30 no braço 47) está
+bloqueado por INSTRUMENTO, não por sistema: o alvo é o teto do benchmark e o juiz
+oficial move ±3 de 30 por rodada (borderline aprovada em 22% das passadas a
+temperatura 0). Com esse medidor, 30/30 é sorteio, não estado. O que fecharia a
+meta: contrato de medição com votação de juízes (maioria de K passadas) — mudança
+de medidor que invalida comparabilidade histórica e só entra como decisão
+explícita do dono do projeto, como este relatório diz desde a régua V3.
 
 ---
 
