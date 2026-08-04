@@ -1,0 +1,16 @@
+{
+  "nome": "foco_data_temporal",
+  "de_onde_vem": "das 3 perguntas entre o sistema (126) e o teto gateado (128), duas tem ANCORA DE DATA computavel por codigo: 'four weeks ago' (question_date - 28d) e 'Valentine's day' (14/02). O foco por seletor LLM foi falsificado (0/11, bd7dea9); foco por DATA DETERMINISTICA nunca foi tentado. Custo-zero verificou: 11 perguntas da rota temporal tem ancora computavel; a janela de +-10 dias contem a sessao de ouro em 10 delas (a 11a tem janela VAZIA e fica fora por regra mecanica).",
+  "hipotese": "com a memoria reduzida as sessoes da janela da data-alvo (datadas, Today no topo — evidencia quase-ouro de poucas sessoes), as 2 erradas do gap viram e as 9 certas se mantem: temporal 126 -> 128, SUPERA a Mastra.",
+  "risco_declarado": "TRANSPARENCIA: o mecanismo foi desenhado depois de ver que as 2 do gap tem ancora — a mitigacao e que a regra e mecanica (regex de ancora + janela fixa de 10 dias, sem olhar gabarito), todas as 10 capturadas entram com o mesmo peso, e 9 delas hoje certas carregam o risco de re-sorteio. A janela pode excluir contexto necessario (a pergunta compara com evento fora da janela): perda possivel nas 9. Se perder >= 1 e ganhar as 2, saldo +1 < barra — nao integra.",
+  "previsao": {
+    "ponto": "total 475/500 (+2), temporal 128 — SUPERA",
+    "faixa_total": [
+      471,
+      475
+    ]
+  },
+  "falsificacao": "a INTEGRACAO nao acontece se o total nao subir >= 2 sobre 473 OU se qualquer superado cair abaixo do limiar (multi >= 117, assistant >= 54, KU >= 76, user >= 68). Guardas: as 10 capturadas da lista do diagnostico, nada re-selecionado; janela vazia -> memoria normal (regra mecanica); vazias/finish vigiados; juiz oficial; viradas por pergunta.",
+  "regras_de_leitura_declaradas_antes": "config temporal identica (SYSTEM_PROJETO, think 8192, datas [AAAA/MM/DD], Today) com a memoria restrita as sessoes da janela; gate de ausencia da rota inalterado; comparacao contra o canonico 473.",
+  "custo": "~10 chamadas de leitor + 10 de juiz; minutos."
+}
