@@ -1,0 +1,14 @@
+{
+  "fora_de_alcance": 16,
+  "M1": 0,
+  "M2": 2,
+  "M3": 0,
+  "M4": 0,
+  "so_sistema": 14,
+  "medidor_uniao": 2,
+  "fracao_medidor": 0.125,
+  "por_rota_fora": {
+    "contagem": 15,
+    "projeto": 1
+  }
+}
