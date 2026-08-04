@@ -1,0 +1,16 @@
+{
+  "nome": "licenca_vetada_tronco",
+  "de_onde_vem": "a licenca solta no tronco (748ef22) empatou 122=122: ganha 5 (3 _abs estruturais + 2 de sorteio) e perde 5 (3 recusas FALSAS + 2 de sorteio). O veto de recusa validado em 3ca68ad conserta exatamente as 3 recusas falsas: recusa nao-confirmada pelo gate {aspas,proprio,sintagma} volta para a resposta canonica (paga e certa). Composicao de DUAS pecas ja validadas, computavel de custo zero — todas as notas existem.",
+  "hipotese": "licenca no tronco + veto das recusas da >= +2 no total sem derrubar nenhum superado; esperado ~+3 (5 ganhos - 2 perdas de sorteio), com temporal +2-3 e user +1 de folga.",
+  "risco_declarado": "TRANSPARENCIA: os 5 ganhos e 5 perdas da licenca solta JA FORAM VISTOS no diagnostico — esta previsao nao e cega para o saldo bruto; o que nao foi visto e o efeito do confirmador nas recusas VERDADEIRAS da licenca (se o confirmador nao confirmar uma recusa certa, o veto a devolve a resposta canonica — que nas _abs ja certas hoje tambem e certa, entao a perda esperada e zero, mas nao foi conferida). Os 2 ganhos nao-_abs (d01c6aa8, gpt4_f420262d) sao provavelmente re-sorteio, nao mecanismo — declarado; se a integracao depender so deles, e fragil.",
+  "previsao": {
+    "ponto": "total 473/500 (+3), temporal 125-126, user 69, multi 120",
+    "faixa_total": [
+      470,
+      474
+    ]
+  },
+  "falsificacao": "a INTEGRACAO nao acontece se o total nao subir >= 2 sobre 470 OU se qualquer superado cair abaixo do limiar (multi >= 117, assistant >= 54, KU >= 76, user >= 68). Regras: composicao mecanica das notas pagas (licenca_acervo tronco + e2e_canonica + confirmador); zero chamada de modelo; viradas por pergunta reportadas.",
+  "regras_de_leitura_declaradas_antes": "resposta final = licenca quando ela NAO recusa ou quando a recusa e confirmada; canonica caso contrario; notas oficiais pagas dos dois lados; as mesmas 128 do tronco.",
+  "custo": "zero chamadas; segundos."
+}
