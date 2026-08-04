@@ -1,0 +1,22 @@
+{
+  "nome": "juiz_oficial_teto_multi",
+  "de_onde_vem": "o teto das 133 multi-session existe so em V3 (teto_multi_133 = 115, teto_multi_licenca = 117; bracos 28 e 29), e o sistema canonico so na regua oficial (118, tabela 1-bis). A comparacao '118 vs 117' atravessa reguas — a emenda de 601c9a2 a declarou indicativa e deixou o re-julgamento como pendencia. As respostas dos dois bracos de oraculo ja estao pagas em cache; falta so o juiz oficial (a mesma config recuperada por impressao digital em teto_oficial.py: system vazio, user=prompt, 256 tokens, think=False).",
+  "hipotese": "sob o juiz oficial os tetos ficam da ordem dos de V3 (delta de regua nas outras categorias foi 0 a 2), o teto oficial das 133 fica <= 121, e multi-session confirma FECHADA nas duas reguas — com o canonico (118) ja acima do alvo Mastra (117).",
+  "risco_declarado": "o juiz oficial pode divergir mais em multi-session que nas outras categorias (contagem contra gabarito que enumera e o furo historico das reguas). Se o teto oficial vier bem acima de 121, multi-session REABRE na regua oficial — resultado igualmente publicavel, e a tabela 1-bis ganha a folga medida.",
+  "previsao": {
+    "ponto": "teto oficial das 133 = 117 (licenca) e 115 (base)",
+    "faixa": [113, 121]
+  },
+  "falsificacao": "a leitura 'multi-session fechada' REABRE na regua oficial apenas se o teto oficial da licenca passar de 121 (hoje canonico 118 + 3, acima do piso). Guardas: os dois bracos re-julgados com o MESMO juiz; viradas V3-vs-oficial reportadas por pergunta, nunca so o saldo; zero chamada de leitor — braco invalido se qualquer resposta for re-gerada.",
+  "regras_de_leitura_declaradas_antes": "juiz oficial identico ao de teto_oficial.py (fingerprint conferido); template de abstencao nas _abs, como o oficial faz; as mesmas 133 dos bracos 28/29, nenhuma exclusao; nenhuma conclusao de diferenca de 1-2 perguntas.",
+  "custo": "~266 gradings; dry-run mostrou 259 ja em cache (132 base + 127 licenca) — 7 chamadas novas de juiz, segundos.",
+
+  "proveniencia": "campos principais VERBATIM da secao 5 de 3a3cff0, commitada antes desta rodada.",
+  "verificado_antes_no_dry_run_custo_zero": {
+    "gradings_base_em_cache": 132,
+    "gradings_licenca_em_cache": 127,
+    "chamadas_novas_de_juiz": 7
+  },
+
+  "contexto_da_meta": "meta definida pelo usuario em 2026-08-04: superar a Mastra em TODOS os indicadores. Multi-session ja supera (118 >= 117); este braco fecha a comparacao de regua. As lacunas da meta sao user +1, preference +2 e temporal +12 — diagnosticos de custo zero na sequencia."
+}
