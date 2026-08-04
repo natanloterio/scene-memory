@@ -256,6 +256,13 @@ Da campanha da META (2026-08-04, seção 4-bis):
     TODOS os mecanismos baratos de leitura em contexto longo estão falsificados —
     o gap temporal 120→128 é pesquisa, não colheita.
 
+37. **enumerar_temporal** — FALSIFICADO: o procedimento de listar eventos datados
+    antes da ANSWER (a receita do +6 da contagem) dá 122→120 na rota (−2): ganhou
+    1 — justamente `15745da0_abs`, a `_abs` de USER, anotada como pista — e perdeu
+    3\. Guardas verdes; orçamento 16384 após a guarda de 8192 estourar em
+    pensamento (conserto de instrumento declarado). O único mecanismo de prompt
+    vivo do repositório NÃO transfere para ordem temporal.
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -310,11 +317,14 @@ cada mecanismo:
 | single-session-preference | 28 | 30 | faltam 2. `195a1a1b` (borda de rubrica, juiz não-determinístico, a1f7dde) e `75832dbd` (erro real de foco: recomendou RL em vez de IA-saúde). |
 | temporal-reasoning | 120 | 128 | faltam 8. Teto gateado 128 (braço 33) — a meta é viável EM CONSTRUÇÃO, no fio. O gate de ausência entrou no sistema (+4, braço 35). O gap restante é LEITURA em contexto longo: acervo 79k palavras contra 5k do ouro. |
 
-Estado após os braços 32-35: a meta é viável em construção (teto gateado = 128,
-exatamente o alvo, sem margem — 1 pergunta é ruído). As três frentes restantes são
-pesquisa, não colheita: temporal +8 (leitura em contexto longo; map-reduce, denso,
-pro e censo já falsificados), user +1 (todo mecanismo medido quebra mais do que
-paga), preference +2 (sem instrumento: juiz não-determinístico e teto inválido).
+Estado após os braços 32-37: a meta é viável em construção (teto gateado = 128,
+exatamente o alvo, sem margem) e TODAS as vias baratas estão esgotadas. Temporal +8:
+map-reduce, denso, pro, censo, k-adaptativo, só-usuário E enumerar-datado
+falsificados — o que sobra é pesquisa de fronteira em leitura de contexto longo ou
+outra representação de ordem. User +1: idem (a única pista nova: o rascunho datado
+do braço 37 fez o modelo VER a ausência de `15745da0_abs`). Preference +2: sem
+instrumento. A decisão entre continuar a pesquisa, aceitar 5 de 6, ou mexer no
+contrato de pontuação de preference é do dono do projeto, não de um braço.
 
 ---
 
