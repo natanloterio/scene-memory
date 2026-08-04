@@ -64,8 +64,8 @@ BRUTO = HERE.parents[1] / "data" / "lme_raw" / "longmemeval_s.json"
 TOKENS_KU = 8192
 
 
-def montar() -> tuple[dict, dict, dict, list]:
-    """(memorias, rotas, exemplos, fora) das 500 — zero chamada de LEITOR.
+def montar() -> tuple[dict, dict, dict, list, dict]:
+    """(memorias, rotas, exemplos, fora, cru) das 500 — zero chamada de LEITOR.
 
     A extracao de fatos do KU le' o proprio cache; com ele pago, zero rede.
     """
@@ -103,7 +103,7 @@ def montar() -> tuple[dict, dict, dict, list]:
         memorias[q] = (fatos + "\n---\n" + acervo[0])[:KU_CHARS_MAX]
 
     exemplos.update(ku_ex)
-    return memorias, rotas, exemplos, fora
+    return memorias, rotas, exemplos, fora, cru
 
 
 def pedido_de(rota: str, memoria: str, pergunta: str):
@@ -116,7 +116,7 @@ def pedido_de(rota: str, memoria: str, pergunta: str):
 
 def main() -> None:
     dry = "--dry" in sys.argv
-    memorias, rotas, exemplos, fora = montar()
+    memorias, rotas, exemplos, fora, cru = montar()
     qids = sorted(memorias)
     print(f"{len(qids)} perguntas com memoria, {len(fora)} fora "
           f"(contam como erro): {fora}")
@@ -138,15 +138,41 @@ def main() -> None:
                 and regra(exemplos[q])}
     print(f"gate de ausencia (rota temporal): {len(gateadas)} disparos")
 
+    # A RECUSA VERIFICADA na rota contagem (2026-08-04 (2),
+    # previsao_recusa_verificada_datada.json): recusa so' vale confirmada pelo
+    # gate com sintagmas; nao-confirmada e' re-perguntada na config temporal
+    # DATADA, e se a re-pergunta tambem recusar, a recusa original fica.
+    from busca_ausencia import extrai, acervo_texto, presente_janela  # noqa: PLC0415
+    import re as _re  # noqa: PLC0415
+    from sonda_k_temporal import memoria_k as _memoria_k  # noqa: PLC0415
+    REC = _re.compile(r"not mentioned|do not mention|does not mention|"
+                      r"not enough|cannot determine|no record", _re.I)
+
+    def _confirmada(q: str) -> bool:
+        acervo = acervo_texto(exemplos[q].units, False)
+        return any(e.tipo in {"aspas", "proprio", "sintagma"}
+                   and not presente_janela(e.texto, acervo, 8)
+                   for e in extrai(str(exemplos[q].query), True, False))
+
     def responder(q: str) -> str:
         if q in gateadas:
             return "not mentioned"
         cli, system = pedido_de(rotas[q], memorias[q], str(exemplos[q].query))
         bruto = L._chamar(L.CACHE_RESPOSTA, cli, system,
                           L.user_leitor(memorias[q], str(exemplos[q].query)))
-        if rotas[q] == "contagem":
-            return extrair_resposta(bruto)[0]
-        return (bruto or "").strip()
+        if rotas[q] != "contagem":
+            return (bruto or "").strip()
+        resposta = extrair_resposta(bruto)[0]
+        if not REC.search(resposta or "") or _confirmada(q):
+            return resposta
+        m = _memoria_k(exemplos[q], cru[q], 0)
+        if m is None:
+            return resposta
+        cli2, system2 = pedido_de("temporal", m[0], str(exemplos[q].query))
+        nova = (L._chamar(L.CACHE_RESPOSTA, cli2, system2,
+                          L.user_leitor(m[0], str(exemplos[q].query)))
+                or "").strip()
+        return resposta if REC.search(nova) else nova
 
     with ThreadPoolExecutor(12) as pool:
         respostas = dict(zip(qids, pool.map(responder, qids)))

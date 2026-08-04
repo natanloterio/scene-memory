@@ -1,0 +1,50 @@
+{
+  "nao_confirmadas": [
+    "2311e44b_abs",
+    "2318644b",
+    "2ebe6c90",
+    "3fdac837",
+    "6456829e_abs",
+    "af8d2e46",
+    "gpt4_1d80365e",
+    "gpt4_a1b77f9c"
+  ],
+  "ganhou": [
+    "2318644b",
+    "2ebe6c90",
+    "3fdac837",
+    "af8d2e46",
+    "gpt4_1d80365e",
+    "gpt4_a1b77f9c"
+  ],
+  "perdeu": [
+    "6456829e_abs"
+  ],
+  "saldo": 5,
+  "total_novo": 470,
+  "delta_por_categoria": {
+    "multi-session": 1,
+    "temporal-reasoning": 3,
+    "single-session-user": 1
+  },
+  "respostas_novas": {
+    "2311e44b_abs": "Information not provided",
+    "2318644b": "$270",
+    "2ebe6c90": "21",
+    "3fdac837": "12",
+    "6456829e_abs": "5",
+    "af8d2e46": "7",
+    "gpt4_1d80365e": "3",
+    "gpt4_a1b77f9c": "8"
+  },
+  "certo_depois": {
+    "2311e44b_abs": true,
+    "2318644b": true,
+    "2ebe6c90": true,
+    "3fdac837": true,
+    "6456829e_abs": false,
+    "af8d2e46": true,
+    "gpt4_1d80365e": true,
+    "gpt4_a1b77f9c": true
+  }
+}

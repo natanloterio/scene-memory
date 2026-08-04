@@ -71,7 +71,7 @@ BRUTO = HERE.parents[1] / "data" / "lme_raw" / "longmemeval_s.json"
 FONTES = [
     ("resultados_ausencia_temporal.json", None, "temporal"),
     ("resultados_acervo_rotas.json", "tronco", "tronco"),
-    ("resultados_acervo_rotas.json", "contagem", "contagem"),
+    ("resultados_contagem_vetada.json", None, "contagem"),
     ("resultados_acervo_rotas.json", "recomendacao", "recomendacao"),
     ("resultados_ku_combinado.json", None, "ku"),
 ]
@@ -87,15 +87,19 @@ TETO_DO_BENCHMARK = {"single-session-preference"}
 # a guarda. Muda junto com o sistema, no mesmo commit da melhora.
 # 2026-08-04: 461 -> 465 com o gate de ausencia na rota temporal (+4 _abs,
 # nenhuma outra nota tocada — previsao_ausencia_temporal.json).
-ESPERADO_TOTAL = 465
+# 2026-08-04 (2): 465 -> 470 com a RECUSA VERIFICADA na rota contagem
+# (previsao_recusa_verificada_datada.json): +5, user SUPERA (68).
+ESPERADO_TOTAL = 470
 ESPERADO_N = 500
 ESPERADO_CATEGORIA = {
-    "multi-session": 118, "single-session-assistant": 56,
-    "single-session-user": 67, "single-session-preference": 28,
-    "temporal-reasoning": 120, "knowledge-update": 76,
+    "multi-session": 119, "single-session-assistant": 56,
+    "single-session-user": 68, "single-session-preference": 28,
+    "temporal-reasoning": 123, "knowledge-update": 76,
 }
-ESPERADO_VARIANTE_PRO = {"total": 460, "single-session-user": 68,
-                         "temporal-reasoning": 114, "superados": 4}
+# 2026-08-04 (2): a variante move junto com o veto da contagem (+5):
+# 460 -> 465, user 68 -> 69, temporal 114 -> 117.
+ESPERADO_VARIANTE_PRO = {"total": 465, "single-session-user": 69,
+                         "temporal-reasoning": 117, "superados": 4}
 
 
 def _celula(arquivo: str, celula: str | None) -> dict:

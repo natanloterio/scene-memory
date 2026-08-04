@@ -2,19 +2,19 @@
   "o_que_e": "estado atual do sistema, por pergunta, nas 500. NAO use resultados_sistema.json como linha de base: ele e' a configuracao anterior, 375/422.",
   "gerado_por": "estado_atual.py",
   "guarda": {
-    "total": 465,
+    "total": 470,
     "por_categoria": {
-      "multi-session": 118,
+      "multi-session": 119,
       "single-session-assistant": 56,
-      "single-session-user": 67,
+      "single-session-user": 68,
       "single-session-preference": 28,
-      "temporal-reasoning": 120,
+      "temporal-reasoning": 123,
       "knowledge-update": 76
     },
     "variante_pro": {
-      "total": 460,
-      "single-session-user": 68,
-      "temporal-reasoning": 114,
+      "total": 465,
+      "single-session-user": 69,
+      "temporal-reasoning": 117,
       "superados": 4
     },
     "efeito": "o script levanta e nao escreve se nao bater"
@@ -29,7 +29,7 @@
   },
   "totais": {
     "total": [
-      465,
+      470,
       500
     ],
     "por_categoria": {
@@ -38,7 +38,7 @@
         78
       ],
       "multi-session": [
-        118,
+        119,
         133
       ],
       "single-session-assistant": [
@@ -50,11 +50,11 @@
         30
       ],
       "single-session-user": [
-        67,
+        68,
         70
       ],
       "temporal-reasoning": [
-        120,
+        123,
         133
       ]
     }
@@ -62,11 +62,12 @@
   "superados": [
     "knowledge-update",
     "multi-session",
-    "single-session-assistant"
+    "single-session-assistant",
+    "single-session-user"
   ],
   "por_rota": {
     "contagem": [
-      117,
+      122,
       135
     ],
     "ku": [
@@ -88,14 +89,14 @@
   },
   "variante_pro_em_temporal": {
     "onde": "resultados_pro_acervo.json",
-    "total": 460,
+    "total": 465,
     "por_categoria": {
       "knowledge-update": 76,
-      "multi-session": 118,
+      "multi-session": 119,
       "single-session-assistant": 56,
       "single-session-preference": 28,
-      "single-session-user": 68,
-      "temporal-reasoning": 114
+      "single-session-user": 69,
+      "temporal-reasoning": 117
     },
     "superados": [
       "knowledge-update",
@@ -118,14 +119,14 @@
       "resposta": "2",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "0100672e": {
       "certo": true,
       "resposta": "$12",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "01493427": {
       "certo": true,
@@ -188,7 +189,7 @@
       "resposta": "$50",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "07b6f563": {
       "certo": true,
@@ -244,14 +245,14 @@
       "resposta": "$50",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "09ba9854_abs": {
       "certo": false,
       "resposta": "taxi cost).\n        So Fact 6 wins.\n\n    *   *Let's check the bus cost again.*\n        Fact 5: $10-20.\n        Fact 6: $29.\n        Fact 6 wins.\n\n    *   *Final check on the math:*\n        $180 - $29 = $151.\n        $270 - $29 = $241.\n        ¥20,000 - ¥3,200 = ¥16,800.\n        ¥30,000 - ¥3,200 = ¥26,800.\n\n    *   *Wait, the prompt says \"The value alone, no explanation\".*\n        If I put \"$151-$241\", is that a value? Yes.\n        Should I include the Yen?\n        The prompt says \"the value\". Usually, this means one or the other.\n        Given the user's previous use of USD, I'll stick with USD.\n\n    *   *Wait, one more look at the \"one line per item\" rule.*\n        If I list the taxi cost and the bus cost, I am listing the *components* of the saving.\n        Line 1: A taxi from Narita to Shinjuku costs \"Around ¥20,000-30,000 (around $180-270 USD) one way, depending on traffic",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "09d032c9": {
       "certo": true,
@@ -272,7 +273,7 @@
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "0bb5a684": {
       "certo": true,
@@ -328,7 +329,7 @@
       "resposta": "38",
       "rota": "contagem",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "0ea62687": {
       "certo": true,
@@ -356,7 +357,7 @@
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "10e09553": {
       "certo": true,
@@ -377,14 +378,14 @@
       "resposta": "1 hour and 30 minutes",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "129d1232": {
       "certo": true,
       "resposta": "$5,850",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "1568498a": {
       "certo": true,
@@ -412,7 +413,7 @@
       "resposta": "43",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "16c90bf4": {
       "certo": true,
@@ -440,7 +441,7 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "1903aded": {
       "certo": true,
@@ -482,7 +483,7 @@
       "resposta": "2",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "1b9b7252": {
       "certo": true,
@@ -503,7 +504,7 @@
       "resposta": "$140",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "1cea1afa": {
       "certo": true,
@@ -580,14 +581,14 @@
       "resposta": "12",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "21d02d0d": {
       "certo": true,
       "resposta": "2",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "22d2cb42": {
       "certo": false,
@@ -601,21 +602,21 @@
       "resposta": "190",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "2311e44b_abs": {
       "certo": true,
-      "resposta": "not mentioned",
+      "resposta": "Information not provided",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "2318644b": {
-      "certo": false,
-      "resposta": "not mentioned",
+      "certo": true,
+      "resposta": "$270",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "25e5aa4f": {
       "certo": true,
@@ -657,7 +658,7 @@
       "resposta": "5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "28bcfaac": {
       "certo": true,
@@ -671,21 +672,21 @@
       "resposta": "140",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "29f2956b": {
       "certo": true,
       "resposta": "30 minutes",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "29f2956b_abs": {
       "certo": true,
       "resposta": "not mentioned",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "2a1811e2": {
       "certo": true,
@@ -699,7 +700,7 @@
       "resposta": "495",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "2bf43736": {
       "certo": true,
@@ -713,28 +714,28 @@
       "resposta": "14",
       "rota": "contagem",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "2ce6a0f2": {
       "certo": true,
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "2e6d26dc": {
       "certo": true,
       "resposta": "5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "2ebe6c90": {
-      "certo": false,
-      "resposta": "not mentioned",
+      "certo": true,
+      "resposta": "21",
       "rota": "contagem",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "2ebe6c92": {
       "certo": true,
@@ -748,7 +749,7 @@
       "resposta": "10",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "32260d93": {
       "certo": true,
@@ -769,7 +770,7 @@
       "resposta": "approximately 20%",
       "rota": "contagem",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "35a27287": {
       "certo": true,
@@ -790,7 +791,7 @@
       "resposta": "$2,500",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "370a8ff4": {
       "certo": false,
@@ -804,7 +805,7 @@
       "resposta": "16GB",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "37f165cf": {
       "certo": true,
@@ -825,7 +826,7 @@
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "3b6f954b": {
       "certo": true,
@@ -846,7 +847,7 @@
       "resposta": "2.5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "3d86fd0a": {
       "certo": true,
@@ -870,18 +871,18 @@
       "origem": "resultados_acervo_rotas.json[tronco]"
     },
     "3fdac837": {
-      "certo": false,
-      "resposta": "not mentioned",
+      "certo": true,
+      "resposta": "12",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "3fe836c9": {
       "certo": true,
       "resposta": "$25,000",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "4100d0a0": {
       "certo": true,
@@ -930,7 +931,7 @@
       "resposta": "2",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "488d3006": {
       "certo": true,
@@ -944,7 +945,7 @@
       "resposta": "5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "4b24c848": {
       "certo": true,
@@ -958,14 +959,14 @@
       "resposta": "12",
       "rota": "contagem",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "4bc144e2": {
       "certo": true,
       "resposta": "65",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "4c36ccef": {
       "certo": true,
@@ -1000,7 +1001,7 @@
       "resposta": "6",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "4fd1909e": {
       "certo": true,
@@ -1063,14 +1064,14 @@
       "resposta": "2 hours per day",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "55241a1f": {
       "certo": true,
       "resposta": "33",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "561fabcd": {
       "certo": true,
@@ -1147,7 +1148,7 @@
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "5c40ec5b": {
       "certo": true,
@@ -1175,14 +1176,14 @@
       "resposta": "12,000",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "60159905": {
       "certo": true,
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "603deb26": {
       "certo": true,
@@ -1196,7 +1197,7 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "6071bd76": {
       "certo": true,
@@ -1210,14 +1211,14 @@
       "resposta": "5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "60bf93ed_abs": {
       "certo": true,
       "resposta": "not mentioned",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "60d45044": {
       "certo": true,
@@ -1238,7 +1239,7 @@
       "resposta": "10 minutes",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "6222b6eb": {
       "certo": true,
@@ -1252,14 +1253,14 @@
       "resposta": "8",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "6456829e_abs": {
-      "certo": true,
-      "resposta": "not mentioned",
+      "certo": false,
+      "resposta": "5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "65240037": {
       "certo": true,
@@ -1287,14 +1288,14 @@
       "resposta": "20",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "681a1674": {
       "certo": true,
       "resposta": "2",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "69fee5aa": {
       "certo": true,
@@ -1350,7 +1351,7 @@
       "resposta": "3",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "6b7dfb22": {
       "certo": true,
@@ -1364,28 +1365,28 @@
       "resposta": "3000",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "6cb6f249": {
       "certo": true,
       "resposta": "17",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "6d550036": {
       "certo": false,
       "resposta": "6",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "6e984301": {
       "certo": false,
       "resposta": "0",
       "rota": "contagem",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "6e984302": {
       "certo": true,
@@ -1406,7 +1407,7 @@
       "resposta": "0.5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "70b3e69b": {
       "certo": true,
@@ -1455,7 +1456,7 @@
       "resposta": "75",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "726462e0": {
       "certo": true,
@@ -1497,7 +1498,7 @@
       "resposta": "$800",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "75499fd8": {
       "certo": true,
@@ -1539,7 +1540,7 @@
       "resposta": "$300",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "7a87bd0c": {
       "certo": true,
@@ -1553,7 +1554,7 @@
       "resposta": "$2,000",
       "rota": "contagem",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "7e00a6cb": {
       "certo": true,
@@ -1581,21 +1582,21 @@
       "resposta": "2",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "80ec1f4f_abs": {
       "certo": true,
       "resposta": "not mentioned",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "81507db6": {
       "certo": true,
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "830ce83f": {
       "certo": true,
@@ -1637,7 +1638,7 @@
       "resposta": "50",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "86b68151": {
       "certo": true,
@@ -1665,21 +1666,21 @@
       "resposta": "$120",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "88432d0a": {
       "certo": true,
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "88432d0a_abs": {
       "certo": true,
       "resposta": "not mentioned",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "89527b6b": {
       "certo": true,
@@ -1693,7 +1694,7 @@
       "resposta": "8",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "89941a93": {
       "certo": true,
@@ -1749,7 +1750,7 @@
       "resposta": "3.83",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "8cf51dda": {
       "certo": true,
@@ -1763,14 +1764,14 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "8e9d538c": {
       "certo": true,
       "resposta": "17",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "8ebdbe50": {
       "certo": true,
@@ -1826,7 +1827,7 @@
       "resposta": "10",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "982b5123": {
       "certo": true,
@@ -1882,7 +1883,7 @@
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "9ea5eabc": {
       "certo": true,
@@ -1896,7 +1897,7 @@
       "resposta": "300",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "a06e4cfe": {
       "certo": true,
@@ -1910,7 +1911,7 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "a11281a2": {
       "certo": true,
@@ -1952,14 +1953,14 @@
       "resposta": "200",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "a346bb18": {
       "certo": true,
       "resposta": "12",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "a3838d2b": {
       "certo": true,
@@ -1980,7 +1981,7 @@
       "resposta": "50",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "a82c026e": {
       "certo": true,
@@ -2015,14 +2016,14 @@
       "resposta": "2",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "aae3761f": {
       "certo": true,
       "resposta": "15",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "ac031881": {
       "certo": true,
@@ -2046,11 +2047,11 @@
       "origem": "resultados_ausencia_temporal.json"
     },
     "af8d2e46": {
-      "certo": false,
-      "resposta": "not mentioned",
+      "certo": true,
+      "resposta": "7",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "afdc33df": {
       "certo": true,
@@ -2099,7 +2100,7 @@
       "resposta": "5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "b46e15ed": {
       "certo": true,
@@ -2120,7 +2121,7 @@
       "resposta": "8",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "b6019101": {
       "certo": true,
@@ -2148,7 +2149,7 @@
       "resposta": "triple what I paid for it",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "b9cfe692": {
       "certo": true,
@@ -2162,7 +2163,7 @@
       "resposta": "33",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "ba358f49_abs": {
       "certo": true,
@@ -2183,7 +2184,7 @@
       "resposta": "$300",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "bbf86515": {
       "certo": true,
@@ -2197,7 +2198,7 @@
       "resposta": "70 pounds",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "bc8a6e93": {
       "certo": true,
@@ -2225,7 +2226,7 @@
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "c14c00dd": {
       "certo": true,
@@ -2239,7 +2240,7 @@
       "resposta": "7",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "c19f7a0b": {
       "certo": true,
@@ -2253,14 +2254,14 @@
       "resposta": "5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "c4a1ceb8": {
       "certo": true,
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "c4ea545c": {
       "certo": true,
@@ -2337,7 +2338,7 @@
       "resposta": "20",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "c9f37c46": {
       "certo": true,
@@ -2365,7 +2366,7 @@
       "resposta": "$6",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "cc539528": {
       "certo": true,
@@ -2428,7 +2429,7 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "d24813b1": {
       "certo": true,
@@ -2442,7 +2443,7 @@
       "resposta": "8 miles",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "d52b4f67": {
       "certo": true,
@@ -2463,7 +2464,7 @@
       "resposta": "1,998",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "d6233ab6": {
       "certo": true,
@@ -2477,7 +2478,7 @@
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "d7c942c3": {
       "certo": true,
@@ -2491,7 +2492,7 @@
       "resposta": "$8,750",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "d905b33f": {
       "certo": true,
@@ -2561,14 +2562,14 @@
       "resposta": "$300",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "e3038f8c": {
       "certo": true,
       "resposta": "99",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "e3fc4d6e": {
       "certo": true,
@@ -2610,14 +2611,14 @@
       "resposta": "$5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "e5ba910e_abs": {
       "certo": false,
       "resposta": "378",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "e6041065": {
       "certo": true,
@@ -2645,14 +2646,14 @@
       "resposta": "3.5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "e8a79c70": {
       "certo": true,
       "resposta": "2-3",
       "rota": "contagem",
       "categoria": "single-session-assistant",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "e9327a54": {
       "certo": true,
@@ -2701,7 +2702,7 @@
       "resposta": "500",
       "rota": "contagem",
       "categoria": "single-session-user",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "ed4ddc30": {
       "certo": true,
@@ -2715,49 +2716,49 @@
       "resposta": "15",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "edced276_abs": {
       "certo": true,
       "resposta": "not mentioned",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "eeda8a6d": {
       "certo": true,
       "resposta": "17",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "eeda8a6d_abs": {
       "certo": true,
       "resposta": "not mentioned",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "ef66a6e5": {
       "certo": true,
       "resposta": "2",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "ef9cf60a": {
       "certo": true,
       "resposta": "$300",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "efc3f7c2": {
       "certo": false,
       "resposta": "0",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "f0853d11": {
       "certo": true,
@@ -2771,14 +2772,14 @@
       "resposta": "1300",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "f35224e0": {
       "certo": true,
       "resposta": "27",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "f4f1d8a4": {
       "certo": true,
@@ -2876,7 +2877,7 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_18c2b244": {
       "certo": true,
@@ -2897,7 +2898,7 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_1a1dc16d": {
       "certo": true,
@@ -2914,11 +2915,11 @@
       "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_1d80365e": {
-      "certo": false,
-      "resposta": "not mentioned",
+      "certo": true,
+      "resposta": "3",
       "rota": "contagem",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_1e4a8aeb": {
       "certo": true,
@@ -3009,7 +3010,7 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_2f91af09": {
       "certo": true,
@@ -3023,21 +3024,21 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_372c3eed": {
       "certo": true,
       "resposta": "10",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_372c3eed_abs": {
       "certo": true,
       "resposta": "not mentioned",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_385a5000": {
       "certo": true,
@@ -3093,7 +3094,7 @@
       "resposta": "1",
       "rota": "contagem",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_4edbafa2": {
       "certo": true,
@@ -3149,7 +3150,7 @@
       "resposta": "5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_5dcc0aab": {
       "certo": true,
@@ -3219,7 +3220,7 @@
       "resposta": "To determine the total amount spent on workshops in the last four months, we first identify the workshops mentioned within that timeframe (December, January, February, and March) and their associated costs:\n\n*   Digital marketing workshop (March 15-16): \"I just attended a digital marketing workshop at the city convention center on March 15-16, and it was really helpful in understanding the importance of tracking my online engagement. I paid $500 to attend, and it was worth it!\"\n*   Photography workshop (February 22): \"By the way, I recently attended a one-day photography workshop on February 22 at a local studio, and it was really helpful - it was a free event, but I had to register online in advance.\"\n*   Entrepreneurship workshop (January): \"By the way, speaking of entrepreneurship, I attended a three-day entrepreneurship workshop at a coworking space downtown in January.\" (No cost mentioned).\n*   Mindfulness workshop (December 12): \"I attended a half-day mindfulness workshop at a yoga studio near my home on December 12, and it was really helpful. I paid $20 to attend, and I got to take home a workbook with exercises and tips.\"\n*   Additional workshops: \"I've attended five in the last three months [January, February, March].\" (Two additional workshops are implied within this period, but no names or costs are provided).\n\nTotal spent: $500 (March) + $0 (February) +",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_74aed68e": {
       "certo": true,
@@ -3376,11 +3377,11 @@
       "origem": "resultados_acervo_rotas.json[tronco]"
     },
     "gpt4_a1b77f9c": {
-      "certo": false,
-      "resposta": "... today\"\n    *   User message 13: \"I just finished reading 'The Nightingale'... today\"\n    *   User message 14: \"I just finished listening to 'The Power'... today\"\n    *   User message 14: \"I just finished listening to 'Sapiens... today\"\n\n    *   There is no mention of weeks.\n    *   Final check: \"If the facts above do not contain what the question asks for... reply exactly 'not mentioned'.\"\n    *   The question asks for the number of weeks. The facts do not contain a number of weeks for these books.\n\n    *   Wait, I just noticed something.\n    *   \"I've been putting off organizing my files for weeks\" (User message 13).\n    *   This is the only time \"weeks\" is used without a specific number (other than \"six weeks\" etc.).\n    *   But that's about files, not books.\n\n    *   Okay, \"not mentioned\" it is.\n\n    *   Wait! Let me look at the \"today\" for Sapiens again.\n    *   User message 4: \"I just started listening to 'Sapiens... today\"\n    *   User message 14: \"I just finished listening to 'Sapiens... today\"\n    *   If I start and finish a book on the same day, I spent 0 weeks.\n    *   But the prompt says \"do not guess\".\n    *",
+      "certo": true,
+      "resposta": "8",
       "rota": "contagem",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_a2d1d1f6": {
       "certo": true,
@@ -3394,14 +3395,14 @@
       "resposta": "4",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_ab202e7f": {
       "certo": true,
       "resposta": "5",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_af6db32f": {
       "certo": true,
@@ -3464,7 +3465,7 @@
       "resposta": "59.6",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_d31cdae3": {
       "certo": true,
@@ -3492,7 +3493,7 @@
       "resposta": "185",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_d9af6064": {
       "certo": true,
@@ -3506,7 +3507,7 @@
       "resposta": "10",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_e061b84f": {
       "certo": true,
@@ -3555,7 +3556,7 @@
       "resposta": "3",
       "rota": "contagem",
       "categoria": "multi-session",
-      "origem": "resultados_acervo_rotas.json[contagem]"
+      "origem": "resultados_contagem_vetada.json"
     },
     "gpt4_f420262c": {
       "certo": true,
