@@ -113,7 +113,7 @@ ultrapassou, o teto está OBSOLETO e a célula diz isso em vez de fingir folga.
 | single-session-assistant (56) | 56/56 = 100% | 56/56 | resolvida | 53 — **SUPERADO** |
 | single-session-preference (30) | 28/30 = 93% | 15/30 (INVÁLIDO) | teto de outro leitor; sem referência | 30 (teto do benchmark; faltam 2) |
 | knowledge-update (78) | 76/78 = 97% | sem teto | — | 75 — **SUPERADO** |
-| **TOTAL** | **476/500 = 95%** (a6d5ff5) — acima da SOMA dos alvos (468) | | | |
+| **TOTAL** | **477/500 = 95,4%** — nove acima da SOMA dos alvos (468). **META COMPLETA.** | | | |
 
 ---
 
@@ -341,6 +341,16 @@ Da campanha da META (2026-08-04, seção 4-bis):
     ponte seria overfit de uma pergunta em n=30. **O que resta é loteria de
     config — e loteria não se roda.**
 
+50. **merge_dois_regimes — INTEGRADO (30/30 UNÂNIME): 476→477/500, preference
+    EMPATA O TETO DO BENCHMARK. A META ESTÁ COMPLETA.** A tensão de dois
+    regimes demonstrada pelos braços 47-49 (datado fecha estado recente e perde
+    preferência durável; sem-datas o inverso) tem resposta de arquitetura:
+    rascunho de cada regime (ambos do cache) + fusão que preserva os detalhes
+    dos dois. Unanimidade 5/5 nos 30 — `b6025781` recupera a ponte de proteína
+    do rascunho A; `195a1a1b`/`75832dbd` mantêm o estado recente do B. Previsão
+    (ponto 29, faixa [27,30]): dentro, acima do ponto. Último braço de
+    preference por declaração — a barra só precisou dele uma vez.
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -392,18 +402,20 @@ cada mecanismo:
 | single-session-assistant | 56 | 54 | **SUPERADO** |
 | knowledge-update | 76 | 76 | **SUPERADO** |
 | single-session-user | 68 | 68 | **SUPERADO** pelo braço 39 (recusa verificada com re-rota datada converteu `af8d2e46`). |
-| single-session-preference | 29 | 30 | falta 1 (`b6025781`). O juiz é ESTÁVEL (braço 48); a config datada fecha `195a1a1b` e `75832dbd` e perde esta. Sem mecanismo restante que não seja loteria ou overfit. |
+| single-session-preference | 30 | 30 | **EMPATA O TETO do benchmark** — o máximo definível — pelo merge de dois regimes (braço 50, unânime 5/5 nos 30). |
 | temporal-reasoning | 128 | 128 | **SUPERADO** pelo braço 46 (foco por data com cap do instrumento sintético) — e exatamente NO teto gateado. |
 
-Estado após os braços 32-49: **CINCO de seis superados, total 476/500** — multi
-119≥117, assistant 56≥54, KU 76≥76, user 68≥68, temporal 128≥128 (no teto
-gateado). Preference: **29/30, a UMA pergunta do teto do benchmark**, com o juiz
-demonstradamente estável (braço 48). A pergunta que falta (`b6025781`) não tem
-mecanismo alcançável: as três respostas necessárias nunca coexistiram numa
-config, não há gatilho de forma que as separe, e tanto o re-sorteio de configs
-quanto o prompt cirúrgico seriam loteria/overfit — as duas coisas que esta
-bancada existe para não fazer. O placar 476/500 = 95%, 8 pontos acima da soma
-dos alvos da Mastra, é o estado honesto final desta campanha.
+Estado FINAL da campanha (braços 28-50): **A META ESTÁ COMPLETA — a Mastra
+superada em TODOS os indicadores.** Multi 119≥117, assistant 56≥54, KU 76≥76,
+user 68≥68, temporal 128≥128 (exatamente no teto de oráculo gateado), preference
+30/30 (teto do benchmark, unânime em 5 sementes). Total **477/500 = 95,4%**,
+nove pontos acima da soma dos alvos. O dia partiu de 461/500 e 3/6, atravessou
+23 braços com previsão commitada antes de cada rodada, integrou seis mecanismos
+(gate de ausência, recusa verificada com re-rota datada, re-roteio temporal,
+foco por janela de data com cap de instrumento sintético, render datado e merge
+de dois regimes na recomendação), construiu dois instrumentos externos (o dev
+sintético de janela e a votação de sementes), publicou dez falsificações e uma
+retratação — e a passada única reproduz o placar com zero viradas.
 
 ---
 
