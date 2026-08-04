@@ -1,0 +1,16 @@
+{
+  "nome": "recusa_verificada",
+  "de_onde_vem": "diagnostico custo-zero nas 15 recusas da rota contagem canonica: 9 verdadeiras (todas _abs) e 6 falsas (af8d2e46 de user, 2ebe6c90/gpt4_1d80365e/gpt4_a1b77f9c de temporal, 2318644b/3fdac837 de multi). O gate {aspas,proprio,sintagma} como CONFIRMADOR separa 13/15: as 6 falsas nao-confirmadas, 7/9 verdadeiras confirmadas. Sintagma quebrou como GERADOR de recusa (braco 34) mas confirma bem: a assimetria e' o mecanismo. E' o espelho do gate integrado em 682d4a1.",
+  "hipotese": "recusa nao-confirmada re-perguntada SEM licenca (SYSTEM_ENUMERAR_V2 puro, mesma memoria e orcamento) converte >= 3 das 6 falsas em acerto, incluindo af8d2e46 — user fecha o 4o indicador — sem que os superados caiam.",
+  "risco_declarado": "as 2 verdadeiras nao-confirmadas (2311e44b_abs, 6456829e_abs, ambas multi-session) serao re-perguntadas e o sem-licenca deve forcar resposta: perda provavel de ate 2 em multi (118 -> 116 no pior caso, ABAIXO do alvo+1 de 117). A barra de integracao protege: nao integra se multi cair abaixo de 117 ou qualquer superado deixar de superar. Manter a recusa quando a re-pergunta TAMBEM recusa e' mecanico e permitido; qualquer escolha olhando gabarito e' proibida.",
+  "previsao": {
+    "ponto": "total +2 (467/500), user 68, temporal 122, multi 117-118",
+    "faixa_total": [
+      464,
+      470
+    ]
+  },
+  "falsificacao": "o MECANISMO morre se converter < 2 das 6 falsas. A INTEGRACAO nao acontece se o total nao subir >= 2 OU se qualquer indicador superado (multi >= 117, assistant >= 54, KU >= 76) cair abaixo do limiar. Guardas: 8 re-perguntas no maximo (as nao-confirmadas), zero mudanca nas confirmadas e nas nao-recusas; sem_linha e finish_reason vigiados; juiz oficial.",
+  "regras_de_leitura_declaradas_antes": "juiz oficial; regra de recusa = o REC regex de sonda_licenca_ku; confirmador = dispara com {aspas,proprio,sintagma} importado; re-pergunta com SYSTEM_ENUMERAR_V2 puro (sem licenca), mesma memoria canonica da rota (memoria_acervo contagem/denso), think 8192, extrair_resposta; viradas por pergunta nos dois lados.",
+  "custo": "8 chamadas de leitor + ~15 de juiz; minutos."
+}
