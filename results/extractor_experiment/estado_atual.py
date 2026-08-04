@@ -72,7 +72,7 @@ FONTES = [
     ("resultados_ausencia_temporal.json", None, "temporal"),
     ("resultados_tronco_reroteado.json", None, "tronco"),
     ("resultados_contagem_vetada.json", None, "contagem"),
-    ("resultados_acervo_rotas.json", "recomendacao", "recomendacao"),
+    ("resultados_recomendacao_datada_celula.json", None, "recomendacao"),
     ("resultados_ku_combinado.json", None, "ku"),
 ]
 VARIANTE_PRO = ("resultados_pro_acervo.json", None, "temporal")
@@ -94,11 +94,14 @@ TETO_DO_BENCHMARK = {"single-session-preference"}
 # 2026-08-04 (4): 473 -> 475 com o FOCO POR DATA (foco_data.py, cap 0.9
 # do instrumento SINTETICO — previsao_foco_data_v3.json): temporal 128
 # SUPERA a Mastra.
-ESPERADO_TOTAL = 475
+# 2026-08-04 (5): 475 -> 476 com a rota recomendacao DATADA, integrada
+# sob o instrumento de votacao (unanimidade 5/5 nos 60 pares): preference
+# 28 -> 29, a 1 do teto do benchmark.
+ESPERADO_TOTAL = 476
 ESPERADO_N = 500
 ESPERADO_CATEGORIA = {
     "multi-session": 119, "single-session-assistant": 56,
-    "single-session-user": 68, "single-session-preference": 28,
+    "single-session-user": 68, "single-session-preference": 29,
     "temporal-reasoning": 128, "knowledge-update": 76,
 }
 # 2026-08-04 (2): a variante move junto com o veto da contagem (+5):
@@ -106,7 +109,8 @@ ESPERADO_CATEGORIA = {
 # 2026-08-04 (4): a variante troca a fonte temporal inteira, entao so o
 # ganho do TRONCO (f420262d) a move: 468 -> 469. A guarda pegou a conta
 # de cabeca errada (+2) antes de escrever — e' para isso que ela existe.
-ESPERADO_VARIANTE_PRO = {"total": 469, "single-session-user": 69,
+# 2026-08-04 (5): move junto com a recomendacao datada (+1): 469 -> 470.
+ESPERADO_VARIANTE_PRO = {"total": 470, "single-session-user": 69,
                          "temporal-reasoning": 121, "superados": 4}
 
 

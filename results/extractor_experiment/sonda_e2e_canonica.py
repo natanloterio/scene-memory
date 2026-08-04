@@ -76,6 +76,21 @@ EXTRA_TEMPORAL = _re_rot.compile("|".join([
 ]), _re_rot.I)
 
 
+def memoria_recomendacao_datada(exemplo, cru_item):
+    """acervo BM25 da rota recomendacao com [data] por sessao e Today."""
+    from scene_memory.retrieve.base import make as make_retriever  # noqa: PLC0415
+    datas = cru_item.get("haystack_dates") or []
+    if len(datas) != len(exemplo.units):
+        return None
+    por_id = {u.id: u for u in exemplo.units}
+    top = [por_id[r.unit_id] for r in make_retriever("bm25").retrieve(
+        exemplo.units, exemplo.query, len(exemplo.units))]
+    hoje = str(cru_item.get("question_date", "")).split(" (")[0]
+    blocos = [f"Today: {hoje}"] + [
+        f"[{str(datas[u.ts]).split(' (')[0]}]\n{u.text}" for u in top]
+    return "\n\n".join(blocos)[:700000], False
+
+
 def montar() -> tuple[dict, dict, dict, list, dict]:
     """(memorias, rotas, exemplos, fora, cru) das 500 — zero chamada de LEITOR.
 
@@ -96,6 +111,12 @@ def montar() -> tuple[dict, dict, dict, list, dict]:
             m_foco = memoria_focada(exemplos[q], cru[q])
             m = (m_foco, False) if m_foco is not None else memoria_k(
                 exemplos[q], cru[q], 0)
+        elif r == "recomendacao":
+            # RENDER DATADO na recomendacao (2026-08-04 (5), integrada sob o
+            # instrumento de votacao): mesmas sessoes BM25, com [data] e Today.
+            m = memoria_recomendacao_datada(exemplos[q], cru[q])
+            if m is None:
+                m = memoria_acervo(r, exemplos[q], denso)
         else:
             m = memoria_acervo(r, exemplos[q], denso)
         if m is None:
