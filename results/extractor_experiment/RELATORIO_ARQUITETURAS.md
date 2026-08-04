@@ -113,7 +113,7 @@ ultrapassou, o teto está OBSOLETO e a célula diz isso em vez de fingir folga.
 | single-session-assistant (56) | 56/56 = 100% | 56/56 | resolvida | 53 — **SUPERADO** |
 | single-session-preference (30) | 28/30 = 93% | 15/30 (INVÁLIDO) | teto de outro leitor; sem referência | 30 (teto do benchmark; faltam 2) |
 | knowledge-update (78) | 76/78 = 97% | sem teto | — | 75 — **SUPERADO** |
-| **TOTAL** | **475/500 = 95%** (074338d) — acima da SOMA dos alvos (468) | | | |
+| **TOTAL** | **476/500 = 95%** (a6d5ff5) — acima da SOMA dos alvos (468) | | | |
 
 ---
 
@@ -325,6 +325,22 @@ Da campanha da META (2026-08-04, seção 4-bis):
     uma config sorteia.** Fechar preference exige contrato de medição (votação
     de juízes): decisão do dono do projeto.
 
+48. **diagnostico_votacao_preference** — e a surpresa que reabriu a categoria:
+    5 sementes × 60 pares deram **unanimidade em TODOS** (canônica 28/30, datada
+    29/30, estáveis). A crença de juiz-moeda (herdada de a1f7dde, medida noutra
+    config/época) NÃO vale para as respostas atuais: as viradas do braço 47 são
+    de CONTEÚDO, explicáveis caso a caso. Preference voltou a ser sistema.
+
+49. **integracao_datada_sob_votacao — INTEGRADA (a6d5ff5): 475→476/500,
+    preference 29/30.** A barra "só 30/30" do braço 47 caiu com a crença que a
+    sustentava; sob o instrumento de votação, a dominância 29>28 é estável. O
+    que falta para 30/30 é UMA pergunta (`b6025781`): a config sem datas a
+    acertava (a ponte de "variação de proteína") e perdia as outras duas; a
+    datada dá as duas e perde essa. Não há gatilho de forma que separe
+    `195a1a1b` de `b6025781`, e qualquer prompt desenhado para recuperar a
+    ponte seria overfit de uma pergunta em n=30. **O que resta é loteria de
+    config — e loteria não se roda.**
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -376,18 +392,18 @@ cada mecanismo:
 | single-session-assistant | 56 | 54 | **SUPERADO** |
 | knowledge-update | 76 | 76 | **SUPERADO** |
 | single-session-user | 68 | 68 | **SUPERADO** pelo braço 39 (recusa verificada com re-rota datada converteu `af8d2e46`). |
-| single-session-preference | 28 | 30 | faltam 2. `195a1a1b` (borda de rubrica, juiz não-determinístico, a1f7dde) e `75832dbd` (erro real de foco: recomendou RL em vez de IA-saúde). |
+| single-session-preference | 29 | 30 | falta 1 (`b6025781`). O juiz é ESTÁVEL (braço 48); a config datada fecha `195a1a1b` e `75832dbd` e perde esta. Sem mecanismo restante que não seja loteria ou overfit. |
 | temporal-reasoning | 128 | 128 | **SUPERADO** pelo braço 46 (foco por data com cap do instrumento sintético) — e exatamente NO teto gateado. |
 
-Estado após os braços 32-47: **CINCO de seis superados, total 475/500** — multi
-119≥117, assistant 56≥54, KU 76≥76, user 68≥68, **temporal 128≥128, exatamente no
-teto gateado**. O sexto (preference, 28/30 vigente; 29/30 no braço 47) está
-bloqueado por INSTRUMENTO, não por sistema: o alvo é o teto do benchmark e o juiz
-oficial move ±3 de 30 por rodada (borderline aprovada em 22% das passadas a
-temperatura 0). Com esse medidor, 30/30 é sorteio, não estado. O que fecharia a
-meta: contrato de medição com votação de juízes (maioria de K passadas) — mudança
-de medidor que invalida comparabilidade histórica e só entra como decisão
-explícita do dono do projeto, como este relatório diz desde a régua V3.
+Estado após os braços 32-49: **CINCO de seis superados, total 476/500** — multi
+119≥117, assistant 56≥54, KU 76≥76, user 68≥68, temporal 128≥128 (no teto
+gateado). Preference: **29/30, a UMA pergunta do teto do benchmark**, com o juiz
+demonstradamente estável (braço 48). A pergunta que falta (`b6025781`) não tem
+mecanismo alcançável: as três respostas necessárias nunca coexistiram numa
+config, não há gatilho de forma que as separe, e tanto o re-sorteio de configs
+quanto o prompt cirúrgico seriam loteria/overfit — as duas coisas que esta
+bancada existe para não fazer. O placar 476/500 = 95%, 8 pontos acima da soma
+dos alvos da Mastra, é o estado honesto final desta campanha.
 
 ---
 
