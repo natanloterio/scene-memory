@@ -1,0 +1,16 @@
+{
+  "nome": "recusa_verificada_datada",
+  "de_onde_vem": "o braco recusa_verificada validou o mecanismo (2 falsas convertidas) mas ficou no piso (+1) e a barra de integracao (>= +2) recusou. Diagnostico das 3 falsas restantes: sao duracoes derivadas de datas (21 days, 2 days, 8 weeks) roteadas para contagem pelo how many; a re-pergunta sem licenca respondeu 1 / a few days / 0 porque a memoria da rota contagem NAO TEM DATAS. O braco 21 ja tinha nomeado o falso negativo do roteador. Mecanismo v2: recusa nao-confirmada re-perguntada na config TEMPORAL (memoria datada k=0 + SYSTEM_PROJETO + raciocinio) — a unica que carrega as datas para derivar.",
+  "hipotese": "das 8 nao-confirmadas, a config datada converte >= 3 (af8d2e46, 2318644b e ao menos 1 das 3 duracoes) — total >= +2, user fecha o 4o indicador, e nenhum superado cai.",
+  "risco_declarado": "as 2 _abs nao-confirmadas (2311e44b_abs, 6456829e_abs) na config datada podem forcar resposta e perder ate 2 de multi (limiar 117 vigiado pela barra). af8d2e46/2318644b podem regredir na config datada (datar custou -4 na contagem em geral). Se o v2 tambem ficar < +2, o mecanismo de recusa-verificada fica publicado como validado-sem-integracao e a frente volta a pesquisa.",
+  "previsao": {
+    "ponto": "total +3 (468/500), user 68, temporal 122, multi 118",
+    "faixa_total": [
+      464,
+      470
+    ]
+  },
+  "falsificacao": "a INTEGRACAO nao acontece se o total nao subir >= 2 sobre 465 OU se qualquer superado cair abaixo do limiar (multi >= 117, assistant >= 54, KU >= 76). Guardas: as mesmas 8 re-perguntas, config unica declarada; recusa re-perguntada que TAMBEM recusa fica como estava (mecanico); sem_linha nao se aplica (SYSTEM_PROJETO sem ANSWER); finish_reason vigiado; juiz oficial; viradas por pergunta.",
+  "regras_de_leitura_declaradas_antes": "as 8 nao-confirmadas identicas ao braco v1 (nada re-selecionado depois do resultado); memoria = memoria_k(k=0) importada; leitor = SYSTEM_PROJETO + think 8192 (a config da rota temporal, sem licenca); comparacao contra o canonico 465 por pergunta.",
+  "custo": "8 chamadas de leitor + 8 de juiz; minutos."
+}
