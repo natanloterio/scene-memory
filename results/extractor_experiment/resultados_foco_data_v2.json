@@ -1,0 +1,16 @@
+{
+ "certo_final": {
+  "0bc8ad93": true,
+  "4dfccbf8": true,
+  "6e984302": true,
+  "eac54add": false,
+  "gpt4_1e4a8aec": true,
+  "gpt4_59149c78": true,
+  "gpt4_68e94288": true,
+  "gpt4_8279ba03": true,
+  "gpt4_e061b84g": true,
+  "gpt4_f420262d": true
+ },
+ "saldo": 1,
+ "regra": "janela > 1/3 das sessoes -> sem foco"
+}
