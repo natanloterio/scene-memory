@@ -29,8 +29,10 @@ porque comparar alvo oficial com teto V2/V3 é régua diferente nos dois lados),
 enquanto este relatório está em V3. "Canônico 118 contra teto 117" atravessa as
 duas réguas e vale só como indicativo; a comparação limpa exigiria re-julgar os
 tetos de hoje sob o oficial (~266 chamadas de juiz com cache — pendência
-explícita, não número). A seção 5 foi reescrita: antes de qualquer braço novo,
-fechar a passada única do sistema canônico na régua DELE.
+explícita, não número). **A passada única foi RODADA na mesma sessão
+(601c9a2→3c35b61): 461/500, ZERO viradas contra o envelope, previsão no ponto.
+O canônico é um número de SISTEMA — a bifurcação sistema-vs-envelope está
+fechada, e a tabela 1-bis abaixo é o placar na régua oficial.**
 
 **O total das 422 SUBIU.** Sob régua V2 fixa dos dois lados, o roteador levou as 422 de
 235 para 311 (+76 perguntas, barra de +12; 595d4bd). Com a fase do leitor montada por
@@ -95,6 +97,23 @@ Notas obrigatórias:
   temporal = texto cru DATADO top-20 BM25 + raciocínio, sem licença; tronco = texto cru
   top-5 BM25 + raciocínio. Gatilho por regex na pergunta, sem rótulo do benchmark —
   custa 2 perguntas contra saber a categoria (311 vs 313 sob V2, 595d4bd).
+
+### 1-bis. O placar CANÔNICO — régua OFICIAL dos dois lados (2026-08-04)
+
+Sistema = passada única confirmada (`resultados_e2e_canonica.json`, 461/500, zero
+viradas contra o envelope, 3c35b61). Tetos = `resultados_teto_oficial.json`
+(2026-08-02) — medidos com os leitores DAQUELA época; onde o sistema atual já os
+ultrapassou, o teto está OBSOLETO e a célula diz isso em vez de fingir folga.
+
+| Categoria | Sistema (canônico) | Teto oficial (08-02) | Leitura | Alvo Mastra |
+|---|---:|---:|---|---:|
+| temporal-reasoning (133) | 116/133 = 87% | 124/133 | folga 8 — o único alvo restante | 128 (acima do teto) |
+| multi-session (133) | 118/133 = 89% | **não existe** (só contagem: 97/113) | pendência: re-julgar teto_multi_licenca sob o oficial (~266 juiz) | 117 — **SUPERADO** |
+| single-session-user (70) | 67/70 = 96% | 65/70 | sistema ACIMA do teto: teto obsoleto | 68 (falta 1) |
+| single-session-assistant (56) | 56/56 = 100% | 56/56 | resolvida | 53 — **SUPERADO** |
+| single-session-preference (30) | 28/30 = 93% | 15/30 (INVÁLIDO) | teto de outro leitor; sem referência | 30 (teto do benchmark; faltam 2) |
+| knowledge-update (78) | 76/78 = 97% | sem teto | — | 75 — **SUPERADO** |
+| **TOTAL** | **461/500 = 92%** | | | |
 
 ---
 
@@ -199,6 +218,12 @@ Da sessão de 2026-08-04:
     Guarda MAX_TOKENS disparada, explicada e delimitada (3/99; faixa [115,118], toda
     abaixo da barra). **Multi-session sai da lista de alvos em definitivo.**
 
+30. **e2e_canonica** (previsão 601c9a2, resultado 3c35b61) — e esta PAGOU: a passada
+    única das 500 com as memórias importadas das sondas de origem reproduz o envelope
+    canônico EXATAMENTE (461/500, zero viradas, 500/500 do cache, custo ~zero). A
+    barra de 458 não disparou. O canônico é número de SISTEMA na régua oficial, e a
+    tabela 1-bis existe por causa deste braço.
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -240,28 +265,27 @@ Sob V3, mesma régua dos dois lados:
 
 ## 5. Recomendação única
 
-A versão anterior desta seção (f4f30b5, `acervo_temporal_e2e`) está RETRATADA: pedia
-integrar o acervo na rota temporal, e o estado canônico (`estado_atual.py`, 461/500)
-já o conta integrado — a premissa "nunca integrado" veio da linha de base errada, e a
-previsão nunca foi executada. O que falta de verdade não é braço: é RÉGUA. Este
-relatório inteiro compara contra a e2e de um sistema que já não é o atual, e o
-repositório mantém duas verdades (e2e 361/422 como "sistema medido numa passada";
-envelope canônico 461/500 como união de células por rota, com guarda e rotas
-conferidas). A recomendação é fechar essa bifurcação de uma vez:
+Histórico do dia: `acervo_temporal_e2e` (f4f30b5) RETRATADA sem execução — premissa
+falsa da linha de base errada. `e2e_canonica` (601c9a2) EXECUTADA e PAGOU: 461/500,
+zero viradas, braço 30. O que sobra de sujo no mapa é UMA comparação: multi-session
+tem teto medido só em V3 (117/133, braço 29) e sistema canônico só na régua oficial
+(118/133) — "118 vs 117" atravessa réguas. As respostas do oráculo já estão pagas;
+falta só o juiz oficial passar nelas. Fechado isso, temporal (folga 8 na tabela
+1-bis) vira o único alvo em qualquer régua.
 
 ```json
 {
-  "nome": "e2e_canonica",
-  "de_onde_vem": "estado_atual.py (89c4ae1) define o canonico 461/500 como UNIAO de celulas de quatro sondas — rotas conferidas contra o roteador real, zero divergencias — mas nenhuma rodada UNICA do sistema com as configs canonicas (acervo inteiro em todas as rotas, CHARS_MAX 700k) existe. A distincao sistema-vs-envelope e a que 2688ca8 declarou importante: 'todo estado publicado antes era envelope'. Alem disso este relatorio compara tetos contra a e2e anterior; a tabela da secao 1 precisa migrar o 'hoje' para o canonico.",
-  "hipotese": "sistema.py com K=acervo e CHARS_MAX 700k reproduz o envelope canonico quase inteiro do cache (as memorias das celulas tem o mesmo fingerprint): 461/500 confirmado como numero de SISTEMA, e qualquer divergencia entre a passada unica e o envelope e achado — despacho ou cache lido errado.",
-  "risco_declarado": "se as memorias montadas por sistema.py nao baterem byte a byte com as das sondas (ordem do BM25, renderizacao, teto de corte), o cache nao e lido, o custo sobe de ~zero para ~500 chamadas e qualquer diferenca vira confundimento de sorteio. Verificar com --dry ANTES: a contagem de cache-hits e a guarda. Se a passada unica der abaixo de 461, reportar as viradas por rota antes de concluir qualquer coisa.",
+  "nome": "juiz_oficial_teto_multi",
+  "de_onde_vem": "o teto das 133 multi-session existe so em V3 (teto_multi_133 = 115, teto_multi_licenca = 117; bracos 28 e 29), e o sistema canonico so na regua oficial (118, tabela 1-bis). A comparacao '118 vs 117' atravessa reguas — a emenda de 601c9a2 a declarou indicativa e deixou o re-julgamento como pendencia. As respostas dos dois bracos de oraculo ja estao pagas em cache; falta so o juiz oficial (a mesma config recuperada por impressao digital em teto_oficial.py: system vazio, user=prompt, 256 tokens, think=False).",
+  "hipotese": "sob o juiz oficial os tetos ficam da ordem dos de V3 (delta de regua nas outras categorias foi 0 a 2), o teto oficial das 133 fica <= 121, e multi-session confirma FECHADA nas duas reguas — com o canonico (118) ja acima do alvo Mastra (117).",
+  "risco_declarado": "o juiz oficial pode divergir mais em multi-session que nas outras categorias (contagem contra gabarito que enumera e o furo historico das reguas). Se o teto oficial vier bem acima de 121, multi-session REABRE na regua oficial — resultado igualmente publicavel, e a tabela 1-bis ganha a folga medida.",
   "previsao": {
-    "ponto": "461/500 = 92%",
-    "faixa": [458, 461]
+    "ponto": "teto oficial das 133 = 117 (licenca) e 115 (base)",
+    "faixa": [113, 121]
   },
-  "falsificacao": "a leitura 'o canonico e um numero de sistema' MORRE se a passada unica ficar abaixo de 458/500 (3+ perguntas de divergencia = acima do piso) — ai o envelope superestima o sistema e a tabela tem de usar o numero da passada, nao o do envelope. Guardas: dry-run com contagem de cache-hits antes de rodar; vazias e sem-nota exigido 0; finish_reason vigiado; a guarda de estado_atual.py continua valendo para o envelope.",
-  "regras_de_leitura_declaradas_antes": "corretor OFICIAL do LongMemEval (corrigir_oficial) — a regua do canonico e das celulas dele; NAO a V3 deste relatorio (correcao declarada antes de rodar: a versao 9261ed2 desta secao dizia V3 por engano, descoberto ao conferir qual juiz cada fonte do canonico usou). As 500 (422 + 78 KU), nenhuma exclusao; comparacao por pergunta contra resultados_estado_atual.json, viradas por rota; nenhuma conclusao de diferenca de 1-2 perguntas. Junto, a tabela da secao 1 migra o 'hoje' para o canonico (docs, custo zero).",
-  "custo": "se o cache casar: ~zero chamadas novas, minutos de parede. Se nao casar: ate ~500 leitor + ~500 corretor, e ai PARAR e reportar em vez de pagar — o objetivo e reconciliar regua, nao pagar uma e2e nova as cegas. Muda sistema.py (results/extractor_experiment/), zero toque em scene_memory/ e benchmark_testing/."
+  "falsificacao": "a leitura 'multi-session fechada' REABRE na regua oficial apenas se o teto oficial da licenca passar de 121 (hoje canonico 118 + 3, acima do piso). Guardas: gradings sem nota exigido 0; os dois bracos re-julgados com o MESMO juiz; viradas V3-vs-oficial reportadas por pergunta, nunca so o saldo.",
+  "regras_de_leitura_declaradas_antes": "juiz oficial identico ao de teto_oficial.py (fingerprint conferido); as mesmas 133 dos bracos 28/29, nenhuma exclusao; zero chamada de leitor — braco invalido se qualquer resposta for re-gerada; nenhuma conclusao de diferenca de 1-2 perguntas.",
+  "custo": "~266 chamadas curtas de juiz (133 por braco), parte com cache; minutos. Zero leitor, zero mudanca em scene_memory/, zero toque em benchmark_testing/."
 }
 ```
 
