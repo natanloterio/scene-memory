@@ -1,0 +1,16 @@
+{
+  "nome": "reroteio_temporal",
+  "de_onde_vem": "o gap nominal sistema(123)->teto gateado(128) tem 6 perguntas e 4 estao na rota TRONCO — formas temporais que o gatilho nao captura ('when did i', 'how old was i', 'past/last weekend', dia de calendario) e que morrem la porque o tronco NAO TEM DATAS. E' o falso negativo do roteador (braco 21) com endereco. O gatilho estendido (4 padroes de FORMA, nao dos casos) captura exatamente 10 perguntas: as 4 erradas do gap + 6 hoje certas (4 de user — risco declarado).",
+  "hipotese": "re-rotear as 10 para a config temporal (memoria datada k=0 + SYSTEM_PROJETO + raciocinio + gate de ausencia, que ja dispara em 982b5123_abs) converte >= 3 das 4 erradas e perde <= 1 das certas: total >= +2, temporal 123 -> 126+.",
+  "risco_declarado": "TRANSPARENCIA: os padroes foram escritos DEPOIS de ver as 4 do gap — a mitigacao e que sao formas genericas de tempo e que as 6 certas capturadas entram na medicao com o mesmo peso (o preco de roteamento e real e ja foi medido: -5 na era antiga). 4 das 6 certas sao de USER: se 1 virar, user cai a 67 e perde o indicador — a barra de integracao proibe. Re-sorteio e' parte do braco (config nova = sorteio novo), declarado.",
+  "previsao": {
+    "ponto": "total 473/500 (+3), temporal 126",
+    "faixa_total": [
+      469,
+      474
+    ]
+  },
+  "falsificacao": "a INTEGRACAO nao acontece se o total nao subir >= 2 sobre 470 OU se qualquer superado cair abaixo do limiar (multi >= 117, assistant >= 54, KU >= 76, user >= 68). Guardas: as 10 capturadas identicas a lista do diagnostico (nada re-selecionado); gate de ausencia aplicado como na rota temporal; vazias/finish vigiados; juiz oficial; viradas por pergunta nos dois lados.",
+  "regras_de_leitura_declaradas_antes": "config temporal identica a da rota (memoria_k k=0, SYSTEM_PROJETO, think 8192, gate v1); comparacao contra o canonico 470 por pergunta; nenhuma conclusao de 1-2 sem barra.",
+  "custo": "~9 chamadas de leitor (1 e' gateada) + 10 de juiz; minutos."
+}
