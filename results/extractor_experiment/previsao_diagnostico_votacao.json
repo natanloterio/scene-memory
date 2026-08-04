@@ -1,0 +1,13 @@
+{
+  "nome": "diagnostico_votacao_preference",
+  "de_onde_vem": "a meta esta em 5/6 e o sexto indicador (preference, alvo = teto do benchmark 30/30) esta bloqueado pelo juiz estocastico (a1f7dde: borderline aprovada em 22% das passadas; braco 47: +2 -1 numa rodada). A unica porta e o contrato de votacao — decisao do dono. Este diagnostico NAO adota nada: mede o que a votacao daria, par a par, nas DUAS configs (canonica sem datas, 28/30; datada do braco 47, 29/30), para a decisao ser tomada sobre numero e nao sobre conjectura. a1f7dde fez isso para 1 par; aqui sao os 60.",
+  "hipotese": "sob maioria de 5 sementes, os vereditos estabilizam: a config canonica fica em ~28 e a datada em ~29; 195a1a1b (22% medida) reprova por maioria — ou seja, e possivel que 30/30 nao exista sob julgamento honesto DESTE juiz em nenhuma config, e isso e informacao de decisao, nao derrota.",
+  "risco_declarado": "este diagnostico produz 5 vereditos por par e a tentacao de 'escolher a semente boa' e a fraude obvia — os 5 entram TODOS no resultado, por maioria, e nenhum veredito individual substitui o cache canonico. Nada do que sair aqui muda o placar vigente (28/30) sem decisao explicita do dono.",
+  "previsao": {
+    "ponto": "maioria-de-5: canonica 28/30, datada 29/30; 2-4 pares com aprovacao entre 20% e 80%",
+    "faixa": "canonica [26,29], datada [27,30]"
+  },
+  "falsificacao": "diagnostico: sem barra de integracao — NADA e integrado. Guardas: 5 sementes fixas declaradas (42, 101-104); os 30 pares de cada config, nenhuma exclusao; vereditos por par publicados; zero chamada de leitor.",
+  "regras_de_leitura_declaradas_antes": "juiz oficial identico (system vazio, user=prompt, 256 tokens, think=False), so a semente varia; maioria = 3 de 5; a taxa por par e o dado primario.",
+  "custo": "~300 chamadas curtas de juiz (60 pares x 5 sementes, semente 42 parcialmente em cache); minutos."
+}
