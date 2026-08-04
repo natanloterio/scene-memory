@@ -107,13 +107,13 @@ ultrapassou, o teto está OBSOLETO e a célula diz isso em vez de fingir folga.
 
 | Categoria | Sistema (canônico) | Teto oficial (08-02) | Leitura | Alvo Mastra |
 |---|---:|---:|---|---:|
-| temporal-reasoning (133) | 120/133 = 90% (gate de ausência, 682d4a1) | 128/133 gateado (custo zero, 2 tetos complementares) | folga 8 | 128 — no fio do teto |
-| multi-session (133) | 118/133 = 89% | 116/133 (juiz oficial nos 2 braços, braço 31) | sistema 2 ACIMA do teto (piso) | 117 — **SUPERADO** |
-| single-session-user (70) | 67/70 = 96% | 65/70 | sistema ACIMA do teto: teto obsoleto | 68 (falta 1) |
+| temporal-reasoning (133) | 123/133 = 92% (gate + recusa verificada, 3ca68ad) | 128/133 gateado | folga 5 | 128 — no fio do teto |
+| multi-session (133) | 119/133 = 89% | 116/133 (braço 31) | sistema 3 ACIMA do teto | 117 — **SUPERADO** |
+| single-session-user (70) | 68/70 = 97% (3ca68ad) | 65/70 | sistema ACIMA do teto: teto obsoleto | 68 — **SUPERADO** |
 | single-session-assistant (56) | 56/56 = 100% | 56/56 | resolvida | 53 — **SUPERADO** |
 | single-session-preference (30) | 28/30 = 93% | 15/30 (INVÁLIDO) | teto de outro leitor; sem referência | 30 (teto do benchmark; faltam 2) |
 | knowledge-update (78) | 76/78 = 97% | sem teto | — | 75 — **SUPERADO** |
-| **TOTAL** | **465/500 = 93%** (682d4a1) | | | |
+| **TOTAL** | **470/500 = 94%** (3ca68ad) — acima da SOMA dos alvos (468) | | | |
 
 ---
 
@@ -263,6 +263,31 @@ Da campanha da META (2026-08-04, seção 4-bis):
     pensamento (conserto de instrumento declarado). O único mecanismo de prompt
     vivo do repositório NÃO transfere para ordem temporal.
 
+38. **recusa_verificada (v1)** — mecanismo VALIDADO, integração recusada pela
+    própria barra: o gate {aspas,proprio,sintagma} como CONFIRMADOR separa 13/15
+    recusas da rota contagem; a re-pergunta sem licença converte 2 falsas
+    (user iria a 68) mas o saldo (+1) fica no piso, abaixo do ≥+2 declarado.
+    Publicado sem integração — a barra existe para este momento.
+
+39. **recusa_verificada_datada (v2) — INTEGRADA (3ca68ad): 465→470/500, USER
+    SUPERA (68), 4 de 6 indicadores.** A re-pergunta vai para a config temporal
+    DATADA e converte TODAS as 6 recusas falsas (as 3 durações derivadas viram
+    com as datas: 21, 3, 8), perdendo 1 `_abs` — saldo +5. Por categoria: user
+    67→68, temporal 120→123, multi 118→119. Guarda, variante pro e passada única
+    atualizadas no mesmo commit; zero viradas. O total (470) supera a SOMA dos
+    alvos da Mastra (468).
+
+40. **gate no tronco (diagnóstico custo zero)** — saldo 0 com dano: 3 disparos,
+    1 ganho (`982b5123_abs`), 1 neutro (o dano latente de bb98bb1, já errada) e
+    1 QUEBRA em user por paráfrase ('Bachelor' dito de outro jeito). Gate cru no
+    tronco não serve.
+
+41. **licenca_vetada_tronco** — FALSIFICADA (+0, dano em assistant −2 e user −1):
+    o confirmador com sintagma confirma PARÁFRASES como ausências no tronco e o
+    veto não devolve as recusas falsas. A composição que pagou na contagem não
+    transfere; ajustar o confirmador após ver os casos seria pós-hoc. Linha
+    encerrada.
+
 O que PAGOU, com o mesmo destaque: **roteador** +76 nas 422 (595d4bd); **raciocínio em
 temporal** +23 na rota (95→118 sob o braço do split, 875afdd); **denso na contagem** +7
 replicado com previsão própria (82→89, 7a2e20b) e 89→93 com raciocínio (0706695);
@@ -310,20 +335,20 @@ cada mecanismo:
 
 | Indicador | Hoje | Precisa | Situação |
 |---|---:|---:|---|
-| multi-session | 118 | 117 | **SUPERADO** — e 2 acima do teto de oráculo (braço 31) |
+| multi-session | 119 | 117 | **SUPERADO** — e 3 acima do teto de oráculo (braço 31) |
 | single-session-assistant | 56 | 54 | **SUPERADO** |
 | knowledge-update | 76 | 76 | **SUPERADO** |
-| single-session-user | 67 | 68 | falta 1. As 3 erradas: 2 `_abs` (rotas sem licença) + 1 recusa indevida da licença da contagem. Mecanismos: licença solta vira `15745da0_abs` mas perde 9 respondíveis na rota (748ef22); gateada = empate; pro-em-temporal vira mas custa temporal −2; busca-ausência derruba user 67→66 (bb98bb1). **Todos falsificados.** |
+| single-session-user | 68 | 68 | **SUPERADO** pelo braço 39 (recusa verificada com re-rota datada converteu `af8d2e46`). |
 | single-session-preference | 28 | 30 | faltam 2. `195a1a1b` (borda de rubrica, juiz não-determinístico, a1f7dde) e `75832dbd` (erro real de foco: recomendou RL em vez de IA-saúde). |
-| temporal-reasoning | 120 | 128 | faltam 8. Teto gateado 128 (braço 33) — a meta é viável EM CONSTRUÇÃO, no fio. O gate de ausência entrou no sistema (+4, braço 35). O gap restante é LEITURA em contexto longo: acervo 79k palavras contra 5k do ouro. |
+| temporal-reasoning | 123 | 128 | faltam 5. Teto gateado 128 (braço 33). Gate de ausência (+4, braço 35) e recusa verificada (+3, braço 39) integrados. O que resta são erros DUROS de leitura (ordem de museus, recência de streaming, milestone) — mecanismos baratos esgotados (braços 36, 37, 40, 41). |
 
-Estado após os braços 32-37: a meta é viável em construção (teto gateado = 128,
-exatamente o alvo, sem margem) e TODAS as vias baratas estão esgotadas. Temporal +8:
-map-reduce, denso, pro, censo, k-adaptativo, só-usuário E enumerar-datado
-falsificados — o que sobra é pesquisa de fronteira em leitura de contexto longo ou
-outra representação de ordem. User +1: idem (a única pista nova: o rascunho datado
-do braço 37 fez o modelo VER a ausência de `15745da0_abs`). Preference +2: sem
-instrumento. A decisão entre continuar a pesquisa, aceitar 5 de 6, ou mexer no
+Estado após os braços 32-41: **4 de 6 superados, total 470/500 — acima da soma dos
+alvos da Mastra (468)**. A pista do braço 37 virou o braço 39 e fechou user. O que
+resta: temporal +5 (erros duros de leitura; ~15 mecanismos falsificados, incluindo
+as linhas de gate/licença/veto agora exauridas em todas as rotas) e preference +2
+(sem instrumento: juiz não-determinístico, teto inválido). As duas frentes são
+pesquisa aberta ou decisão de contrato — não há mais degrau barato com mecanismo
+documentado. A decisão entre continuar a pesquisa, aceitar 4-5 de 6, ou abrir o
 contrato de pontuação de preference é do dono do projeto, não de um braço.
 
 ---
