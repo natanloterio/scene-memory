@@ -42,7 +42,13 @@ from sonda_k_temporal import memoria_k  # noqa: E402
 
 from scene_memory.scene.answer import SYSTEM as SYSTEM_PROJETO  # noqa: E402
 
-TOKENS = 8192
+# 8192 QUEBROU NA GUARDA do cliente vertex: 7862 tokens de pensamento e zero
+# sobrando para o rascunho enumerado + ANSWER — a licao 6 (o orcamento de
+# saida e' uma variavel), a mesma quebra do enumerar da contagem com 2048.
+# 16384 e' conserto de instrumento, declarado como o D3 do teto_quatro:
+# "braco menos sistema" nao e' puramente o procedimento, e' procedimento
+# + orcamento. A guarda de MAX_TOKENS e sem_linha continua vigiando.
+TOKENS = 16384
 PALAVRAS_LONGA = 60
 RESPOSTA_GATE = "not mentioned"
 
