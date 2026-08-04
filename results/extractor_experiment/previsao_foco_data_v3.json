@@ -1,0 +1,16 @@
+{
+  "nome": "foco_data_v3",
+  "de_onde_vem": "o cap da janela saiu do instrumento SINTETICO (resultados_dev_janela.json, regra pre-registrada em previsao_dev_janela_sintetica.json): cap = 0.9 — f90 deu 19/20 >= 18/20 do cheio. RESSALVA DECLARADA: o instrumento mostrou seguranca do foco ate 90% (nenhuma condicao degradou; o proxy e mais facil que o alvo), nao reproduziu a quebra — que esta no regime > 90% (a janela de 96% do v1), excluido pelo cap por construcao. Nenhum numero do held-out participou da escolha.",
+  "hipotese": "com cap 0.9, as 9 capturadas com fracao <= 90% focam (notas do v1 pagas) e 59149c78 (96%) fica sem foco (nota canonica): saldo +2 (eac54add, gpt4_f420262d), zero perdas — temporal 126 -> 128, SUPERA a Mastra, 5 de 6.",
+  "risco_declarado": "a fraqueza do instrumento e a ressalva acima: se o cap estiver errado por otimismo do proxy, o erro aparece como quebra nas 8 focadas hoje certas — todas ja medidas no v1 (mantiveram), entao o risco residual desta aplicacao e zero por construcao; o risco real e de GENERALIZACAO futura, declarado para o proximo leitor.",
+  "previsao": {
+    "ponto": "total 475/500 (+2), temporal 128 — SUPERA",
+    "faixa_total": [
+      475,
+      475
+    ]
+  },
+  "falsificacao": "a INTEGRACAO nao acontece se o saldo computado nao for >= +2 OU se qualquer superado cair abaixo do limiar. Composicao mecanica de notas pagas (9 do v1 + 1 canonica); zero chamada nova; a passada unica com o foco integrado tem de reproduzir o canonico novo com zero viradas.",
+  "regras_de_leitura_declaradas_antes": "a logica do foco mora em foco_data.py (modulo unico, importado); cap e raio sao os do instrumento; as 10 capturadas identicas as listas anteriores.",
+  "custo": "zero chamadas novas; segundos."
+}
