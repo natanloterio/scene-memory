@@ -65,8 +65,11 @@ SAIDA = HERE / "resultados_estado_atual.json"
 BRUTO = HERE.parents[1] / "data" / "lme_raw" / "longmemeval_s.json"
 
 # de onde vem cada nota: (arquivo, celula, rota)
+# 2026-08-04: a rota temporal ganhou o GATE DE AUSENCIA (politica B de
+# bb98bb1, integrada em resultados_ausencia_temporal.json com os 4 disparos
+# julgados de verdade): k0 + 'not mentioned' onde a regra dispara.
 FONTES = [
-    ("resultados_k_temporal.json", "k0", "temporal"),
+    ("resultados_ausencia_temporal.json", None, "temporal"),
     ("resultados_acervo_rotas.json", "tronco", "tronco"),
     ("resultados_acervo_rotas.json", "contagem", "contagem"),
     ("resultados_acervo_rotas.json", "recomendacao", "recomendacao"),
@@ -82,12 +85,14 @@ ALVO = {"multi-session": 116, "single-session-assistant": 53,
 TETO_DO_BENCHMARK = {"single-session-preference"}
 
 # a guarda. Muda junto com o sistema, no mesmo commit da melhora.
-ESPERADO_TOTAL = 461
+# 2026-08-04: 461 -> 465 com o gate de ausencia na rota temporal (+4 _abs,
+# nenhuma outra nota tocada — previsao_ausencia_temporal.json).
+ESPERADO_TOTAL = 465
 ESPERADO_N = 500
 ESPERADO_CATEGORIA = {
     "multi-session": 118, "single-session-assistant": 56,
     "single-session-user": 67, "single-session-preference": 28,
-    "temporal-reasoning": 116, "knowledge-update": 76,
+    "temporal-reasoning": 120, "knowledge-update": 76,
 }
 ESPERADO_VARIANTE_PRO = {"total": 460, "single-session-user": 68,
                          "temporal-reasoning": 114, "superados": 4}

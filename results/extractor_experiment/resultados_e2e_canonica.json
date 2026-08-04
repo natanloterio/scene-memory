@@ -1,7 +1,7 @@
 {
-  "total": 461,
+  "total": 465,
   "n": 500,
-  "envelope": 461,
+  "envelope": 465,
   "cache_hits_antes": 500,
   "chamadas_novas": 0,
   "vazias": 0,
@@ -323,7 +323,7 @@
     "c7cf7dfd": true,
     "c7dc5443": true,
     "c8090214": true,
-    "c8090214_abs": false,
+    "c8090214_abs": true,
     "c8c3f81d": true,
     "c8f1aeed": true,
     "c960da58": true,
@@ -451,7 +451,7 @@
     "gpt4_6dc9b45b": true,
     "gpt4_6ed717ea": true,
     "gpt4_70e84552": true,
-    "gpt4_70e84552_abs": false,
+    "gpt4_70e84552_abs": true,
     "gpt4_731e37d7": false,
     "gpt4_74aed68e": true,
     "gpt4_76048e76": true,
@@ -485,7 +485,7 @@
     "gpt4_b5700ca0": true,
     "gpt4_b5700ca9": true,
     "gpt4_c27434e8": true,
-    "gpt4_c27434e8_abs": false,
+    "gpt4_c27434e8_abs": true,
     "gpt4_cd90e484": true,
     "gpt4_d12ceb0e": true,
     "gpt4_d31cdae3": true,
@@ -507,7 +507,7 @@
     "gpt4_fa19884c": true,
     "gpt4_fa19884d": true,
     "gpt4_fe651585": true,
-    "gpt4_fe651585_abs": false
+    "gpt4_fe651585_abs": true
   },
   "respostas": {
     "001be529": "Over a year",
@@ -825,7 +825,7 @@
     "c7cf7dfd": "Nostalgia",
     "c7dc5443": "5-2",
     "c8090214": "7",
-    "c8090214_abs": "7",
+    "c8090214_abs": "not mentioned",
     "c8c3f81d": "Nike",
     "c8f1aeed": "Pennsylvania",
     "c960da58": "20",
@@ -953,7 +953,7 @@
     "gpt4_6dc9b45b": "4",
     "gpt4_6ed717ea": "training pads for Luna",
     "gpt4_70e84552": "fixing the fence",
-    "gpt4_70e84552_abs": "fixing the fence",
+    "gpt4_70e84552_abs": "not mentioned",
     "gpt4_731e37d7": "To determine the total amount spent on workshops in the last four months, we first identify the workshops mentioned within that timeframe (December, January, February, and March) and their associated costs:\n\n*   Digital marketing workshop (March 15-16): \"I just attended a digital marketing workshop at the city convention center on March 15-16, and it was really helpful in understanding the importance of tracking my online engagement. I paid $500 to attend, and it was worth it!\"\n*   Photography workshop (February 22): \"By the way, I recently attended a one-day photography workshop on February 22 at a local studio, and it was really helpful - it was a free event, but I had to register online in advance.\"\n*   Entrepreneurship workshop (January): \"By the way, speaking of entrepreneurship, I attended a three-day entrepreneurship workshop at a coworking space downtown in January.\" (No cost mentioned).\n*   Mindfulness workshop (December 12): \"I attended a half-day mindfulness workshop at a yoga studio near my home on December 12, and it was really helpful. I paid $20 to attend, and I got to take home a workbook with exercises and tips.\"\n*   Additional workshops: \"I've attended five in the last three months [January, February, March].\" (Two additional workshops are implied within this period, but no names or costs are provided).\n\nTotal spent: $500 (March) + $0 (February) +",
     "gpt4_74aed68e": "29 days",
     "gpt4_76048e76": "the bike",
@@ -987,7 +987,7 @@
     "gpt4_b5700ca0": "Episcopal Church",
     "gpt4_b5700ca9": "4",
     "gpt4_c27434e8": "Japanese Zero fighter plane model",
-    "gpt4_c27434e8_abs": "Ferrari model",
+    "gpt4_c27434e8_abs": "not mentioned",
     "gpt4_cd90e484": "2 weeks",
     "gpt4_d12ceb0e": "59.6",
     "gpt4_d31cdae3": "the family road trip across the American Southwest",
@@ -1009,7 +1009,7 @@
     "gpt4_fa19884c": "6",
     "gpt4_fa19884d": "m also interested in exploring different genres of music and discovering new artists. I recently discovered a bluegrass band that features a banjo player and started enjoying their music today.\"\nWait, I'm looking at the assistant's response to the *second* bluegrass question.\n\"1. Bill Monroe\"\n\"2. Flatt & Scruggs\"\n\"3. The Stanley Brothers\"\n...\n\"4. Punch Brothers\"\n...\n\nWait, I'm looking for a name.\nIs it possible the \"bluegrass band\" is \"Punch Brothers\"?\nThe user mentions \"Punch Brothers\" in the second assistant response.\nBut the user doesn't say they started listening to them.\n\nWait, let me look at the [2023/03/31] entry for \"bluegrass\" again.\nIs there any other name?\nWait, I see:\n\"I'm also interested in exploring different genres of music and discovering new artists. I recently discovered a bluegrass band that features a banjo player and started enjoying their music today.\"\nWait, I'm looking at the assistant's response to the *second* bluegrass question.\n\"1. Bill Monroe\"\n\"2. Flatt & Scruggs\"\n\"3. The Stanley Brothers\"\n...\n\"4. Punch Brothers\"\n...\n\nWait, I'm looking for a name.\nIs it possible the \"bluegrass band\" is \"Béla Fleck\"?\nThe user mentions \"Béla Fleck\" in the second assistant response.\nBut",
     "gpt4_fe651585": "Alex",
-    "gpt4_fe651585_abs": "Alex"
+    "gpt4_fe651585_abs": "not mentioned"
   },
   "rotas": {
     "001be529": "temporal",
@@ -1531,7 +1531,7 @@
       30
     ],
     "temporal-reasoning": [
-      116,
+      120,
       133
     ],
     "single-session-assistant": [

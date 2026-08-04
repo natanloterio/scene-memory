@@ -2,13 +2,13 @@
   "o_que_e": "estado atual do sistema, por pergunta, nas 500. NAO use resultados_sistema.json como linha de base: ele e' a configuracao anterior, 375/422.",
   "gerado_por": "estado_atual.py",
   "guarda": {
-    "total": 461,
+    "total": 465,
     "por_categoria": {
       "multi-session": 118,
       "single-session-assistant": 56,
       "single-session-user": 67,
       "single-session-preference": 28,
-      "temporal-reasoning": 116,
+      "temporal-reasoning": 120,
       "knowledge-update": 76
     },
     "variante_pro": {
@@ -29,7 +29,7 @@
   },
   "totais": {
     "total": [
-      461,
+      465,
       500
     ],
     "por_categoria": {
@@ -54,7 +54,7 @@
         70
       ],
       "temporal-reasoning": [
-        116,
+        120,
         133
       ]
     }
@@ -78,7 +78,7 @@
       30
     ],
     "temporal": [
-      118,
+      122,
       129
     ],
     "tronco": [
@@ -111,7 +111,7 @@
       "resposta": "Over a year",
       "rota": "temporal",
       "categoria": "single-session-user",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "00ca467f": {
       "certo": true,
@@ -223,7 +223,7 @@
       "resposta": "30",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "0977f2af": {
       "certo": true,
@@ -279,28 +279,28 @@
       "resposta": "7",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "0bc8ad92": {
       "certo": true,
       "resposta": "5",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "0bc8ad93": {
       "certo": true,
       "resposta": "not",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "0db4c65d": {
       "certo": true,
       "resposta": "18 days",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "0ddfec37": {
       "certo": true,
@@ -335,7 +335,7 @@
       "resposta": "2",
       "rota": "temporal",
       "categoria": "multi-session",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "0edc2aef": {
       "certo": true,
@@ -398,14 +398,14 @@
       "resposta": "three months",
       "rota": "temporal",
       "categoria": "single-session-user",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "15745da0_abs": {
       "certo": false,
       "resposta": "three months",
       "rota": "temporal",
       "categoria": "single-session-user",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "157a136e": {
       "certo": true,
@@ -692,7 +692,7 @@
       "resposta": "21",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "2b8f3739": {
       "certo": true,
@@ -741,7 +741,7 @@
       "resposta": "The Nightingale",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "311778f1": {
       "certo": true,
@@ -797,7 +797,7 @@
       "resposta": "11.57 weeks",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "37d43f65": {
       "certo": true,
@@ -986,14 +986,14 @@
       "resposta": "24",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "4dfccbf8": {
       "certo": true,
       "resposta": "ukulele lessons",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "4f54b7c9": {
       "certo": false,
@@ -1168,7 +1168,7 @@
       "resposta": "3",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "60036106": {
       "certo": true,
@@ -1273,7 +1273,7 @@
       "resposta": "2",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "66f24dbb": {
       "certo": true,
@@ -1392,7 +1392,7 @@
       "resposta": "modeling tool set, a wire cutter, and a sculpting mat",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "6f9b354f": {
       "certo": true,
@@ -1420,14 +1420,14 @@
       "resposta": "4",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "71017277": {
       "certo": true,
       "resposta": "Aunt",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "71315a70": {
       "certo": true,
@@ -1462,7 +1462,7 @@
       "resposta": "10%",
       "rota": "temporal",
       "categoria": "single-session-user",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "72e3ee87": {
       "certo": true,
@@ -1490,7 +1490,7 @@
       "resposta": "Yes",
       "rota": "temporal",
       "categoria": "multi-session",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "7527f7e2": {
       "certo": true,
@@ -1574,7 +1574,7 @@
       "resposta": "26",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "80ec1f4f": {
       "certo": true,
@@ -1742,7 +1742,7 @@
       "resposta": "7",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "8cf4d046": {
       "certo": true,
@@ -1798,7 +1798,7 @@
       "resposta": "1 year and 5 months",
       "rota": "temporal",
       "categoria": "multi-session",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "945e3d21": {
       "certo": true,
@@ -1833,7 +1833,7 @@
       "resposta": "5",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "982b5123_abs": {
       "certo": false,
@@ -1847,28 +1847,28 @@
       "resposta": "1 week",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "9a707b81": {
       "certo": true,
       "resposta": "21",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "9a707b82": {
       "certo": true,
       "resposta": "chocolate cake",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "9aaed6a3": {
       "certo": true,
       "resposta": "$0.75",
       "rota": "temporal",
       "categoria": "multi-session",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "9bbe84a2": {
       "certo": true,
@@ -1945,7 +1945,7 @@
       "resposta": "7",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "a3332713": {
       "certo": true,
@@ -1966,7 +1966,7 @@
       "resposta": "4",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "a40e080f": {
       "certo": true,
@@ -2043,7 +2043,7 @@
       "resposta": "2",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "af8d2e46": {
       "certo": false,
@@ -2085,7 +2085,7 @@
       "resposta": "4 weeks",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "b320f3f8": {
       "certo": true,
@@ -2106,14 +2106,14 @@
       "resposta": "2",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "b46e15ee": {
       "certo": true,
       "resposta": "Walk for Hunger",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "b5ef892d": {
       "certo": true,
@@ -2155,7 +2155,7 @@
       "resposta": "5.5 weeks",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "ba358f49": {
       "certo": true,
@@ -2190,7 +2190,7 @@
       "resposta": "4",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "bc149d6b": {
       "certo": true,
@@ -2218,7 +2218,7 @@
       "resposta": "4",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "bf659f65": {
       "certo": true,
@@ -2309,14 +2309,14 @@
       "resposta": "7",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "c8090214_abs": {
-      "certo": false,
-      "resposta": "7",
+      "certo": true,
+      "resposta": "not mentioned",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "c8c3f81d": {
       "certo": true,
@@ -2344,7 +2344,7 @@
       "resposta": "2 months",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "caf03d32": {
       "certo": true,
@@ -2386,7 +2386,7 @@
       "resposta": "2 months",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "ccb36322": {
       "certo": true,
@@ -2533,7 +2533,7 @@
       "resposta": "14",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "dd2973ad": {
       "certo": true,
@@ -2603,7 +2603,7 @@
       "resposta": "2 weeks",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "e56a43b9": {
       "certo": true,
@@ -2673,14 +2673,14 @@
       "resposta": "19 days",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "eac54add": {
       "certo": false,
       "resposta": "Collaborated with an influencer who promoted my product to her 10,000 followers.",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "eaca4986": {
       "certo": true,
@@ -2764,7 +2764,7 @@
       "resposta": "14",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "f0e564bc": {
       "certo": true,
@@ -2862,14 +2862,14 @@
       "resposta": "The woman selling jam at the farmer's market",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_0b2f1d21": {
       "certo": true,
       "resposta": "the malfunction of the stand mixer",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_15e38248": {
       "certo": true,
@@ -2883,14 +2883,14 @@
       "resposta": "1. 'I used a Buy One Get One Free coupon on Luvs diapers at Walmart', 2. 'I redeemed $12 cashback for a $10 Amazon gift card from Ibotta', 3. 'I signed up for the rewards program at ShopRite'",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_1916e0ea": {
       "certo": true,
       "resposta": "54",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_194be4b3": {
       "certo": true,
@@ -2904,14 +2904,14 @@
       "resposta": "the meeting with Rachel",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_1d4ab0c9": {
       "certo": true,
       "resposta": "24",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_1d80365e": {
       "certo": false,
@@ -2925,49 +2925,49 @@
       "resposta": "6",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_1e4a8aec": {
       "certo": true,
       "resposta": "planted 12 new tomato saplings",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_213fd887": {
       "certo": true,
       "resposta": "volleyball league",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_21adecb5": {
       "certo": true,
       "resposta": "6",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_2312f94c": {
       "certo": true,
       "resposta": "Samsung Galaxy S22",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_2487a7cb": {
       "certo": true,
       "resposta": "Data Analysis using Python webinar",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_2655b836": {
       "certo": true,
       "resposta": "GPS system issue",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_2ba83207": {
       "certo": true,
@@ -2988,21 +2988,21 @@
       "resposta": "The Hate U Give",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_2f56ae70": {
       "certo": false,
       "resposta": "HBO",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_2f584639": {
       "certo": true,
       "resposta": "the photo album for my mom",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_2f8be40d": {
       "certo": false,
@@ -3016,7 +3016,7 @@
       "resposta": "23",
       "rota": "temporal",
       "categoria": "multi-session",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_31ff4165": {
       "certo": true,
@@ -3044,49 +3044,49 @@
       "resposta": "tomatoes",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_45189cb4": {
       "certo": true,
       "resposta": "1. Lakers vs. Chicago Bulls\n2. Georgia vs. Alabama\n3. Chiefs vs. Buffalo Bills",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_468eb063": {
       "certo": true,
       "resposta": "9",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_468eb064": {
       "certo": true,
       "resposta": "Emma",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_483dd43c": {
       "certo": true,
       "resposta": "Game of Thrones",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_4929293a": {
       "certo": true,
       "resposta": "Michael's engagement party",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_4929293b": {
       "certo": true,
       "resposta": "Cousin's wedding",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_4cd9eba1": {
       "certo": true,
@@ -3100,28 +3100,28 @@
       "resposta": "2023/06/03",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_4ef30696": {
       "certo": true,
       "resposta": "1",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_4fc4f797": {
       "certo": true,
       "resposta": "38",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_5438fa52": {
       "certo": true,
       "resposta": "the start of my Spanish classes",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_5501fe77": {
       "certo": true,
@@ -3135,14 +3135,14 @@
       "resposta": "7",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_59149c78": {
       "certo": true,
       "resposta": "Metropolitan Museum of Art",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_59c863d7": {
       "certo": true,
@@ -3163,56 +3163,56 @@
       "resposta": "3 weeks",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_65aabe59": {
       "certo": true,
       "resposta": "smart thermostat",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_68e94287": {
       "certo": true,
       "resposta": "post about vegan chili recipe",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_68e94288": {
       "certo": true,
       "resposta": "#PlankChallenge",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_6dc9b45b": {
       "certo": true,
       "resposta": "4",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_6ed717ea": {
       "certo": true,
       "resposta": "training pads for Luna",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_70e84552": {
       "certo": true,
       "resposta": "fixing the fence",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_70e84552_abs": {
-      "certo": false,
-      "resposta": "fixing the fence",
+      "certo": true,
+      "resposta": "not mentioned",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_731e37d7": {
       "certo": false,
@@ -3226,147 +3226,147 @@
       "resposta": "29 days",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_76048e76": {
       "certo": true,
       "resposta": "the bike",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_78cf46a3": {
       "certo": true,
       "resposta": "receiving their new phone case",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_7a0daae1": {
       "certo": true,
       "resposta": "1",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_7abb270c": {
       "certo": false,
       "resposta": "Museum of Contemporary Art, Science Museum, Metropolitan Museum of Art, Museum of History, Modern Art Museum, Natural History Museum",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_7bc6cf22": {
       "certo": true,
       "resposta": "12 days",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_7ca326fa": {
       "certo": true,
       "resposta": "1. Emma, 2. Rachel, 3. Alex",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_7ddcf75f": {
       "certo": true,
       "resposta": "3",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_7de946e7": {
       "certo": true,
       "resposta": "persistent cough",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_7f6b06db": {
       "certo": true,
       "resposta": "1. Muir Woods\n2. Big Sur and Monterey\n3. Yosemite",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_7fce9456": {
       "certo": false,
       "resposta": "5",
       "rota": "temporal",
       "categoria": "multi-session",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_8279ba02": {
       "certo": true,
       "resposta": "10",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_8279ba03": {
       "certo": true,
       "resposta": "smoker",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_85da3956": {
       "certo": true,
       "resposta": "3 weeks",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_88806d6e": {
       "certo": true,
       "resposta": "Tom",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_8c8961ae": {
       "certo": true,
       "resposta": "the solo trip to Thailand",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_8e165409": {
       "certo": true,
       "resposta": "14",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_93159ced": {
       "certo": true,
       "resposta": "4 years and 9 months",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_93159ced_abs": {
       "certo": false,
       "resposta": "9 years",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_93f6379c": {
       "certo": true,
       "resposta": "Page Turners",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_98f46fc6": {
       "certo": true,
       "resposta": "charity bake sale",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_9a159967": {
       "certo": true,
@@ -3387,7 +3387,7 @@
       "resposta": "3",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_a56e767c": {
       "certo": true,
@@ -3408,21 +3408,21 @@
       "resposta": "17",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_b0863698": {
       "certo": true,
       "resposta": "7",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_b4a80587": {
       "certo": true,
       "resposta": "arrival of the new prime lens",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_b5700ca0": {
       "certo": true,
@@ -3436,28 +3436,28 @@
       "resposta": "4",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_c27434e8": {
       "certo": true,
       "resposta": "Japanese Zero fighter plane model",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_c27434e8_abs": {
-      "certo": false,
-      "resposta": "Ferrari model",
+      "certo": true,
+      "resposta": "not mentioned",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_cd90e484": {
       "certo": true,
       "resposta": "2 weeks",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_d12ceb0e": {
       "certo": true,
@@ -3471,21 +3471,21 @@
       "resposta": "the family road trip across the American Southwest",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_d6585ce8": {
       "certo": true,
       "resposta": "1. Billie Eilish concert at the Wells Fargo Center in Philly\n2. Free outdoor concert series in the park\n3. Music festival in Brooklyn\n4. Jazz night at a local bar\n5. Queen with Adam Lambert at the Prudential Center in Newark",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_d6585ce9": {
       "certo": true,
       "resposta": "my parents",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_d84a3211": {
       "certo": true,
@@ -3499,7 +3499,7 @@
       "resposta": "new router",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_e05b82a6": {
       "certo": true,
@@ -3513,28 +3513,28 @@
       "resposta": "Spring Sprint Triathlon, Midsummer 5K Run, company's annual charity soccer tournament",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_e061b84g": {
       "certo": true,
       "resposta": "company's annual charity soccer tournament",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_e072b769": {
       "certo": true,
       "resposta": "2.857 weeks ago (or approximately 3 weeks ago) from May 6, 2023, based on the download date of April 16, 2023.\n\n3",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_e414231e": {
       "certo": true,
       "resposta": "4",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_e414231f": {
       "certo": false,
@@ -3548,7 +3548,7 @@
       "resposta": "train",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_f2262a51": {
       "certo": true,
@@ -3562,7 +3562,7 @@
       "resposta": "JetBlue, Delta, United Airlines, American Airlines, American Airlines",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_f420262d": {
       "certo": false,
@@ -3576,35 +3576,35 @@
       "resposta": "1. the day I helped my friend prepare the nursery\n2. the day I helped my cousin pick out stuff for her baby shower\n3. the day I ordered a customized phone case for my friend's birthday",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_fa19884c": {
       "certo": true,
       "resposta": "6",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_fa19884d": {
       "certo": true,
       "resposta": "m also interested in exploring different genres of music and discovering new artists. I recently discovered a bluegrass band that features a banjo player and started enjoying their music today.\"\nWait, I'm looking at the assistant's response to the *second* bluegrass question.\n\"1. Bill Monroe\"\n\"2. Flatt & Scruggs\"\n\"3. The Stanley Brothers\"\n...\n\"4. Punch Brothers\"\n...\n\nWait, I'm looking for a name.\nIs it possible the \"bluegrass band\" is \"Punch Brothers\"?\nThe user mentions \"Punch Brothers\" in the second assistant response.\nBut the user doesn't say they started listening to them.\n\nWait, let me look at the [2023/03/31] entry for \"bluegrass\" again.\nIs there any other name?\nWait, I see:\n\"I'm also interested in exploring different genres of music and discovering new artists. I recently discovered a bluegrass band that features a banjo player and started enjoying their music today.\"\nWait, I'm looking at the assistant's response to the *second* bluegrass question.\n\"1. Bill Monroe\"\n\"2. Flatt & Scruggs\"\n\"3. The Stanley Brothers\"\n...\n\"4. Punch Brothers\"\n...\n\nWait, I'm looking for a name.\nIs it possible the \"bluegrass band\" is \"Béla Fleck\"?\nThe user mentions \"Béla Fleck\" in the second assistant response.\nBut",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_fe651585": {
       "certo": true,
       "resposta": "Alex",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     },
     "gpt4_fe651585_abs": {
-      "certo": false,
-      "resposta": "Alex",
+      "certo": true,
+      "resposta": "not mentioned",
       "rota": "temporal",
       "categoria": "temporal-reasoning",
-      "origem": "resultados_k_temporal.json[k0]"
+      "origem": "resultados_ausencia_temporal.json"
     }
   }
 }

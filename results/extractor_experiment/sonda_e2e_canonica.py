@@ -47,6 +47,7 @@ import leitor as L  # noqa: E402
 import sistema as S  # noqa: E402
 import sistema_ku as KU  # noqa: E402
 from cache_paths import cliente_de  # noqa: E402
+from integrar_busca_ausencia import regra  # noqa: E402
 from olhar_multissessao import carregar  # noqa: E402
 from sonda_acervo_rotas import memoria_acervo  # noqa: E402
 from sonda_k_temporal import memoria_k  # noqa: E402
@@ -130,7 +131,16 @@ def main() -> None:
     if dry:
         return
 
+    # O GATE DE AUSENCIA na rota temporal (politica B integrada em 2026-08-04,
+    # previsao_ausencia_temporal.json): onde a regra dispara, 'not mentioned'
+    # SEM leitor. Computado antes da rodada para ficar visivel no log.
+    gateadas = {q for q in qids if rotas[q] == "temporal"
+                and regra(exemplos[q])}
+    print(f"gate de ausencia (rota temporal): {len(gateadas)} disparos")
+
     def responder(q: str) -> str:
+        if q in gateadas:
+            return "not mentioned"
         cli, system = pedido_de(rotas[q], memorias[q], str(exemplos[q].query))
         bruto = L._chamar(L.CACHE_RESPOSTA, cli, system,
                           L.user_leitor(memorias[q], str(exemplos[q].query)))
@@ -155,11 +165,13 @@ def main() -> None:
 
     vazias = sum(1 for r in respostas.values() if not r)
     total = sum(bool(v) for v in certo.values())
-    canonico = json.loads(CANONICO.read_text(encoding="utf-8"))["perguntas"]
+    bruto_canonico = json.loads(CANONICO.read_text(encoding="utf-8"))
+    canonico = bruto_canonico["perguntas"]
+    envelope = sum(bool(v["certo"]) for v in canonico.values())
 
     print(f"\nguarda: vazias {vazias}")
     print(f"\nPASSADA UNICA: {total}/{len(certo)}   "
-          f"envelope canonico: 461/500")
+          f"envelope canonico: {envelope}/500")
     viradas = collections.Counter()
     detalhe = []
     for q in sorted(certo):
@@ -188,7 +200,7 @@ def main() -> None:
         print(f"{c:<28}{f'{por_cat[c]}/{n_cat[c]}':>10}{env_cat[c]:>10}")
 
     (HERE / "resultados_e2e_canonica.json").write_text(json.dumps({
-        "total": total, "n": len(certo), "envelope": 461,
+        "total": total, "n": len(certo), "envelope": envelope,
         "cache_hits_antes": hits, "chamadas_novas": len(qids) - hits,
         "vazias": vazias, "fora": fora,
         "viradas": {f"{r}:{lado}": n for (r, lado), n in viradas.items()},
