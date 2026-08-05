@@ -65,6 +65,42 @@ SYSTEM_ENUMERATE = SYSTEM.replace(
     "the value you list must already reflect that. Then add up what you "
     "listed. Finish with a single last line, exactly: Total: <the value>")
 
+# A variante que pede PROVENIÊNCIA. Troca a última frase do SYSTEM, como o
+# SYSTEM_ENUMERATE faz — não empilha instrução nova por cima, porque empilhar
+# já custou -15 em 156 aqui (ver o comentário do SYSTEM_ENUMERATE).
+#
+# O marcador é `Used:`, nunca `Facts:`: o prompt do leitor já começa com
+# "Facts:\n…" e reusar a palavra faria o marcador de saída colidir com o
+# cabeçalho de entrada.
+SYSTEM_CITED = SYSTEM.replace(
+    "Answer with ONLY the value, no explanation.",
+    "Answer with ONLY the value, no explanation. Then add one final line, "
+    "nothing after it, listing the numbers of the facts you used, exactly "
+    "in this form: Used: 3, 7")
+
+# Âncora no FIM (`\Z`): só a ÚLTIMA linha conta como citação. Com `^` em
+# MULTILINE e `\Z`, um "Used: 1" no meio do texto não casa — e não deve casar,
+# senão o parser mutila uma resposta que por acaso contenha a palavra.
+_LINHA_CITACAO = re.compile(r"^[ \t]*used[ \t]*:[ \t]*([0-9][0-9 ,\t]*?)[ \t]*\Z",
+                            re.IGNORECASE | re.MULTILINE)
+
+
+def split_citation(bruto: str) -> tuple[str, tuple[int, ...]]:
+    """Separa o texto da resposta da linha final de citação.
+
+    Devolve `(texto, indices)`. Quando a linha não existe ou não casa o
+    formato, devolve o bruto INTEIRO e nenhum índice: mutilar a resposta por
+    causa de uma citação malformada seria trocar um defeito por outro pior.
+    """
+    # rstrip ANTES de casar: saída de modelo quase sempre termina em \n, e
+    # `\Z` não perdoa. Sem isto, toda citação real seria lida como ausente.
+    bruto = (bruto or "").rstrip()
+    achado = _LINHA_CITACAO.search(bruto)
+    if achado is None:
+        return bruto.strip(), ()
+    indices = tuple(int(n) for n in re.findall(r"\d+", achado.group(1)))
+    return bruto[:achado.start()].strip(), indices
+
 
 _LINHA_ITEM = re.compile(r"^(?!total\b).*?:\s*.*?([\d][\d.,]*)\s*$",
                          re.I | re.M)

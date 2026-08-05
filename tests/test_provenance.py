@@ -97,3 +97,65 @@ def test_answer_devolve_Resposta_sem_mudar_o_texto():
     assert saida == "r$ 2.000"
     assert isinstance(saida, Resposta)
     assert saida.fatos == ()          # ainda sem citação, esta é a Task 5
+
+
+# Task 3: SYSTEM_CITED e o parser da citação
+from scene_memory.scene.answer import SYSTEM, SYSTEM_CITED, split_citation
+
+
+def test_SYSTEM_esta_congelado():
+    """A constante que 24 sondas importam direto.
+
+    `results/extractor_experiment/sonda_e2e_canonica.py` reproduz o placar de
+    477/500 contra a Mastra lendo com ESTE prompt. Três dos seis indicadores
+    estão exatamente no alvo — KU 76, user 68, temporal 128 —, margem zero.
+    Editar o SYSTEM no lugar moveria o placar sem ninguém perceber. Este teste
+    é o alarme: SYSTEM_CITED tem de ser ADITIVO.
+    """
+    import hashlib
+    assert hashlib.sha256(SYSTEM.encode()).hexdigest() == (
+        "30da960d9a211c7a0cacabf99a1284a896c6c370ca0d1e673c2c8cea65a96c44")
+
+
+def test_system_cited_deriva_do_system_por_replace():
+    """Mesmo mecanismo do SYSTEM_ENUMERATE: troca a última frase, não empilha
+    um prompt novo por cima."""
+    assert SYSTEM_CITED != SYSTEM
+    assert "Used:" in SYSTEM_CITED
+    assert SYSTEM_CITED.startswith(SYSTEM.split("Answer with ONLY")[0])
+
+
+def test_system_cited_nao_usa_a_palavra_Facts_como_marcador():
+    """O prompt do leitor já começa com 'Facts:'. Reusar a palavra faria o
+    marcador de saída colidir com o cabeçalho de entrada."""
+    assert "Facts:" not in SYSTEM_CITED
+
+
+def test_split_citation_bem_formada():
+    texto, indices = split_citation("porto\nUsed: 3, 7")
+    assert texto == "porto"
+    assert indices == (3, 7)
+
+
+def test_split_citation_tolera_espaco_e_caixa():
+    assert split_citation("porto\nused:  3 ,7  ")[1] == (3, 7)
+    assert split_citation("porto\nUSED: 1")[1] == (1,)
+
+
+def test_split_citation_ausente_preserva_o_texto_inteiro():
+    texto, indices = split_citation("porto e lisboa")
+    assert texto == "porto e lisboa"
+    assert indices == ()
+
+
+def test_split_citation_malformada_preserva_o_texto_inteiro():
+    """Errar para o lado de NÃO mutilar a resposta."""
+    texto, indices = split_citation("porto\nUsed: as duas primeiras")
+    assert texto == "porto\nUsed: as duas primeiras"
+    assert indices == ()
+
+
+def test_split_citation_ignora_marcador_que_nao_e_a_ultima_linha():
+    texto, indices = split_citation("Used: 1\nporto")
+    assert texto == "Used: 1\nporto"
+    assert indices == ()
