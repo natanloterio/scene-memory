@@ -318,7 +318,7 @@ caminho multi-hop, experimento à parte e congelado na `feat/multihop` — entra
 como hipótese de um lote do loop, com comparação pareada, não como mudança de
 biblioteca.
 
-### 14. A pergunta vaza para a cena pela unidade do turno só-pergunta — ABERTO
+### 14. A pergunta vaza para a cena pela unidade do turno só-pergunta — RESOLVIDO
 Achado no primeiro teste real do painel de inspeção (2026-08-05): o turno
 *"Quando for que eu ligue o meu cão para passear?"* foi classificado como
 só-pergunta (`so_pergunta=True`, nada extraído naquele turno) — e mesmo assim a
@@ -336,12 +336,17 @@ porta dos fundos. É exatamente o defeito medido que motivou o split ("e como
 que se chama meu nome?" → `(user, name, "não informado")`), voltando um turno
 depois.
 
-**Repro determinístico, sem LLM:** `tests/test_chat_demo.py::
-test_turno_so_pergunta_nao_deixa_a_pergunta_na_unidade` (xfail estrito — quando
-o furo fechar, o teste força remover a marca). O conserto é decisão de
-biblioteca: `text=spoken.asserted` puro muda o contrato da unidade (texto vazio
-em turno só-pergunta) e precisa de re-medição do render/BM25 que consomem
-`unit.text`.
+**Resolvido (2026-08-05):** turno só-pergunta **não cria unidade nenhuma** —
+o turno fica registrado (`Turn` com `asserted=""` e numeração normal), a
+memória não. É a semântica que o docstring já declarava ("pergunta não afirma
+nada"); a alternativa `text=spoken.asserted` deixaria uma unidade de texto
+vazio no acervo, artefato sem significado. Fatos órfãos de caches antigos
+(o `t6` sujo) são inertes: `from_multi` itera as unidades, não o dicionário.
+Regressão coberta por dois testes (`test_turno_so_pergunta_nao_cria_unidade`
+e `test_pergunta_nunca_chega_ao_extrator`, que grava os prompts de extração e
+prova que a pergunta não aparece em nenhum); suíte inteira da biblioteca
+verde (446). O caminho `remember()` não alimenta nenhum número publicado — o
+eval monta unidades direto dos datasets —, então não há re-medição devida.
 
 ### 15. Fala relatada vira fato pleno; a negação se perde — ABERTO, limite de modelo
 No mesmo teste: a história do dragão diz *"**Diziam que** … havia um baú cheio

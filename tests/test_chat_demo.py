@@ -114,22 +114,15 @@ def test_instantaneo_serializa_metadata_do_slot():
 
 
 # ---------------------------------------------------------------- achado 14
-# O VAZAMENTO DA PERGUNTA (demo/chat/ACHADOS.md, achado 14). remember() guarda
-# `spoken.asserted or clean` na unidade: num turno só-pergunta o fallback põe a
-# PERGUNTA INTEIRA no texto da unidade. Naquele turno nada é extraído (o guard
-# funciona), mas a unidade envenenada fica — e a re-extração POR CONVERSA do
-# turno seguinte lê todas as unidades e extrai fato da pergunta. Observado em
-# produção: t6 "Quando for que eu ligue o meu cão para passear?" virou o fato
-# (user, action performed, "ligue o meu cão para passear") no cache v4x2.
-# xfail(strict=True): quando o furo fechar, isto XPASSa e força remover a marca.
-import pytest
+# O VAZAMENTO DA PERGUNTA (demo/chat/ACHADOS.md, achado 14) — RESOLVIDO.
+# remember() guardava `spoken.asserted or clean` na unidade: num turno
+# só-pergunta o fallback punha a PERGUNTA INTEIRA no texto, e a re-extração
+# POR CONVERSA do turno seguinte a lia e extraía fato dela (observado em
+# produção: t6 no cache v4x2). O conserto: turno só-pergunta não cria unidade
+# nenhuma — o turno fica registrado, a memória não.
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="achado 14: turno só-pergunta guarda a pergunta no texto da unidade "
-           "(spoken.asserted or clean) e a re-extração por conversa a lê")
-def test_turno_so_pergunta_nao_deixa_a_pergunta_na_unidade(tmp_path):
+def test_turno_so_pergunta_nao_cria_unidade(tmp_path):
     from scene_memory import SceneMemory
 
     class ClienteMudo:
@@ -141,8 +134,36 @@ def test_turno_so_pergunta_nao_deixa_a_pergunta_na_unidade(tmp_path):
             raise AssertionError("turno só-pergunta não deveria chamar o modelo")
 
     memoria = SceneMemory(tmp_path, ClienteMudo(), conversation_id="t")
-    memoria.remember("qual é o meu nome?", arbitrate=False)
-    unidade = memoria._units[-1]
-    assert "qual é o meu nome" not in unidade.text, (
-        "a pergunta vazou para o texto da unidade — é o que a re-extração "
-        "por conversa lê no turno seguinte")
+    turno = memoria.remember("qual é o meu nome?", arbitrate=False)
+    assert turno.number == 1 and turno.asserted == "" and turno.facts == ()
+    assert len(memoria._units) == 0, "pergunta não afirma nada — nenhuma unidade"
+
+
+def test_pergunta_nunca_chega_ao_extrator(tmp_path):
+    """A cadeia inteira do achado 14: pergunta no turno 1, afirmação no
+    turno 2 — a re-extração por conversa não pode ver a pergunta."""
+    from scene_memory import SceneMemory
+
+    class ClienteQueGrava:
+        model = "gravador"
+
+        def __init__(self):
+            self.prompts = []
+
+        def complete(self, system, user):
+            self.prompts.append(user)
+            return '{"s": "user", "r": "live", "o": "porto"}'
+
+    cliente = ClienteQueGrava()
+    memoria = SceneMemory(tmp_path, cliente, conversation_id="t")
+    memoria.remember("onde eu moro?", arbitrate=False)
+    turno = memoria.remember("eu moro no porto.", arbitrate=False)
+
+    assert any(p for p in cliente.prompts), "o turno assertivo extrai"
+    juntos = "\n".join(cliente.prompts)
+    assert "onde eu moro" not in juntos, (
+        "a pergunta vazou para um prompt de extração — achado 14 regrediu")
+    assert turno.facts, "o turno assertivo produz fatos"
+    # e a numeração dos turnos segue contando a pergunta
+    assert turno.number == 2
+    assert memoria._units[-1].id == "t2"

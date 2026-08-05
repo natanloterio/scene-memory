@@ -170,13 +170,29 @@ class SceneMemory:
 
         spoken = split_utterance(clean, self._client if arbitrate else None)
         number = len(self._turns) + 1
+
+        # Turno só-pergunta NÃO cria unidade nenhuma. A versão anterior criava
+        # a unidade com `spoken.asserted or clean` — e o fallback punha a
+        # PERGUNTA INTEIRA no texto. O guard deste turno segurava a extração,
+        # mas a unidade envenenada ficava em `units`, e a re-extração POR
+        # CONVERSA do turno assertivo seguinte lia todas as unidades e extraía
+        # fato da pergunta (achado 14 do demo: "Quando for que eu ligue o meu
+        # cão para passear?" virou `(user, action performed, "ligue o meu cão
+        # para passear")`). Pergunta não afirma nada; o turno fica registrado,
+        # a memória não.
+        if not spoken.asserted:
+            turn = Turn(number=number, text=clean, speaker=speaker,
+                        asserted="", facts=())
+            self._turns = self._turns + (turn,)
+            return turn
+
         # a unidade guarda o texto ASSERTIVO: é dele que o reparo de valor puxa
         # os modificadores da oração de origem, e a pergunta não pode entrar aí
-        unit = MemoryUnit(id=f"t{number}", text=spoken.asserted or clean,
+        unit = MemoryUnit(id=f"t{number}", text=spoken.asserted,
                           session_id=self._conversation_id, ts=number, speaker=speaker)
 
         units = self._units + (unit,)
-        facts = self._extract(units) if spoken.asserted else dict(self._facts)
+        facts = self._extract(units)
         facts.setdefault(unit.id, [])
         scene = build_scene(list(units), facts)
 
