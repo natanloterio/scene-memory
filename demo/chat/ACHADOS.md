@@ -471,6 +471,95 @@ multi-slot que o 12B sem raciocínio não aplica mesmo instruído. É a fronteir
 que resta: de "R$ 850.000, seco, confiante e errado" para uma enumeração
 auditável certa em 4 de 5 parcelas, com o modo de falha visível na resposta.
 
+**Reproduzido em conversa nova (2026-08-05, quarta rodada de exports):** mesma
+resposta, R$ 940.000, mesmas quatro rubricas corretas com valores CORRENTES,
+soma exata em código — o caminho enumerado é estável entre conversas. E o
+resíduo de 30 mil foi RE-JULGADO com o autor do cenário: a frase da reserva é
+genuinamente ambígua (ver achado 22) — sob a leitura que o modelo adotou
+(60 mil já líquidos da retirada), 940 é o total COERENTE; sob a leitura
+canônica do gabarito (aporte de 60, retirada de 30), 910. O que resta de
+defeito nosso em qualquer leitura está no achado 22: a reserva fragmentada em
+duas entidades e um número derivado entrando como fato dito.
+
+### 20. O menu atrai fatos para rótulos existentes — e a supersessão apaga verdade — ABERTO
+
+Quarta rodada do cenário Atlas (conversa nova, 2026-08-05). O mesmo menu de
+atributos conhecidos ("Known attributes — reuse exact wording") que RESOLVE
+correferência ("aquele projeto" → `projeto atlas`, medido em 2026-08-04) tem
+um lado escuro, agora medido três vezes na mesma conversa: conteúdo VIZINHO
+de um rótulo existente é puxado para dentro dele, e a supersessão transforma
+o rótulo errado em APAGAMENTO de um fato correto:
+
+1. "**Em abril de 2026** ocorreram algumas mudanças" (moldura narrativa, não
+   asserção sobre o projeto) → `projeto atlas|data de início = abril de
+   2026`, superseding "12 de março de 2026". A cena passou a responder ERRADO
+   uma pergunta que respondia certo. As molduras "Em maio/junho/julho de
+   2026:" dos turnos 3–5 NÃO dispararam — só a forma frase-completa "Em X
+   ocorreram mudanças" foi lida como asserção.
+2. "Ana Beatriz **criou o novo sistema de identidade visual**" (realização) →
+   `ana beatriz|cargo no projeto atlas`, superseding "substituiu pedro
+   martins" — o cargo real saiu do current, substituído por algo que não é
+   cargo.
+3. "Lucas **começou a utilizar Go, mas apenas para manutenção de sistemas
+   legados**" → `lucas almeida|uso de go em novos projetos`, superseding "não
+   utiliza go em novos projetos" — que continua VERDADE (o mesmo turno diz
+   que a preferência para novos projetos segue Python e Rust).
+
+Mecanismo: o prompt v4 manda reusar o rótulo exato, sem a contra-instrução —
+reusar SÓ quando a frase afirma AQUELE atributo. Candidato (não lançado):
+cláusula negativa no prompt + sonda com os três casos acima. Custo a vigiar:
+a mesma força que erra aqui acerta a correferência do achado 21 — mexer numa
+sem medir a outra é regressão às cegas.
+
+### 21. Nome parcial cria entidade paralela — a correlação de entidades, medida ao natural — ABERTO
+
+O turno 5 usou só primeiros nomes ("Lucas tirou férias", "Carlos assumiu",
+"Mariana decidiu") e o extrator criou sujeitos NOVOS — `lucas`, `carlos`,
+`mariana` — paralelos a `lucas almeida`, `carlos menezes`, `mariana costa`,
+mesmo com os nomes completos disponíveis no menu. Consequência: as férias, a
+liderança temporária e a regra de reunião estratégica ficaram DESLIGADAS das
+entidades canônicas ("o que sabemos sobre Lucas Almeida?" não vê as férias).
+De lambuja, `carlos|liderança técnica temporária = "durante esse período"` —
+um dêitico que perdeu o referente (10–24 de julho) ao virar valor de slot.
+
+É o caso natural da pergunta de correferência (2026-08-04): o demonstrativo
+("aquele projeto") o menu resolve; o NOME PARCIAL, não — o extrator copia a
+grafia do turno. Candidato mais barato que prompt: normalização
+DETERMINÍSTICA de sujeito na escrita — nome curto cujos tokens são
+subconjunto de EXATAMENTE UM sujeito conhecido canonicaliza para ele
+("lucas" ⊂ "lucas almeida", único candidato); com dois candidatos, mantém
+como veio. Zero LLM, auditável, e o caso 1-candidato é o que apareceu.
+
+### 22. Referência para a frente fragmenta a reserva — e um valor INVENTADO entra na cena — ABERTO
+
+O texto do turno 2 tem uma referência para a FRENTE: "retirando R$ 30.000 da
+reserva financeira **criada posteriormente**. Foi criada uma reserva de
+R$ 60.000 para despesas inesperadas." O extrator produziu três registros para
+UMA reserva:
+
+- `reserva de despesas inesperadas|valor = r$ 60.000` (entidade 1);
+- `reserva financeira|status = retirou r$ 30.000` (entidade 2 — a MESMA
+  reserva com outro nome; o delta virou estado);
+- `reserva financeira|valor original = r$ 90.000` — número que NÃO EXISTE no
+  texto (reconciliação aritmética 60+30 sob uma das leituras). Primeiro valor
+  FABRICADO observado entrando na cena como fato.
+
+**Re-julgado com o autor do cenário (2026-08-05):** a frase é genuinamente
+ambígua — o texto não diz de onde vieram os 60 mil nem se são o valor de
+criação ou o já-descontado. O autor confirmou como canônica a leitura "aporte
+adicional de 60 mil, depois 30 mil movidos para Marketing" (reserva final
+30 mil; total R$ 910.000) e propôs redação desambiguada para o cenário
+("A empresa aprovou um aporte adicional de R$ 60.000, destinado
+exclusivamente à criação de uma reserva para despesas inesperadas."). Sob
+essa luz, o modelo adotou uma TERCEIRA leitura defensável (60 mil já líquidos
+→ original 90) — e sob ela o total 940 do achado 19 é coerente. O que
+continua sendo defeito NOSSO, em qualquer leitura: (a) a MESMA reserva virou
+duas entidades; (b) um número que não está no texto entrou na cena como fato
+dito — a cena não distingue derivado de afirmado. Conserto pertence à ESCRITA
+(identidade de entidade, mesma família do achado 21), não ao leitor; e o
+cenário, com a redação desambiguada, passa a medir memória em vez de
+interpretação.
+
 ## Forma proposta para a API pública
 
 Sugestão a validar, não decisão:

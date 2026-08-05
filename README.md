@@ -115,7 +115,7 @@ python3 demo/chat/servidor.py                  # http://127.0.0.1:8000
 python3 demo/chat/servidor.py --host $(tailscale ip -4)
 ```
 
-The demo is also an instrument: its API-friction findings (17 so far, most
+The demo is also an instrument: its API-friction findings (22 so far, most
 fixed upstream) are logged in [`demo/chat/ACHADOS.md`](demo/chat/ACHADOS.md).
 
 ## Reproducing the evaluation
