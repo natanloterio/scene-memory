@@ -111,3 +111,38 @@ def test_instantaneo_serializa_metadata_do_slot():
 
     import json
     json.dumps(instantaneo(scene))     # o instantâneo inteiro é serializável
+
+
+# ---------------------------------------------------------------- achado 14
+# O VAZAMENTO DA PERGUNTA (demo/chat/ACHADOS.md, achado 14). remember() guarda
+# `spoken.asserted or clean` na unidade: num turno só-pergunta o fallback põe a
+# PERGUNTA INTEIRA no texto da unidade. Naquele turno nada é extraído (o guard
+# funciona), mas a unidade envenenada fica — e a re-extração POR CONVERSA do
+# turno seguinte lê todas as unidades e extrai fato da pergunta. Observado em
+# produção: t6 "Quando for que eu ligue o meu cão para passear?" virou o fato
+# (user, action performed, "ligue o meu cão para passear") no cache v4x2.
+# xfail(strict=True): quando o furo fechar, isto XPASSa e força remover a marca.
+import pytest
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="achado 14: turno só-pergunta guarda a pergunta no texto da unidade "
+           "(spoken.asserted or clean) e a re-extração por conversa a lê")
+def test_turno_so_pergunta_nao_deixa_a_pergunta_na_unidade(tmp_path):
+    from scene_memory import SceneMemory
+
+    class ClienteMudo:
+        """Nunca deve ser chamado: só-pergunta não extrai, e arbitrate=False
+        separa por pontuação."""
+        model = "mudo"
+
+        def complete(self, system, user):
+            raise AssertionError("turno só-pergunta não deveria chamar o modelo")
+
+    memoria = SceneMemory(tmp_path, ClienteMudo(), conversation_id="t")
+    memoria.remember("qual é o meu nome?", arbitrate=False)
+    unidade = memoria._units[-1]
+    assert "qual é o meu nome" not in unidade.text, (
+        "a pergunta vazou para o texto da unidade — é o que a re-extração "
+        "por conversa lê no turno seguinte")

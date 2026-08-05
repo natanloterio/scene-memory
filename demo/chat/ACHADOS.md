@@ -318,6 +318,58 @@ caminho multi-hop, experimento à parte e congelado na `feat/multihop` — entra
 como hipótese de um lote do loop, com comparação pareada, não como mudança de
 biblioteca.
 
+### 14. A pergunta vaza para a cena pela unidade do turno só-pergunta — ABERTO
+Achado no primeiro teste real do painel de inspeção (2026-08-05): o turno
+*"Quando for que eu ligue o meu cão para passear?"* foi classificado como
+só-pergunta (`so_pergunta=True`, nada extraído naquele turno) — e mesmo assim a
+cena tem o fato `(user, action performed, "ligue o meu cão para passear")` com
+`ts=6`, confirmado no cache `chat.v4x2.gemma4_12b.json`.
+
+**Mecanismo, localizado:** `SceneMemory.remember` (memory.py:175) guarda
+`spoken.asserted or clean` no texto da unidade. Num turno só-pergunta,
+`asserted` é vazio e o fallback grava a PERGUNTA INTEIRA na unidade. Naquele
+turno o guard funciona (`_extract` não roda) — mas a unidade envenenada fica em
+`units`, e a re-extração POR CONVERSA do turno assertivo seguinte lê todas as
+unidades, inclusive ela, e extrai fato da pergunta. O comentário duas linhas
+acima diz "a pergunta não pode entrar aí"; o `or clean` a deixa entrar pela
+porta dos fundos. É exatamente o defeito medido que motivou o split ("e como
+que se chama meu nome?" → `(user, name, "não informado")`), voltando um turno
+depois.
+
+**Repro determinístico, sem LLM:** `tests/test_chat_demo.py::
+test_turno_so_pergunta_nao_deixa_a_pergunta_na_unidade` (xfail estrito — quando
+o furo fechar, o teste força remover a marca). O conserto é decisão de
+biblioteca: `text=spoken.asserted` puro muda o contrato da unidade (texto vazio
+em turno só-pergunta) e precisa de re-medição do render/BM25 que consomem
+`unit.text`.
+
+### 15. Fala relatada vira fato pleno; a negação se perde — ABERTO, limite de modelo
+No mesmo teste: a história do dragão diz *"**Diziam que** … havia um baú cheio
+de ouro"* e depois *"**não havia ouro**, só livros"*. A cena gravou
+`treasure contents|items = "ouro, joias e pedras preciosas"` como fato pleno, e
+*"aonde estava o ouro?"* respondeu *"no alto da montanha azul"* — o boato
+servido como verdade.
+
+**Repro mínimo (2 frases, extrator v4 real):** *"Diziam que havia um baú cheio
+de ouro no alto da montanha. Miguel abriu o baú: não havia ouro, só livros
+antigos."* →
+`('baú','conteúdo original','cheio de ouro')` + `('baú','conteúdo real','não
+havia ouro, só livros antigos')`. O extrator até PERCEBE a diferença, mas a
+codifica como rótulo ad-hoc que varia por sorteio ("items"/"actual items" no
+teste; "original"/"real" no repro) — viram chaves canônicas distintas, sem
+ligação nem estatuto; a negação sobrevive só como string dentro do valor.
+
+**Onde um canal de modalidade teria de entrar (tudo junto, não é patch):**
+(1) a tripla — hoje uma 3-tupla sem lugar para `reported/negated/hypothetical`;
+(2) o prompt de extração — pedir a marca é um extrator v5, e o v4 é protocolo
+congelado: mudar exige decisão explícita e re-medição; (3) `SlotValue` carregar
+a marca e a supersessão/co-temporal pesá-la (o real deveria vencer o relatado
+no MESMO turno, coisa que o modelo de supersessão por ts não representa);
+(4) o render/leitura mostrar a marca para o leitor pesar. O LongMemEval quase
+não testa fala relatada — por isso a lacuna nunca apareceu nos números; o
+paliativo existente é a proveniência por citação do `facts/`, que audita mas
+não decide.
+
 ## Forma proposta para a API pública
 
 Sugestão a validar, não decisão:
