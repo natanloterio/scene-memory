@@ -146,7 +146,7 @@ on demand.
 | `scene_memory/` | the library: types, extraction, scene assembly, reading, retrieval baselines, eval harness |
 | `demo/chat/` | the live demo + API-friction findings (`ACHADOS.md`) |
 | `results/extractor_experiment/` | the routed benchmark system, canonical state with guard, single verification pass, and the full campaign report |
-| `docs/research-journey.pt.md` | **the paper**: the complete research journey, stage by stage, with every measurement, falsification and retraction (Portuguese) |
+| `docs/research-journey.md` | **the paper**: the complete research journey, stage by stage, with every measurement, falsification and retraction ([PT original](docs/research-journey.pt.md)) |
 | `docs/journey.html` | the journey as a navigable page (charts + glossary) |
 | `tests/` | 446 tests, no network required |
 
@@ -176,9 +176,14 @@ Declared, measured, and kept visible — not fine print:
 The journey from a 12-example probe to the full result — including the
 pre-registered held-out evaluation where **the central thesis initially
 failed** and what was done about it honestly — is the paper:
-[`docs/research-journey.pt.md`](docs/research-journey.pt.md). The final
+[`docs/research-journey.md`](docs/research-journey.md)
+([Portuguese original](docs/research-journey.pt.md)). The final
 benchmark campaign (arms 28–50, six integrated mechanisms, two external
 instruments, ten falsifications, one retraction) is in
 [`results/extractor_experiment/RELATORIO_ARQUITETURAS.md`](results/extractor_experiment/RELATORIO_ARQUITETURAS.md).
-Both are in Portuguese; the commit history narrates the same story with
-predictions committed before every measurement.
+The campaign report is in Portuguese; the commit history narrates the same
+story with predictions committed before every measurement.
+
+## License
+
+[MIT](LICENSE).
