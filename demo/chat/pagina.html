@@ -88,6 +88,16 @@
       border-radius: 3px; padding: 0 4px; }
   .valor-item .estado.atual { background: var(--novo); color: #fff; }
   .valor-item .estado.superado-tag { border: 1px solid var(--suave); color: var(--suave); }
+
+  /* --- detalhe da proveniência, aberto clicando no balão da resposta --- */
+  .balao.ela.tem-detalhe { cursor: pointer; }
+  .balao.ela.tem-detalhe:hover { border-color: var(--destaque); }
+  .detalhe-fatos { margin-top: 8px; display: grid; gap: 8px; }
+  /* `hidden` sozinho perde para `display: grid` — precisa da regra explícita */
+  .detalhe-fatos[hidden] { display: none; }
+  .fato-cartao .linha { display: flex; gap: 8px; font-size: 12.5px; margin-top: 3px; }
+  .fato-cartao .rot { color: var(--suave); min-width: 64px; flex: none; }
+  .fato-cartao .val-superado { text-decoration: line-through; color: var(--suave); }
   .valor-item .origem { color: var(--suave); font-size: 11.5px; margin-top: 3px; }
   .valor-item .origem .texto-origem { font-style: italic; }
   .valor-item .tecnico { margin-top: 4px; }
@@ -195,6 +205,29 @@ function rolaAteSlot(chave) {
   if (alvo) alvo.scrollIntoView({ block: 'center' });
 }
 
+function desenhaFatoCitado(f) {
+  // Um cartão por fato que o leitor disse ter usado. Os cinco campos que o
+  // resumo compacto não mostra estão aqui: índice, sujeito, relação, turno e
+  // unidade. O índice é o número da linha que o MODELO viu na cena.
+  const estado = f.corrente
+    ? '<span class="estado atual">corrente</span>'
+    : '<span class="estado superado-tag">superado</span>';
+  const classeValor = f.corrente ? '' : ' class="val-superado"';
+  // `escapa` já faz String(texto ?? '') por dentro, então número entra direto.
+  return `<div class="inspecao fato-cartao">`
+    + `<div class="cab">fato #${escapa(f.indice)}</div>`
+    + `<div class="linha"><span class="rot">sujeito</span><span>${escapa(f.sujeito)}</span></div>`
+    + `<div class="linha"><span class="rot">relação</span><span>${escapa(f.relacao)}</span></div>`
+    + `<div class="linha"><span class="rot">valor</span>`
+      + `<span${classeValor}>${escapa(f.valor)}</span> ${estado}</div>`
+    + `<div class="linha"><span class="rot">origem</span><span>`
+      + `turno <code class="link" data-turno="${escapa(f.turno)}">${escapa(f.turno)}</code>`
+      + ` · unidade ${escapa(f.unidade)}`
+      + ` · <code class="link" data-slot="${escapa(f.slot)}">${escapa(f.slot)}</code>`
+      + `</span></div>`
+    + `</div>`;
+}
+
 function desenhaTurno(registro) {
   const memoria = registro.memoria;
   const origem = !memoria
@@ -225,6 +258,14 @@ function desenhaTurno(registro) {
     : `<div class="meta"><span class="parcial">${memoria.alertas.map(a =>
         escapa(a.detalhe)).join(' · ')}</span></div>`;
 
+  // Construído JUNTO com o bloco e oculto, NÃO sob demanda: os handlers de
+  // rolaAteSlot/rolaAteTurno são registrados uma vez só, no fim desta função.
+  // Um cartão criado depois do clique nasceria com links inertes.
+  const temDetalhe = !!(memoria && memoria.fatos && memoria.fatos.length);
+  const detalhe = !temDetalhe ? ''
+    : `<div class="detalhe-fatos" hidden>`
+      + memoria.fatos.map(desenhaFatoCitado).join('') + `</div>`;
+
   let fatos;
   if (registro.fatos_extraidos.length) {
     fatos = `<div class="fatos">escreveu na memória:<ul>${registro.fatos_extraidos
@@ -240,8 +281,9 @@ function desenhaTurno(registro) {
   bloco.id = `turno-${registro.turno}`;
   bloco.innerHTML =
     `<div class="balao eu">${escapa(registro.pergunta)}</div>${fatos}` +
-    `<div class="balao ela" style="margin-top:10px">${escapa(registro.resposta)}</div>` +
-    `${proveniencia}${avisos}` +
+    `<div class="balao ela${temDetalhe ? ' tem-detalhe' : ''}" style="margin-top:10px">` +
+      `${escapa(registro.resposta)}</div>` +
+    `${proveniencia}${detalhe}${avisos}` +
     `<div class="meta">${origem}</div>`;
   elConversa.appendChild(bloco);
   elConversa.scrollTop = elConversa.scrollHeight;
@@ -251,6 +293,16 @@ function desenhaTurno(registro) {
     el.addEventListener('click', () => rolaAteSlot(el.dataset.slot)));
   bloco.querySelectorAll('code.link[data-turno]').forEach(el =>
     el.addEventListener('click', () => rolaAteTurno(el.dataset.turno)));
+
+  // Clique no balão abre e fecha o detalhe. Sem proteção contra links
+  // internos: o detalhe é IRMÃO do balão, não filho, então um clique nele não
+  // borbulha por aqui.
+  const elDetalhe = bloco.querySelector('.detalhe-fatos');
+  if (elDetalhe) {
+    bloco.querySelector('.balao.ela').addEventListener('click', () => {
+      elDetalhe.hidden = !elDetalhe.hidden;
+    });
+  }
 }
 
 function desenhaValorInspecao(v) {
