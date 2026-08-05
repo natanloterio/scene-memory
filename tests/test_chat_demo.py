@@ -80,3 +80,34 @@ if __name__ == "__main__":
             funcao()
             print(f"ok {nome}")
     print("todos passaram")
+
+
+def test_instantaneo_traz_valores_completos_para_inspecao():
+    """O painel de inspeção precisa de TODOS os valores com origem: display,
+    obj (o que o matcher vê), atual/superado, falante e texto da unidade."""
+    scene = _cena(("lisboa", 1), ("porto", 7))
+    registro = instantaneo(scene)["ana|mora em"]
+
+    valores = registro["valores"]
+    assert [v["display"] for v in valores] == ["lisboa", "porto"]
+    assert [v["atual"] for v in valores] == [False, True]
+    assert [v["turno"] for v in valores] == [1, 7]
+    assert valores[0]["unidade"] == "t1"
+    # todo valor carrega o obj — no helper não há reparo, então obj == display
+    assert valores[1]["obj"] == "porto"
+    assert "falante" in valores[0] and "texto_origem" in valores[0]
+
+
+def test_instantaneo_serializa_metadata_do_slot():
+    """Metadata vai para o painel; o que não for serializável vira str()."""
+    scene = _cena(("porto", 1))
+    slot = scene.slots["ana|mora em"]
+    slot.metadata["type"] = "location"
+    slot.metadata["fonte"] = object()
+
+    registro = instantaneo(scene)["ana|mora em"]
+    assert registro["metadata"]["type"] == "location"
+    assert isinstance(registro["metadata"]["fonte"], str)
+
+    import json
+    json.dumps(instantaneo(scene))     # o instantâneo inteiro é serializável

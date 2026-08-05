@@ -8,11 +8,13 @@
   :root {
     --fundo: #fbfbfa; --painel: #fff; --borda: #e3e1dc; --texto: #23211d;
     --suave: #6f6a61; --novo: #1f7a4d; --atualizado: #b06a00; --destaque: #2f6fb0;
+    --respondeu: #2f6fb0; --marca: #fff3d6;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --fundo: #16171a; --painel: #1d1f23; --borda: #32353b; --texto: #e6e4e0;
       --suave: #9a958c; --novo: #55c48c; --atualizado: #e0a24a; --destaque: #7cb0e0;
+      --respondeu: #7cb0e0; --marca: #3a3320;
     }
   }
   * { box-sizing: border-box; }
@@ -29,31 +31,77 @@
   h1 span { text-transform: none; letter-spacing: 0; float: right; font-weight: 400; }
   .rolagem { flex: 1; overflow-y: auto; padding: 18px; min-height: 0; }
 
-  .turno { margin-bottom: 20px; }
+  .turno { margin-bottom: 20px; scroll-margin-top: 8px; }
+  .turno.pisca { animation: pisca 1.2s ease-out 1; }
+  @keyframes pisca { 0% { background: var(--marca); } 100% { background: transparent; } }
+  @media (prefers-reduced-motion: reduce) { .turno.pisca { animation: none; } }
   .balao { padding: 9px 13px; border-radius: 12px; max-width: 85%; white-space: pre-wrap; }
   .eu { background: var(--destaque); color: #fff; margin-left: auto; border-bottom-right-radius: 3px; }
   .ela { background: var(--painel); border: 1px solid var(--borda); border-bottom-left-radius: 3px; }
   .meta { font-size: 12px; color: var(--suave); margin-top: 7px; }
   .meta code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+  .meta code.link, .valor-turno.link { cursor: pointer; text-decoration: underline dotted; }
   .fatos { margin-top: 6px; font-size: 12px; color: var(--suave); }
   .fatos li { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+
+  .filtro-caixa { padding: 10px 18px; border-bottom: 1px solid var(--borda); display: flex; gap: 8px; }
+  .filtro-caixa input { flex: 1; padding: 7px 10px; border: 1px solid var(--borda); border-radius: 8px;
+                        background: var(--painel); color: var(--texto); font: inherit; font-size: 13px; }
+  .filtro-caixa .contagem { align-self: center; font-size: 12px; color: var(--suave); white-space: nowrap; }
 
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
   th { text-align: left; font-weight: 600; color: var(--suave); font-size: 11px;
        text-transform: uppercase; letter-spacing: .05em; padding: 0 8px 8px; }
   td { padding: 7px 8px; border-top: 1px solid var(--borda); vertical-align: top; }
+  tr.linha-slot { cursor: pointer; }
+  tr.linha-slot:hover td { background: color-mix(in srgb, var(--destaque) 6%, transparent); }
   td.chave { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
              color: var(--suave); word-break: break-word; }
+  td.seta { width: 18px; color: var(--suave); font-size: 11px; user-select: none; }
   tr.novo td.chave, tr.novo td.valor { color: var(--novo); }
   tr.atualizado td.chave, tr.atualizado td.valor { color: var(--atualizado); }
+  tr.respondeu td { background: color-mix(in srgb, var(--respondeu) 10%, transparent); }
+  tr.respondeu td.chave::after { content: "respondeu"; font-size: 10px; text-transform: uppercase;
+      letter-spacing: .05em; color: var(--respondeu); border: 1px solid var(--respondeu);
+      border-radius: 3px; padding: 0 4px; margin-left: 6px; }
+  tr.tambem-casa td.chave::after { content: "também casa"; font-size: 10px; text-transform: uppercase;
+      letter-spacing: .05em; color: var(--atualizado); border: 1px solid var(--atualizado);
+      border-radius: 3px; padding: 0 4px; margin-left: 6px; }
   .tag { font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
          border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; margin-left: 6px; }
   .historico { color: var(--suave); font-size: 11.5px; margin-top: 3px; text-decoration: line-through; }
   .vazio { color: var(--suave); padding: 18px; }
   .parcial { color: var(--atualizado); }
 
+  /* --- painel de inspeção por slot --- */
+  tr.detalhe > td { padding: 0 8px 12px 26px; border-top: 0; }
+  .inspecao { border: 1px solid var(--borda); border-radius: 8px; background: var(--painel);
+              padding: 10px 12px; font-size: 12.5px; }
+  .inspecao .cab { color: var(--suave); font-size: 11px; text-transform: uppercase;
+                   letter-spacing: .05em; margin-bottom: 6px; }
+  .valor-item { border-top: 1px dashed var(--borda); padding: 8px 0; }
+  .valor-item:first-of-type { border-top: 0; }
+  .valor-item .linha1 { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .valor-item .d { font-weight: 600; }
+  .valor-item.superado .d { text-decoration: line-through; color: var(--suave); font-weight: 400; }
+  .valor-item .estado { font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
+      border-radius: 3px; padding: 0 4px; }
+  .valor-item .estado.atual { background: var(--novo); color: #fff; }
+  .valor-item .estado.superado-tag { border: 1px solid var(--suave); color: var(--suave); }
+  .valor-item .origem { color: var(--suave); font-size: 11.5px; margin-top: 3px; }
+  .valor-item .origem .texto-origem { font-style: italic; }
+  .valor-item .tecnico { margin-top: 4px; }
+  .valor-item .tecnico summary, details.json-slot summary, details.meta-slot summary {
+      cursor: pointer; color: var(--suave); font-size: 11px; }
+  .valor-item .tecnico pre, details.json-slot pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;
+      background: var(--fundo); border: 1px solid var(--borda); border-radius: 6px;
+      padding: 6px 8px; margin: 4px 0 0; overflow-x: auto; white-space: pre-wrap;
+      word-break: break-word; }
+  details.json-slot, details.meta-slot { margin-top: 8px; }
+
   form { display: flex; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--borda); }
-  input { flex: 1; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 8px;
+  input.entrada-chat { flex: 1; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 8px;
           background: var(--painel); color: var(--texto); font: inherit; }
   button { padding: 10px 16px; border: 0; border-radius: 8px; background: var(--destaque);
            color: #fff; font: inherit; cursor: pointer; }
@@ -67,13 +115,17 @@
   <div class="rolagem" id="conversa"></div>
   <div class="erro" id="erro" hidden></div>
   <form id="form">
-    <input id="entrada" placeholder="conte algo, ou pergunte…" autocomplete="off" autofocus>
+    <input class="entrada-chat" id="entrada" placeholder="conte algo, ou pergunte…" autocomplete="off" autofocus>
     <button id="enviar">enviar</button>
   </form>
 </section>
 
 <section>
   <h1>cena <span id="resumo"></span></h1>
+  <div class="filtro-caixa">
+    <input id="filtro" placeholder="filtrar slots por chave, valor ou origem…" autocomplete="off">
+    <span class="contagem" id="filtro-contagem"></span>
+  </div>
   <div class="rolagem" id="cena"><p class="vazio">A cena está vazia. O primeiro turno cria os slots.</p></div>
   <div style="padding: 10px; border-top: 1px solid var(--borda); background: var(--painel);">
     <button id="btn-analise" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Análise</button>
@@ -99,6 +151,8 @@ const elErro = document.getElementById('erro');
 const elForm = document.getElementById('form');
 const elEntrada = document.getElementById('entrada');
 const elEnviar = document.getElementById('enviar');
+const elFiltro = document.getElementById('filtro');
+const elFiltroContagem = document.getElementById('filtro-contagem');
 
 // Elementos para análise
 const elBtnAnalise = document.getElementById('btn-analise');
@@ -112,9 +166,31 @@ const elBtnDownloadHistorico = document.getElementById('btn-download-historico')
 const elBtnDownloadFatos = document.getElementById('btn-download-fatos');
 const elBtnDownloadCena = document.getElementById('btn-download-cena');
 
+// Estado de inspeção: sobrevive ao redesenho da tabela a cada turno.
+const expandidos = new Set();        // chaves de slot com o detalhe aberto
+let ultimaCena = {}, ultimasMudancas = {}, ultimoResumo = null;
+let slotQueRespondeu = null;         // chave do slot da última resposta
+let slotsQueTambemCasam = [];        // outros_slots da última resposta (parcial)
+
 function escapa(texto) {
   return String(texto ?? '').replace(/[&<>"]/g, c => (
     {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+function rolaAteTurno(numero) {
+  const alvo = document.getElementById(`turno-${numero}`);
+  if (!alvo) return;
+  alvo.scrollIntoView({ block: 'center' });
+  alvo.classList.remove('pisca');
+  void alvo.offsetWidth;             // reinicia a animação
+  alvo.classList.add('pisca');
+}
+
+function rolaAteSlot(chave) {
+  expandidos.add(chave);
+  desenhaCena(ultimaCena, ultimasMudancas, ultimoResumo);
+  const alvo = document.querySelector(`tr.linha-slot[data-chave="${CSS.escape(chave)}"]`);
+  if (alvo) alvo.scrollIntoView({ block: 'center' });
 }
 
 function desenhaTurno(registro) {
@@ -123,10 +199,10 @@ function desenhaTurno(registro) {
     ? 'turno afirmativo — escreveu, não consultou'
     : memoria.abstencao
       ? 'a cena abstém — nenhum slot responde'
-      : `slot <code>${escapa(memoria.slot ?? '?')}</code>, dito no turno ${memoria.turno_de_origem}`
+      : `slot <code class="link" data-slot="${escapa(memoria.slot ?? '')}">${escapa(memoria.slot ?? '?')}</code>, dito no turno <code class="link" data-turno="${memoria.turno_de_origem}">${memoria.turno_de_origem}</code>`
         + (memoria.parcial
            ? ` · <span class="parcial">resposta parcial — a pergunta também casa `
-             + memoria.outros_slots.map(s => `<code>${escapa(s)}</code>`).join(', ')
+             + memoria.outros_slots.map(s => `<code class="link" data-slot="${escapa(s)}">${escapa(s)}</code>`).join(', ')
              + `, e a leitura devolve um slot só</span>`
            : '');
 
@@ -142,36 +218,112 @@ function desenhaTurno(registro) {
 
   const bloco = document.createElement('div');
   bloco.className = 'turno';
+  bloco.id = `turno-${registro.turno}`;
   bloco.innerHTML =
     `<div class="balao eu">${escapa(registro.pergunta)}</div>${fatos}` +
     `<div class="balao ela" style="margin-top:10px">${escapa(registro.resposta)}</div>` +
     `<div class="meta">${origem}</div>`;
   elConversa.appendChild(bloco);
   elConversa.scrollTop = elConversa.scrollHeight;
+
+  // ligações slot ↔ turno a partir do chat
+  bloco.querySelectorAll('code.link[data-slot]').forEach(el =>
+    el.addEventListener('click', () => rolaAteSlot(el.dataset.slot)));
+  bloco.querySelectorAll('code.link[data-turno]').forEach(el =>
+    el.addEventListener('click', () => rolaAteTurno(el.dataset.turno)));
+}
+
+function desenhaValorInspecao(v) {
+  const estado = v.atual
+    ? '<span class="estado atual">atual</span>'
+    : '<span class="estado superado-tag">superado</span>';
+  const falante = v.falante ? `${escapa(v.falante)} · ` : '';
+  const origemTexto = v.texto_origem
+    ? ` — <span class="texto-origem">“${escapa(v.texto_origem)}”</span>` : '';
+  // obj só interessa quando difere do display (houve reparo de valor)
+  const tecnico = (v.obj && v.obj !== v.display)
+    ? `<details class="tecnico"><summary>obj (o valor enriquecido que o matcher vê)</summary>` +
+      `<pre>${escapa(v.obj)}</pre></details>` : '';
+  return `<div class="valor-item ${v.atual ? '' : 'superado'}">
+    <div class="linha1"><span class="d">${escapa(v.display)}</span>${estado}</div>
+    <div class="origem">${falante}turno <span class="valor-turno link" data-turno="${v.turno}">${v.turno}</span>
+      · unidade <code>${escapa(v.unidade)}</code>${origemTexto}</div>
+    ${tecnico}</div>`;
+}
+
+function desenhaInspecao(chave, slot) {
+  const valores = (slot.valores ?? [])
+    .map(desenhaValorInspecao).join('');
+  const meta = Object.keys(slot.metadata ?? {}).length
+    ? `<details class="meta-slot"><summary>metadata do slot</summary>` +
+      `<pre>${escapa(JSON.stringify(slot.metadata, null, 2))}</pre></details>` : '';
+  const json = `<details class="json-slot"><summary>JSON do slot</summary>` +
+    `<pre>${escapa(JSON.stringify(slot, null, 2))}</pre></details>`;
+  return `<div class="inspecao">
+    <div class="cab">sujeito <strong>${escapa(slot.sujeito)}</strong> · relação <strong>${escapa(slot.relacao)}</strong>
+      · ${(slot.valores ?? []).length} valor(es)</div>
+    ${valores || '<div class="origem">slot sem valores</div>'}${meta}${json}</div>`;
+}
+
+function textoDoSlotParaFiltro(chave, slot) {
+  const partes = [chave, slot.valor_atual ?? ''];
+  for (const v of slot.valores ?? []) partes.push(v.display, v.obj, v.falante, v.texto_origem);
+  return partes.join(' ').toLowerCase();
 }
 
 function desenhaCena(cena, mudancas, resumo) {
-  elResumo.textContent = `${resumo.slots} slots · ${resumo.com_valor} com valor · ${resumo.atualizados} atualizados`;
+  ultimaCena = cena; ultimasMudancas = mudancas; ultimoResumo = resumo;
+  if (resumo) elResumo.textContent =
+    `${resumo.slots} slots · ${resumo.com_valor} com valor · ${resumo.atualizados} atualizados`;
   const chaves = Object.keys(cena);
-  if (!chaves.length) return;
-  const ordem = { novo: 0, atualizado: 1, inalterado: 2 };
-  chaves.sort((a, b) => (ordem[mudancas[a]] ?? 2) - (ordem[mudancas[b]] ?? 2) || a.localeCompare(b));
+  if (!chaves.length) { elFiltroContagem.textContent = ''; return; }
 
-  const linhas = chaves.map(chave => {
+  const filtro = elFiltro.value.trim().toLowerCase();
+  const visiveis = filtro
+    ? chaves.filter(chave => textoDoSlotParaFiltro(chave, cena[chave]).includes(filtro))
+    : chaves;
+  elFiltroContagem.textContent = filtro ? `${visiveis.length}/${chaves.length}` : '';
+
+  const ordem = { novo: 0, atualizado: 1, inalterado: 2 };
+  visiveis.sort((a, b) => (ordem[mudancas[a]] ?? 2) - (ordem[mudancas[b]] ?? 2) || a.localeCompare(b));
+
+  const linhas = visiveis.map(chave => {
     const slot = cena[chave];
     const estado = mudancas[chave] ?? 'inalterado';
+    const marcas = [estado];
+    if (chave === slotQueRespondeu) marcas.push('respondeu');
+    else if (slotsQueTambemCasam.includes(chave)) marcas.push('tambem-casa');
     const tag = estado === 'inalterado' ? '' : `<span class="tag">${estado}</span>`;
     const historico = slot.historico.length
       ? `<div class="historico">${slot.historico
           .map(h => `${escapa(h.valor)} (turno ${h.turno})`).join(' · ')}</div>` : '';
-    return `<tr class="${estado}">
+    const aberto = expandidos.has(chave);
+    const linha = `<tr class="linha-slot ${marcas.join(' ')}" data-chave="${escapa(chave)}">
+      <td class="seta">${aberto ? '▾' : '▸'}</td>
       <td class="chave">${escapa(chave)}${tag}</td>
       <td class="valor">${escapa(slot.valor_atual ?? '—')}${historico}</td>
       <td style="color:var(--suave)">${slot.turno_do_valor ?? ''}</td></tr>`;
+    const detalhe = aberto
+      ? `<tr class="detalhe"><td colspan="4">${desenhaInspecao(chave, slot)}</td></tr>` : '';
+    return linha + detalhe;
   }).join('');
 
-  elCena.innerHTML = `<table><thead><tr><th>slot</th><th>valor atual</th><th>turno</th></tr></thead>
-    <tbody>${linhas}</tbody></table>`;
+  elCena.innerHTML = visiveis.length
+    ? `<table><thead><tr><th></th><th>slot</th><th>valor atual</th><th>turno</th></tr></thead>
+      <tbody>${linhas}</tbody></table>`
+    : `<p class="vazio">Nenhum slot casa com o filtro.</p>`;
+
+  elCena.querySelectorAll('tr.linha-slot').forEach(tr =>
+    tr.addEventListener('click', () => {
+      const chave = tr.dataset.chave;
+      if (expandidos.has(chave)) expandidos.delete(chave); else expandidos.add(chave);
+      desenhaCena(ultimaCena, ultimasMudancas, ultimoResumo);
+    }));
+  elCena.querySelectorAll('.valor-turno[data-turno]').forEach(el =>
+    el.addEventListener('click', evento => {
+      evento.stopPropagation();
+      rolaAteTurno(el.dataset.turno);
+    }));
 }
 
 async function enviar(evento) {
@@ -189,6 +341,9 @@ async function enviar(evento) {
     });
     const dados = await resposta.json();
     if (!resposta.ok) throw new Error(dados.erro || `HTTP ${resposta.status}`);
+    const memoria = dados.registro.memoria;
+    slotQueRespondeu = memoria && !memoria.abstencao ? memoria.slot : null;
+    slotsQueTambemCasam = memoria ? (memoria.outros_slots ?? []) : [];
     desenhaTurno(dados.registro);
     desenhaCena(dados.cena, dados.mudancas, dados.resumo);
   } catch (erro) {
@@ -203,6 +358,7 @@ async function enviar(evento) {
 }
 
 elForm.addEventListener('submit', enviar);
+elFiltro.addEventListener('input', () => desenhaCena(ultimaCena, ultimasMudancas, ultimoResumo));
 
 // Funções de análise
 async function carregarAnalise() {
@@ -258,9 +414,9 @@ async function buscarPalavraChave() {
       return;
     }
 
-    let html = `<strong>Resultados para "${palavra}":</strong><br><br>`;
+    let html = `<strong>Resultados para "${escapa(palavra)}":</strong><br><br>`;
     for (const resultado of dados.resultados.slice(0, 10)) { // Limita a 10 resultados
-      html += `<strong>${resultado.tipo}:</strong> ${escapa(resultado.chave)}<br>`;
+      html += `<strong>${escapa(resultado.tipo)}:</strong> ${escapa(resultado.chave)}<br>`;
       html += `Conteúdo: ${escapa(resultado.conteudo)}<br>`;
       html += `Valores: ${resultado.valores.map(v => escapa(v)).join(', ')}<br><br>`;
     }
@@ -276,17 +432,9 @@ async function buscarPalavraChave() {
 }
 
 // Funções de download
-function downloadHistorico() {
-  window.location.href = '/download/historico';
-}
-
-function downloadFatos() {
-  window.location.href = '/download/fatos';
-}
-
-function downloadCena() {
-  window.location.href = '/download/cena';
-}
+function downloadHistorico() { window.location.href = '/download/historico'; }
+function downloadFatos() { window.location.href = '/download/fatos'; }
+function downloadCena() { window.location.href = '/download/cena'; }
 
 fetch('/estado').then(r => r.json()).then(dados => {
   const p = dados.protocolo;

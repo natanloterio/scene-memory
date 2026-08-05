@@ -28,6 +28,21 @@ devolvendo um slot só — compor resposta entre fatos é o caminho multi-hop, q
 experimento à parte —, mas ela agora **avisa** quando a pergunta casa outros
 slots, em vez de entregar meia resposta com cara de inteira.
 
+## Inspecionar a cena durante o teste
+
+O painel direito é o instrumento de inspeção (2026-08-05):
+
+- **Clicar num slot** expande o mergulho: todos os valores em ordem — atual e
+  superados — cada um com falante, turno, unidade e o **texto assertivo de
+  origem**; o `obj` (o valor enriquecido que o matcher vê) aparece colapsado
+  quando difere do `display`; metadata e o **JSON do slot** ficam no rodapé.
+- **Filtrar slots** (campo no topo do painel) busca em chave, valores, `obj` e
+  texto de origem, ao vivo.
+- Depois de uma pergunta, o slot que **respondeu** fica marcado na tabela — e
+  os que **também casam** (resposta parcial) idem.
+- Slots e turnos são **ligados nos dois sentidos**: clicar no slot citado na
+  conversa abre e rola até ele; clicar no turno de um valor rola até o balão.
+
 ## O que olhar quando rodar
 
 Uma conversa de cinco turnos já mostra o essencial:
