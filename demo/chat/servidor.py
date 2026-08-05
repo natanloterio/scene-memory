@@ -10,6 +10,7 @@ API, não serviço.
 """
 import argparse
 import faulthandler
+import itertools
 import json
 import signal
 import sys
@@ -44,20 +45,45 @@ class Sessao:
     """Estado do demo, serializado por um lock: a extração leva segundos e dois
     turnos simultâneos corromperiam a ordem dos ts."""
 
+    # Sufixo que separa duas conversas nascidas no MESMO segundo. A chave só
+    # tinha resolução de segundo, o que bastava quando ela só era criada no
+    # boot; com o botão de reiniciar, dois cliques rápidos gerariam a MESMA
+    # chave e a cena nova herdaria os fatos da anterior — o achado 17 de volta
+    # pela porta dos fundos.
+    _contador = itertools.count(1)
+
     def __init__(self, protocolo, diretorio_cache: Path) -> None:
         self.protocolo = protocolo
-        # Chave de conversa ÚNICA POR PROCESSO. Era o literal "chat", e o
+        self._diretorio_cache = diretorio_cache
+        self.gerador = cliente_de_geracao(protocolo)
+        self._lock = threading.Lock()
+        self._zera()
+
+    def _zera(self) -> None:
+        """Instala uma conversa nova. Só chame com o lock em mãos (ou no init,
+        antes de a sessão ser visível para qualquer thread)."""
+        # Chave de conversa ÚNICA POR CONVERSA. Era o literal "chat", e o
         # cache de extração é por (chave, versão, modelo): um servidor novo
         # herdava os fatos da conversa anterior, e os ids t1.. colidiam —
         # "levei o cão para passear" respondia "Guardei — dog's name: mel"
         # (achado 17). O cache continua incremental DENTRO da sessão.
-        self.memoria = MemoriaDeConversa(
-            diretorio_cache, protocolo,
-            chave_da_conversa=time.strftime("chat-%Y%m%d-%H%M%S"))
-        self.gerador = cliente_de_geracao(protocolo)
+        chave = (f"{time.strftime('chat-%Y%m%d-%H%M%S')}"
+                 f"-{next(Sessao._contador)}")
+        # Estado SUBSTITUÍDO, nunca limpo no lugar: quem estiver segurando a
+        # lista antiga continua com ela coerente em vez de vê-la esvaziar.
+        self.memoria = MemoriaDeConversa(self._diretorio_cache, self.protocolo,
+                                         chave_da_conversa=chave)
         self.historico: list[dict] = []
         self.instantaneo_anterior: dict = {}
-        self._lock = threading.Lock()
+
+    def reinicia(self) -> dict:
+        """Descarta a conversa e devolve o estado limpo, pronto para desenhar."""
+        with self._lock:
+            self._zera()
+            atual = instantaneo(self.memoria.cena)
+            return {"historico": self.historico, "cena": atual,
+                    "mudancas": {}, "resumo": resumo(self.memoria.cena),
+                    "protocolo": vars(self.protocolo)}
 
     def processa(self, texto: str) -> dict:
         with self._lock:
@@ -252,6 +278,11 @@ class Manipulador(BaseHTTPRequestHandler):
             self._responde_json(404, {"erro": "rota desconhecida"})
 
     def do_POST(self):
+        if self.path == "/reiniciar":
+            # POST, não GET: apaga estado, então não pode ser disparado por
+            # prefetch do navegador nem sobreviver num histórico de URLs.
+            self._responde_json(200, self.sessao.reinicia())
+            return
         if self.path != "/turno":
             self._responde_json(404, {"erro": "rota desconhecida"})
             return
@@ -302,7 +333,6 @@ def serve(porta: int, protocolo, diretorio_cache: Path,
         print("\nparando")
     finally:
         servidor.server_close()
-
 
 def main() -> None:
     analisador = argparse.ArgumentParser(description="chat de demo do scene-memory")

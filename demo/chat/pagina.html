@@ -135,6 +135,7 @@
     <div id="resultado-analise" style="margin-top: 10px; font-size: 12px; color: var(--suave);"></div>
   </div>
   <div style="padding: 10px; border-top: 1px solid var(--borda); background: var(--painel);">
+    <button id="btn-reiniciar" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Reiniciar cena</button>
     <strong>Exportar:</strong>
     <button id="btn-download-historico" style="margin-right: 10px; margin-left: 10px; padding: 5px 10px; font-size: 12px;">Histórico Chat</button>
     <button id="btn-download-fatos" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Fatos Coletados</button>
@@ -162,6 +163,7 @@ const elBtnBusca = document.getElementById('btn-busca');
 const elResultadoAnalise = document.getElementById('resultado-analise');
 
 // Elementos para download
+const elBtnReiniciar = document.getElementById('btn-reiniciar');
 const elBtnDownloadHistorico = document.getElementById('btn-download-historico');
 const elBtnDownloadFatos = document.getElementById('btn-download-fatos');
 const elBtnDownloadCena = document.getElementById('btn-download-cena');
@@ -278,7 +280,15 @@ function desenhaCena(cena, mudancas, resumo) {
   if (resumo) elResumo.textContent =
     `${resumo.slots} slots · ${resumo.com_valor} com valor · ${resumo.atualizados} atualizados`;
   const chaves = Object.keys(cena);
-  if (!chaves.length) { elFiltroContagem.textContent = ''; return; }
+  if (!chaves.length) {
+    elFiltroContagem.textContent = '';
+    // Limpar de verdade. O retorno cedo deixava a tabela ANTERIOR na tela, e
+    // isso nunca aparecia porque "cena vazia" era sinônimo de página
+    // recém-aberta — até existir o botão de reiniciar.
+    elCena.innerHTML =
+      '<p class="vazio">A cena está vazia. O primeiro turno cria os slots.</p>';
+    return;
+  }
 
   const filtro = elFiltro.value.trim().toLowerCase();
   const visiveis = filtro
@@ -461,6 +471,37 @@ async function baixa(rota, nome, botao) {
     botao.disabled = false; botao.textContent = rotulo;
   }
 }
+async function reiniciarCena() {
+  const turnos = elConversa.querySelectorAll('.turno').length;
+  if (turnos && !confirm(
+        `Isto descarta a conversa inteira (${turnos} ` +
+        `${turnos === 1 ? 'turno' : 'turnos'}) e começa uma cena vazia. Os ` +
+        `fatos já extraídos ficam no cache do disco, mas não voltam para esta ` +
+        `tela. Quer exportar antes? Cancele e use os botões de Exportar.`))
+    return;
+  const rotulo = elBtnReiniciar.textContent;
+  elBtnReiniciar.disabled = true; elBtnReiniciar.textContent = 'reiniciando…';
+  elErro.hidden = true;
+  try {
+    const resposta = await fetch('/reiniciar', {method: 'POST'});
+    const dados = await resposta.json();
+    if (!resposta.ok) throw new Error(dados.erro || `HTTP ${resposta.status}`);
+    // a tela toda volta ao estado de página recém-aberta
+    elConversa.innerHTML = '';
+    slotQueRespondeu = null;
+    slotsQueTambemCasam = [];
+    elFiltro.value = '';
+    elResultadoAnalise.textContent = 'Cena reiniciada — conversa nova, cache de extração preservado no disco.';
+    desenhaCena(dados.cena, dados.mudancas, dados.resumo);
+    elEntrada.focus();
+  } catch (erro) {
+    elErro.textContent = `Não consegui reiniciar: ${erro.message}`;
+    elErro.hidden = false;
+  } finally {
+    elBtnReiniciar.disabled = false; elBtnReiniciar.textContent = rotulo;
+  }
+}
+
 function downloadHistorico() { baixa('/download/historico', 'historico_chat.json', elBtnDownloadHistorico); }
 function downloadFatos() { baixa('/download/fatos', 'fatos_coletados.json', elBtnDownloadFatos); }
 function downloadCena() { baixa('/download/cena', 'cena_completa.json', elBtnDownloadCena); }
@@ -479,6 +520,8 @@ elBtnBusca.addEventListener('click', buscarPalavraChave);
 elBuscaPalavra.addEventListener('keypress', (e) => {
   if (e.key === 'Enter') buscarPalavraChave();
 });
+
+elBtnReiniciar.addEventListener('click', reiniciarCena);
 
 // Event listeners para os botões de download
 elBtnDownloadHistorico.addEventListener('click', downloadHistorico);
