@@ -34,7 +34,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .client import check_client
-from .scene.answer import SYSTEM as SYSTEM_LEITOR
 from .scene.answer import SYSTEM_CITED as SYSTEM_LEITOR_CITADO
 from .scene.answer import SYSTEM_ENUMERATE as SYSTEM_LEITOR_ENUMERADO
 from .scene.answer import (recompute_total, render_scene, resolve_citations,

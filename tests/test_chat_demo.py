@@ -200,7 +200,7 @@ def test_pergunta_agregativa_usa_leitura_enumerada(tmp_path):
     enumerar-antes-de-somar; as demais seguem byte-identicas ao caminho
     medido (achado 19)."""
     from scene_memory import SceneMemory
-    from scene_memory.scene.answer import SYSTEM, SYSTEM_CITED, SYSTEM_ENUMERATE
+    from scene_memory.scene.answer import SYSTEM_CITED, SYSTEM_ENUMERATE
 
     class ClienteQueGrava:
         model = "gravador"
