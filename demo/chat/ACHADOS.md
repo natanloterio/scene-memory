@@ -420,6 +420,38 @@ sempre bug, nunca continuidade.
 (`chat-AAAAmmdd-HHMMSS`). O cache continua incremental dentro da sessão — e
 nunca colide entre sessões.
 
+### 18. Pergunta ENTRE ASPAS vira afirmação — e envenena um slot bom — ABERTO
+Terceiro teste (2026-08-05, cenário "projeto Atlas"): o turno `"Lucas usa
+Go?"` — com aspas — foi classificado como afirmativo (`so_pergunta=False`),
+ingerido, e o extrator produziu `(lucas almeida, uso de go em novos projetos,
+"go")` — que **superou o valor correto** do slot ("apenas para manutenção de
+sistemas legados", t7). O current virou lixo derivado de uma pergunta citada.
+A resposta seguinte (turno sem aspas) ainda saiu certa porque `answer()` lê a
+cena inteira com histórico — mas o slot está corrompido.
+
+**Repro determinístico (as DUAS vias falham):**
+`split_utterance('"Lucas usa Go?"', client)` → `asserted` = o texto inteiro;
+o mesmo com `client=None` (via de pontuação — que exige `?` FINAL, e a string
+termina em `"`). Sem aspas, ambas classificam como pergunta. O conserto óbvio
+da via de pontuação é ignorar aspas/fechos ao testar o `?` final; a via LLM
+precisa de exemplo de citação no prompt do split. Mexe na biblioteca
+(`scene/utterance.py`) — decisão de conserto pendente.
+
+### 19. "Orçamento atual total?" responde o INICIAL com confiança — limitação conhecida, cara nova
+No mesmo cenário: após atualizações que mudaram três rubricas (marketing
+80→110 mil, infra 200→170 mil, pesquisa 120→150 mil), *"Qual é o orçamento
+atual total?"* respondeu **R$ 850.000** — o slot `orçamento inicial`, que
+casa lexicalmente com "orçamento" e está semanticamente DESATUALIZADO (o
+atual seria somar os currents das rubricas: 450+170+110+150 = R$ 880.000, ou
+R$ 850.000 sob outra leitura da reserva — o texto é ambíguo, mas a resposta
+não veio de conta nenhuma: veio do slot "inicial"). É a limitação de
+agregação multi-slot já medida (H4 do held-out; a cena resolve validade de UM
+slot), com o agravante de responder o valor velho **com confiança** em vez de
+sinalizar. Perguntas agregativas ("total", "somando tudo") são detectáveis
+por forma — um aviso de `may_be_partial`/abstenção nelas seria mais honesto
+que um número errado dito com certeza. Registrado como limite + candidato a
+guarda de leitura, não como bug do slot.
+
 ## Forma proposta para a API pública
 
 Sugestão a validar, não decisão:
