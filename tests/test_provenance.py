@@ -159,3 +159,54 @@ def test_split_citation_ignora_marcador_que_nao_e_a_ultima_linha():
     texto, indices = split_citation("Used: 1\nporto")
     assert texto == "Used: 1\nporto"
     assert indices == ()
+
+
+# Task 4: O verificador
+from scene_memory.scene.answer import Alerta, FatoCitado, resolve_citations
+
+
+def test_resolve_citacao_valida():
+    linhas = scene_rows(_cena_de_exemplo())
+    fatos, alertas = resolve_citations((3,), linhas, "r$ 2.000")
+    assert len(fatos) == 1
+    assert fatos[0].indice == 3
+    assert fatos[0].valor == "r$ 2.000"
+    assert fatos[0].corrente is True
+    assert alertas == ()
+
+
+def test_valor_superado_levanta_alerta_e_MANTEM_o_fato():
+    """A checagem que motivou o desenho inteiro: o leitor citou um valor que
+    a cena já supersedeu. É o caso do total de 2.110.000 no Mercúrio."""
+    linhas = scene_rows(_cena_de_exemplo())
+    fatos, alertas = resolve_citations((1,), linhas, "r$ 1.000")
+    assert len(fatos) == 1 and fatos[0].corrente is False
+    assert [a.codigo for a in alertas] == ["valor_superado"]
+    assert "r$ 2.000" in alertas[0].detalhe        # aponta o corrente
+
+
+def test_indice_inexistente_e_descartado():
+    linhas = scene_rows(_cena_de_exemplo())
+    fatos, alertas = resolve_citations((47,), linhas, "seja o que for")
+    assert fatos == ()
+    assert [a.codigo for a in alertas] == ["indice_invalido"]
+
+
+def test_sem_citacao_levanta_alerta():
+    linhas = scene_rows(_cena_de_exemplo())
+    fatos, alertas = resolve_citations((), linhas, "porto")
+    assert fatos == ()
+    assert [a.codigo for a in alertas] == ["sem_citacao"]
+
+
+def test_indices_repetidos_sao_deduplicados_preservando_ordem():
+    linhas = scene_rows(_cena_de_exemplo())
+    fatos, _ = resolve_citations((3, 1, 3), linhas, "r$ 2.000 e r$ 1.000")
+    assert [f.indice for f in fatos] == [3, 1]
+
+
+def test_valor_ausente_no_texto_e_informativo_nao_erro():
+    """Paráfrase legítima não contém o valor cru. Informa, não acusa."""
+    linhas = scene_rows(_cena_de_exemplo())
+    _, alertas = resolve_citations((2,), linhas, "Ele é um especialista em programação.")
+    assert [a.codigo for a in alertas] == ["valor_ausente_no_texto"]

@@ -102,6 +102,73 @@ def split_citation(bruto: str) -> tuple[str, tuple[int, ...]]:
     return bruto[:achado.start()].strip(), indices
 
 
+@dataclass(frozen=True)
+class FatoCitado:
+    """Um fato que o leitor disse ter usado, resolvido contra a cena."""
+    indice: int
+    slot: str
+    sujeito: str
+    relacao: str
+    valor: str
+    corrente: bool
+    turno: int
+    unidade: str
+
+
+@dataclass(frozen=True)
+class Alerta:
+    """O que o CÓDIGO contestou na citação do leitor.
+
+    `codigo` é estável para teste asseverar; `detalhe` é para humano ler.
+    """
+    codigo: str
+    detalhe: str
+
+
+def resolve_citations(indices, rows, texto):
+    """Resolve os números citados contra as linhas da cena, e confere.
+
+    Confere só o que é estrutural — se o índice existe e se o valor citado é
+    o corrente do slot. NÃO tenta julgar se o fato citado é o fato certo para
+    a pergunta: isso exige semântica que o código não tem, e fingir que tem
+    seria cometer aqui o mesmo erro que este verificador existe para expor.
+    """
+    por_indice = {linha.index: linha for linha in rows}
+    correntes = {linha.slot_key: linha.display
+                 for linha in rows if linha.current}
+    fatos, alertas, vistos = [], [], set()
+
+    if not indices:
+        alertas.append(Alerta("sem_citacao",
+                              "o leitor não citou fato nenhum"))
+
+    for indice in indices:
+        if indice in vistos:
+            continue
+        vistos.add(indice)
+        linha = por_indice.get(indice)
+        if linha is None:
+            alertas.append(Alerta(
+                "indice_invalido",
+                f"citou #{indice}; a cena tem {len(rows)} linhas"))
+            continue
+        fatos.append(FatoCitado(
+            indice=linha.index, slot=linha.slot_key, sujeito=linha.subject,
+            relacao=linha.relation, valor=linha.display,
+            corrente=linha.current, turno=linha.ts, unidade=linha.unit_id))
+        if not linha.current:
+            alertas.append(Alerta(
+                "valor_superado",
+                f"#{linha.index} '{linha.relation}' = {linha.display}; "
+                f"o corrente é {correntes.get(linha.slot_key)!r}"))
+        if linha.display.lower() not in (texto or "").lower():
+            alertas.append(Alerta(
+                "valor_ausente_no_texto",
+                f"#{linha.index} = {linha.display!r} não aparece na resposta "
+                f"(paráfrase é legítima; isto é informação, não erro)"))
+    return tuple(fatos), tuple(alertas)
+
+
 _LINHA_ITEM = re.compile(r"^(?!total\b).*?:\s*.*?([\d][\d.,]*)\s*$",
                          re.I | re.M)
 _LINHA_TOTAL = re.compile(r"^(total\s*:\s*)(.*)$", re.I | re.M)
