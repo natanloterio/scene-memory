@@ -25,16 +25,25 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 
+from scene_memory.reader.clients import OllamaClient  # noqa: E402
 from scene_memory.scene.answer import SYSTEM_ENUMERATE, recompute_total  # noqa: E402
 from scene_memory.scene.session_facts import _SYS_V4, _norm, _parse  # noqa: E402
 
 URL = "http://localhost:11434/api/chat"
 MODELO = "gemma4:12b"
-SEEDS_FATOS = (7, 8)      # duas passadas, paridade com o protocolo v4x2
-SEED_DELTA = 7            # UMA passada: ops não são idempotentes
+# PARIDADE (2a rodada de instrumento): fatos e leitura usam o CLIENTE DA
+# BIBLIOTECA (/api/generate, think off, temperatura 0) — o mesmo caminho de
+# código do demo/v4. A 1a versão desta sonda reimplementava via /api/chat e
+# rendeu 11 fatos onde o v4 rende 19: template de prompt diferente. O /api/chat
+# fica SÓ para a passada de deltas, que precisa de tools.
+SEEDS_FATOS = (42, 43)    # base 42 + índice da passada, como _extract_one
+SEED_DELTA = 42           # UMA passada: ops não são idempotentes
 TETO_FATOS = 900          # o orçamento de recall do v4
-TETO_DELTA = 512
+TETO_DELTA = 2048         # think LIGADO aqui (ver passada_deltas) — o teto
+                          # cobre o raciocínio antes do tool call
 TETO_LEITURA = 1024
+
+CLIENTE = OllamaClient(model=MODELO, num_predict=TETO_FATOS)
 
 SAIDA = Path(__file__).resolve().parent / "resultados.json"
 
@@ -130,16 +139,18 @@ SYS_DELTA = (
 
 
 # ------------------------------------------------------------- infra -------
-def chama(mensagens, *, tools=None, seed=7, teto=TETO_FATOS):
-    # think EXPLICITAMENTE desligado: /api/chat liga thinking por default no
-    # gemma4 e o orçamento inteiro era consumido pensando, content vazio — a
-    # armadilha do §2f via outra porta (medido nesta sonda: 0 fatos em todos
-    # os turnos na primeira rodada). Conserto de INSTRUMENTO, declarado.
+def chama_tools(mensagens, *, seed=SEED_DELTA, teto=TETO_DELTA):
+    """SÓ a passada de deltas: /api/chat com tools e think LIGADO.
+
+    Medido nas duas rodadas de instrumento: com think DESLIGADO o gemma4
+    responde 'none' e não emite tool call nenhum (rodada 2); com think ligado
+    o tool call sai (rodada 1) — o content fica vazio, mas aqui o content não
+    é consumido: só tool_calls. O §2f proíbe think onde a RESPOSTA é o texto;
+    aqui a resposta é a chamada de ferramenta.
+    """
     corpo = {"model": MODELO, "stream": False, "messages": mensagens,
-             "think": False,
+             "tools": [TOOL_UPDATE],
              "options": {"seed": seed, "temperature": 0, "num_predict": teto}}
-    if tools:
-        corpo["tools"] = tools
     requisicao = urllib.request.Request(
         URL, json.dumps(corpo).encode("utf-8"),
         {"Content-Type": "application/json"})
@@ -280,13 +291,16 @@ def processa_turno(cena, numero, texto):
                f"updating):\n{menu}\n\n") if menu else ""
     prompt = f"{prefixo}Conversation:\n{texto}\n\nFacts:"
     triplas, vistos = [], set()
-    for semente in SEEDS_FATOS:
-        mensagem = chama([{"role": "system", "content": _SYS_V4},
-                          {"role": "user", "content": prompt}], seed=semente)
-        for tripla in _parse(mensagem.get("content", "")):
-            if tripla not in vistos:
-                vistos.add(tripla)
-                triplas.append(tripla)
+    CLIENTE.num_predict = TETO_FATOS
+    try:
+        for semente in SEEDS_FATOS:
+            CLIENTE.seed = semente
+            for tripla in _parse(CLIENTE.complete(_SYS_V4, prompt)):
+                if tripla not in vistos:
+                    vistos.add(tripla)
+                    triplas.append(tripla)
+    finally:
+        CLIENTE.seed = SEEDS_FATOS[0]
     ditos_turno = {}
     for sujeito, relacao, objeto in triplas:
         registra(cena, sujeito, relacao, objeto, numero,
@@ -303,10 +317,9 @@ def processa_turno(cena, numero, texto):
             for chave_pre, valor_pre in pre_turno.items())
     ]
 
-    resposta_delta = chama(
+    resposta_delta = chama_tools(
         [{"role": "system", "content": SYS_DELTA},
-         {"role": "user", "content": f"Known values:\n{cardapio(cena)}\n\nMessage:\n{texto}"}],
-        tools=[TOOL_UPDATE], seed=SEED_DELTA, teto=TETO_DELTA)
+         {"role": "user", "content": f"Known values:\n{cardapio(cena)}\n\nMessage:\n{texto}"}])
     tool_calls = resposta_delta.get("tool_calls") or []
     log_ops = aplica_ops(cena, pre_turno, ditos_turno, tool_calls, numero, texto)
     return {"turno": numero, "fatos": [list(t) for t in triplas],
@@ -332,10 +345,8 @@ def responde_total(cena, pergunta):
     linhas.sort(key=lambda linha: linha[0])
     fatos = "\n".join(f"{i + 1}. {texto}" for i, (_, texto) in enumerate(linhas))
     prompt = f"Facts:\n{fatos}\n\nQuestion: {pergunta}\nAnswer:"
-    mensagem = chama([{"role": "system", "content": SYSTEM_ENUMERATE},
-                      {"role": "user", "content": prompt}],
-                     seed=7, teto=TETO_LEITURA)
-    bruto = mensagem.get("content", "")
+    CLIENTE.num_predict = TETO_LEITURA   # espelha memory.answer(enumerate_totals=True)
+    bruto = CLIENTE.complete(SYSTEM_ENUMERATE, prompt)
     return recompute_total(bruto), bruto
 
 
