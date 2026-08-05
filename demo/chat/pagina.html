@@ -199,7 +199,9 @@ function desenhaTurno(registro) {
     ? 'turno afirmativo — escreveu, não consultou'
     : memoria.abstencao
       ? 'a cena abstém — nenhum slot responde'
-      : `slot <code class="link" data-slot="${escapa(memoria.slot ?? '')}">${escapa(memoria.slot ?? '?')}</code>, dito no turno <code class="link" data-turno="${memoria.turno_de_origem}">${memoria.turno_de_origem}</code>`
+      : !memoria.slot
+        ? 'leitura da cena inteira — a resposta pode compor vários slots, sem um único de origem'
+        : `slot <code class="link" data-slot="${escapa(memoria.slot)}">${escapa(memoria.slot)}</code>, dito no turno <code class="link" data-turno="${memoria.turno_de_origem}">${memoria.turno_de_origem}</code>`
         + (memoria.parcial
            ? ` · <span class="parcial">resposta parcial — a pergunta também casa `
              + memoria.outros_slots.map(s => `<code class="link" data-slot="${escapa(s)}">${escapa(s)}</code>`).join(', ')
