@@ -452,6 +452,25 @@ por forma — um aviso de `may_be_partial`/abstenção nelas seria mais honesto
 que um número errado dito com certeza. Registrado como limite + candidato a
 guarda de leitura, não como bug do slot.
 
+**Atacado (2026-08-05), com o gabarito fornecido pelo usuário** (Desenvolvimento
+450 + Infraestrutura 170 + Pesquisa 150 + Marketing 110 + Reserva 30 =
+**R$ 910.000**): a biblioteca ganhou leitura enumerada opt-in
+(`answer(..., enumerate_totals=True)`, receita do enumerar-antes-de-contar que
+pagou +6 na pesquisa — o caminho default segue byte-idêntico ao medido) e o
+demo a dispara por FORMA da pergunta (`AGREGATIVA`, PT+EN). Duas descobertas no
+caminho: (a) gemma+think via Ollama devolve resposta vazia — a armadilha do
+§2f confirmada de novo; o think ficou FORA e (b) o modelo enumera bem e SOMA
+mal (listou parcelas somando 1.790.000 e escreveu 1.840.000) — a soma virou
+CÓDIGO (`recompute_total`), determinística.
+
+**Resultado final: R$ 940.000** — as quatro rubricas corretas com os valores
+CORRENTES, o "orçamento inicial" excluído (segunda redação do prompt, cláusula
+positiva), soma exata. Os 30 mil de diferença para o gabarito são a RESERVA:
+o slot diz 60 mil e a retirada de 30 mil vive noutro slot — derivação
+multi-slot que o 12B sem raciocínio não aplica mesmo instruído. É a fronteira
+que resta: de "R$ 850.000, seco, confiante e errado" para uma enumeração
+auditável certa em 4 de 5 parcelas, com o modo de falha visível na resposta.
+
 ## Forma proposta para a API pública
 
 Sugestão a validar, não decisão:
