@@ -157,10 +157,18 @@ def resolve_citations(indices, rows, texto):
             relacao=linha.relation, valor=linha.display,
             corrente=linha.current, turno=linha.ts, unidade=linha.unit_id))
         if not linha.current:
+            # A ressalva não é decoração. Medido (2026-08-05, gemma4:12b): à
+            # pergunta "qual ERA o orçamento inicial?", o modelo citou o valor
+            # superado — e citá-lo estava CERTO, porque o SYSTEM autoriza
+            # ("unless the question asks about a past/previous state"). Sem a
+            # ressalva, o alerta acusa a resposta correta. Distinguir presente
+            # de passado é a semântica que este verificador recusa ter, então
+            # o conserto é dizer o que se sabe, não adivinhar o resto.
             alertas.append(Alerta(
                 "valor_superado",
                 f"#{linha.index} '{linha.relation}' = {linha.display}; "
-                f"o corrente é {correntes.get(linha.slot_key)!r}"))
+                f"o corrente é {correntes.get(linha.slot_key)!r}. "
+                f"Esperado quando a pergunta é sobre estado anterior."))
         if linha.display.lower() not in (texto or "").lower():
             alertas.append(Alerta(
                 "valor_ausente_no_texto",
