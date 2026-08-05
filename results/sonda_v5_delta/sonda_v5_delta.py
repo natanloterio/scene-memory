@@ -131,7 +131,12 @@ SYS_DELTA = (
 
 # ------------------------------------------------------------- infra -------
 def chama(mensagens, *, tools=None, seed=7, teto=TETO_FATOS):
+    # think EXPLICITAMENTE desligado: /api/chat liga thinking por default no
+    # gemma4 e o orçamento inteiro era consumido pensando, content vazio — a
+    # armadilha do §2f via outra porta (medido nesta sonda: 0 fatos em todos
+    # os turnos na primeira rodada). Conserto de INSTRUMENTO, declarado.
     corpo = {"model": MODELO, "stream": False, "messages": mensagens,
+             "think": False,
              "options": {"seed": seed, "temperature": 0, "num_predict": teto}}
     if tools:
         corpo["tools"] = tools
