@@ -433,10 +433,37 @@ async function buscarPalavraChave() {
   }
 }
 
-// Funções de download
-function downloadHistorico() { window.location.href = '/download/historico'; }
-function downloadFatos() { window.location.href = '/download/fatos'; }
-function downloadCena() { window.location.href = '/download/cena'; }
+// Funções de download. Via fetch + Blob, não window.location.href: em
+// página servida por http:// (o caso da tailnet sem TLS) navegadores
+// modernos bloqueiam download por navegação — às vezes em silêncio. O blob
+// nasce local e baixa; e qualquer falha vira mensagem visível em vez de um
+// clique que não faz nada.
+async function baixa(rota, nome, botao) {
+  const rotulo = botao.textContent;
+  botao.disabled = true; botao.textContent = 'baixando…';
+  try {
+    const resposta = await fetch(rota);
+    if (!resposta.ok) {
+      let detalhe = `HTTP ${resposta.status}`;
+      try { detalhe = (await resposta.json()).erro || detalhe; } catch {}
+      throw new Error(detalhe);
+    }
+    const blob = await resposta.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = nome;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+    elResultadoAnalise.textContent = `${nome} baixado (${(blob.size/1024).toFixed(1)} KB).`;
+  } catch (erro) {
+    elResultadoAnalise.textContent = `Download de ${nome} falhou: ${erro.message}`;
+  } finally {
+    botao.disabled = false; botao.textContent = rotulo;
+  }
+}
+function downloadHistorico() { baixa('/download/historico', 'historico_chat.json', elBtnDownloadHistorico); }
+function downloadFatos() { baixa('/download/fatos', 'fatos_coletados.json', elBtnDownloadFatos); }
+function downloadCena() { baixa('/download/cena', 'cena_completa.json', elBtnDownloadCena); }
 
 fetch('/estado').then(r => r.json()).then(dados => {
   const p = dados.protocolo;
