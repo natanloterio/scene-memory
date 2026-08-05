@@ -70,8 +70,23 @@ memory.remember("My cat is called Whiskers.")
 memory.remember("Actually, I moved to Porto last month.")
 
 # READ — answers from the scene, not by re-reading the conversation
-memory.answer("Where do I live?")          # -> "Porto"
-memory.answer("Where did I live before?")  # -> "Lisbon"  (superseded history)
+memory.answer("Where do I live?")          # -> "porto"
+memory.answer("Where did I live before?")  # -> "lisbon"  (superseded history)
+
+# PROVENANCE — the answer carries the facts that produced it
+answer = memory.answer("Where do I live?")
+answer == "porto"                          # it IS a string; old call sites unchanged
+
+for fact in answer.fatos:
+    print(fact.indice, fact.slot, fact.valor, fact.corrente)
+# 4 user|location porto True
+# 5 user|date+move last month True
+
+for alert in answer.alertas:
+    print(alert.codigo)
+# valor_ausente_no_texto   -- the reader cited fact #5 but "last month" never
+#                             reached the answer text. Informational, not an
+#                             error: paraphrase legitimately drops values.
 
 # INSPECT — the scene is a plain, walkable structure
 for key, slot in memory.scene.slots.items():
@@ -80,10 +95,31 @@ for key, slot in memory.scene.slots.items():
           "| history:", [v.display for v in slot.superseded])
 ```
 
-What you get back is honest about its own limits: the `Recollection` from the
-lower-level `ask()` carries `abstained` (the scene had no matching slot — not
-the same as "I don't know") and `may_be_partial` (other slots also matched the
-question, and single-slot reading returned just one).
+What you get back is honest about its own limits, in two ways.
+
+**It shows its work.** `answer()` returns a `Resposta`, which subclasses `str`
+— it compares, prints and serialises like the plain string it replaced, so
+existing call sites need no change — and carries `.fatos`, the scene facts the
+reader said it used, resolved back to concrete slots and values. Each one knows
+whether the value it cites is the slot's **current** value or a **superseded**
+one. (Note the one trap: string operations like `.strip()` return a plain `str`
+and drop the provenance. Keep the object if you need it.)
+
+**And the code checks that work.** `.alertas` carries what the verifier
+contested about the citation, structurally, without pretending to judge
+semantics: `valor_superado` when a cited value is no longer current,
+`indice_invalido` for a fact number that does not exist, `sem_citacao` when the
+reader cited nothing. A superseded citation is *not* automatically wrong — it is
+the right answer to a question about the past — so the alert says so rather than
+accusing.
+
+Measured cost of asking for citations, paired over the 422 held-out questions:
+120/422 → 122/422, McNemar p = 0.75. It is free
+([`results/portao_citacao/`](results/portao_citacao/RESULTADO.md)).
+
+The lower-level `ask()` still carries `abstained` (the scene had no matching
+slot — not the same as "I don't know") and `may_be_partial` (other slots also
+matched the question, and single-slot reading returned just one).
 
 ### How the scene works, in 30 seconds
 
@@ -105,8 +141,12 @@ mid-turn never leaves memory half-written.
 ## Live demo — chat with the scene at its side
 
 A minimal chat where you watch every slot being born, updated and superseded,
-turn by turn — with a full inspection panel (click a slot for its complete
-value history with provenance, filter slots live, see which slot answered):
+turn by turn. Under each answer it prints the facts that produced it — fact
+number, slot, value, and a **SUPERSEDED** mark when the reader cited a value the
+scene has since replaced. The right-hand panel is a full inspector: click a slot
+for its complete value history with origin text, filter slots live, see which
+slot answered. There is a button to reset the scene without restarting the
+server:
 
 ```bash
 ollama serve                                   # in another terminal
@@ -115,8 +155,10 @@ python3 demo/chat/servidor.py                  # http://127.0.0.1:8000
 python3 demo/chat/servidor.py --host $(tailscale ip -4)
 ```
 
-The demo is also an instrument: its API-friction findings (22 so far, most
+The demo is also an instrument: its API-friction findings (24 so far, 15 already
 fixed upstream) are logged in [`demo/chat/ACHADOS.md`](demo/chat/ACHADOS.md).
+The open ones are worth reading — they are where this system currently lies to
+you, written down in the same detail as the wins.
 
 ## Reproducing the evaluation
 
