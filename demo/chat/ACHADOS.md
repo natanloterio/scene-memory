@@ -364,6 +364,20 @@ codifica como rótulo ad-hoc que varia por sorteio ("items"/"actual items" no
 teste; "original"/"real" no repro) — viram chaves canônicas distintas, sem
 ligação nem estatuto; a negação sobrevive só como string dentro do valor.
 
+**Refinado no segundo teste (2026-08-05, sessão nova da mesma história):** o
+extrator rotulou a modalidade POR CONTA PRÓPRIA desta vez — `baú | conteúdo da
+lenda` vs `baú de madeira | conteúdo real` (ontem foi `items`/`actual items`,
+em inglês; hoje em português: improviso por sorteio confirmado, e até os
+SUJEITOS divergiram, "baú" vs "baú de madeira"). E mesmo com "da lenda"
+escrito no render, *"aonde estava o ouro?"* respondeu *"no alto da montanha
+azul"* sem ressalva — mas *"era de verdade?"* respondeu **"Não."**. Ou seja:
+**a informação de modalidade chega ao leitor e ele só a pesa quando a pergunta
+a interroga diretamente.** Isso muda o desenho do eventual v5: o gargalo é
+menos extrair a marca (o extrator já a produz, informalmente) e mais (a)
+torná-la CONTRATO em vez de sorteio e (b) a leitura declará-la junto da
+resposta ("segundo a lenda, no alto da montanha — mas o baú tinha livros"),
+não só sob interrogação explícita.
+
 **Onde um canal de modalidade teria de entrar (tudo junto, não é patch):**
 (1) a tripla — hoje uma 3-tupla sem lugar para `reported/negated/hypothetical`;
 (2) o prompt de extração — pedir a marca é um extrator v5, e o v4 é protocolo
