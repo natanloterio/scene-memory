@@ -210,3 +210,32 @@ def test_valor_ausente_no_texto_e_informativo_nao_erro():
     linhas = scene_rows(_cena_de_exemplo())
     _, alertas = resolve_citations((2,), linhas, "Ele é um especialista em programação.")
     assert [a.codigo for a in alertas] == ["valor_ausente_no_texto"]
+
+
+# Task 5: `answer()` passa a citar — a fiação
+
+
+def test_answer_preenche_a_proveniencia():
+    cena = _cena_de_exemplo()
+    leitor = _LeitorFixo("r$ 2.000\nUsed: 3")
+    saida = SceneMemory.for_scene(cena, leitor).answer("quanto?")
+    assert saida == "r$ 2.000"                  # a citação NÃO vaza no texto
+    assert [f.indice for f in saida.fatos] == [3]
+    assert saida.fatos[0].corrente is True
+    assert saida.alertas == ()
+
+
+def test_answer_acusa_valor_superado_do_caso_mercurio():
+    """O caso real: o leitor soma usando o orçamento inicial SUPERADO."""
+    cena = _cena_de_exemplo()
+    leitor = _LeitorFixo("r$ 1.000\nUsed: 1")
+    saida = SceneMemory.for_scene(cena, leitor).answer("qual o orçamento?")
+    assert saida == "r$ 1.000"
+    assert [a.codigo for a in saida.alertas] == ["valor_superado"]
+
+
+def test_answer_sem_citacao_preserva_texto_e_avisa():
+    cena = _cena_de_exemplo()
+    saida = SceneMemory.for_scene(cena, _LeitorFixo("sei lá")).answer("quanto?")
+    assert saida == "sei lá"
+    assert [a.codigo for a in saida.alertas] == ["sem_citacao"]

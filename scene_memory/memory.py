@@ -35,8 +35,10 @@ from pathlib import Path
 
 from .client import check_client
 from .scene.answer import SYSTEM as SYSTEM_LEITOR
+from .scene.answer import SYSTEM_CITED as SYSTEM_LEITOR_CITADO
 from .scene.answer import SYSTEM_ENUMERATE as SYSTEM_LEITOR_ENUMERADO
-from .scene.answer import recompute_total, render_scene, wants_assistant_facts
+from .scene.answer import (recompute_total, render_scene, resolve_citations,
+                           scene_rows, split_citation, wants_assistant_facts)
 from .scene.assembly import build_scene
 from .scene.query import matching_slots, resolve_query_llm_select
 from .scene.scene import Scene
@@ -264,7 +266,13 @@ class SceneMemory:
         if not clean:
             raise ValueError("pergunta vazia")
         incluir = wants_assistant_facts(clean) if gate_assistant else True
-        fatos = render_scene(self._scene_for(clean), include_assistant=incluir)
+        # `render_scene` e `scene_rows` têm de receber a MESMA cena e o MESMO
+        # `include_assistant` — senão os índices citados apontam para fatos
+        # errados, o defeito silencioso mais perigoso deste desenho. Por isso
+        # `_scene_for` é chamado UMA vez e guardado, não repetido abaixo.
+        cena_lida = self._scene_for(clean)
+        linhas = scene_rows(cena_lida, include_assistant=incluir)
+        fatos = render_scene(cena_lida, include_assistant=incluir)
         # enumerate_totals=True: pergunta agregativa — enumerar itens com o
         # valor CORRENTE de cada um e somar (achado 19 do demo: "orçamento
         # atual total?" respondia o slot 'inicial' com confiança). Opt-in:
@@ -276,7 +284,8 @@ class SceneMemory:
         # compartilhado com as demais leituras.
         prompt = f"Facts:\n{fatos}\n\nQuestion: {clean}\nAnswer:"
         if not enumerate_totals:
-            return Resposta(self._select_client.complete(SYSTEM_LEITOR, prompt))
+            bruto = self._select_client.complete(SYSTEM_LEITOR_CITADO, prompt)
+            return self._com_proveniencia(bruto, linhas)
         # SEM think aqui: gemma+think via Ollama devolve resposta VAZIA (a
         # armadilha do §2f da pesquisa — gasta o orçamento pensando). O modelo
         # enumera bem e SOMA mal; a soma é recomputada por CÓDIGO
@@ -288,10 +297,20 @@ class SceneMemory:
             if hasattr(cliente, "num_predict"):
                 cliente.num_predict = max(tinha_teto or 0, 1024)
             bruto = cliente.complete(SYSTEM_LEITOR_ENUMERADO, prompt)
+            # SEM citação e SEM resolução no caminho enumerado: o
+            # SYSTEM_ENUMERATE não pede citação, então rodar o parser aqui só
+            # geraria um alerta `sem_citacao` em toda pergunta agregativa — e
+            # arriscaria cortar uma linha que por acaso casasse o marcador.
             return Resposta(recompute_total(bruto))
         finally:
             if tinha_teto is not None:
                 cliente.num_predict = tinha_teto
+
+    def _com_proveniencia(self, bruto: str, linhas) -> "Resposta":
+        """Separa a citação do texto e resolve os índices contra a cena."""
+        texto, indices = split_citation(bruto)
+        citados, alertas = resolve_citations(indices, linhas, texto)
+        return Resposta(texto, citados, alertas)
 
     @classmethod
     def for_scene(cls, scene: Scene, client) -> "SceneMemory":

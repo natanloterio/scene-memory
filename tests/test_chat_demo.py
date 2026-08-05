@@ -200,7 +200,7 @@ def test_pergunta_agregativa_usa_leitura_enumerada(tmp_path):
     enumerar-antes-de-somar; as demais seguem byte-identicas ao caminho
     medido (achado 19)."""
     from scene_memory import SceneMemory
-    from scene_memory.scene.answer import SYSTEM, SYSTEM_ENUMERATE
+    from scene_memory.scene.answer import SYSTEM, SYSTEM_CITED, SYSTEM_ENUMERATE
 
     class ClienteQueGrava:
         model = "gravador"
@@ -218,7 +218,7 @@ def test_pergunta_agregativa_usa_leitura_enumerada(tmp_path):
     cliente.systems.clear()
 
     memoria.answer("what is the budget?")
-    assert cliente.systems == [SYSTEM]
+    assert cliente.systems == [SYSTEM_CITED]
     memoria.answer("what is the total budget in all?", enumerate_totals=True)
     assert cliente.systems[-1] == SYSTEM_ENUMERATE
 
