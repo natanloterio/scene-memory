@@ -270,11 +270,17 @@ class Manipulador(BaseHTTPRequestHandler):
             self._responde_json(503, {"erro": str(erro)})
 
 
-def serve(porta: int, protocolo, diretorio_cache: Path) -> None:
+def serve(porta: int, protocolo, diretorio_cache: Path,
+          host: str = "127.0.0.1") -> None:
     Manipulador.sessao = Sessao(protocolo, diretorio_cache)
-    servidor = ThreadingHTTPServer(("127.0.0.1", porta), Manipulador)
-    print(f"demo em http://127.0.0.1:{porta}  (modelo {protocolo.modelo}, "
+    servidor = ThreadingHTTPServer((host, porta), Manipulador)
+    print(f"demo em http://{host}:{porta}  (modelo {protocolo.modelo}, "
           f"extração {protocolo.versao_extrator} x{protocolo.passadas})")
+    if host != "127.0.0.1":
+        print("AVISO: escutando fora do loopback. O demo não tem autenticação "
+              "e é UMA sessão global — qualquer um que alcance a porta lê e "
+              "escreve a mesma memória. Em tailnet privada, ok; em LAN "
+              "aberta, não.")
     print("ctrl-c para parar")
     try:
         servidor.serve_forever()
@@ -287,6 +293,10 @@ def serve(porta: int, protocolo, diretorio_cache: Path) -> None:
 def main() -> None:
     analisador = argparse.ArgumentParser(description="chat de demo do scene-memory")
     analisador.add_argument("--porta", type=int, default=8000)
+    analisador.add_argument("--host", default="127.0.0.1",
+                            help="onde escutar. 127.0.0.1 = só esta máquina; "
+                                 "o IP do Tailscale (100.x.y.z) = só a tailnet; "
+                                 "0.0.0.0 = todas as interfaces (evite em LAN aberta)")
     analisador.add_argument("--modelo", default=PROTOCOLO_CONGELADO.modelo)
     analisador.add_argument("--host-ollama", default=PROTOCOLO_CONGELADO.host)
     analisador.add_argument("--passadas", type=int, default=PROTOCOLO_CONGELADO.passadas,
@@ -298,7 +308,7 @@ def main() -> None:
 
     protocolo = PROTOCOLO_CONGELADO.com(modelo=args.modelo, host=args.host_ollama,
                                         passadas=args.passadas)
-    serve(args.porta, protocolo, Path(args.cache))
+    serve(args.porta, protocolo, Path(args.cache), host=args.host)
 
 
 if __name__ == "__main__":

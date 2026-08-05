@@ -9,7 +9,20 @@ ollama serve                                  # em outro terminal
 python3 demo/chat/servidor.py                 # http://127.0.0.1:8000
 ```
 
-Opções: `--porta`, `--modelo`, `--host-ollama`, `--passadas`, `--cache`.
+Opções: `--porta`, `--host`, `--modelo`, `--host-ollama`, `--passadas`, `--cache`.
+
+**De outro dispositivo (Tailscale):** o default escuta só em `127.0.0.1`.
+Para testar do celular/outro computador da tailnet, amarre no IP Tailscale
+desta máquina — só a tailnet alcança:
+
+```bash
+python3 demo/chat/servidor.py --host $(tailscale ip -4)
+# → http://100.x.y.z:8000 nos outros dispositivos
+```
+
+Alternativa sem flag: `tailscale serve --bg 8000` publica o `127.0.0.1:8000`
+na tailnet com HTTPS e nome de máquina. Evite `--host 0.0.0.0` fora de rede
+confiável: o demo não tem autenticação e é uma sessão global.
 
 Só stdlib. O núcleo do `scene_memory` não tem dependências e o demo não vai ser
 a porta de entrada delas.
