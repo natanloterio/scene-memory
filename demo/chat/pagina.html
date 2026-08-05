@@ -210,6 +210,21 @@ function desenhaTurno(registro) {
              + `, e a leitura devolve um slot só</span>`
            : '');
 
+  // Proveniência da leitura cena-inteira (achado 13 fechado): quais fatos
+  // compuseram a resposta, clicáveis até o slot, e o que o código alertou
+  // sobre a citação — reusa `.fatos`/`.meta`/`.parcial` já existentes.
+  const proveniencia = !memoria || !memoria.fatos || !memoria.fatos.length
+    ? ''
+    : `<div class="fatos">respondeu com:<ul>${memoria.fatos.map(f =>
+        `<li><code class="link" data-slot="${escapa(f.slot)}">${escapa(f.slot)}</code>`
+        + ` · ${escapa(f.valor)}`
+        + (f.corrente ? '' : ' <span class="parcial">— valor SUPERADO</span>')
+        + `</li>`).join('')}</ul></div>`;
+  const avisos = !memoria || !memoria.alertas || !memoria.alertas.length
+    ? ''
+    : `<div class="meta"><span class="parcial">${memoria.alertas.map(a =>
+        escapa(a.detalhe)).join(' · ')}</span></div>`;
+
   let fatos;
   if (registro.fatos_extraidos.length) {
     fatos = `<div class="fatos">escreveu na memória:<ul>${registro.fatos_extraidos
@@ -226,6 +241,7 @@ function desenhaTurno(registro) {
   bloco.innerHTML =
     `<div class="balao eu">${escapa(registro.pergunta)}</div>${fatos}` +
     `<div class="balao ela" style="margin-top:10px">${escapa(registro.resposta)}</div>` +
+    `${proveniencia}${avisos}` +
     `<div class="meta">${origem}</div>`;
   elConversa.appendChild(bloco);
   elConversa.scrollTop = elConversa.scrollHeight;

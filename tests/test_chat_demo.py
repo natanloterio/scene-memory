@@ -239,3 +239,35 @@ def test_recompute_total_corrige_a_soma_do_leitor():
     assert corrigido.endswith("Total: 910.000")
     assert recompute_total("Porto") == "Porto"                 # sem formato
     assert recompute_total("a: 3\nTotal: 3") == "a: 3\nTotal: 3"  # 1 item so
+
+
+def test_demo_expoe_a_proveniencia_da_leitura(tmp_path, monkeypatch):
+    """O `Resposta` do demo tinha slot/turno_de_origem fixos em None desde que
+    a leitura virou cena-inteira (achado 13). Com a proveniência, o demo passa
+    a saber de onde a resposta veio — agora podendo apontar vários fatos."""
+    import memoria as memoria_demo
+
+    class ClienteFalso:
+        model = "falso"
+        seed = 0
+        num_predict = 32
+
+        def complete(self, system, user):
+            # a leitura é a única chamada cujo prompt tem "Question:"
+            if "Question:" in user:
+                return "porto\nUsed: 1"
+            return '{"s": "user", "r": "cidade", "o": "porto"}'
+
+    # MemoriaDeConversa constrói o cliente por dentro (via make_client), então
+    # a única costura para injetar um falso é o próprio make_client. Que isto
+    # seja necessário É a fricção de API — anotar como achado se incomodar.
+    monkeypatch.setattr(memoria_demo, "make_client",
+                        lambda *args, **kwargs: ClienteFalso())
+    mem = memoria_demo.MemoriaDeConversa(tmp_path, chave_da_conversa="t")
+    mem.registra_turno("eu moro no porto.")
+
+    resposta = mem.responde("onde eu moro?")
+    assert resposta.valor == "porto"
+    assert len(resposta.fatos) == 1
+    assert resposta.fatos[0].relacao == "cidade"
+    assert resposta.fatos[0].corrente is True

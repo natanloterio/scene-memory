@@ -56,6 +56,12 @@ class Resposta:
     outros_slots: tuple[str, ...] = ()
     filtros_aplicados: dict | None = None
     indice_utilizado: str | None = None
+    # Proveniência da leitura cena-inteira (Task 5 da biblioteca): quais
+    # fatos compuseram a resposta e quais alertas o código levantou sobre a
+    # citação. Vazio por padrão porque só o caminho `answer()` sem filtros os
+    # preenche — o mesmo espírito de `outros_slots` acima.
+    fatos: tuple = ()
+    alertas: tuple = ()
 
     @property
     def parcial(self) -> bool:
@@ -138,5 +144,11 @@ class MemoriaDeConversa:
         valor = (texto or "").strip() or None
         return Resposta(valor=valor, slot=None, turno_de_origem=None,
                         abstencao=valor is None,
+                        # getattr com default: `texto` é o `Resposta(str)` da
+                        # biblioteca, mas qualquer operação de string sobre
+                        # ele (.strip(), concatenação) devolve `str` puro e
+                        # descarta `.fatos`/`.alertas` — a armadilha da Task 2.
+                        fatos=getattr(texto, "fatos", ()),
+                        alertas=getattr(texto, "alertas", ()),
                         indice_utilizado="enumerar_total" if (filtros is None
                             and valor and agregativa) else None)

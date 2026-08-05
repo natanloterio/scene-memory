@@ -135,7 +135,9 @@ class Sessao:
                             "parcial": resposta.parcial,
                             "outros_slots": list(resposta.outros_slots),
                             "filtros_aplicados": getattr(resposta, 'filtros_aplicados', None),
-                            "indice_utilizado": getattr(resposta, 'indice_utilizado', None)} if resposta else None,
+                            "indice_utilizado": getattr(resposta, 'indice_utilizado', None),
+                            "fatos": [vars(f) for f in resposta.fatos],
+                            "alertas": [vars(a) for a in resposta.alertas]} if resposta else None,
                 "fatos_extraidos": [list(fato) for fato in turno.fatos],
             }
             self.historico.append(registro)
