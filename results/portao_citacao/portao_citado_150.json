@@ -1,0 +1,1221 @@
+{
+  "method": "scene-reader",
+  "n": 150,
+  "acc": 0.42,
+  "by_kind": {
+    "count": {
+      "acc": 0.3055555555555556,
+      "n": 72
+    },
+    "value": {
+      "acc": 0.5256410256410257,
+      "n": 78
+    }
+  },
+  "avg_words": 1324.6666666666667,
+  "retriever": "bm25",
+  "per_example": [
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "e47becba",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "business administration"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "118b2229",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "45 minutes each way"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "51a45a95",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "last sunday"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "58bf7951",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "the glass menagerie"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "1e043500",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "summer vibes playlist on spotify"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "c5e8278d",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "johnson"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "6ade9755",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "serenity yoga"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "6f9b354f",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a lighter shade of gray"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "58ef2f1c",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "February"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "f8c5f88b",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a sports store downtown"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "5d3d2817",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "marketing specialist at a small startup"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "7527f7e2",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "$800"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "c960da58",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "20"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "3b6f954b",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "university of melbourne"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "726462e0",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "10%"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "94f70d80",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "4 hours"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "66f24dbb",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "yellow dress and a pair of earrings to match"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "ad7109d1",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "1 gbps"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "af8d2e46",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "7"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "dccbc061",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a staunch atheist"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "c8c3f81d",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "nike"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "8ebdbe50",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "data science"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "6b168ec8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "three"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "75499fd8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "golden retriever"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "21436231",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "12"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "95bcc1c8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "10"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "0862e8bf",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "luna"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "853b0a1d",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "18"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "a06e4cfe",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "3:1 with a dash of citrus bitters"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "37d43f65",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "16gb"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "b86304ba",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "triple what i paid for it"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "d52b4f67",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "Not mentioned in the provided facts."
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "25e5aa4f",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "UCLA"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "caf9ead2",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "5 hours"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "8550ddae",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "lavender gin fizz"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "60d45044",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "japanese short-grain rice"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "3f1e9474",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "sarah"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "86b68151",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "IKEA"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "577d4d32",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "7 pm"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "ec81a493",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "500"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "15745da0",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "three months"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "e01b8e2f",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "hawaii"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "bc8a6e93",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a lemon blueberry cake"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "ccb36322",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "spotify"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "001be529",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "over a year of uncertainty"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "b320f3f8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "rare blue snaggletooth action figure"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "19b5f2b3",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "two weeks"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "4fd1909e",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "xfinity center"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "545bd2b5",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "2 hours"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "8a137a7f",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "philips led bulb"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "76d63226",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "55-inch"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "86f00804",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "the seven husbands of evelyn hugo"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "8e9d538c",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "17"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "311778f1",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "10"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "c19f7a0b",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "around 6:30 pm on weekdays"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "4100d0a0",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "irish and italian"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "29f2956b",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "30 minutes"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "1faac195",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "denver, colorado"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "faba32e5",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "24 hours"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "f4f1d8a4",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "sister"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "c14c00dd",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "not stated"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "36580ce8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "bronchitis"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "3d86fd0a",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a coffee shop in the city"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "a82c026e",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "dark souls 3 dlc"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "0862e8bf_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "Not mentioned in the provided facts."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "15745da0_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "three months"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "bc8a6e93_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "19b5f2b3_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "Not specified"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "29f2956b_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "Not mentioned in the provided facts."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "f4f1d8a4_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a silver necklace with a small pendant from a local boutique store"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "0a995998",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "6d550036",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_59c863d7",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "b5ef892d",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "e831120c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3.5"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "3a704032",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_d84a3211",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "160"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "aae3761f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "10"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_f2262a51",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because the provided facts do not contain information about how many doctors you visited.\nUsed: none"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "dd2973ad",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "c4a1ceb8",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_a56e767c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "6cb6f249",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "10"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "46a3abf7",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "36b9f61e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$1,200"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "28dc39ac",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_2f8be40d",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2e6d26dc",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_15e38248",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1 (fixed)"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "88432d0a",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "0"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "80ec1f4f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "d23cf73b",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_7fce9456",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "d682f1a2",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "one"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "7024f17c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "30-minute jog, 2 hours per session (past) or one or two sessions a week (planned)"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_5501fe77",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "TikTok"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_2ba83207",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Walmart"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2318644b",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Information not available"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2ce6a0f2",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_d12ceb0e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not enough information"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "00ca467f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "b3c15d39",
+      "category": "multi-session",
+      "unscoreable": true,
+      "pred": "5"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_31ff4165",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "eeda8a6d",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "16"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2788b940",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "4"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "60bf93ed",
+      "category": "multi-session",
+      "unscoreable": true,
+      "pred": "5"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "9d25d4e0",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "129d1232",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$5,000"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "60472f9c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_194be4b3",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "a9f6b44c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "d851d5ba",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$2,750"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "5a7937c8",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_ab202e7f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "4"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_e05b82a6",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "6"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_731e37d7",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$220"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "edced276",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "15"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "10d9b85a",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "e3038f8c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "97"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2b8f3739",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$120"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "1a8a66a6",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "c2ac3c61",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "three"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "bf659f65",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_372c3eed",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "8"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "gpt4_2f91af09",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "23"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "81507db6",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "88432d0a_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "0"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "80ec1f4f_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "0"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "eeda8a6d_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "None"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "60bf93ed_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "edced276_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_372c3eed_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not enough information"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "8a2466db",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "Adobe Premiere Pro"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "06878be2",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "godox v1"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "75832dbd",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "neurips, cvpr, icml, iclr, iccv"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "0edc2aef",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I do not have information about your plans for a trip to Miami.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "35a27287",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I don't have enough information about your current location to provide specific local recommendations."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "32260d93",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I don't have information about your preferences for shows or movies."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "195a1a1b",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "You could try doing a body scan meditation by Insight Timer, which is a 10-minute guided meditation to help you relax and release tension. You might also enjoy practicing guided imagery exercises focused on coping with emotions and finding comfort, or you could work on your goal of keeping a dream journal. Additionally, since you"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "afdc33df",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "10"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "caf03d32",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I recently figured out how to use the slow cooker and made a delicious beef stew."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "54026fce",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I like the idea of virtual coffee breaks."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "06f04340",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I cannot answer this question because the provided facts do not contain information about your \"homegrown ingredients\" or any specific plans for what you are serving for dinner this weekend.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "6b7dfb22",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "social media (e.g., instagram, facebook)"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "1a1907b4",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "pimm's cup with a twist"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "09d032c9",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "No information provided.\nUsed: none"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "38146c39",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "No information provided.\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "d24813b1",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "a batch of chocolate chip cookies"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "57f827a0",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "Since you are planning to replace your current dresser with a mid-century modern one made of walnut with a satin finish and brass accents, you might want to consider how that new piece fits into your layout."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "95228167",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "coil-tap or coil-splitting feature"
+    }
+  ],
+  "n_unscoreable": 20,
+  "acc_scoreable": 0.4846153846153846
+}

@@ -1,0 +1,3397 @@
+{
+  "method": "scene-reader",
+  "n": 422,
+  "acc": 0.2890995260663507,
+  "by_kind": {
+    "count": {
+      "acc": 0.24193548387096775,
+      "n": 186
+    },
+    "value": {
+      "acc": 0.326271186440678,
+      "n": 236
+    }
+  },
+  "avg_words": 1286.5568720379147,
+  "retriever": "bm25",
+  "per_example": [
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "e47becba",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "business administration"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "118b2229",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "45 minutes each way"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "51a45a95",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "last sunday"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "58bf7951",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "the glass menagerie"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "1e043500",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "summer vibes playlist on spotify"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "c5e8278d",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "johnson"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "6ade9755",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "serenity yoga"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "6f9b354f",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a lighter shade of gray"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "58ef2f1c",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "February"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "f8c5f88b",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a sports store downtown"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "5d3d2817",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "marketing specialist at a small startup"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "7527f7e2",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "$800"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "c960da58",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "20"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "3b6f954b",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "university of melbourne"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "726462e0",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "10%"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "94f70d80",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "4 hours"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "66f24dbb",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "yellow dress and a pair of earrings to match"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "ad7109d1",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "1 gbps"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "af8d2e46",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "7"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "dccbc061",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a staunch atheist"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "c8c3f81d",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "nike"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "8ebdbe50",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "data science"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "6b168ec8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "three"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "75499fd8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "golden retriever"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "21436231",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "12"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "95bcc1c8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "10"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "0862e8bf",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "luna"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "853b0a1d",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "18"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "a06e4cfe",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "3:1 with a dash of citrus bitters"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "37d43f65",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "16gb"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "b86304ba",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "triple what i paid for it"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "d52b4f67",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "Not mentioned in the provided facts."
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "25e5aa4f",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "UCLA"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "caf9ead2",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "5 hours"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "8550ddae",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "lavender gin fizz"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "60d45044",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "japanese short-grain rice"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "3f1e9474",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "sarah"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "86b68151",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "IKEA"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "577d4d32",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "7 pm"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "ec81a493",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "500"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "15745da0",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "three months"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "e01b8e2f",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "hawaii"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "bc8a6e93",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a lemon blueberry cake"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "ccb36322",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "spotify"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "001be529",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "over a year of uncertainty"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "b320f3f8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "rare blue snaggletooth action figure"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "19b5f2b3",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "two weeks"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "4fd1909e",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "xfinity center"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "545bd2b5",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "2 hours"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "8a137a7f",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "philips led bulb"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "76d63226",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "55-inch"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "86f00804",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "the seven husbands of evelyn hugo"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "8e9d538c",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "17"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "311778f1",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "10"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "c19f7a0b",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "around 6:30 pm on weekdays"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "4100d0a0",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "irish and italian"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "29f2956b",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "30 minutes"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "1faac195",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "denver, colorado"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "faba32e5",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "24 hours"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "f4f1d8a4",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "sister"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "c14c00dd",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "not stated"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "36580ce8",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "bronchitis"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "3d86fd0a",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a coffee shop in the city"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "a82c026e",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "dark souls 3 dlc"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "0862e8bf_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "Not mentioned in the provided facts."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "15745da0_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "three months"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "bc8a6e93_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "19b5f2b3_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "Not specified"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "29f2956b_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "Not mentioned in the provided facts."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "f4f1d8a4_abs",
+      "category": "single-session-user",
+      "unscoreable": false,
+      "pred": "a silver necklace with a small pendant from a local boutique store"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "0a995998",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "6d550036",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_59c863d7",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "b5ef892d",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "e831120c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3.5"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "3a704032",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_d84a3211",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "160"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "aae3761f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "10"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_f2262a51",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because the provided facts do not contain information about how many doctors you visited.\nUsed: none"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "dd2973ad",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "c4a1ceb8",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_a56e767c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "6cb6f249",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "10"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "46a3abf7",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "36b9f61e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$1,200"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "28dc39ac",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_2f8be40d",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2e6d26dc",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_15e38248",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1 (fixed)"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "88432d0a",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "0"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "80ec1f4f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "d23cf73b",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_7fce9456",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "d682f1a2",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "one"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "7024f17c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "30-minute jog, 2 hours per session (past) or one or two sessions a week (planned)"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_5501fe77",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "TikTok"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_2ba83207",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Walmart"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2318644b",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Information not available"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2ce6a0f2",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_d12ceb0e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not enough information"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "00ca467f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "b3c15d39",
+      "category": "multi-session",
+      "unscoreable": true,
+      "pred": "5"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_31ff4165",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "eeda8a6d",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "16"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2788b940",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "4"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "60bf93ed",
+      "category": "multi-session",
+      "unscoreable": true,
+      "pred": "5"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "9d25d4e0",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "129d1232",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$5,000"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "60472f9c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_194be4b3",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "a9f6b44c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "d851d5ba",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$2,750"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "5a7937c8",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_ab202e7f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "4"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_e05b82a6",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "6"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_731e37d7",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$220"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "edced276",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "15"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "10d9b85a",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "e3038f8c",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "97"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2b8f3739",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$120"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "1a8a66a6",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "c2ac3c61",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "three"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "bf659f65",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_372c3eed",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "8"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "gpt4_2f91af09",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "23"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "81507db6",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "88432d0a_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "0"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "80ec1f4f_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "0"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "eeda8a6d_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "None"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "60bf93ed_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "edced276_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_372c3eed_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not enough information"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "8a2466db",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "Adobe Premiere Pro"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "06878be2",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "godox v1"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "75832dbd",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "neurips, cvpr, icml, iclr, iccv"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "0edc2aef",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I do not have information about your plans for a trip to Miami.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "35a27287",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I don't have enough information about your current location to provide specific local recommendations."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "32260d93",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I don't have information about your preferences for shows or movies."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "195a1a1b",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "You could try doing a body scan meditation by Insight Timer, which is a 10-minute guided meditation to help you relax and release tension. You might also enjoy practicing guided imagery exercises focused on coping with emotions and finding comfort, or you could work on your goal of keeping a dream journal. Additionally, since you"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "afdc33df",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "10"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "caf03d32",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I recently figured out how to use the slow cooker and made a delicious beef stew."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "54026fce",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I like the idea of virtual coffee breaks."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "06f04340",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I cannot answer this question because the provided facts do not contain information about your \"homegrown ingredients\" or any specific plans for what you are serving for dinner this weekend.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "6b7dfb22",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "social media (e.g., instagram, facebook)"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "1a1907b4",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "pimm's cup with a twist"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "09d032c9",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "No information provided.\nUsed: none"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "38146c39",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "No information provided.\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "d24813b1",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "a batch of chocolate chip cookies"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "57f827a0",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "Since you are planning to replace your current dresser with a mid-century modern one made of walnut with a satin finish and brass accents, you might want to consider how that new piece fits into your layout."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "95228167",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "coil-tap or coil-splitting feature"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "505af2f5",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "You have already started making your own flavored creamer with almond milk, vanilla extract, and honey."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "75f70248",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I cannot determine if your living room is causing your sneezing based on the information provided.\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "d6233ab6",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I cannot provide an answer to that question as there is no information regarding your high school or feelings about a reunion in the provided facts."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "1da05512",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "Since you are currently experiencing issues with your home network's storage capacity and believe a NAS would be more convenient and provide more storage, it may be worth considering based on your specific needs for convenience and space."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "fca70973",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I can recommend some upcoming theme park events, specifically those featuring thrill rides, unique food experiences, nighttime shows, or Halloween-themed events. You might also be interested in the Universal Studios Hollywood VIP experience's gourmet buffet and behind-the-scenes tour."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "b6025781",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "lentil or mushroom bolognese"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "a89d7624",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "You can visit Red Rocks Amphitheater, where you previously had a great time meeting the lead singer of the Killers, Brandon Flowers."
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "b0479f84",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "our planet, free solo, and tiger king"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "1d4e3b97",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "Not applicable"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "07b6f563",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "screen protector, phone wallet case, wireless charging power bank"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "1c0ddc50",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "You could listen to storytelling podcasts like \"How I Built This\" or \"Stuff You Should Know,\" which feature inspiring stories of entrepreneurs, or explore other genres such as true crime, self-improvement, history, and science. Additionally, you might consider using your commute time for mindful breathing or short meditation sessions to help manage"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "0a34ad58",
+      "category": "single-session-preference",
+      "unscoreable": true,
+      "pred": "I'm still nervous about the trip."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "d3ab962e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not mentioned."
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "2311e44b",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "190"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "cc06de0d",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$6"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "a11281a2",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "100"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "4f54b7c9",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "85fa3a3f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$50"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "9aaed6a3",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1%"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "1f2b8d4f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$750"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "e6041065",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "40%"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "51c32626",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "not stated"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "d905b33f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "20%"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "7405e8b1",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Yes"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "f35224e0",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "30"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "6456829e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "5 for tomatoes and 3 for cucumbers."
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "a4996e51",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "50"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "3c1045c8",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "not stated\nUsed: 1-40"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "60036106",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2,000"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "681a1674",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "e25c3b8d",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$300"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "4adc0475",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "several goals and two assists"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "4bc144e2",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$15 and $50"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "ef66a6e5",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "5025383b",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "photography, cooking"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "a1cc6108",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "The provided facts do not contain information about your age or the date of Alex's birth."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "9ee3ecd6",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "300"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "3fdac837",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "8"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "91b15a6e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$5,150"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "27016adc",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "10%"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "720133ac",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$75"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "77eafa52",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$2,498"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "8979f9ec",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3\n38"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "0100672e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$12"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "a96c20ee",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Harvard University"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "92a0aa75",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3 years and 9 months"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "3fe836c9",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$12,500"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "1c549ce4",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$140"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "6c49646a",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1,800"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "1192316e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "about an hour"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "0ea62687",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "67e0d0f2",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "12"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "bb7c3b45",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$300"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "ba358f49",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not specified"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "61f8c8f8",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "10 minutes"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "60159905",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "ef9cf60a",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$200"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "73d42213",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1:00 pm"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "bc149d6b",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "50-pound batch"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "099778bb",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "20%"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "09ba9854",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$50"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "d6062bb9",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "2003"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "157a136e",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not enough information"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "c18a7dc8",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "I do not have information about your graduation year or age."
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "a3332713",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$200"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "55241a1f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "33"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "a08a253f",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "4"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "f0e564bc",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$1300"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "078150f1",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$50"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "8cf4d046",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "3.86"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "a346bb18",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "12"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "37f165cf",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "440, 341"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "8e91e7d9",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "I am sorry, but the provided facts do not contain information regarding the number of siblings you have."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "87f22b4a",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "40 dozen"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "e56a43b9",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$5"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "efc3f7c2",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "30 minutes"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "21d02d0d",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2311e44b_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "6456829e_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "5"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "e5ba910e_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "$378"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "a96c20ee_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Harvard University"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "ba358f49_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "09ba9854_abs",
+      "category": "multi-session",
+      "unscoreable": false,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_59149c77",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not specified"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_f49edff3",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "the day I helped my cousin pick out stuff for her baby shower, the day I ordered a customized phone case for my friend's birthday, the day I helped my friend prepare the nursery"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "71017276",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "b46e15ed",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_fa19884c",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not enough information"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "0bc8ad92",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "af082822",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The provided facts do not contain information regarding the specific number of weeks ago that you attended the friends and family sale at Nordstrom."
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_4929293a",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Michael's engagement party"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_b5700ca9",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "today"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "9a707b81",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "1"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_1d4ab0c9",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_e072b769",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not specified"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "0db4c65d",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not mentioned."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_1d80365e",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_7f6b06db",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "1. Yosemite, 2. Big Sur and Monterey, 3. Eastern Sierra (planned)\n\nWait, the question asks for \"trips I took\" (past tense). Based on the facts provided:\n1. Solo camping trip to Yosemite (Fact 28)\n2. Road trip to Big"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_6dc9b45b",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "a week"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_8279ba02",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "16"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_18c2b244",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "I used a Buy One Get One Free coupon on Luvs diapers at Walmart, I redeemed $12 cashback for a $10 Amazon gift card from Ibotta, I signed up for the rewards program at ShopRite."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_a1b77f9c",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Information not provided."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_1916e0ea",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_7a0daae1",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "0"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_468eb063",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not mentioned in facts."
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_7abb270c",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Metropolitan Museum of Art, Modern Art Museum, Museum of Contemporary Art, Science Museum, Natural History Museum."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_1e4a8aeb",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_4fc4f797",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "I cannot answer this question because the facts do not provide specific dates for when you received feedback from judges or when you tested your new suspension."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "4dfccbf7",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "I cannot answer this question because the provided facts do not include specific dates or a timeline for when you started your ukulele lessons."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_61e13b3c",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The provided facts do not contain information regarding the specific dates or the number of weeks between these two events.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_45189cb4",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2ebe6c90",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not specified."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_e061b84f",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "No information provided.\nUsed: None"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "370a8ff4",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not enough information."
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_d6585ce8",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "1. a few, 28. the billie eilish show in philly, 33. a music festival in the city, 51. concert with adam lambert at the prudential center in newark, nj, 52. music festival in brooklyn, 53."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_4ef30696",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "I cannot answer this question because the provided facts do not include specific dates or a timeline of days for when you finished \"The Nightingale\" or started \"The Hitchhiker's Guide to the Galaxy.\""
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_ec93e27f",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "train"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "6e984301",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The provided facts do not contain information regarding the specific date or time frame when you acquired your sculpting tools."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "8077ef71",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_f420262c",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "JetBlue, American Airlines, United Airlines"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_8e165409",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_74aed68e",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not stated"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "bcbe585f",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "0"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_21adecb5",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The provided facts do not contain information regarding the specific dates or number of months between these two events."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "5e1b23de",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "today"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_98f46fc6",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The question cannot be answered because the text only mentions that you are organizing a charity bake sale today and planning to mention your attendance at a charity gala tonight; it does not provide information on which occurred first."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_af6db32f",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not specified"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "eac54adc",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not enough information"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_7ddcf75f",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "today"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_a2d1d1f6",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "today"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_85da3956",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not mentioned."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_b0863698",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_68e94287",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The provided facts do not mention a #PlankChallenge."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_e414231e",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "I cannot answer this question because the provided facts do not include specific dates for when the mountain bike was fixed or when the road bike's pedals were upgraded."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_7ca326fa",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Alex, Emma, Rachel"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_7bc6cf22",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "0"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "2ebe6c92",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The Nightingale"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_e061b84g",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "71017277",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "b46e15ee",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "books for kids charity book drive event at my local library"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_d6585ce9",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "a group of friends"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_1e4a8aec",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "attended a gardening workshop in my neighborhood recently where i learned about companion planting"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_f420262d",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_59149c78",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "museum of modern art"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_e414231f",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "mountain bike"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_4929293b",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "I don't know."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_468eb064",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "I do not have information regarding who you met with during lunch last Tuesday."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_fa19884d",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because it is not mentioned in the provided facts.\nUsed: none"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "9a707b82",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "chocolate cake"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "eac54add",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "I do not have information regarding a business milestone from four weeks ago.\nUsed: none"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "4dfccbf8",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "not stated; however i'm not sure"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "0bc8ad93",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Yes"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "6e984302",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "No, you didn't mention an investment for a competition; you mentioned entering a local art competition with a sculpture category.\n\n39"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_8279ba03",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_b5700ca0",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "episcopal church"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_68e94288",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "#plankchallenge"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_2655b836",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_2487a7cb",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "data analysis using python"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_76048e76",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "bike"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_2312f94c",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Dell XPS 13"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "0bb5a684",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "7"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "08f4fc43",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "21"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2c63a862",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "15"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_385a5000",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "tomatoes"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "2a1811e2",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "23"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "bbf86515",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "4"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_5dcc0aab",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "white adidas sneakers"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_0b2f1d21",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The malfunction of the stand mixer."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "f0853d11",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "24"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_6ed717ea",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The dog bed for Max."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_70e84552",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "trimming the goats' hooves"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "a3838d2b",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "1"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_93159ced",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not specified"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_2d58bcd6",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The Nightingale"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_65aabe59",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "mesh network system"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "982b5123",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "3"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "b9cfe692",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "five and a half weeks"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_4edbafa2",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "3rd of June"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "c8090214",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "7"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_483dd43c",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The Crown"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "e4e14d04",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "three weeks"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "c9f37c46",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "about 3 months"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_2c50253f",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "7:15 am"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "dcfa8644",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "14"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_b4a80587",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "the arrival of the new prime lens"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_9a159967",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "American Airlines"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "cc6d1ec1",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "about three months"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_8c8961ae",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Europe"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_d9af6064",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "the new router"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_7de946e7",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "skin tag removal"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "d01c6aa8",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not specified"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "993da5e2",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "One month"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "a3045048",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "5"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_d31cdae3",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The provided facts do not contain information about a \"family road trip across the American Southwest.\""
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_cd90e484",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not mentioned"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_88806d6e",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Mark and Sarah"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "gpt4_4cd9eba1",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not enough information"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_93f6379c",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Page Turners"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "b29f3365",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "six weeks"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_2f56ae70",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "hulu, netflix, and amazon prime"
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "6613b389",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "2"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_78cf46a3",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The narrator received their new phone case."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_0a05b494",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "the tourist from Australia"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_1a1dc16d",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "the pride parade"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_2f584639",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The photo album was purchased two weeks ago, while the necklace was bought last weekend."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_213fd887",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "The charity 5k run."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_5438fa52",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "attendance at a cultural festival"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_c27434e8",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Ferrari model"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "gpt4_fe651585",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Alex"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "8c18457d",
+      "category": "temporal-reasoning",
+      "unscoreable": true,
+      "pred": "15"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_70e84552_abs",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because there is no information about \"purchasing three cows from Peter\" in the provided facts."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_93159ced_abs",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "I do not have information about your employment history at Google."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "982b5123_abs",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "I do not have information about an Airbnb in Sacramento."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "c8090214_abs",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Information not provided."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_c27434e8_abs",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Ferrari 288 gto model"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "gpt4_fe651585_abs",
+      "category": "temporal-reasoning",
+      "unscoreable": false,
+      "pred": "Not enough information."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "7161e7e2",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "12 am till 8 am"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "c4f10528",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "miss bee providore"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "89527b6b",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "Not mentioned in the provided facts."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "e9327a54",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I am sorry, but I do not have any information regarding a dessert shop with giant milkshakes in my records.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "4c36ccef",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "roscioli"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "6ae235be",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "The question asks about a specific refinery (Lake Charles) within a set of facts that only mention \"3 citgo refineries\" generally without naming them or detailing their specific internal processes. Therefore, the information is not available in the provided facts.\n\nSince I must provide an answer based *only* on the facts and the"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "7e00a6cb",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information about a specific hostel recommendation in Amsterdam."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "1903aded",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information about a list of jobs for seniors."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "ceb54acb",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information about that in my records.\nUsed: 1-40"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "f523d9fe",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "doc martin"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "0e5e2d1a",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I'm sorry, but I don't have information about a specific study in the journal \"Music and Medicine\" or the number of subjects involved in such a study.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "fea54f57",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I am sorry, but I do not have any information regarding a \"Fifth Album\" or specific songs that exemplify a band's growth in my records.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "cc539528",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information regarding specific back-end programming languages."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "dc439ea3",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I am sorry, but the provided facts do not contain information regarding a specific traditional game performed by skilled dancers at powwows."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "18dcd5a5",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I am sorry, but I do not have information regarding the number of mummies in the \"Lost Temple of the Djinn\" one-shot based on the facts provided.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "488d3006",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I cannot provide a specific trail name as it is not mentioned in your records."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "58470ed2",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information regarding what Borges said about the center and circumference of the Library.\n\nUsed: 1-36"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "8cf51dda",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because the provided facts do not contain information regarding specific objectives for a grant aim page."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "1d4da289",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I don't see why companies need to go through all this trouble just to protect my data."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "8464fc84",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I am sorry, but I do not have information about a specific deli near the Vatican in my records."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "8aef76bc",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because there is no information regarding a \"newspaper flower vase\" or any specific sealants in the provided facts."
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "71a3fd6b",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "+49 (0) 62 32 / 14 23 - 0"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "2bf43736",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "The second chapter of the first book of the second part is titled \"the purgative way\"."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "70b3e69b",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information regarding a specific Spanish-Catalan singer-songwriter who supports unity between Catalonia and Spain in my records."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "8752c811",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "ahrefs"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "3249768e",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because the provided facts do not contain information regarding a specific list of five bottles for gin-based cocktails or any recommendation for a \"fifth\" bottle.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "1b9b7252",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information regarding a specific website for \"The Mountain Meditation\" or \"The Body Scan Meditation.\""
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "1568498a",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "28. Kg3 be6"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "6222b6eb",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I cannot provide information on which specific algorithm is implemented in the SIAC_GEE tool based on the provided facts."
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "e8a79c70",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "No information provided."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "d596882b",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information about a specific vegan eatery."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "e3fc4d6e",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I am sorry, but the provided facts do not contain information regarding a \"fusion breakthrough,\" \"Lawrence Livermore National Laboratory,\" or the \"President's Chief Advisor for Science and Technology.\"\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "51b23612",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information regarding a specific Soviet cartoon in my records."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "3e321797",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I'm sorry, but I don't have information regarding how long to leave tomato juice and lemon juice on your face."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "e982271f",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information about your past conversations regarding music venues in Portland.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "352ab8bd",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I am sorry, but I do not have information regarding the specific framerate improvements of the HAMT agent in that paper."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "fca762bc",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because the provided facts do not mention specific names or types of language learning apps, only that the user is using \"language learning apps\" in general."
+    },
+    {
+      "kind": "count",
+      "hit": true,
+      "id": "7a8d0b71",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "$2,000"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "a40e080f",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because the provided facts do not mention any other companies besides Triumvirate."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "8b9d4367",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I'm sorry, but I don't have any information regarding a company in the rug-manufacturing industry or private sector businesses in Chaudhary.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "5809eb10",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information regarding the specific year the construction of the house began in the Bajimaya v Reward Homes Pty Ltd case."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "41275add",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I'm sorry, but I don't have any information regarding a Mayo Clinic video or a discussion about workplace posture in my records."
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "4388e9dd",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "an untidy, stained white shirt"
+    },
+    {
+      "kind": "count",
+      "hit": false,
+      "id": "4baee567",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "No information provided.\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "561fabcd",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "fissionator"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "b759caee",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information regarding an Instagram handle for a UK-based designer."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "ac031881",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "liv"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "28bcfaac",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "musictheory.net"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "16c90bf4",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "pilsner"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "c8f1aeed",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I cannot answer this question because the provided facts do not contain information about specific states, fracking regulations in the Marcellus Shale, or groundwater monitoring requirements.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "eaca4986",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I do not have information about a specific chord progression for a second song, as my records only indicate your goal to create a sad song with notes."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "c7cf7dfd",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I am sorry, but the provided facts do not contain information about an online store based in India that sells traditional Indian fabrics, threads, and embellishments.\n\nNone"
+    },
+    {
+      "kind": "value",
+      "hit": true,
+      "id": "e48988bc",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "Patagonia"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "1de5cff2",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I am sorry, but I do not have information regarding a specific high-end fashion brand that uses wild rubber from the Amazon rainforest in my records.\n\nUsed: None"
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "65240037",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "I don't have information about a specific recommended dilution ratio for tea tree oil."
+    },
+    {
+      "kind": "value",
+      "hit": false,
+      "id": "778164c6",
+      "category": "single-session-assistant",
+      "unscoreable": false,
+      "pred": "escovitch fish"
+    }
+  ],
+  "n_unscoreable": 66,
+  "acc_scoreable": 0.3342696629213483
+}
