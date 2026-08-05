@@ -24,14 +24,14 @@ O resto ainda é encanamento do harness de eval, e a lista do que falta sair de
 lá está em demo/chat/ACHADOS.md.
 """
 from .client import LLMClient, check_client
-from .memory import SceneMemory, Turn
+from .memory import Resposta, SceneMemory, Turn
 from .reader.clients import make_client, register_client, set_token_budget
 from .scene.assembly import build_scene
 from .scene.scene import Scene
 from .scene.session_facts import extract_session_facts
 from .scene.utterance import Utterance, split_utterance
 
-__all__ = ["LLMClient", "Scene", "SceneMemory", "Turn",
+__all__ = ["LLMClient", "Resposta", "Scene", "SceneMemory", "Turn",
            "Utterance", "__version__", "build_scene",
            "check_client", "extract_session_facts", "make_client",
            "register_client", "set_token_budget", "split_utterance"]

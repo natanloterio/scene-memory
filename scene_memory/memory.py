@@ -97,6 +97,25 @@ class Recollection:
         return bool(self.other_matching_slots)
 
 
+class Resposta(str):
+    """O texto da leitura, com a proveniência do que o compôs.
+
+    Herda de `str` DE PROPÓSITO: `answer()` é consumido pelo eval e por testes
+    que comparam, medem e serializam o retorno como string. Trocar por uma
+    dataclass obrigaria a editar todos eles — e o eval é o artefato medido.
+
+    ATENÇÃO: operação de string devolve `str` PURO e DESCARTA `fatos` e
+    `alertas`. `resposta.strip()` perde a proveniência. Quem precisa dela
+    guarda o objeto antes de mexer no texto.
+    """
+
+    def __new__(cls, texto: str, fatos: tuple = (), alertas: tuple = ()):
+        obj = super().__new__(cls, texto)
+        obj.fatos = tuple(fatos)
+        obj.alertas = tuple(alertas)
+        return obj
+
+
 class SceneMemory:
     """Memória conversacional: recebe texto, extrai e mantém a cena.
 
@@ -218,7 +237,7 @@ class SceneMemory:
             cache_dir=self._cache_dir)
 
     def answer(self, question: str, *, gate_assistant: bool = False,
-               enumerate_totals: bool = False) -> str:
+               enumerate_totals: bool = False) -> Resposta:
         """A leitura da biblioteca: lê a cena inteira e responde em texto.
 
         Método da MEMÓRIA, não da cena. A `Scene` é estrutura pura — nenhum
@@ -257,7 +276,7 @@ class SceneMemory:
         # compartilhado com as demais leituras.
         prompt = f"Facts:\n{fatos}\n\nQuestion: {clean}\nAnswer:"
         if not enumerate_totals:
-            return self._select_client.complete(SYSTEM_LEITOR, prompt)
+            return Resposta(self._select_client.complete(SYSTEM_LEITOR, prompt))
         # SEM think aqui: gemma+think via Ollama devolve resposta VAZIA (a
         # armadilha do §2f da pesquisa — gasta o orçamento pensando). O modelo
         # enumera bem e SOMA mal; a soma é recomputada por CÓDIGO
@@ -269,7 +288,7 @@ class SceneMemory:
             if hasattr(cliente, "num_predict"):
                 cliente.num_predict = max(tinha_teto or 0, 1024)
             bruto = cliente.complete(SYSTEM_LEITOR_ENUMERADO, prompt)
-            return recompute_total(bruto)
+            return Resposta(recompute_total(bruto))
         finally:
             if tinha_teto is not None:
                 cliente.num_predict = tinha_teto
