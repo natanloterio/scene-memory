@@ -83,7 +83,12 @@ class Sessao:
                     filtros = FilterBuilder().with_metadata("type", "location").build()
 
                 resposta = self.memoria.responde(pergunta_processada, filtros)
-                texto_resposta = frase(self.gerador, pergunta_processada, resposta)
+                if resposta.indice_utilizado == "enumerar_total":
+                    # a enumeração com o total JÁ É a resposta que se quer ver
+                    # (achado 19) — o frase() a resumiria de volta a um número.
+                    texto_resposta = resposta.valor
+                else:
+                    texto_resposta = frase(self.gerador, pergunta_processada, resposta)
             else:
                 resposta = None
                 texto_resposta = confirma_escrita(turno.fatos)

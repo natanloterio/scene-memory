@@ -192,3 +192,50 @@ def test_exportar_cena_nao_deadlocka(tmp_path):
     fio.join(timeout=5)
     assert not fio.is_alive(), "deadlock: a exportação segurou o lock e travou"
     assert resultado["cena"] == {} and resultado["historico"] == []
+
+
+# ---------------------------------------------------------------- achado 19
+def test_pergunta_agregativa_usa_leitura_enumerada(tmp_path):
+    """Pergunta agregativa ('total', 'ao todo') deve ler com o SYSTEM de
+    enumerar-antes-de-somar; as demais seguem byte-identicas ao caminho
+    medido (achado 19)."""
+    from scene_memory import SceneMemory
+    from scene_memory.scene.answer import SYSTEM, SYSTEM_ENUMERATE
+
+    class ClienteQueGrava:
+        model = "gravador"
+
+        def __init__(self):
+            self.systems = []
+
+        def complete(self, system, user):
+            self.systems.append(system)
+            return '{"s": "user", "r": "budget", "o": "100"}'
+
+    cliente = ClienteQueGrava()
+    memoria = SceneMemory(tmp_path, cliente, conversation_id="t")
+    memoria.remember("the budget is 100.", arbitrate=False)
+    cliente.systems.clear()
+
+    memoria.answer("what is the budget?")
+    assert cliente.systems == [SYSTEM]
+    memoria.answer("what is the total budget in all?", enumerate_totals=True)
+    assert cliente.systems[-1] == SYSTEM_ENUMERATE
+
+    from memoria import AGREGATIVA
+    assert AGREGATIVA.search("Qual é o orçamento atual total?")
+    assert AGREGATIVA.search("how much did I spend in all?")
+    assert not AGREGATIVA.search("Onde eu moro?")
+
+
+def test_recompute_total_corrige_a_soma_do_leitor():
+    """O leitor enumera bem e soma mal (medido: linhas somando 1.790.000 com
+    'Total: 1.840.000'). A soma vira código; texto sem o formato volta intacto."""
+    from scene_memory.scene.answer import recompute_total
+
+    errado = ("dev: r$ 450.000\ninfra: r$ 170.000\npesquisa: r$ 150.000\n"
+              "marketing: r$ 110.000\nreserva: r$ 30.000\nTotal: 1.840.000")
+    corrigido = recompute_total(errado)
+    assert corrigido.endswith("Total: 910.000")
+    assert recompute_total("Porto") == "Porto"                 # sem formato
+    assert recompute_total("a: 3\nTotal: 3") == "a: 3\nTotal: 3"  # 1 item so

@@ -35,7 +35,8 @@ from pathlib import Path
 
 from .client import check_client
 from .scene.answer import SYSTEM as SYSTEM_LEITOR
-from .scene.answer import render_scene, wants_assistant_facts
+from .scene.answer import SYSTEM_ENUMERATE as SYSTEM_LEITOR_ENUMERADO
+from .scene.answer import recompute_total, render_scene, wants_assistant_facts
 from .scene.assembly import build_scene
 from .scene.query import matching_slots, resolve_query_llm_select
 from .scene.scene import Scene
@@ -216,7 +217,8 @@ class SceneMemory:
             version=self._version, passes=self._passes, progress=False,
             cache_dir=self._cache_dir)
 
-    def answer(self, question: str, *, gate_assistant: bool = False) -> str:
+    def answer(self, question: str, *, gate_assistant: bool = False,
+               enumerate_totals: bool = False) -> str:
         """A leitura da biblioteca: lê a cena inteira e responde em texto.
 
         Método da MEMÓRIA, não da cena. A `Scene` é estrutura pura — nenhum
@@ -244,8 +246,33 @@ class SceneMemory:
             raise ValueError("pergunta vazia")
         incluir = wants_assistant_facts(clean) if gate_assistant else True
         fatos = render_scene(self._scene_for(clean), include_assistant=incluir)
-        return self._select_client.complete(
-            SYSTEM_LEITOR, f"Facts:\n{fatos}\n\nQuestion: {clean}\nAnswer:")
+        # enumerate_totals=True: pergunta agregativa — enumerar itens com o
+        # valor CORRENTE de cada um e somar (achado 19 do demo: "orçamento
+        # atual total?" respondia o slot 'inicial' com confiança). Opt-in:
+        # o default segue byte-idêntico ao caminho medido. No caminho
+        # enumerado, raciocínio LIGADO e orçamento de saída maior — a receita
+        # medida da rota de contagem (enumerar sem raciocínio erra a soma;
+        # foi o que a primeira rodada do achado 19 mostrou: somou 1.840.000
+        # de linhas que não somam isso). Restaurados em seguida: o cliente é
+        # compartilhado com as demais leituras.
+        prompt = f"Facts:\n{fatos}\n\nQuestion: {clean}\nAnswer:"
+        if not enumerate_totals:
+            return self._select_client.complete(SYSTEM_LEITOR, prompt)
+        # SEM think aqui: gemma+think via Ollama devolve resposta VAZIA (a
+        # armadilha do §2f da pesquisa — gasta o orçamento pensando). O modelo
+        # enumera bem e SOMA mal; a soma é recomputada por CÓDIGO
+        # (recompute_total), que é determinístico. Só o teto de saída sobe,
+        # restaurado em seguida (o cliente é compartilhado).
+        cliente = self._select_client
+        tinha_teto = getattr(cliente, "num_predict", None)
+        try:
+            if hasattr(cliente, "num_predict"):
+                cliente.num_predict = max(tinha_teto or 0, 1024)
+            bruto = cliente.complete(SYSTEM_LEITOR_ENUMERADO, prompt)
+            return recompute_total(bruto)
+        finally:
+            if tinha_teto is not None:
+                cliente.num_predict = tinha_teto
 
     @classmethod
     def for_scene(cls, scene: Scene, client) -> "SceneMemory":

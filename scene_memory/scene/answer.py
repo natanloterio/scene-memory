@@ -47,6 +47,61 @@ SYSTEM = (
     "a past/previous state. Answer with ONLY the value, no explanation."
 )
 
+# A variante para pergunta AGREGATIVA ("qual o total?", "how many ao todo") —
+# a receita do enumerar-antes-de-contar, o único mecanismo de prompt que pagou
+# grande na pesquisa (+6 nas 113 de contagem): trocar SÓ a última frase pelo
+# procedimento, sem empilhar instruções e sem licença de abstenção (empilhar
+# as duas custou -15 em 156 — lição registrada). Opt-in: o caminho default de
+# answer() segue byte-idêntico ao medido.
+SYSTEM_ENUMERATE = SYSTEM.replace(
+    "Answer with ONLY the value, no explanation.",
+    "The question asks for a TOTAL or an aggregate. Do not answer at once. "
+    "First write one line per item, each as 'name: current value'. List ONLY "
+    "the individual parts the question sums over — a line that already "
+    "represents the whole (an overall or initial total) is the answer to "
+    "recompute, never an item to list. Use the MOST RECENT value of each "
+    "part; when the facts say an amount was added to or taken from a part, "
+    "the value you list must already reflect that. Then add up what you "
+    "listed. Finish with a single last line, exactly: Total: <the value>")
+
+
+_LINHA_ITEM = re.compile(r"^(?!total\b).*?:\s*.*?([\d][\d.,]*)\s*$",
+                         re.I | re.M)
+_LINHA_TOTAL = re.compile(r"^(total\s*:\s*)(.*)$", re.I | re.M)
+
+
+def _numero(bruto: str) -> float | None:
+    """'450.000' (milhar BR) / '450,000' (milhar EN) / '26.5' -> float."""
+    limpo = bruto.strip().rstrip(".,")
+    if re.fullmatch(r"\d{1,3}(\.\d{3})+", limpo):
+        return float(limpo.replace(".", ""))
+    if re.fullmatch(r"\d{1,3}(,\d{3})+", limpo):
+        return float(limpo.replace(",", ""))
+    try:
+        return float(limpo.replace(",", "."))
+    except ValueError:
+        return None
+
+
+def recompute_total(texto: str) -> str:
+    """Soma por código a enumeração do leitor e corrige a linha Total.
+
+    A receita da leitura agregativa: o modelo ENUMERA bem e SOMA mal (medido:
+    listou linhas que somam 1.790.000 e escreveu 'Total: 1.840.000'). Quando a
+    resposta tem >= 2 linhas-item numéricas e uma linha 'Total:', o total é
+    recomputado deterministicamente. Sem esse formato, o texto volta intacto.
+    """
+    if not texto or not _LINHA_TOTAL.search(texto):
+        return texto
+    corpo = _LINHA_TOTAL.split(texto)[0]
+    valores = [_numero(m.group(1)) for m in _LINHA_ITEM.finditer(corpo)]
+    valores = [v for v in valores if v is not None]
+    if len(valores) < 2:
+        return texto
+    soma = sum(valores)
+    novo = f"{soma:,.0f}".replace(",", ".") if soma == int(soma) else f"{soma:.2f}"
+    return _LINHA_TOTAL.sub(lambda m: f"{m.group(1)}{novo}", texto, count=1)
+
 
 def render_scene(scene: Scene, include_assistant: bool = True) -> str:
     """The scene as compact numbered lines, every value in chronological order.

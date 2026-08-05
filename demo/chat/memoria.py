@@ -9,6 +9,7 @@ cada achado fechado encolheu o arquivo.
 Sobra a nomenclatura em português do demo e o objeto de protocolo. ZERO imports
 profundos: tudo vem do topo do pacote. Ver ACHADOS.md.
 """
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.error import URLError
@@ -16,6 +17,16 @@ from urllib.error import URLError
 from protocolo import PROTOCOLO_CONGELADO, Protocolo
 
 from scene_memory import Scene, SceneMemory, make_client
+
+
+# Pergunta AGREGATIVA: pede um total/soma sobre vários fatos. Detectada por
+# FORMA (PT + EN), nunca por rótulo — o mesmo princípio do roteador da
+# pesquisa. Achado 19: "qual é o orçamento atual total?" respondia o slot
+# 'orçamento inicial' com confiança; a leitura certa enumera os valores
+# correntes e soma (enumerar-antes-de-contar, +6 medido na pesquisa).
+AGREGATIVA = re.compile(
+    r"\b(total|ao todo|somando|soma de|quant[oa]s?\b.*\b(ao todo|no total)|"
+    r"how (many|much)|in all|combined|altogether)\b", re.I)
 
 
 @dataclass(frozen=True)
@@ -119,9 +130,13 @@ class MemoriaDeConversa:
                 # método da MEMÓRIA porque a cena sozinha não basta: os fatos do
                 # assistente saem de uma segunda extração que só ela sabe rodar,
                 # e só para pergunta dirigida a ele.
-                texto = self._memoria.answer(pergunta)
+                agregativa = bool(AGREGATIVA.search(pergunta))
+                texto = self._memoria.answer(pergunta,
+                                             enumerate_totals=agregativa)
         except (URLError, OSError) as erro:
             raise _erro_de_ollama(erro, self._protocolo) from erro
         valor = (texto or "").strip() or None
         return Resposta(valor=valor, slot=None, turno_de_origem=None,
-                        abstencao=valor is None)
+                        abstencao=valor is None,
+                        indice_utilizado="enumerar_total" if (filtros is None
+                            and valor and agregativa) else None)
