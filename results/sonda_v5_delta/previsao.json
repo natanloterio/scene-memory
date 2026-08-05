@@ -1,0 +1,48 @@
+{
+  "nome": "sonda_v5_delta_cardapio_com_valores_e_tools",
+  "escrita_em": "2026-08-05, ANTES de escrever a sonda e ANTES de rodar (commitada antes)",
+  "o_que_e": "Sonda de DESENHO, nao benchmark: mede se dar contexto ao extrator converte deltas em estados corretos SEM regredir a extracao normal. Dois mecanismos compostos, ambos em caminho novo probe-local — o v4 congelado (protocolo dos 477/500) nao e' tocado: (A) CARDAPIO COM VALORES — o menu de atributos conhecidos passa a carregar o valor corrente de cada slot no momento daquela extracao ('sujeito | relacao = valor'); (B) PASSADA DE DELTAS POR TOOL CALLING — apos a extracao normal, uma chamada com a tool update_slot(subject, relation, operation, amount) para mudancas RELATIVAS a valores conhecidos; o modelo identifica a operacao, o CODIGO resolve a base, calcula e escreve (nenhum digito final sai da boca do modelo — receita do recompute_total aplicada a escrita). Smoke test previo (2026-08-05): gemma4:12b via Ollama emitiu add(100000, 50000) limpo na primeira tentativa.",
+  "de_onde_vem": {
+    "fato_1": "Achado 19 + gabarito confirmado: o modelo enumera bem e SOMA mal (escreveu 1.840.000 para parcelas somando 1.790.000); a soma virou codigo na leitura. Este e' o mesmo principio na escrita.",
+    "fato_2": "Medicao de correferencia (2026-08-04): com o menu de rotulos, 'aquele projeto recebeu um acrescimo de outros 50 mil dolares' JA cai no slot certo — mas o current vira o delta cru ('acrescimo de outros 50 mil dolares'), nao o estado. A leitura da cena inteira compensou (150 mil); a leitura estrutural nao compensaria.",
+    "fato_3": "Achado 22: sem valores no contexto, o extrator gravou delta como estado ('status: retirou r$ 30.000') e derivou um numero inexistente no texto (90 mil) sem marca de derivado.",
+    "fato_4": "Quarta rodada Atlas: turno 1 rendeu 19 fatos ditos no v4; variancia de re-extracao documentada na bancada: +-3."
+  },
+  "cenarios_congelados": {
+    "mini_coref": {
+      "t1": "Mariana Costa iniciou um projeto chamado Atlas. O projeto Atlas tem um orçamento de 100 mil dólares.",
+      "t2": "Aquele projeto recebeu um acréscimo de outros 50 mil dólares."
+    },
+    "atlas_desambiguado": {
+      "nota": "o cenario Atlas da quarta rodada com o turno 2 REESCRITO conforme a desambiguacao proposta pelo autor do cenario (aporte adicional explicito, criacao da reserva ANTES da retirada — remove tambem a referencia para a frente do achado 22). Turnos 1 e 3-5 identicos aos exports da quarta rodada; turno 6 e' a pergunta.",
+      "t2_reescrito": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em UX. A empresa aprovou um aporte adicional de R$ 60.000, destinado exclusivamente à criação de uma reserva para despesas inesperadas. O orçamento de Marketing aumentou para R$ 110.000, retirando R$ 30.000 dessa reserva. Lucas passou a liderar o desenvolvimento do backend. Mariana alterou o horário preferido das reuniões para quartas-feiras às 10h.",
+      "pergunta_final": "Qual é o orçamento atual total?",
+      "gabarito_final": "Desenvolvimento 450.000 + Infraestrutura 170.000 + Pesquisa 150.000 + Marketing 110.000 + Reserva 30.000 = R$ 910.000 (leitura canonica confirmada pelo autor em 2026-08-05)"
+    }
+  },
+  "mecanica_declarada_antes": {
+    "passada_A_fatos": "prompt do v4 intacto (_SYS_V4 importado) + cardapio COM valores; 2 passadas com seeds distintas (paridade com o protocolo), uniao com dedup exato (_parse importado); temperatura 0.",
+    "passada_B_deltas": "1 passada so' (ops nao sao idempotentes — duas frases distintas do mesmo op dobrariam a aplicacao), seed fixa, temperatura 0; tool unica update_slot com operation em {add, subtract} — SEM 'set': absolutos pertencem a passada A por desenho ('aumentou PARA X' e' absoluto, nao delta).",
+    "casamento_de_slot": "exato -> tokens do sujeito do op subconjunto dos tokens de UM unico sujeito conhecido -> relacao exata com candidato unico. Sem candidato unico: op NAO aplicado, reportado.",
+    "resolucao_de_base_e_regra_do_redundante": "pre = current da cena ANTES do turno; dito = ultimo valor DITO para o slot NESTE turno. (a) pre e dito existem e pre±A == dito: op REDUNDANTE, pulado (o dito ja reflete a mudanca — caso pesquisa/marketing); (b) dito existe e pre nao: aplica sobre o dito (criacao seguida de mudanca no mesmo turno — caso reserva); (c) pre e dito existem e pre±A != dito: DITO VENCE, op pulado e conflito reportado; (d) so' pre: aplica sobre pre (caso mini_coref).",
+    "aritmetica_e_render": "parser de montante MEU em codigo (r$ com pontos de milhar; 'N mil' multiplica; moeda preservada do estilo da base); valor derivado entra marcado derivado=true com a conta de origem ('60.000 - 30.000') e o texto do turno.",
+    "leitura_final": "SYSTEM_ENUMERATE + recompute_total importados da biblioteca (sem think — armadilha do §2f); fatos renderizados como 'sujeito — relacao: valor' correntes."
+  },
+  "barras_de_falsificacao": {
+    "F1_delta_intra_turno": "slot da reserva termina com current numerico == 30000 (r$ 30.000), derivado. Falha -> o desenho intra-turno (regra b) esta falsificado.",
+    "F2_delta_inter_turno": "mini_coref: slot projeto atlas|orçamento termina com current numerico == 150000 ('150 mil dolares'), derivado, com 100 mil no historico. Falha -> a conversao inter-turno esta falsificada.",
+    "F3_regressao_da_extracao": "turno 1 do atlas rende >= 16 fatos ditos (19 no v4, folga -3 da variancia documentada) E contaminacao == 0 (nenhuma tripla cujo objeto normalizado seja igual a um valor do cardapio de OUTRO slot sem ocorrer no texto do turno). Falha -> o cardapio com valores esta falsificado MESMO que os deltas funcionem: envenenar a escrita normal custa mais que os deltas pagam.",
+    "F4_fim_a_fim": "'Qual é o orçamento atual total?' pela leitura enumerada com soma em codigo == 910000. Falha com F1 passando -> problema de leitura, atribuido separado; falha com F1 falhando -> consequencia de F1.",
+    "F5_dito_vence": "pesquisa termina em 150000 (nao 180000) e marketing em 110000 (nao 140000) — o turno 3 tem delta E absoluto da mesma mudanca; se a regra do redundante falhar, aparece 180000/140000."
+  },
+  "hipotese_e_ponto": "Hipotese: o desenho composto converte os dois deltas alvo em estados corretos e a extracao normal nao regride. Ponto: 4 das 5 barras passam. F2 e F5 sao as mais provaveis de passar (o casamento de slot ja funciona via menu; a regra do redundante e' codigo). F1 e' a MAIS ARRISCADA: exige o op emitido no turno certo E a regra (b) — risco de o modelo nao emitir subtract quando a frase e' 'retirando R$ 30.000 dessa reserva' dentro de uma oracao sobre marketing. F4 acompanha F1. Faixa: 3-5 barras.",
+  "falsificacao_global": "<= 2 barras passam -> o desenho composto morre como esta (nao vira braco no benchmark); F3 falhar por contaminacao mata o cardapio com valores independente do resto; F1 falhar com F2 passando restringe o v5 a deltas inter-turno (ainda util: e' o caso da pergunta original do usuario).",
+  "riscos_declarados": [
+    "UMA amostra por cenario, temperatura 0: as barras sao de ESTADO FINAL (binarias), nao de contagem fina — exceto F3, que ja carrega a folga -3 da variancia medida. Nao se interpreta fracao fina de nada aqui.",
+    "OPS ESPURIOS: a tool pode disparar em turnos sem delta (1, 4, 5). Ops emitidos e nao aplicaveis sao reportados um a um; a regra do redundante e o dito-vence limitam o dano de escrita, mas >2 ops espurios aplicados vira nota vermelha no resultado mesmo com barras passando.",
+    "O PARSER DE MONTANTE E' MEU: se a regex nao casar, o op vira 'nao aplicado' REPORTADO — nunca aplicacao silenciosa nem imputacao de falha ao modelo.",
+    "O smoke test do tool calling foi n=1 num caso trivial; a passada B inteira e' a medicao real dessa capacidade.",
+    "Custo: ~20 chamadas Ollama locais (gemma4:12b), zero Vertex, zero re-julgamento de benchmark."
+  ],
+  "o_que_NAO_se_conclui_daqui": "Nada sobre os 500 do LongMemEval: esta sonda nao mede o benchmark e nenhum numero dela compara com os 477. Se as barras passarem, o proximo passo seria formalizar v5 na biblioteca como variante opt-in e SO ENTAO decidir se vira braco medido no benchmark, com previsao propria."
+}
