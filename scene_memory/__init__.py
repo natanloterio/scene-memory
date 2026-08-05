@@ -12,6 +12,20 @@ Public API:
   caminhos públicos — `SceneMemory.ask` (resolvia UM slot) e `FactStore.recall`
   (nem chama modelo) — e nada na assinatura dizia qual escolher. Os números da
   pesquisa saem todos do caminho de `answer`; os outros dois viraram privados.
+- `Resposta` — o que `SceneMemory.answer()` devolve. Herda de `str`, então se
+  comporta como texto em qualquer consumidor antigo; carrega `.fatos` (os
+  `FatoCitado` que o leitor citou) e `.alertas` (os `Alerta` que o código
+  contestou nessa citação). Armadilha real: operação de string (`.strip()`,
+  concatenação) devolve `str` puro e DESCARTA a proveniência.
+- `FatoCitado` — um fato citado por `answer()`, já resolvido contra a cena:
+  `indice`, `slot`, `sujeito`, `relacao`, `valor`, `corrente`, `turno`,
+  `unidade`.
+- `Alerta` — o que o CÓDIGO contestou na citação do leitor: `codigo`
+  (`valor_superado`, `indice_invalido`, `sem_citacao`,
+  `valor_ausente_no_texto`) e `detalhe`.
+- `scene_rows` / `SceneRow` — a cena como registros numerados, na MESMA ordem
+  e numeração que o leitor recebe. É o que torna a citação do modelo
+  resolvível de volta para um fato concreto; `render_scene` formata isto.
 - `split_utterance` / `Utterance` — o que um turno AFIRMA e o que ele PERGUNTA.
   Primeiro passo de qualquer consumidor conversacional: ingerir uma pergunta faz
   o extrator inventar fato a partir dela (medido em demo/chat/ACHADOS.md).

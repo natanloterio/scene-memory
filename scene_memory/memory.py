@@ -11,7 +11,7 @@ O ciclo inteiro, agora:
 
     memoria = SceneMemory(cache_dir=..., client=cliente_ollama)
     memoria.remember("me mudei para o Porto")     # extrai e atualiza a cena
-    memoria.answer("onde eu moro?")               # -> str
+    memoria.answer("onde eu moro?")               # -> Resposta: str + .fatos e .alertas
     memoria.scene                                 # inspeção: slots, histórico
 
 LEITURA É UMA SÓ, e é `answer`. A resolução por slot (`_ask`) virou privada: ela
@@ -270,7 +270,6 @@ class SceneMemory:
         # errados, o defeito silencioso mais perigoso deste desenho. Por isso
         # `_scene_for` é chamado UMA vez e guardado, não repetido abaixo.
         cena_lida = self._scene_for(clean)
-        linhas = scene_rows(cena_lida, include_assistant=incluir)
         fatos = render_scene(cena_lida, include_assistant=incluir)
         # enumerate_totals=True: pergunta agregativa — enumerar itens com o
         # valor CORRENTE de cada um e somar (achado 19 do demo: "orçamento
@@ -284,6 +283,11 @@ class SceneMemory:
         prompt = f"Facts:\n{fatos}\n\nQuestion: {clean}\nAnswer:"
         if not enumerate_totals:
             bruto = self._select_client.complete(SYSTEM_LEITOR_CITADO, prompt)
+            # `scene_rows` só é preciso neste ramo, que resolve a citação. Usa
+            # a MESMA `cena_lida` e o MESMO `incluir` de `render_scene` acima
+            # (ver comentário acima) — é o que mantém o índice citado apontando
+            # para o fato certo.
+            linhas = scene_rows(cena_lida, include_assistant=incluir)
             return self._com_proveniencia(bruto, linhas)
         # SEM think aqui: gemma+think via Ollama devolve resposta VAZIA (a
         # armadilha do §2f da pesquisa — gasta o orçamento pensando). O modelo
