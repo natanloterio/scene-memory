@@ -318,6 +318,24 @@ caminho multi-hop, experimento à parte e congelado na `feat/multihop` — entra
 como hipótese de um lote do loop, com comparação pareada, não como mudança de
 biblioteca.
 
+**Resíduo fechado (2026-08-05), por outro caminho que não o esperado.** Quando a
+leitura passou de um-slot (`ask`) para cena-inteira (`answer`), o `Resposta` do
+demo ficou com `slot` e `turno_de_origem` em `None`: não havia UM slot de origem
+para apontar, porque a resposta podia vir de vários. A proveniência da leitura
+resolveu isso — mas **não preenchendo aqueles dois campos**, que continuam
+`None` e devem continuar. Preenchê-los seria voltar a fingir que existe uma
+origem única.
+
+O que existe agora é `Resposta.fatos`: a lista dos fatos que o leitor disse ter
+usado, cada um com slot, valor, turno, unidade e se é o valor CORRENTE do slot.
+Uma resposta composta por três fatos devolve três. A pergunta "de onde veio esta
+resposta?" passou a ter resposta; a pergunta "qual slot?" continua sem — e essa
+é a forma certa.
+
+Não confundir com a composição multi-hop, que segue fora de escopo: o leitor
+continua sem COMPOR entre fatos. A proveniência diz o que ele usou, não o
+ensina a usar mais.
+
 ### 14. A pergunta vaza para a cena pela unidade do turno só-pergunta — RESOLVIDO
 Achado no primeiro teste real do painel de inspeção (2026-08-05): o turno
 *"Quando for que eu ligue o meu cão para passear?"* foi classificado como
@@ -481,6 +499,14 @@ canônica do gabarito (aporte de 60, retirada de 30), 910. O que resta de
 defeito nosso em qualquer leitura está no achado 22: a reserva fragmentada em
 duas entidades e um número derivado entrando como fato dito.
 
+**Desfecho (2026-08-05):** com o cenário desambiguado, o achado 22 fechou e o
+total passou a sair exato, **R$ 910.000 em 66 de 67 leituras** — e byte-idêntico
+nas 60 medidas sob controle. A doença deste achado 19, responder pelo `orçamento
+inicial`, reapareceu UMA vez, a partir de uma cena correta, e não reproduziu em
+60 tentativas. Ou seja: a enumeração com soma em código resolveu o achado 19 de
+fato, não por sorte de amostra. O evento único e sua causa provável estão no
+achado 23.
+
 ### 20. O menu atrai fatos para rótulos existentes — e a supersessão apaga verdade — ABERTO
 
 Quarta rodada do cenário Atlas (conversa nova, 2026-08-05). O mesmo menu de
@@ -504,6 +530,19 @@ o rótulo errado em APAGAMENTO de um fato correto:
    legados**" → `lucas almeida|uso de go em novos projetos`, superseding "não
    utiliza go em novos projetos" — que continua VERDADE (o mesmo turno diz
    que a preferência para novos projetos segue Python e Rust).
+
+4. **Cenário Mercúrio (2026-08-05) — a primeira vez que isto quebra uma
+   RESPOSTA.** "A empresa aprovou um **aporte adicional de R$ 80.000**,
+   destinado exclusivamente à criação de uma reserva financeira" → foi puxado
+   para o rótulo existente `projeto mercúrio|orçamento inicial aprovado`,
+   cujo corrente passou a ser a frase inteira do aporte e cujo `r$ 1.000.000`
+   virou superado. Dois fatos sem relação — o orçamento inicial e o aporte —
+   colidiram num slot só. Consequência medida: a enumeração do total lista
+   `orçamento inicial aprovado: r$ 1.000.000` como se fosse parcela e erra o
+   total em 5 de 5 repetições (achado 23). Nos casos 1–3 a supersessão errada
+   estragava o slot; aqui ela estraga a resposta agregada, que é o produto.
+   **Reingerido do zero em conversa nova: a colisão reaparece idêntica** — a
+   cena inteira saiu byte-idêntica nas duas ingestões (ver achado 24).
 
 Mecanismo: o prompt v4 manda reusar o rótulo exato, sem a contra-instrução —
 reusar SÓ quando a frase afirma AQUELE atributo. Candidato (não lançado):
@@ -530,7 +569,15 @@ subconjunto de EXATAMENTE UM sujeito conhecido canonicaliza para ele
 ("lucas" ⊂ "lucas almeida", único candidato); com dois candidatos, mantém
 como veio. Zero LLM, auditável, e o caso 1-candidato é o que apareceu.
 
-### 22. Referência para a frente fragmenta a reserva — e um valor INVENTADO entra na cena — ABERTO
+### 22. Referência para a frente fragmenta a reserva — e um valor INVENTADO entra na cena — RESOLVIDO NO ATLAS, NÃO GENERALIZA
+
+> **Ressalva (2026-08-05, posterior à medição abaixo).** O rótulo "resolvido"
+> vale para o texto do Atlas, e só. O cenário Mercúrio já nasceu com a receita
+> da desambiguação aplicada — aporte explícito, reserva criada ANTES da
+> retirada, valor final dito em voz alta — e **mesmo assim** fragmentou a
+> reserva em cinco registros sob quatro sujeitos (achado 24). O que a redação
+> conserta é aquela frase; o defeito de identidade de entidade na escrita
+> continua aberto. Não leia o que vem abaixo como "a fragmentação acabou".
 
 O texto do turno 2 tem uma referência para a FRENTE: "retirando R$ 30.000 da
 reserva financeira **criada posteriormente**. Foi criada uma reserva de
@@ -559,6 +606,237 @@ dito — a cena não distingue derivado de afirmado. Conserto pertence à ESCRIT
 (identidade de entidade, mesma família do achado 21), não ao leitor; e o
 cenário, com a redação desambiguada, passa a medir memória em vez de
 interpretação.
+
+**Medido com a redação aplicada (2026-08-05).** O cenário desambiguado virou
+arquivo — `demo/chat/cenario_atlas.json`, com o gabarito e o texto original
+preservado ao lado — reusando byte a byte o t2 que já existia em
+`results/sonda_v5_delta/sonda_v5_delta.py`. Quatro conversas novas pelo caminho
+do demo. Os dois defeitos sumiram:
+
+| defeito | antes | com a redação |
+|---|---|---|
+| `reserva financeira\|valor original = r$ 90.000` (fabricado) | presente | **ausente** |
+| a mesma reserva em duas entidades | 2 | **1** (`reserva para despesas inesperadas`) |
+| os 30 mil finais na cena | ausentes | `valor após retirada = r$ 30.000` |
+
+E `marketing` passou a supersedir certo (80 → 110 mil). A cena saiu IDÊNTICA
+nas quatro conversas, comparada slot a slot.
+
+A previsão de que a fragmentação sobreviveria à redação estava ERRADA, e o
+motivo importa: o t2 reescrito muda duas coisas, não uma — o aporte explícito
+(que desfaz a ambiguidade de VALOR) e a REORDENAÇÃO, que cria a reserva antes
+da retirada e desfaz a referência para a frente. Quem matou a fragmentação foi
+a reordenação. O título deste achado já dizia qual era a doença; a ambiguidade
+de valor era a lesão vizinha, não a causa.
+
+**Resíduo, aberto:** os mesmos 60 mil ficam na cena DUAS vezes, sob dois
+sujeitos — `empresa|aporte adicional aprovado = r$ 60.000` e `reserva para
+despesas inesperadas|valor inicial = r$ 60.000`. Não é valor inventado (ambos
+estão no texto): é o mesmo dinheiro contado como dois fatos, a versão menor do
+problema de identidade de entidade do achado 21. Se ele entrar na conta, o total
+vira 970 mil — mas a enumeração o ignorou em **67 de 67** leituras (achado 23),
+incluindo a única que errou por outro motivo. Armadilha armada, nunca disparada:
+o duplo registro está na cena, não na resposta.
+
+### 23. A enumeração lista o valor SUPERADO quando a cena colide — determinístico, 5/5 — ABERTO
+
+> **Este achado foi escrito três vezes no mesmo dia. Vale ler a sequência, é
+> instrutiva sobre o custo de concluir com n pequeno.**
+>
+> 1. *"Não é determinística, 5 de 6"* — n=7, com a contagem errada (eram 7
+>    leituras, não 6). Propunha consertar o leitor.
+> 2. *"Determinística e certa, 60/60; a falha única é provável artefato de
+>    cache do Ollama"* — n=60 no cenário Atlas. Concluía que a fragilidade
+>    estrutural descrita abaixo NÃO estava disparando, e que mexer no leitor
+>    seria mau negócio.
+> 3. **Esta.** O cenário Mercúrio (2026-08-05) falsificou a redação 2: a mesma
+>    falha dispara **5 de 5**, byte-idêntica. O leitor nunca foi
+>    não-determinístico. Ele é deterministicamente CERTO quando a cena está
+>    limpa e deterministicamente ERRADO quando um slot colidiu. As 60 medições
+>    do Atlas mediram uma cena limpa e foram lidas como se medissem o leitor.
+
+Com o cenário desambiguado (achado 22), a cena passou a conter tudo o que a
+resposta precisa. A leitura acertou o gabarito em **66 de 67** medições:
+
+```
+orçamento para desenvolvimento:    r$ 450.000
+orçamento para infraestrutura:     r$ 170.000
+orçamento para pesquisa:           r$ 150.000
+orçamento para marketing:          r$ 110.000
+reserva para despesas inesperadas: r$  30.000
+Total: 910.000
+```
+
+Uma única leitura — a PRIMEIRA de todas — devolveu **R$ 1.700.000**, errando de
+dois jeitos ao mesmo tempo: incluiu `orçamento inicial: r$ 850.000` como se
+fosse uma parcela — a dupla contagem que a segunda redação do prompt do achado
+19 tinha eliminado — e listou o marketing SUPERADO, r$ 80.000, em vez do
+corrente r$ 110.000.
+
+A cena dessa leitura é **idêntica** à das que acertaram, slot a slot, zero
+diferenças. Não há defeito de memória para consertar aqui.
+
+**Medido com n=60 (2026-08-05), em dois braços:**
+
+| braço | condição | resultado |
+|---|---|---|
+| turno 6 | conversa nova a cada trial, pergunta como primeira leitura | **30/30** |
+| releitura | uma cena só, pergunta repetida | **30/30** |
+
+E o número que fecha a questão: as 60 respostas são **uma só string** —
+textualmente distintas: 1. Byte-idênticas, com as cinco rubricas certas, sem
+uma única aparição do `orçamento inicial` ou do marketing superado. Isso não é
+"acerta quase sempre com variância": é um leitor determinístico. O braço da
+releitura, que eu tinha desenhado como controle para separar "primeira leitura
+é frágil" de "1 em N falha em qualquer posição", não separou nada — porque não
+houve nada para separar.
+
+Pela regra de três, 0 falhas em 60 põe o teto do intervalo de 95% em ~5%; com a
+falha única do começo, a taxa observada é 1/67 ≈ 1,5%. Custo: 12,8 min de
+relógio, mediana de 24,8 s por conversa completa.
+
+**A hipótese que sobra, e que NÃO testei.** O que havia de único na leitura que
+falhou: ela rodou num servidor recém-subido enquanto o mesmo slot do Ollama
+acabara de processar a conversa do cenário ANTIGO — a versão ambígua, cujos
+turnos 1, 3, 4 e 5 são idênticos aos do novo. O log do Ollama mostra reuso de
+contexto por semelhança de prefixo (`selected slot by LCP similarity,
+sim_best = 0.734`). Duas versões do mesmo cenário compartilham prefixo longo, e
+a resposta errada, 850 mil com o marketing velho, é literalmente a resposta da
+PRIMEIRA rodada do achado 19. Isso é sugestivo, não demonstrado: nunca reproduzi
+a condição. O teste que decide é barato e específico — rodar o cenário antigo e,
+sem reiniciar o Ollama, rodar o novo em seguida, algumas dezenas de vezes.
+Enquanto não rodar, o mais honesto é: uma divergência, causa não estabelecida,
+fora do leitor.
+
+**O mecanismo está na peça compartilhada.** `render_scene` (em
+`scene_memory/scene/answer.py`) despeja TODOS os valores de cada slot —
+correntes e superados — numa lista numerada em ordem cronológica, sem nenhuma
+marca de qual é qual. É de propósito: o leitor normal precisa do histórico para
+responder "onde eu morava ANTES?" (é o `prev_aware`). Mas isso significa que a
+enumeração recebe as duas linhas de marketing, 80 mil e 110 mil, indistintas, e
+o `SYSTEM_ENUMERATE` pede ao MODELO que resolva as duas coisas por instrução:
+"Use the MOST RECENT value of each part" e "a line that already represents the
+whole (an overall or initial total) is the answer to recompute, never an item
+to list". Ambas as regras são cláusulas de prompt sobre uma estrutura que não
+as garante — e as duas falharam juntas na mesma leitura.
+
+**No Atlas essa fragilidade não disparou**: 60 leituras aplicaram as duas regras
+certo, sem variação de uma vírgula (reprodução em
+`results/taxa_achado23/taxa_achado23.py`; as 60 respostas cruas no
+`taxa_achado23.json` ao lado). Daí a redação 2 concluir que o risco era teórico.
+Ele não era — só precisava de uma cena em que a regra fosse difícil.
+
+**Falsificação, cenário Mercúrio (2026-08-05).** Cenário escrito pelo autor,
+estrutura paralela à do Atlas, 6 turnos. Vinte perguntas de memória; 18
+corretas. A do total:
+
+```
+orçamento inicial aprovado: r$ 1.000.000   <- SUPERADO, e não é parcela
+valor para desenvolvimento: r$ 500.000
+valor para infraestrutura:  r$ 220.000
+valor para pesquisa:        r$ 180.000
+valor para marketing:       r$ 130.000
+aporte adicional aprovado:  r$ 80.000      <- o aporte, não a reserva
+Total: 2.110.000                            (gabarito: 1.080.000)
+```
+
+**5 de 5 repetições, byte-idênticas.** As duas regras do prompt falharam juntas,
+como na leitura única do Atlas: listou o total geral como parcela E usou um
+valor superado. A diferença entre os cenários não está no leitor — está na
+cena. No Mercúrio o slot `projeto mercúrio|orçamento inicial aprovado` teve o
+corrente SOBRESCRITO pela frase do aporte, empurrando `r$ 1.000.000` para
+superado (é o caso 4 do achado 20). O leitor recebeu as duas linhas indistintas
+e pegou a errada — exatamente o mecanismo descrito acima, agora com causa
+estabelecida.
+
+Duas evidências de que o problema é de LEITURA e não de conhecimento: a mesma
+cena responde **"Reserva = R$ 50.000"** certo quando perguntada isoladamente, e
+responde certo 18 das 20. A informação está lá; a enumeração é que não a usa.
+
+**Candidatos, agora com alvo mensurável:** (a) marcar o corrente na renderização
+— `render_scene` já sabe quem é `slot.current` e hoje joga essa informação fora;
+a marca serve às duas leituras, porque a pergunta por estado anterior continua
+vendo o histórico inteiro; (b) filtrar em CÓDIGO as linhas que o enumerado não
+deve listar, como a soma já é recomputada em `recompute_total`. Ambos mexem em
+peça COMPARTILHADA com o caminho medido, então vão como opt-in, com o default
+byte-idêntico — a mesma disciplina do `enumerate_totals`.
+
+**Portão de aceite, fixado ANTES de rodar:** Mercúrio 2.110.000 → 1.080.000;
+Atlas PERMANECE em 910.000; as outras 19 do Mercúrio não regridem. Falhar
+qualquer um mata a hipótese e joga o conserto para a escrita.
+
+**A proveniência da leitura NÃO fecha este achado (2026-08-05).** A biblioteca
+ganhou citação verificada — o leitor diz quais fatos usou e o código acusa
+quando um deles não é o corrente do slot (`valor_superado`). É exatamente o modo
+de falha descrito aqui. Mas ela **não alcança o caminho enumerado**, que é onde
+este achado vive: `answer(enumerate_totals=True)` devolve sem pedir nem resolver
+citação, por decisão declarada — empilhar o pedido de citação sobre o
+`SYSTEM_ENUMERATE`, que já é a substituição da última frase, é o empilhamento
+que custou −15 em 156.
+
+Ou seja: a pergunta agregativa do Mercúrio continua devolvendo 2.110.000 sem
+alerta nenhum. O instrumento existe e está apontado para outro lugar.
+
+**O que mudou a favor de um dia estendê-lo:** o portão do prereg mediu o custo
+de pedir citação no caminho DEFAULT e ele foi nulo — 120/422 → 122/422, 10
+discordantes, McNemar p=0.754, contra um efeito mínimo detectável de 4-5 pontos
+(`results/portao_citacao/RESULTADO.md`). O medo de empilhar instrução, que
+vinha dos −15 em 156, não se confirmou nessa passada. Isso não autoriza empilhar
+no enumerado — é outro prompt e outra rota —, mas torna a pergunta barata de
+testar em vez de teórica: rodar o enumerado com citação e comparar pareado,
+como este portão fez.
+
+### 24. Entidade paralela nascida de GRAFIA CORROMPIDA — o conserto do 21 não pega — ABERTO
+
+Cenário Mercúrio, turno 2. O extrator produziu o sujeito **`projeto mercúário`**
+— grafia que **não existe no texto-fonte** (verificado por código: `'mercúário'
+in fonte` é `False`; o texto só tem `Mercúrio`). Não é nome parcial nem
+abreviação: é um erro de digitação do modelo virando entidade.
+
+Isto separa o achado 24 do 21. O candidato barato registrado no 21 —
+normalização determinística por SUBCONJUNTO de tokens ("lucas" ⊂ "lucas
+almeida") — **não pega este caso**: "mercúário" não é subconjunto de
+"mercúrio", é uma corrupção de caracteres. O remédio seria distância de edição,
+que é outra classe de risco: fundir por semelhança de string pode colar
+entidades genuinamente distintas ("projeto atlas" / "projeto atlas nexus"), e
+esse risco não existe na regra de subconjunto. Registrar separado para que o
+conserto do 21 não seja creditado por resolver algo que não resolve.
+
+**Contexto em que apareceu**, e que é o dano real: a MESMA reserva do Mercúrio
+ficou espalhada em cinco registros sob quatro sujeitos —
+
+```
+projeto mercúrio  | aporte adicional aprovado  = r$ 80.000
+projeto mercúrio  | uso da reserva financeira  = utilizando r$ 30.000 dessa reserva
+projeto mercúrio  | reserva financeira         = passou a possuir r$ 50.000
+projeto mercúário | reserva financeira         = destinado exclusivamente à criação…
+reserva financeira| valor atual                = r$ 50.000
+```
+
+É o achado 22 (referência que fragmenta a reserva) reaparecendo num cenário
+NOVO, escrito para ser desambíguo desde o início — o que mostra que a
+fragmentação não era efeito da ambiguidade do texto do Atlas, e sim do jeito
+como uma quantia que muda dentro do mesmo turno é escrita. O conserto continua
+sendo identidade de entidade na ESCRITA, e agora tem duas famílias de causa:
+nome parcial (21) e grafia corrompida (24).
+
+**Reprodução da ESCRITA (2026-08-05).** O cenário foi reingerido do zero, em
+conversa nova (chave nova, sem reuso de cache — as extrações levaram de 1,9 a
+7,0 s, tempo de modelo, não de cache). A cena saiu **byte-idêntica**: 34 slots
+nas duas, nenhum slot só numa delas, nenhum valor corrente divergente. A
+entidade `projeto mercúário`, os quatro sujeitos da reserva e a colisão do
+`orçamento inicial aprovado` reapareceram todos. A validação repetiu 18/20, com
+as MESMAS duas falhas e o mesmo total errado de 2.110.000.
+
+Isto tira os achados 20 (caso 4), 23 e 24 da categoria "acidente de uma
+extração": com n=1 ingestão eles podiam ser ruído de amostragem, e não são.
+Ressalva de escopo, para não inflar a conclusão: a extração roda com
+temperatura 0, então prompts idênticos produzindo saídas idênticas é
+determinismo BARATO. Confirma que os defeitos são propriedade do par
+(cenário, modelo); não diz nada sobre sobreviverem a outro modelo ou outra
+semente. Reprodução em `results/mercurio/` — `revalida_mercurio.py` (ingestão +
+validação, comparando as duas rodadas), `perguntas_mercurio.py` (as 20 com o
+gabarito do autor) e os JSON das duas rodadas.
 
 ## Forma proposta para a API pública
 
