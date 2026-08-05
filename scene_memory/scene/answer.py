@@ -20,6 +20,7 @@ X" question can still be answered — the forgetting-aware axis, for free.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 
 from .scene import Scene
 
@@ -103,6 +104,49 @@ def recompute_total(texto: str) -> str:
     return _LINHA_TOTAL.sub(lambda m: f"{m.group(1)}{novo}", texto, count=1)
 
 
+@dataclass(frozen=True)
+class SceneRow:
+    """Uma linha da cena como o LEITOR a vê, com a origem preservada.
+
+    `index` é 1-based e casa com a numeração do prompt: é o que torna a
+    citação do modelo resolvível de volta para um fato concreto.
+    """
+    index: int
+    slot_key: str
+    subject: str
+    relation: str
+    obj: str
+    display: str
+    current: bool
+    ts: int
+    unit_id: str
+
+
+def scene_rows(scene: Scene, include_assistant: bool = True) -> tuple[SceneRow, ...]:
+    """A cena como registros numerados, na ordem em que o leitor os recebe.
+
+    `render_scene` formata ISTO. Ter as duas coisas saindo da mesma função é o
+    que garante que o número citado pelo modelo e o número renderizado sejam o
+    mesmo número.
+    """
+    brutas = []
+    for slot in scene.slots.values():
+        if not include_assistant and slot.subject == "assistant":
+            continue
+        atual = slot.current
+        for value in slot.values:
+            brutas.append((value.unit.ts, slot, value, value is atual))
+    # ordena SÓ por ts, como sempre: sort estável, empate mantém a ordem de
+    # extração. Ordenar pela tupla inteira compararia Slot no desempate e
+    # quebraria (ou reordenaria) — o teste-ouro existe por causa disto.
+    brutas.sort(key=lambda bruta: bruta[0])
+    return tuple(
+        SceneRow(index=indice + 1, slot_key=slot.key, subject=slot.subject,
+                 relation=slot.relation, obj=value.obj, display=value.display,
+                 current=corrente, ts=ts, unit_id=value.unit.id)
+        for indice, (ts, slot, value, corrente) in enumerate(brutas))
+
+
 def render_scene(scene: Scene, include_assistant: bool = True) -> str:
     """The scene as compact numbered lines, every value in chronological order.
 
@@ -110,14 +154,8 @@ def render_scene(scene: Scene, include_assistant: bool = True) -> str:
     read-side gate for user-fact questions (§3c). Default True keeps every
     published render byte-identical for v1-v4 scenes (which have no assistant
     slots anyway)."""
-    rows = []
-    for slot in scene.slots.values():
-        if not include_assistant and slot.subject == "assistant":
-            continue
-        for value in slot.values:
-            rows.append((value.unit.ts, f"{slot.subject} {slot.relation}: {value.obj}"))
-    rows.sort(key=lambda row: row[0])
-    return "\n".join(f"{index + 1}. {text}" for index, (_, text) in enumerate(rows))
+    return "\n".join(f"{row.index}. {row.subject} {row.relation}: {row.obj}"
+                     for row in scene_rows(scene, include_assistant))
 
 
 # O leitor vive em `SceneMemory.answer`. Estava aqui como `answer_from_scene` e
