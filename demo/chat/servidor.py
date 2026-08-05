@@ -9,9 +9,12 @@ Um usuário, uma conversa, estado em memória: é instrumento de investigação 
 API, não serviço.
 """
 import argparse
+import faulthandler
 import json
+import signal
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -43,7 +46,14 @@ class Sessao:
 
     def __init__(self, protocolo, diretorio_cache: Path) -> None:
         self.protocolo = protocolo
-        self.memoria = MemoriaDeConversa(diretorio_cache, protocolo)
+        # Chave de conversa ÚNICA POR PROCESSO. Era o literal "chat", e o
+        # cache de extração é por (chave, versão, modelo): um servidor novo
+        # herdava os fatos da conversa anterior, e os ids t1.. colidiam —
+        # "levei o cão para passear" respondia "Guardei — dog's name: mel"
+        # (achado 17). O cache continua incremental DENTRO da sessão.
+        self.memoria = MemoriaDeConversa(
+            diretorio_cache, protocolo,
+            chave_da_conversa=time.strftime("chat-%Y%m%d-%H%M%S"))
         self.gerador = cliente_de_geracao(protocolo)
         self.historico: list[dict] = []
         self.instantaneo_anterior: dict = {}
@@ -101,6 +111,33 @@ class Sessao:
             return {"registro": registro, "cena": atual, "mudancas": mudancas,
                     "resumo": resumo(self.memoria.cena)}
 
+    def historico_exportavel(self) -> list:
+        with self._lock:
+            return list(self.historico)
+
+    def fatos_exportaveis(self) -> list:
+        with self._lock:
+            fatos = []
+            for slot in self.memoria.cena.slots.values():
+                for valor in slot.values:
+                    fatos.append({
+                        "slot_key": slot.key,
+                        "subject": slot.subject,
+                        "relation": slot.relation,
+                        "value": valor.display,
+                        "core_value": valor.core,
+                        "timestamp": valor.unit.ts,
+                        "speaker": getattr(valor.unit, 'speaker', 'desconhecido'),
+                        "turn_number": getattr(valor.unit, 'number', None),
+                        "unit_id": valor.unit.id,
+                    })
+            return fatos
+
+    def analise_de(self, fabrica):
+        """Roda a análise sob o lock; `fabrica(cena)` -> resultado."""
+        with self._lock:
+            return fabrica(self.memoria.cena)
+
     def estado(self) -> dict:
         with self._lock:
             atual = instantaneo(self.memoria.cena)
@@ -115,6 +152,15 @@ class Manipulador(BaseHTTPRequestHandler):
 
     def log_message(self, formato, *args):     # silencia o log por request
         pass
+
+    def _responde_download(self, nome: str, corpo) -> None:
+        dados = json.dumps(corpo, ensure_ascii=False, indent=2).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Disposition", f"attachment; filename={nome}")
+        self.send_header("Content-Length", str(len(dados)))
+        self.end_headers()
+        self.wfile.write(dados)
 
     def _responde_json(self, codigo: int, corpo: dict) -> None:
         dados = json.dumps(corpo, ensure_ascii=False).encode("utf-8")
@@ -135,76 +181,38 @@ class Manipulador(BaseHTTPRequestHandler):
         elif self.path == "/estado":
             self._responde_json(200, self.sessao.estado())
         elif self.path == "/download/historico":
-            # Download chat history as JSON
+            # Handlers NÃO tocam sessao._lock (achado 16): quem gere o lock é
+            # a Sessao. O /download/cena pegava o lock e chamava estado(), que
+            # o pega DE NOVO — deadlock consigo mesmo, e todo request seguinte
+            # esperava para sempre ("loading forever").
             try:
-                with self.sessao._lock:
-                    historico = self.sessao.historico
-                    self.send_response(200)
-                    self.send_header("Content-Type", "application/json; charset=utf-8")
-                    self.send_header("Content-Disposition", "attachment; filename=historico_chat.json")
-                    dados = json.dumps(historico, ensure_ascii=False, indent=2).encode("utf-8")
-                    self.send_header("Content-Length", str(len(dados)))
-                    self.end_headers()
-                    self.wfile.write(dados)
+                self._responde_download("historico_chat.json",
+                                        self.sessao.historico_exportavel())
             except Exception as e:
                 self._responde_json(500, {"erro": f"Erro ao exportar histórico: {str(e)}"})
         elif self.path == "/download/fatos":
-            # Download collected facts as JSON
             try:
-                with self.sessao._lock:
-                    # Get all facts from the scene
-                    fatos = []
-                    for slot in self.sessao.memoria.cena.slots.values():
-                        for valor in slot.values:
-                            fatos.append({
-                                "slot_key": slot.key,
-                                "subject": slot.subject,
-                                "relation": slot.relation,
-                                "value": valor.display,
-                                "core_value": valor.core,
-                                "timestamp": valor.unit.ts,
-                                "speaker": getattr(valor.unit, 'speaker', 'desconhecido'),
-                                "turn_number": getattr(valor.unit, 'number', None),
-                                "unit_id": valor.unit.id
-                            })
-
-                    self.send_response(200)
-                    self.send_header("Content-Type", "application/json; charset=utf-8")
-                    self.send_header("Content-Disposition", "attachment; filename=fatos_coletados.json")
-                    dados = json.dumps(fatos, ensure_ascii=False, indent=2).encode("utf-8")
-                    self.send_header("Content-Length", str(len(dados)))
-                    self.end_headers()
-                    self.wfile.write(dados)
+                self._responde_download("fatos_coletados.json",
+                                        self.sessao.fatos_exportaveis())
             except Exception as e:
                 self._responde_json(500, {"erro": f"Erro ao exportar fatos: {str(e)}"})
         elif self.path == "/download/cena":
-            # Download scene data as JSON
             try:
-                with self.sessao._lock:
-                    estado = self.sessao.estado()
-                    cena_data = {
-                        "resumo": estado["resumo"],
-                        "protocolo": estado["protocolo"],
-                        "slots": estado["cena"],
-                        "historico": estado["historico"]
-                    }
-
-                    self.send_response(200)
-                    self.send_header("Content-Type", "application/json; charset=utf-8")
-                    self.send_header("Content-Disposition", "attachment; filename=cena_completa.json")
-                    dados = json.dumps(cena_data, ensure_ascii=False, indent=2).encode("utf-8")
-                    self.send_header("Content-Length", str(len(dados)))
-                    self.end_headers()
-                    self.wfile.write(dados)
+                estado = self.sessao.estado()
+                self._responde_download("cena_completa.json", {
+                    "resumo": estado["resumo"],
+                    "protocolo": estado["protocolo"],
+                    "slots": estado["cena"],
+                    "historico": estado["historico"],
+                })
             except Exception as e:
                 self._responde_json(500, {"erro": f"Erro ao exportar cena: {str(e)}"})
         elif self.path == "/analise":
             if ANALISE_DISPONIVEL:
                 try:
-                    with self.sessao._lock:
-                        analisador = AnalisadorDeHistorico(self.sessao.memoria.cena)
-                        analise = analisador.obter_resumo_estatisticas()
-                        self._responde_json(200, analise)
+                    analise = self.sessao.analise_de(
+                        lambda cena: AnalisadorDeHistorico(cena).obter_resumo_estatisticas())
+                    self._responde_json(200, analise)
                 except Exception as e:
                     self._responde_json(500, {"erro": f"Erro na análise: {str(e)}"})
             else:
@@ -212,11 +220,9 @@ class Manipulador(BaseHTTPRequestHandler):
         elif self.path == "/analise/relatorio":
             if ANALISE_DISPONIVEL:
                 try:
-                    with self.sessao._lock:
-                        analisador = AnalisadorDeHistorico(self.sessao.memoria.cena)
-                        analise = analisador.obter_resumo_estatisticas()
-                        relatorio = formatar_relatorio(analise)
-                        self._responde_json(200, {"relatorio": relatorio})
+                    analise = self.sessao.analise_de(
+                        lambda cena: AnalisadorDeHistorico(cena).obter_resumo_estatisticas())
+                    self._responde_json(200, {"relatorio": formatar_relatorio(analise)})
                 except Exception as e:
                     self._responde_json(500, {"erro": f"Erro na análise: {str(e)}"})
             else:
@@ -227,10 +233,10 @@ class Manipulador(BaseHTTPRequestHandler):
                     # Extrai a palavra-chave da URL
                     palavra_chave = self.path.split("/analise/busca/", 1)[1]
                     if palavra_chave:
-                        with self.sessao._lock:
-                            analisador = AnalisadorDeHistorico(self.sessao.memoria.cena)
-                            resultados = analisador.buscar_por_palavra_chave(palavra_chave)
-                            self._responde_json(200, {"resultados": resultados})
+                        resultados = self.sessao.analise_de(
+                            lambda cena: AnalisadorDeHistorico(cena)
+                            .buscar_por_palavra_chave(palavra_chave))
+                        self._responde_json(200, {"resultados": resultados})
                     else:
                         self._responde_json(400, {"erro": "Palavra-chave não especificada"})
                 except Exception as e:
@@ -272,6 +278,9 @@ class Manipulador(BaseHTTPRequestHandler):
 
 def serve(porta: int, protocolo, diretorio_cache: Path,
           host: str = "127.0.0.1") -> None:
+    # kill -USR1 <pid> imprime a stack de TODAS as threads no stderr — o
+    # instrumento que faltou no primeiro travamento (achado 16).
+    faulthandler.register(signal.SIGUSR1)
     Manipulador.sessao = Sessao(protocolo, diretorio_cache)
     servidor = ThreadingHTTPServer((host, porta), Manipulador)
     print(f"demo em http://{host}:{porta}  (modelo {protocolo.modelo}, "

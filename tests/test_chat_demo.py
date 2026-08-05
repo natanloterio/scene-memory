@@ -167,3 +167,28 @@ def test_pergunta_nunca_chega_ao_extrator(tmp_path):
     # e a numeração dos turnos segue contando a pergunta
     assert turno.number == 2
     assert memoria._units[-1].id == "t2"
+
+
+# ---------------------------------------------------------------- achado 16
+def test_exportar_cena_nao_deadlocka(tmp_path):
+    """O /download/cena pegava sessao._lock e chamava estado(), que pega o
+    MESMO lock — deadlock consigo (Lock não é reentrante), e todo request
+    seguinte esperava para sempre ("loading forever"). Agora só a Sessao
+    gere o lock; este teste falha em <5s se o deadlock voltar."""
+    import threading
+    from servidor import Sessao
+
+    sessao = Sessao(PROTOCOLO_CONGELADO, tmp_path)
+    resultado = {}
+
+    def exporta():
+        estado = sessao.estado()               # o caminho do /download/cena
+        resultado["cena"] = estado["cena"]
+        resultado["fatos"] = sessao.fatos_exportaveis()
+        resultado["historico"] = sessao.historico_exportavel()
+
+    fio = threading.Thread(target=exporta, daemon=True)
+    fio.start()
+    fio.join(timeout=5)
+    assert not fio.is_alive(), "deadlock: a exportação segurou o lock e travou"
+    assert resultado["cena"] == {} and resultado["historico"] == []

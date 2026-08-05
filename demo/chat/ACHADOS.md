@@ -375,6 +375,37 @@ não testa fala relatada — por isso a lacuna nunca apareceu nos números; o
 paliativo existente é a proveniência por citação do `facts/`, que audita mas
 não decide.
 
+### 16. Exportar a cena deadlockava o servidor inteiro — RESOLVIDO
+Sintoma relatado no teste: um turno novo fica em "loading" para sempre. As
+threads do processo em `futex_do_wait`, nenhuma conexão com o Ollama, e o
+último `generate` concluído com sucesso — o travamento era local. Causa: o
+handler de `/download/cena` fazia `with sessao._lock:` e, dentro, chamava
+`sessao.estado()` — que pega o MESMO lock. `threading.Lock` não é reentrante:
+a thread trava consigo mesma SEGURANDO o lock, e todo request seguinte
+(`/turno`, `/estado`) espera para sempre. Um clique em "Cena Completa" matava
+a sessão inteira.
+
+**Resolvido (2026-08-05):** handler nenhum toca o lock; a `Sessao` expõe
+métodos que o gerem (`estado`, `historico_exportavel`, `fatos_exportaveis`,
+`analise_de`). Regressão: `test_exportar_cena_nao_deadlocka` (falha em 5s se
+voltar). E o servidor agora registra `faulthandler` em SIGUSR1 — o próximo
+travamento imprime a stack de todas as threads com `kill -USR1 <pid>`, sem
+arqueologia.
+
+### 17. Servidor novo herdava os fatos da conversa anterior — RESOLVIDO
+Confirmado por reprodução: com o cache da conversa de ontem no diretório, um
+turno novo *"levei o meu cão para passear no parque"* respondeu **"Guardei —
+dog's name: mel"**. A chave de conversa era o literal `"chat"` e o cache de
+extração é por (chave, versão, modelo) com fatos por `unit.id`: o servidor
+novo recomeça a numeração em `t1`, colide com os ids antigos, e
+`extract_session_facts` — corretamente incremental — devolve os fatos velhos
+sem chamar o modelo. O histórico em memória zera no restart; o cache não:
+sempre bug, nunca continuidade.
+
+**Resolvido (2026-08-05):** a chave de conversa ganha carimbo por processo
+(`chat-AAAAmmdd-HHMMSS`). O cache continua incremental dentro da sessão — e
+nunca colide entre sessões.
+
 ## Forma proposta para a API pública
 
 Sugestão a validar, não decisão:
