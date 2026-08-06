@@ -49,7 +49,11 @@ nothing: measured delta indistinguishable from zero is a passing result.
 
 ## Setup
 
-Python ≥ 3.11. The core is pure stdlib — no `pip install` needed to run the tests.
+Python ≥ 3.11. Working on the library itself means a clone, not the PyPI
+package. The core is pure stdlib, so the tests need no dependency beyond
+`pytest` — and they must stay that way: CI runs them on 3.11, 3.12 and 3.13
+with nothing else installed, which is how the suite's numpy dependency and a
+3.11-only crash were both caught.
 
 ```bash
 python3 tests/test_core.py          # core tests, no LLM, seconds

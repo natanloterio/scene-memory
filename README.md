@@ -1,5 +1,10 @@
 # scene-memory
 
+[![PyPI](https://img.shields.io/pypi/v/scene-memory)](https://pypi.org/project/scene-memory/)
+[![Python](https://img.shields.io/pypi/pyversions/scene-memory)](https://pypi.org/project/scene-memory/)
+[![tests](https://github.com/natanloterio/scene-memory/actions/workflows/tests.yml/badge.svg)](https://github.com/natanloterio/scene-memory/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A **scene layer** for conversational agent memory: turns of conversation become a
 graph of versioned **slots** that knows *which version of each fact still holds*.
 Ask "where do I live?" and it answers with the current value; ask "where did I
@@ -8,8 +13,10 @@ facts are invalidated, not forgotten.
 
 Two things live in this repository:
 
-- **The library** (`scene_memory/`) — pure-stdlib core, no `pip install`, no
-  network. Extraction and reading use a local LLM through Ollama.
+- **The library** (`scene_memory/`) — on PyPI as
+  [`scene-memory`](https://pypi.org/project/scene-memory/). Pure-stdlib core:
+  zero runtime dependencies, no network. Extraction and reading use a local LLM
+  through Ollama.
 - **The benchmark system** (`results/extractor_experiment/`) — the research
   harness that routes each question by form to the right memory and reader,
   and holds the headline result below.
@@ -50,9 +57,16 @@ updates.
 
 ## Quickstart
 
-Core is pure stdlib. For extraction/reading you need a local
-[Ollama](https://ollama.com) with the model used by the frozen research
-protocol:
+```bash
+pip install scene-memory
+```
+
+Python 3.11+. It pulls nothing else in — the core is pure stdlib, and the
+install is verified on 3.11, 3.12 and 3.13 in a bare virtualenv on every
+release.
+
+For extraction and reading you also need a local [Ollama](https://ollama.com)
+with the model used by the frozen research protocol:
 
 ```bash
 ollama pull gemma4:12b
