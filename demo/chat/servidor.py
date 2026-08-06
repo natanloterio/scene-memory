@@ -222,13 +222,13 @@ class Manipulador(BaseHTTPRequestHandler):
                 self._responde_download("historico_chat.json",
                                         self.sessao.historico_exportavel())
             except Exception as e:
-                self._responde_json(500, {"erro": f"Erro ao exportar histórico: {str(e)}"})
+                self._responde_json(500, {"erro": f"Failed to export history: {str(e)}"})
         elif self.path == "/download/fatos":
             try:
                 self._responde_download("fatos_coletados.json",
                                         self.sessao.fatos_exportaveis())
             except Exception as e:
-                self._responde_json(500, {"erro": f"Erro ao exportar fatos: {str(e)}"})
+                self._responde_json(500, {"erro": f"Failed to export facts: {str(e)}"})
         elif self.path == "/download/cena":
             try:
                 estado = self.sessao.estado()
@@ -239,7 +239,7 @@ class Manipulador(BaseHTTPRequestHandler):
                     "historico": estado["historico"],
                 })
             except Exception as e:
-                self._responde_json(500, {"erro": f"Erro ao exportar cena: {str(e)}"})
+                self._responde_json(500, {"erro": f"Failed to export scene: {str(e)}"})
         elif self.path == "/analise":
             if ANALISE_DISPONIVEL:
                 try:
@@ -247,9 +247,9 @@ class Manipulador(BaseHTTPRequestHandler):
                         lambda cena: AnalisadorDeHistorico(cena).obter_resumo_estatisticas())
                     self._responde_json(200, analise)
                 except Exception as e:
-                    self._responde_json(500, {"erro": f"Erro na análise: {str(e)}"})
+                    self._responde_json(500, {"erro": f"Analysis failed: {str(e)}"})
             else:
-                self._responde_json(500, {"erro": "Módulo de análise não disponível"})
+                self._responde_json(500, {"erro": "Analysis module not available"})
         elif self.path == "/analise/relatorio":
             if ANALISE_DISPONIVEL:
                 try:
@@ -257,9 +257,9 @@ class Manipulador(BaseHTTPRequestHandler):
                         lambda cena: AnalisadorDeHistorico(cena).obter_resumo_estatisticas())
                     self._responde_json(200, {"relatorio": formatar_relatorio(analise)})
                 except Exception as e:
-                    self._responde_json(500, {"erro": f"Erro na análise: {str(e)}"})
+                    self._responde_json(500, {"erro": f"Analysis failed: {str(e)}"})
             else:
-                self._responde_json(500, {"erro": "Módulo de análise não disponível"})
+                self._responde_json(500, {"erro": "Analysis module not available"})
         elif self.path.startswith("/analise/busca/"):
             if ANALISE_DISPONIVEL:
                 try:
@@ -271,13 +271,13 @@ class Manipulador(BaseHTTPRequestHandler):
                             .buscar_por_palavra_chave(palavra_chave))
                         self._responde_json(200, {"resultados": resultados})
                     else:
-                        self._responde_json(400, {"erro": "Palavra-chave não especificada"})
+                        self._responde_json(400, {"erro": "No keyword given"})
                 except Exception as e:
-                    self._responde_json(500, {"erro": f"Erro na busca: {str(e)}"})
+                    self._responde_json(500, {"erro": f"Search failed: {str(e)}"})
             else:
-                self._responde_json(500, {"erro": "Módulo de análise não disponível"})
+                self._responde_json(500, {"erro": "Analysis module not available"})
         else:
-            self._responde_json(404, {"erro": "rota desconhecida"})
+            self._responde_json(404, {"erro": "unknown route"})
 
     def do_POST(self):
         if self.path == "/reiniciar":
@@ -286,24 +286,24 @@ class Manipulador(BaseHTTPRequestHandler):
             self._responde_json(200, self.sessao.reinicia())
             return
         if self.path != "/turno":
-            self._responde_json(404, {"erro": "rota desconhecida"})
+            self._responde_json(404, {"erro": "unknown route"})
             return
         # validação na fronteira: nada do corpo é confiável
         try:
             tamanho = int(self.headers.get("Content-Length", "0"))
         except ValueError:
-            self._responde_json(400, {"erro": "Content-Length inválido"})
+            self._responde_json(400, {"erro": "invalid Content-Length"})
             return
         if tamanho <= 0 or tamanho > LIMITE_DO_CORPO:
-            self._responde_json(400, {"erro": f"corpo deve ter entre 1 e {LIMITE_DO_CORPO} bytes"})
+            self._responde_json(400, {"erro": f"body must be between 1 and {LIMITE_DO_CORPO} bytes"})
             return
         try:
             corpo = json.loads(self.rfile.read(tamanho).decode("utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError) as erro:
-            self._responde_json(400, {"erro": f"corpo não é JSON válido: {erro}"})
+            self._responde_json(400, {"erro": f"body is not valid JSON: {erro}"})
             return
         if not isinstance(corpo, dict) or not isinstance(corpo.get("texto"), str):
-            self._responde_json(400, {"erro": "esperado {\"texto\": \"...\"}"})
+            self._responde_json(400, {"erro": "expected {\"texto\": \"...\"}"})
             return
 
         try:

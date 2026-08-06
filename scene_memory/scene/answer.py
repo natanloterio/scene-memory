@@ -148,7 +148,7 @@ def resolve_citations(indices, rows, texto):
 
     if not indices:
         alertas.append(Alerta("sem_citacao",
-                              "o leitor não citou fato nenhum"))
+                              "the reader cited no fact at all"))
 
     for indice in indices:
         if indice in vistos:
@@ -158,7 +158,7 @@ def resolve_citations(indices, rows, texto):
         if linha is None:
             alertas.append(Alerta(
                 "indice_invalido",
-                f"citou #{indice}; a cena tem {len(rows)} linhas"))
+                f"cited #{indice}; the scene has {len(rows)} lines"))
             continue
         fatos.append(FatoCitado(
             indice=linha.index, slot=linha.slot_key, sujeito=linha.subject,
@@ -175,13 +175,13 @@ def resolve_citations(indices, rows, texto):
             alertas.append(Alerta(
                 "valor_superado",
                 f"#{linha.index} '{linha.relation}' = {linha.display}; "
-                f"o corrente é {correntes.get(linha.slot_key)!r}. "
-                f"Esperado quando a pergunta é sobre estado anterior."))
+                f"the current one is {correntes.get(linha.slot_key)!r}. "
+                f"Expected when the question is about a previous state."))
         if linha.display.lower() not in (texto or "").lower():
             alertas.append(Alerta(
                 "valor_ausente_no_texto",
-                f"#{linha.index} = {linha.display!r} não aparece na resposta "
-                f"(paráfrase é legítima; isto é informação, não erro)"))
+                f"#{linha.index} = {linha.display!r} does not appear in the answer "
+                f"(paraphrase is legitimate; this is information, not an error)"))
     return tuple(fatos), tuple(alertas)
 
 

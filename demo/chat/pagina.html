@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>scene-memory — chat com a cena ao vivo</title>
+<title>scene-memory — chat with the live scene</title>
 <style>
   :root {
     --fundo: #fbfbfa; --painel: #fff; --borda: #e3e1dc; --texto: #23211d;
@@ -58,13 +58,16 @@
   td.chave { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;
              color: var(--suave); word-break: break-word; }
   td.seta { width: 18px; color: var(--suave); font-size: 11px; user-select: none; }
+  /* The state class names (novo/atualizado/inalterado) are the WIRE values the
+     server sends in `mudancas`; they stay as they are. Only the label a human
+     reads is translated — see ROTULO_ESTADO below. */
   tr.novo td.chave, tr.novo td.valor { color: var(--novo); }
   tr.atualizado td.chave, tr.atualizado td.valor { color: var(--atualizado); }
   tr.respondeu td { background: color-mix(in srgb, var(--respondeu) 10%, transparent); }
-  tr.respondeu td.chave::after { content: "respondeu"; font-size: 10px; text-transform: uppercase;
+  tr.respondeu td.chave::after { content: "answered"; font-size: 10px; text-transform: uppercase;
       letter-spacing: .05em; color: var(--respondeu); border: 1px solid var(--respondeu);
       border-radius: 3px; padding: 0 4px; margin-left: 6px; }
-  tr.tambem-casa td.chave::after { content: "também casa"; font-size: 10px; text-transform: uppercase;
+  tr.tambem-casa td.chave::after { content: "also matches"; font-size: 10px; text-transform: uppercase;
       letter-spacing: .05em; color: var(--atualizado); border: 1px solid var(--atualizado);
       border-radius: 3px; padding: 0 4px; margin-left: 6px; }
   .tag { font-size: 10px; text-transform: uppercase; letter-spacing: .05em;
@@ -73,7 +76,7 @@
   .vazio { color: var(--suave); padding: 18px; }
   .parcial { color: var(--atualizado); }
 
-  /* --- painel de inspeção por slot --- */
+  /* --- per-slot inspection panel --- */
   tr.detalhe > td { padding: 0 8px 12px 26px; border-top: 0; }
   .inspecao { border: 1px solid var(--borda); border-radius: 8px; background: var(--painel);
               padding: 10px 12px; font-size: 12.5px; }
@@ -111,35 +114,35 @@
 </head>
 <body>
 <section>
-  <h1>conversa <span id="protocolo"></span></h1>
+  <h1>conversation <span id="protocolo"></span></h1>
   <div class="rolagem" id="conversa"></div>
   <div class="erro" id="erro" hidden></div>
   <form id="form">
-    <input class="entrada-chat" id="entrada" placeholder="conte algo, ou pergunte…" autocomplete="off" autofocus>
-    <button id="enviar">enviar</button>
+    <input class="entrada-chat" id="entrada" placeholder="tell it something, or ask…" autocomplete="off" autofocus>
+    <button id="enviar">send</button>
   </form>
 </section>
 
 <section>
-  <h1>cena <span id="resumo"></span></h1>
+  <h1>scene <span id="resumo"></span></h1>
   <div class="filtro-caixa">
-    <input id="filtro" placeholder="filtrar slots por chave, valor ou origem…" autocomplete="off">
+    <input id="filtro" placeholder="filter slots by key, value or source…" autocomplete="off">
     <span class="contagem" id="filtro-contagem"></span>
   </div>
-  <div class="rolagem" id="cena"><p class="vazio">A cena está vazia. O primeiro turno cria os slots.</p></div>
+  <div class="rolagem" id="cena"><p class="vazio">The scene is empty. The first turn creates the slots.</p></div>
   <div style="padding: 10px; border-top: 1px solid var(--borda); background: var(--painel);">
-    <button id="btn-analise" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Análise</button>
-    <button id="btn-relatorio" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Relatório</button>
-    <input type="text" id="busca-palavra" placeholder="Buscar palavra-chave..." style="padding: 5px; font-size: 12px; width: 150px;">
-    <button id="btn-busca" style="padding: 5px 10px; font-size: 12px;">Buscar</button>
+    <button id="btn-analise" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Analysis</button>
+    <button id="btn-relatorio" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Report</button>
+    <input type="text" id="busca-palavra" placeholder="Search for a keyword..." style="padding: 5px; font-size: 12px; width: 150px;">
+    <button id="btn-busca" style="padding: 5px 10px; font-size: 12px;">Search</button>
     <div id="resultado-analise" style="margin-top: 10px; font-size: 12px; color: var(--suave);"></div>
   </div>
   <div style="padding: 10px; border-top: 1px solid var(--borda); background: var(--painel);">
-    <button id="btn-reiniciar" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Reiniciar cena</button>
-    <strong>Exportar:</strong>
-    <button id="btn-download-historico" style="margin-right: 10px; margin-left: 10px; padding: 5px 10px; font-size: 12px;">Histórico Chat</button>
-    <button id="btn-download-fatos" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Fatos Coletados</button>
-    <button id="btn-download-cena" style="padding: 5px 10px; font-size: 12px;">Cena Completa</button>
+    <button id="btn-reiniciar" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Reset scene</button>
+    <strong>Export:</strong>
+    <button id="btn-download-historico" style="margin-right: 10px; margin-left: 10px; padding: 5px 10px; font-size: 12px;">Chat history</button>
+    <button id="btn-download-fatos" style="margin-right: 10px; padding: 5px 10px; font-size: 12px;">Collected facts</button>
+    <button id="btn-download-cena" style="padding: 5px 10px; font-size: 12px;">Full scene</button>
   </div>
 </section>
 
@@ -155,24 +158,29 @@ const elEnviar = document.getElementById('enviar');
 const elFiltro = document.getElementById('filtro');
 const elFiltroContagem = document.getElementById('filtro-contagem');
 
-// Elementos para análise
+// Analysis elements
 const elBtnAnalise = document.getElementById('btn-analise');
 const elBtnRelatorio = document.getElementById('btn-relatorio');
 const elBuscaPalavra = document.getElementById('busca-palavra');
 const elBtnBusca = document.getElementById('btn-busca');
 const elResultadoAnalise = document.getElementById('resultado-analise');
 
-// Elementos para download
+// Download elements
 const elBtnReiniciar = document.getElementById('btn-reiniciar');
 const elBtnDownloadHistorico = document.getElementById('btn-download-historico');
 const elBtnDownloadFatos = document.getElementById('btn-download-fatos');
 const elBtnDownloadCena = document.getElementById('btn-download-cena');
 
-// Estado de inspeção: sobrevive ao redesenho da tabela a cada turno.
-const expandidos = new Set();        // chaves de slot com o detalhe aberto
+// The server speaks Portuguese on the wire (`mudancas` is one of novo /
+// atualizado / inalterado, and the demo's tests assert on those). Those values
+// stay; this is the only place they become English, for reading.
+const ROTULO_ESTADO = { novo: 'new', atualizado: 'updated', inalterado: 'unchanged' };
+
+// Inspection state: survives the table being redrawn every turn.
+const expandidos = new Set();        // slot keys whose detail panel is open
 let ultimaCena = {}, ultimasMudancas = {}, ultimoResumo = null;
-let slotQueRespondeu = null;         // chave do slot da última resposta
-let slotsQueTambemCasam = [];        // outros_slots da última resposta (parcial)
+let slotQueRespondeu = null;         // slot key of the last answer
+let slotsQueTambemCasam = [];        // outros_slots of the last answer (partial)
 
 function escapa(texto) {
   return String(texto ?? '').replace(/[&<>"]/g, c => (
@@ -184,7 +192,7 @@ function rolaAteTurno(numero) {
   if (!alvo) return;
   alvo.scrollIntoView({ block: 'center' });
   alvo.classList.remove('pisca');
-  void alvo.offsetWidth;             // reinicia a animação
+  void alvo.offsetWidth;             // restart the animation
   alvo.classList.add('pisca');
 }
 
@@ -198,32 +206,32 @@ function rolaAteSlot(chave) {
 function desenhaTurno(registro) {
   const memoria = registro.memoria;
   const origem = !memoria
-    ? 'turno afirmativo — escreveu, não consultou'
+    ? 'assertive turn — wrote, did not query'
     : memoria.abstencao
-      ? 'a cena abstém — nenhum slot responde'
+      ? 'the scene abstains — no slot answers this'
       : !memoria.slot
-        ? 'leitura da cena inteira — a resposta pode compor vários slots, sem um único de origem'
-        : `slot <code class="link" data-slot="${escapa(memoria.slot)}">${escapa(memoria.slot)}</code>, dito no turno <code class="link" data-turno="${memoria.turno_de_origem}">${memoria.turno_de_origem}</code>`
+        ? 'read of the whole scene — the answer may compose several slots, with no single one as its origin'
+        : `slot <code class="link" data-slot="${escapa(memoria.slot)}">${escapa(memoria.slot)}</code>, stated on turn <code class="link" data-turno="${memoria.turno_de_origem}">${memoria.turno_de_origem}</code>`
         + (memoria.parcial
-           ? ` · <span class="parcial">resposta parcial — a pergunta também casa `
+           ? ` · <span class="parcial">partial answer — the question also matches `
              + memoria.outros_slots.map(s => `<code class="link" data-slot="${escapa(s)}">${escapa(s)}</code>`).join(', ')
-             + `, e a leitura devolve um slot só</span>`
+             + `, and the read returns a single slot</span>`
            : '');
 
-  // Proveniência da leitura cena-inteira (achado 13 fechado): quais fatos
-  // compuseram a resposta, clicáveis até o slot, e o que o código alertou
-  // sobre a citação — reusa `.fatos`/`.meta`/`.parcial` já existentes.
+  // Provenance of the whole-scene read (finding 13 closed): which facts
+  // composed the answer, clickable through to the slot, and what the code
+  // flagged about the citation — reuses the existing `.fatos`/`.meta`/`.parcial`.
   const proveniencia = !memoria || !memoria.fatos || !memoria.fatos.length
     ? ''
-    : `<div class="fatos">respondeu com:<ul>${memoria.fatos.map(f =>
-        // `#N` é o número da linha que o MODELO viu na cena renderizada — o
-        // único campo da proveniência que não estava em lugar nenhum da tela.
-        // Sujeito e relação já vivem na chave do slot (`sujeito|relacao`);
-        // turno e unidade estão a um clique, no painel do slot.
+    : `<div class="fatos">answered with:<ul>${memoria.fatos.map(f =>
+        // `#N` is the line number the MODEL saw in the rendered scene — the one
+        // provenance field that appeared nowhere else on screen. Subject and
+        // relation already live in the slot key (`subject|relation`); turn and
+        // unit are one click away, in the slot panel.
         `<li>#${escapa(f.indice)} · `
         + `<code class="link" data-slot="${escapa(f.slot)}">${escapa(f.slot)}</code>`
         + ` · ${escapa(f.valor)}`
-        + (f.corrente ? '' : ' <span class="parcial">— valor SUPERADO</span>')
+        + (f.corrente ? '' : ' <span class="parcial">— SUPERSEDED value</span>')
         + `</li>`).join('')}</ul></div>`;
   const avisos = !memoria || !memoria.alertas || !memoria.alertas.length
     ? ''
@@ -232,12 +240,12 @@ function desenhaTurno(registro) {
 
   let fatos;
   if (registro.fatos_extraidos.length) {
-    fatos = `<div class="fatos">escreveu na memória:<ul>${registro.fatos_extraidos
+    fatos = `<div class="fatos">wrote to memory:<ul>${registro.fatos_extraidos
       .map(f => `<li>${escapa(f[0])} · ${escapa(f[1])} · ${escapa(f[2])}</li>`).join('')}</ul></div>`;
   } else if (registro.so_pergunta) {
-    fatos = '<div class="fatos">pergunta — não escreve na memória</div>';
+    fatos = '<div class="fatos">question — writes nothing to memory</div>';
   } else {
-    fatos = '<div class="fatos">nada extraído deste turno</div>';
+    fatos = '<div class="fatos">nothing extracted from this turn</div>';
   }
 
   const bloco = document.createElement('div');
@@ -251,7 +259,7 @@ function desenhaTurno(registro) {
   elConversa.appendChild(bloco);
   elConversa.scrollTop = elConversa.scrollHeight;
 
-  // ligações slot ↔ turno a partir do chat
+  // slot <-> turn links from the chat
   bloco.querySelectorAll('code.link[data-slot]').forEach(el =>
     el.addEventListener('click', () => rolaAteSlot(el.dataset.slot)));
   bloco.querySelectorAll('code.link[data-turno]').forEach(el =>
@@ -260,19 +268,19 @@ function desenhaTurno(registro) {
 
 function desenhaValorInspecao(v) {
   const estado = v.atual
-    ? '<span class="estado atual">atual</span>'
-    : '<span class="estado superado-tag">superado</span>';
+    ? '<span class="estado atual">current</span>'
+    : '<span class="estado superado-tag">superseded</span>';
   const falante = v.falante ? `${escapa(v.falante)} · ` : '';
   const origemTexto = v.texto_origem
     ? ` — <span class="texto-origem">“${escapa(v.texto_origem)}”</span>` : '';
-  // obj só interessa quando difere do display (houve reparo de valor)
+  // obj only matters when it differs from display (the value was repaired)
   const tecnico = (v.obj && v.obj !== v.display)
-    ? `<details class="tecnico"><summary>obj (o valor enriquecido que o matcher vê)</summary>` +
+    ? `<details class="tecnico"><summary>obj (the enriched value the matcher sees)</summary>` +
       `<pre>${escapa(v.obj)}</pre></details>` : '';
   return `<div class="valor-item ${v.atual ? '' : 'superado'}">
     <div class="linha1"><span class="d">${escapa(v.display)}</span>${estado}</div>
-    <div class="origem">${falante}turno <span class="valor-turno link" data-turno="${v.turno}">${v.turno}</span>
-      · unidade <code>${escapa(v.unidade)}</code>${origemTexto}</div>
+    <div class="origem">${falante}turn <span class="valor-turno link" data-turno="${v.turno}">${v.turno}</span>
+      · unit <code>${escapa(v.unidade)}</code>${origemTexto}</div>
     ${tecnico}</div>`;
 }
 
@@ -280,14 +288,15 @@ function desenhaInspecao(chave, slot) {
   const valores = (slot.valores ?? [])
     .map(desenhaValorInspecao).join('');
   const meta = Object.keys(slot.metadata ?? {}).length
-    ? `<details class="meta-slot"><summary>metadata do slot</summary>` +
+    ? `<details class="meta-slot"><summary>slot metadata</summary>` +
       `<pre>${escapa(JSON.stringify(slot.metadata, null, 2))}</pre></details>` : '';
-  const json = `<details class="json-slot"><summary>JSON do slot</summary>` +
+  const json = `<details class="json-slot"><summary>slot JSON</summary>` +
     `<pre>${escapa(JSON.stringify(slot, null, 2))}</pre></details>`;
+  const n = (slot.valores ?? []).length;
   return `<div class="inspecao">
-    <div class="cab">sujeito <strong>${escapa(slot.sujeito)}</strong> · relação <strong>${escapa(slot.relacao)}</strong>
-      · ${(slot.valores ?? []).length} valor(es)</div>
-    ${valores || '<div class="origem">slot sem valores</div>'}${meta}${json}</div>`;
+    <div class="cab">subject <strong>${escapa(slot.sujeito)}</strong> · relation <strong>${escapa(slot.relacao)}</strong>
+      · ${n} ${n === 1 ? 'value' : 'values'}</div>
+    ${valores || '<div class="origem">slot with no values</div>'}${meta}${json}</div>`;
 }
 
 function textoDoSlotParaFiltro(chave, slot) {
@@ -299,15 +308,15 @@ function textoDoSlotParaFiltro(chave, slot) {
 function desenhaCena(cena, mudancas, resumo) {
   ultimaCena = cena; ultimasMudancas = mudancas; ultimoResumo = resumo;
   if (resumo) elResumo.textContent =
-    `${resumo.slots} slots · ${resumo.com_valor} com valor · ${resumo.atualizados} atualizados`;
+    `${resumo.slots} slots · ${resumo.com_valor} with a value · ${resumo.atualizados} updated`;
   const chaves = Object.keys(cena);
   if (!chaves.length) {
     elFiltroContagem.textContent = '';
-    // Limpar de verdade. O retorno cedo deixava a tabela ANTERIOR na tela, e
-    // isso nunca aparecia porque "cena vazia" era sinônimo de página
-    // recém-aberta — até existir o botão de reiniciar.
+    // Actually clear it. The early return used to leave the PREVIOUS table on
+    // screen, and that never showed because "empty scene" was a synonym for
+    // "page just opened" — until the reset button existed.
     elCena.innerHTML =
-      '<p class="vazio">A cena está vazia. O primeiro turno cria os slots.</p>';
+      '<p class="vazio">The scene is empty. The first turn creates the slots.</p>';
     return;
   }
 
@@ -326,10 +335,11 @@ function desenhaCena(cena, mudancas, resumo) {
     const marcas = [estado];
     if (chave === slotQueRespondeu) marcas.push('respondeu');
     else if (slotsQueTambemCasam.includes(chave)) marcas.push('tambem-casa');
-    const tag = estado === 'inalterado' ? '' : `<span class="tag">${estado}</span>`;
+    const tag = estado === 'inalterado' ? ''
+      : `<span class="tag">${ROTULO_ESTADO[estado] ?? estado}</span>`;
     const historico = slot.historico.length
       ? `<div class="historico">${slot.historico
-          .map(h => `${escapa(h.valor)} (turno ${h.turno})`).join(' · ')}</div>` : '';
+          .map(h => `${escapa(h.valor)} (turn ${h.turno})`).join(' · ')}</div>` : '';
     const aberto = expandidos.has(chave);
     const linha = `<tr class="linha-slot ${marcas.join(' ')}" data-chave="${escapa(chave)}">
       <td class="seta">${aberto ? '▾' : '▸'}</td>
@@ -342,9 +352,9 @@ function desenhaCena(cena, mudancas, resumo) {
   }).join('');
 
   elCena.innerHTML = visiveis.length
-    ? `<table><thead><tr><th></th><th>slot</th><th>valor atual</th><th>turno</th></tr></thead>
+    ? `<table><thead><tr><th></th><th>slot</th><th>current value</th><th>turn</th></tr></thead>
       <tbody>${linhas}</tbody></table>`
-    : `<p class="vazio">Nenhum slot casa com o filtro.</p>`;
+    : `<p class="vazio">No slot matches the filter.</p>`;
 
   elCena.querySelectorAll('tr.linha-slot').forEach(tr =>
     tr.addEventListener('click', () => {
@@ -365,7 +375,7 @@ async function enviar(evento) {
   if (!texto) return;
   elEntrada.value = '';
   elEnviar.disabled = true;
-  elEnviar.textContent = 'extraindo…';
+  elEnviar.textContent = 'extracting…';
   elErro.hidden = true;
   try {
     const resposta = await fetch('/turno', {
@@ -385,7 +395,7 @@ async function enviar(evento) {
     elEntrada.value = texto;
   } finally {
     elEnviar.disabled = false;
-    elEnviar.textContent = 'enviar';
+    elEnviar.textContent = 'send';
     elEntrada.focus();
   }
 }
@@ -393,31 +403,31 @@ async function enviar(evento) {
 elForm.addEventListener('submit', enviar);
 elFiltro.addEventListener('input', () => desenhaCena(ultimaCena, ultimasMudancas, ultimoResumo));
 
-// Funções de análise
+// Analysis functions
 async function carregarAnalise() {
   try {
     const resposta = await fetch('/analise');
     const dados = await resposta.json();
     if (!resposta.ok) throw new Error(dados.erro || `HTTP ${resposta.status}`);
 
-    let html = '<strong>Estatísticas:</strong><br>';
-    html += `Total de slots: ${dados.total_slots}<br>`;
-    html += `Slots com conflito: ${dados.slots_com_conflito}<br>`;
-    html += `Slots abertos: ${dados.slots_abertos}<br><br>`;
+    let html = '<strong>Statistics:</strong><br>';
+    html += `Total slots: ${dados.total_slots}<br>`;
+    html += `Slots in conflict: ${dados.slots_com_conflito}<br>`;
+    html += `Open slots: ${dados.slots_abertos}<br><br>`;
 
-    html += '<strong>Turnos por falante:</strong><br>';
+    html += '<strong>Turns per speaker:</strong><br>';
     for (const [falante, count] of Object.entries(dados.turnos_por_falante)) {
-      html += `${falante}: ${count} turnos<br>`;
+      html += `${falante}: ${count} ${count === 1 ? 'turn' : 'turns'}<br>`;
     }
 
-    html += '<br><strong>Tópicos principais:</strong><br>';
+    html += '<br><strong>Main topics:</strong><br>';
     for (const [topico, count] of dados.topicos_principais) {
-      html += `${topico}: ${count} menções<br>`;
+      html += `${topico}: ${count} ${count === 1 ? 'mention' : 'mentions'}<br>`;
     }
 
     elResultadoAnalise.innerHTML = html;
   } catch (erro) {
-    elResultadoAnalise.innerHTML = `Erro: ${erro.message}`;
+    elResultadoAnalise.innerHTML = `Error: ${erro.message}`;
   }
 }
 
@@ -429,7 +439,7 @@ async function carregarRelatorio() {
 
     elResultadoAnalise.innerHTML = `<pre>${escapa(dados.relatorio)}</pre>`;
   } catch (erro) {
-    elResultadoAnalise.innerHTML = `Erro: ${erro.message}`;
+    elResultadoAnalise.innerHTML = `Error: ${erro.message}`;
   }
 }
 
@@ -443,35 +453,35 @@ async function buscarPalavraChave() {
     if (!resposta.ok) throw new Error(dados.erro || `HTTP ${resposta.status}`);
 
     if (dados.resultados.length === 0) {
-      elResultadoAnalise.innerHTML = 'Nenhum resultado encontrado.';
+      elResultadoAnalise.innerHTML = 'No results found.';
       return;
     }
 
-    let html = `<strong>Resultados para "${escapa(palavra)}":</strong><br><br>`;
-    for (const resultado of dados.resultados.slice(0, 10)) { // Limita a 10 resultados
+    let html = `<strong>Results for "${escapa(palavra)}":</strong><br><br>`;
+    for (const resultado of dados.resultados.slice(0, 10)) { // cap at 10 results
       html += `<strong>${escapa(resultado.tipo)}:</strong> ${escapa(resultado.chave)}<br>`;
-      html += `Conteúdo: ${escapa(resultado.conteudo)}<br>`;
-      html += `Valores: ${resultado.valores.map(v => escapa(v)).join(', ')}<br><br>`;
+      html += `Content: ${escapa(resultado.conteudo)}<br>`;
+      html += `Values: ${resultado.valores.map(v => escapa(v)).join(', ')}<br><br>`;
     }
 
     if (dados.resultados.length > 10) {
-      html += `... e mais ${dados.resultados.length - 10} resultados`;
+      html += `... and ${dados.resultados.length - 10} more results`;
     }
 
     elResultadoAnalise.innerHTML = html;
   } catch (erro) {
-    elResultadoAnalise.innerHTML = `Erro: ${erro.message}`;
+    elResultadoAnalise.innerHTML = `Error: ${erro.message}`;
   }
 }
 
-// Funções de download. Via fetch + Blob, não window.location.href: em
-// página servida por http:// (o caso da tailnet sem TLS) navegadores
-// modernos bloqueiam download por navegação — às vezes em silêncio. O blob
-// nasce local e baixa; e qualquer falha vira mensagem visível em vez de um
-// clique que não faz nada.
+// Download helpers. Via fetch + Blob, not window.location.href: on a page
+// served over http:// (the tailnet-without-TLS case) modern browsers block
+// download-by-navigation — sometimes silently. The blob is created locally and
+// downloads; and any failure becomes a visible message instead of a click that
+// does nothing.
 async function baixa(rota, nome, botao) {
   const rotulo = botao.textContent;
-  botao.disabled = true; botao.textContent = 'baixando…';
+  botao.disabled = true; botao.textContent = 'downloading…';
   try {
     const resposta = await fetch(rota);
     if (!resposta.ok) {
@@ -485,9 +495,9 @@ async function baixa(rota, nome, botao) {
     a.href = url; a.download = nome;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 10000);
-    elResultadoAnalise.textContent = `${nome} baixado (${(blob.size/1024).toFixed(1)} KB).`;
+    elResultadoAnalise.textContent = `${nome} downloaded (${(blob.size/1024).toFixed(1)} KB).`;
   } catch (erro) {
-    elResultadoAnalise.textContent = `Download de ${nome} falhou: ${erro.message}`;
+    elResultadoAnalise.textContent = `Download of ${nome} failed: ${erro.message}`;
   } finally {
     botao.disabled = false; botao.textContent = rotulo;
   }
@@ -495,37 +505,38 @@ async function baixa(rota, nome, botao) {
 async function reiniciarCena() {
   const turnos = elConversa.querySelectorAll('.turno').length;
   if (turnos && !confirm(
-        `Isto descarta a conversa inteira (${turnos} ` +
-        `${turnos === 1 ? 'turno' : 'turnos'}) e começa uma cena vazia. Os ` +
-        `fatos já extraídos ficam no cache do disco, mas não voltam para esta ` +
-        `tela. Quer exportar antes? Cancele e use os botões de Exportar.`))
+        `This discards the whole conversation (${turnos} ` +
+        `${turnos === 1 ? 'turn' : 'turns'}) and starts an empty scene. The ` +
+        `facts already extracted stay in the on-disk cache, but they do not ` +
+        `come back to this screen. Want to export first? Cancel and use the ` +
+        `Export buttons.`))
     return;
   const rotulo = elBtnReiniciar.textContent;
-  elBtnReiniciar.disabled = true; elBtnReiniciar.textContent = 'reiniciando…';
+  elBtnReiniciar.disabled = true; elBtnReiniciar.textContent = 'resetting…';
   elErro.hidden = true;
   try {
     const resposta = await fetch('/reiniciar', {method: 'POST'});
     const dados = await resposta.json();
     if (!resposta.ok) throw new Error(dados.erro || `HTTP ${resposta.status}`);
-    // a tela toda volta ao estado de página recém-aberta
+    // the whole screen goes back to the just-opened state
     elConversa.innerHTML = '';
     slotQueRespondeu = null;
     slotsQueTambemCasam = [];
     elFiltro.value = '';
-    elResultadoAnalise.textContent = 'Cena reiniciada — conversa nova, cache de extração preservado no disco.';
+    elResultadoAnalise.textContent = 'Scene reset — new conversation, extraction cache preserved on disk.';
     desenhaCena(dados.cena, dados.mudancas, dados.resumo);
     elEntrada.focus();
   } catch (erro) {
-    elErro.textContent = `Não consegui reiniciar: ${erro.message}`;
+    elErro.textContent = `Could not reset: ${erro.message}`;
     elErro.hidden = false;
   } finally {
     elBtnReiniciar.disabled = false; elBtnReiniciar.textContent = rotulo;
   }
 }
 
-function downloadHistorico() { baixa('/download/historico', 'historico_chat.json', elBtnDownloadHistorico); }
-function downloadFatos() { baixa('/download/fatos', 'fatos_coletados.json', elBtnDownloadFatos); }
-function downloadCena() { baixa('/download/cena', 'cena_completa.json', elBtnDownloadCena); }
+function downloadHistorico() { baixa('/download/historico', 'chat_history.json', elBtnDownloadHistorico); }
+function downloadFatos() { baixa('/download/fatos', 'collected_facts.json', elBtnDownloadFatos); }
+function downloadCena() { baixa('/download/cena', 'full_scene.json', elBtnDownloadCena); }
 
 fetch('/estado').then(r => r.json()).then(dados => {
   const p = dados.protocolo;
@@ -534,7 +545,7 @@ fetch('/estado').then(r => r.json()).then(dados => {
   desenhaCena(dados.cena, dados.mudancas, dados.resumo);
 });
 
-// Event listeners para os botões de análise
+// Event listeners for the analysis buttons
 elBtnAnalise.addEventListener('click', carregarAnalise);
 elBtnRelatorio.addEventListener('click', carregarRelatorio);
 elBtnBusca.addEventListener('click', buscarPalavraChave);
@@ -544,7 +555,7 @@ elBuscaPalavra.addEventListener('keypress', (e) => {
 
 elBtnReiniciar.addEventListener('click', reiniciarCena);
 
-// Event listeners para os botões de download
+// Event listeners for the download buttons
 elBtnDownloadHistorico.addEventListener('click', downloadHistorico);
 elBtnDownloadFatos.addEventListener('click', downloadFatos);
 elBtnDownloadCena.addEventListener('click', downloadCena);

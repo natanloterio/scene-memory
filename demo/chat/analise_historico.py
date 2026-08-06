@@ -71,7 +71,7 @@ class AnalisadorDeHistorico:
             # Verifica no sujeito
             if palavra_chave_lower in slot.subject.lower():
                 resultados.append({
-                    "tipo": "sujeito",
+                    "tipo": "subject",
                     "chave": slot.key,
                     "conteudo": slot.subject,
                     "valores": [v.display for v in slot.values]
@@ -80,7 +80,7 @@ class AnalisadorDeHistorico:
             # Verifica na relação
             if palavra_chave_lower in slot.relation.lower():
                 resultados.append({
-                    "tipo": "relacao",
+                    "tipo": "relation",
                     "chave": slot.key,
                     "conteudo": slot.relation,
                     "valores": [v.display for v in slot.values]
@@ -90,7 +90,7 @@ class AnalisadorDeHistorico:
             for valor in slot.values:
                 if palavra_chave_lower in valor.display.lower():
                     resultados.append({
-                        "tipo": "valor",
+                        "tipo": "value",
                         "chave": slot.key,
                         "conteudo": valor.display,
                         "valores": [v.display for v in slot.values]
@@ -132,27 +132,27 @@ def formatar_relatorio(analise: Dict[str, Any]) -> str:
     """Formata uma análise em um relatório legível."""
     linhas = []
     linhas.append("=" * 50)
-    linhas.append("RELATÓRIO DE ANÁLISE DO HISTÓRICO DE CHAT")
+    linhas.append("CHAT HISTORY ANALYSIS REPORT")
     linhas.append("=" * 50)
 
     if "total_slots" in analise:
-        linhas.append(f"\nEstatísticas Gerais:")
-        linhas.append(f"  Total de slots: {analise['total_slots']}")
-        linhas.append(f"  Slots com conflito: {analise['slots_com_conflito']}")
-        linhas.append(f"  Slots abertos: {analise['slots_abertos']}")
+        linhas.append("\nOverall statistics:")
+        linhas.append(f"  Total slots: {analise['total_slots']}")
+        linhas.append(f"  Slots in conflict: {analise['slots_com_conflito']}")
+        linhas.append(f"  Open slots: {analise['slots_abertos']}")
 
-        linhas.append(f"\nTurnos por falante:")
+        linhas.append("\nTurns per speaker:")
         for falante, count in analise['turnos_por_falante'].items():
-            linhas.append(f"  {falante}: {count} turnos")
+            linhas.append(f"  {falante}: {count} {'turn' if count == 1 else 'turns'}")
 
-        linhas.append(f"\nTópicos principais:")
+        linhas.append("\nMain topics:")
         for topico, count in analise['topicos_principais']:
-            linhas.append(f"  {topico}: {count} menções")
+            linhas.append(f"  {topico}: {count} {'mention' if count == 1 else 'mentions'}")
 
     if "total_perguntas" in analise:
-        linhas.append(f"\nPadrões de Pergunta/Resposta:")
-        linhas.append(f"  Total de perguntas: {analise['total_perguntas']}")
-        linhas.append(f"  Total de respostas: {analise['total_respostas']}")
+        linhas.append("\nQuestion/answer patterns:")
+        linhas.append(f"  Total questions: {analise['total_perguntas']}")
+        linhas.append(f"  Total answers: {analise['total_respostas']}")
 
     linhas.append("\n" + "=" * 50)
     return "\n".join(linhas)
