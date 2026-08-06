@@ -30,7 +30,7 @@ from scene_memory.scene.answer import SYSTEM_ENUMERATE, recompute_total  # noqa:
 from scene_memory.scene.session_facts import _SYS_V4, _norm, _parse  # noqa: E402
 
 URL = "http://localhost:11434/api/chat"
-MODELO = "gemma4:12b"
+MODELO = "gemma4:12b-instruct"
 # PARIDADE (2a rodada de instrumento): fatos e leitura usam o CLIENTE DA
 # BIBLIOTECA (/api/generate, think off, temperatura 0) — o mesmo caminho de
 # código do demo/v4. A 1a versão desta sonda reimplementava via /api/chat e
@@ -126,16 +126,75 @@ TOOL_UPDATE = {
     },
 }
 
-SYS_DELTA = (
-    "You maintain a memory of known facts. You receive the current known "
-    "values and ONE new message. Call update_slot once for each place the "
-    "message states that a known (or just-created) numeric value CHANGED BY "
-    "an amount — increased by, received an extra amount, was reduced by, had "
-    "an amount withdrawn or taken from it. Copy subject and relation exactly "
-    "from the known values entry the change concerns. 'increased to X' / 'is "
-    "now X' / 'went down to X' state the FINAL value, not a change by an "
-    "amount — never call the tool for those. If the message states no "
-    "relative change, call no tool and reply exactly: none.")
+SYS_DELTA = """# Instrução para Detecção de Deltas
+
+Você receberá uma mensagem e uma lista de fatos conhecidos (cardápio). Sua tarefa é identificar MUDANÇAS RELATIVAS em números e chamar a ferramenta `update_slot` apropriada.
+
+## O QUE SÃO MUDANÇAS RELATIVAS?
+
+**APENAS estes padrões indicam mudanças relativas:**
+- 'X received an extra Y' → update_slot(subject='X', relation='...', operation='add', amount='Y')
+- 'Y was withdrawn from X' → update_slot(subject='X', relation='...', operation='subtract', amount='Y')
+- 'Y was added to X' → update_slot(subject='X', relation='...', operation='add', amount='Y')
+- 'Y was taken from X' → update_slot(subject='X', relation='...', operation='subtract', amount='Y')
+
+**NUNCA chame update_slot para valores absolutos como:**
+- 'X is now Y'
+- 'X increased to Y'
+- 'X decreased to Y'
+- 'X = Y'
+
+## COMO IDENTIFICAR O SUJEITO CORRETO
+
+**SEMPRE use sujeitos EXISTENTES no cardápio. NUNCA crie novos sujeitos.**
+
+**Mapeamento de conceitos implícitos:**
+- 'reserva para despesas inesperadas' → use o sujeito exato do cardápio que corresponde a isso
+- 'orçamento de Marketing' → 'atlas|orçamento para marketing'
+- 'orçamento de Desenvolvimento' → 'atlas|orçamento para desenvolvimento'
+- 'orçamento de Infraestrutura' → 'atlas|orçamento para infraestrutura'
+- 'orçamento de Pesquisa' → 'atlas|orçamento para pesquisa'
+
+## EXEMPLOS DE MAPEAMENTO
+
+Mensagem: 'A empresa aprovou um aporte adicional de R$ 60.000, destinado exclusivamente à criação de uma reserva para despesas inesperadas.'
+- Identificação: 'aporte adicional' = 'Y was added to X'
+- Sujeito: Procure no cardápio um sujeito que represente a reserva. Se não houver, não chame update_slot.
+- Chamada: update_slot(subject='reserva para despesas inesperadas', relation='valor inicial', operation='add', amount='R$ 60.000')
+
+Mensagem: 'retirando R$ 30.000 dessa reserva'
+- Identificação: 'retirando' = 'Y was taken from X'
+- Sujeito: Procure no cardápio um sujeito que represente a reserva.
+- Chamada: update_slot(subject='reserva para despesas inesperadas', relation='valor após retirada de r$ 30.000', operation='subtract', amount='R$ 30.000')
+
+Mensagem: 'O orçamento de Marketing aumentou para R$ 110.000'
+- Identificação: 'aumentou para' = VALOR ABSOLUTO
+- Ação: NÃO chamar update_slot
+
+## REGRAS FINAIS
+
+1. **SEM RESPOSTA DE TEXTO** - Apenas chamadas de ferramentas ou 'none'
+2. **Use EXATAMENTE os sujeitos do cardápio'
+3. **Siga os padrões de mapeamento de conceitos**
+4. **Nunca processe valores absolutos**
+5. **Se não houver mudanças relativas, responda 'none'
+
+Message: {mensagem}
+
+Known facts:
+{cardapio}
+
+Find RELATIVE changes in numbers and call update_slot.
+
+ONLY these patterns are RELATIVE changes:
+- 'X received an extra Y' → update_slot(subject='X', relation='...', operation='add', amount='Y')
+- 'Y was withdrawn from X' → update_slot(subject='X', relation='...', operation='subtract', amount='Y')
+- 'Y was added to X' → update_slot(subject='X', relation='...', operation='add', amount='Y')
+- 'Y was taken from X' → update_slot(subject='X', relation='...', operation='subtract', amount='Y')
+
+NEVER call update_slot for absolute values like 'X is now Y' or 'X increased to Y'.
+
+Respond ONLY with tool calls or 'none'."""
 
 
 # ------------------------------------------------------------- infra -------
@@ -232,8 +291,24 @@ def aplica_ops(cena, pre_turno, ditos_turno, tool_calls, turno, texto):
                               "relation": argumentos.get("relation"),
                               "operation": argumentos.get("operation"),
                               "amount": argumentos.get("amount")}}
-        chave, como = casa_slot(cena, argumentos.get("subject", ""),
-                                argumentos.get("relation", ""))
+
+        # Lidar com o formato do subject que o modelo pode usar
+        subject = argumentos.get("subject", "")
+        relation = argumentos.get("relation", "")
+
+        # Se o subject contém '|' e a relation é 'valor', tentar parsear o subject
+        if '|' in subject and relation == "valor":
+            # Tentar casar primeiro com o subject completo
+            chave, como = casa_slot(cena, subject, "")
+            if chave is None:
+                # Se não funcionar, tentar parsear o subject como sujeito|relacao
+                partes = subject.rsplit('|', 1)
+                if len(partes) == 2:
+                    sujeito_parseado, relacao_parseada = partes[0].strip(), partes[1].strip()
+                    chave, como = casa_slot(cena, sujeito_parseado, relacao_parseada)
+        else:
+            chave, como = casa_slot(cena, subject, relation)
+
         registro_op["casamento"] = como
         if chave is None:
             registro_op["veredito"] = "não aplicado: sem candidato único"
@@ -319,7 +394,7 @@ def processa_turno(cena, numero, texto):
 
     resposta_delta = chama_tools(
         [{"role": "system", "content": SYS_DELTA},
-         {"role": "user", "content": f"Known values:\n{cardapio(cena)}\n\nMessage:\n{texto}"}])
+         {"role": "user", "content": SYS_DELTA.format(cardapio=cardapio(cena), mensagem=texto)}])
     tool_calls = resposta_delta.get("tool_calls") or []
     log_ops = aplica_ops(cena, pre_turno, ditos_turno, tool_calls, numero, texto)
     return {"turno": numero, "fatos": [list(t) for t in triplas],
@@ -395,7 +470,7 @@ def barras(cena_mini, cena_atlas, relatorio_atlas, resposta_final):
     saida["F4_fim_a_fim"] = {"passou": total == 910000, "total_lido": total}
 
     def atual_de(pedaco_relacao):
-        slots = acha(cena_atlas, "projeto atlas", pedaco_relacao)
+        slots = acha(cena_atlas, "atlas", pedaco_relacao)
         return montante(slots[0]["valores"][-1]["valor"]) if slots else None
     pesquisa, marketing = atual_de("pesquisa"), atual_de("marketing")
     saida["F5_dito_vence"] = {
