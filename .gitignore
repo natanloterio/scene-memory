@@ -18,3 +18,4 @@ results/extractor_experiment/cache-*/
 docs/superpowers/
 .claude/
 docs/workflow-*
+.superpowers/

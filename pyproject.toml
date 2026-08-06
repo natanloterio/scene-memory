@@ -45,5 +45,20 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["scene_memory"]
 
+# Without this, hatchling sweeps the whole project directory into the sdist:
+# 12 MB of results/ (raw benchmark JSON), docs/, uv.lock, benchmark_testing/
+# and the untracked .superpowers/ tooling directory — none of which a consumer
+# of the library has any use for. The research record lives in the git repo;
+# the sdist ships the code and the tests that verify it.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/scene_memory",
+    "/tests",
+    "/README.md",
+    "/CONTRIBUTING.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
 [tool.ruff]
 line-length = 100
