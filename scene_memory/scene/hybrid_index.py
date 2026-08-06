@@ -1,7 +1,6 @@
 """Hybrid indexing for scene memory slots."""
 from typing import List, Tuple, Dict, Set, Any, Optional, Union
 from dataclasses import dataclass, field
-import numpy as np
 
 from .rtree_index import RTree
 from .hnsw_index import HNSWGraph, cosine_similarity

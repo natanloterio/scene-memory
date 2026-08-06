@@ -4,7 +4,6 @@ import heapq
 import random
 from typing import List, Tuple, Dict, Set, Any, Optional
 from dataclasses import dataclass, field
-import numpy as np
 
 @dataclass
 class HNSWSlotMixin:
