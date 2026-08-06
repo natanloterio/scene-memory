@@ -7,12 +7,20 @@ inextraível ceiling of ~0.83). This module instead renders the whole scene as a
 few hundred words — every slot's values in time order — and lets a small LLM
 answer the question, told that the most recent value wins.
 
-Why it beats reading the raw sessions (measured, same model): the scene is a
-deconflicted, entity-grouped, recency-ordered COMPRESSION of ~123k tokens into
-~550 words. The reader over the scene (0.603) beats the reader over the raw
-top-5 sessions (0.513, same gemma) by +0.090 at ~16x less input — the noise the
-scene strips out is exactly what confuses a reader on raw conversation. It also
-generates free-form answers, cracking the obj-match ceiling.
+Why it beats reading the raw sessions (measured, same model, same top-5
+evidence — only the representation changes): the scene is a deconflicted,
+entity-grouped, recency-ordered COMPRESSION of ~123k tokens into ~550 words.
+The reader over the scene (0.615) beats the reader over the raw top-5 sessions
+(0.513, same gemma) by +0.102 at ~16x less input — the noise the scene strips
+out is exactly what confuses a reader on raw conversation. It also generates
+free-form answers, cracking the obj-match ceiling.
+
+Honest caveat, from §2i: this does NOT beat a strong raw reader, it MATCHES one
+at 16x less input — qwen2.5-coder:14b on the same raw sessions also reaches
+0.615. The claim is "levels a cheap reader up to a strong one on far less
+input", not "beats every raw reader". And the scene-reader oscillated 0.615 ->
+0.641 between extraction caches (§2l), so fine comparisons only hold within the
+SAME cache.
 
 The full value history (not just `current`) is shown, so a "what was my PREVIOUS
 X" question can still be answered — the forgetting-aware axis, for free.
