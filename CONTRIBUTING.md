@@ -178,6 +178,53 @@ You do not need Portuguese to contribute. If you hit a document you need and
 cannot read, open an issue and it will get translated — that is a legitimate
 contribution request, not an imposition.
 
+## Releasing (maintainer)
+
+Publishing runs from `.github/workflows/publish.yml` using **PyPI Trusted
+Publishing** (OIDC). GitHub proves its own identity to PyPI, so there is no API
+token in a secret, nothing to rotate, and nothing to leak.
+
+**One-time setup, before the first release.** The project does not exist on PyPI
+yet, so register a *pending* publisher at
+<https://pypi.org/manage/account/publishing/>:
+
+| Field | Value |
+|---|---|
+| PyPI project name | `scene-memory` |
+| Owner | `natanloterio` |
+| Repository name | `scene-memory` |
+| Workflow name | `publish.yml` |
+| Environment name | `pypi` |
+
+Repeat at <https://test.pypi.org/manage/account/publishing/> with environment
+name `testpypi` if you want the dry run. Then create both environments under
+the repo's Settings → Environments. Until this is done the publish job fails
+with an authentication error — deliberately, rather than falling back to
+something weaker.
+
+**Each release:**
+
+1. Bump `version` in `pyproject.toml`. PyPI versions are permanent: a release
+   can be yanked, never replaced.
+2. Commit, then tag `vX.Y.Z` matching that version exactly — the workflow
+   fails the build if they disagree.
+3. Publish a GitHub Release on the tag. That triggers the workflow.
+
+Before uploading anything the build must clear four gates, three of which exist
+because the corresponding bug was real:
+
+- the suite passes on 3.11, 3.12 and 3.13;
+- `twine check` passes on wheel and sdist;
+- the wheel **imports in a bare virtualenv with no third-party packages**, and
+  declares no runtime dependencies — 0.1.0 nearly shipped broken because two
+  unused `import numpy` lines sat on the import path while `pyproject.toml`
+  declared `dependencies = []`; it passed locally only because numpy happened
+  to be installed;
+- the sdist stays under 1 MiB — without an explicit include list the build
+  swept the whole repository in, 12 MB of raw benchmark JSON included.
+
+For a dry run, use Actions → publish → Run workflow → target `testpypi`.
+
 ## License
 
 MIT. By contributing you agree your contribution is licensed under it.

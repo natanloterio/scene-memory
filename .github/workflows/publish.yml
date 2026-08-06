@@ -1,0 +1,124 @@
+name: publish
+
+# Publishing uses PyPI Trusted Publishing (OIDC): GitHub proves its identity to
+# PyPI directly and no API token is stored anywhere. See the one-time setup in
+# CONTRIBUTING.md — until the trusted publisher is registered on PyPI, the
+# publish job will fail with an authentication error, which is the correct
+# behaviour rather than a silent fallback.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to publish
+        type: choice
+        options: [testpypi, pypi]
+        default: testpypi
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the suite (no network, no dependencies)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest
+          python -m pytest tests/ -q
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build wheel and sdist
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build
+
+      - name: twine check
+        run: twine check dist/*
+
+      - name: Tag must match the version in pyproject.toml
+        # Only meaningful for a release trigger. A tag of v0.2.0 publishing a
+        # 0.1.0 artifact is the kind of drift that cannot be undone once it
+        # reaches PyPI, because a version can be yanked but never replaced.
+        if: github.event_name == 'release'
+        run: |
+          versao=$(python -c "import tomllib,pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")
+          tag="${GITHUB_REF_NAME#v}"
+          echo "pyproject: $versao | tag: $tag"
+          if [ "$versao" != "$tag" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match pyproject version $versao"
+            exit 1
+          fi
+
+      - name: The wheel must import with no third-party packages installed
+        # This is the guard for the bug that would have shipped 0.1.0 broken:
+        # two unused `import numpy` statements sat on the import path while
+        # pyproject declared dependencies = []. It passed locally only because
+        # numpy happened to be in the environment. A bare venv is the only
+        # honest test of a zero-dependency promise.
+        run: |
+          python -m venv /tmp/limpo
+          /tmp/limpo/bin/pip install --no-cache-dir dist/*.whl
+          cd /tmp && /tmp/limpo/bin/python -c "
+          import scene_memory, importlib.metadata as md
+          extras = [r for r in (md.requires('scene-memory') or []) if 'extra ==' not in r]
+          assert not extras, f'unexpected runtime dependencies: {extras}'
+          from scene_memory import SceneMemory, Scene, build_scene, split_utterance, make_client
+          print('clean import OK, runtime dependencies:', extras or 'none')
+          "
+
+      - name: The sdist must not swallow the repository
+        # Without an explicit sdist include list, hatchling sweeps the whole
+        # project directory: 2.4 MB compressed, 12 MB of it raw benchmark JSON
+        # from results/, plus local tooling that has no business on a public
+        # index. The package itself is ~400 KB.
+        run: |
+          bytes=$(stat -c%s dist/*.tar.gz)
+          echo "sdist: $bytes bytes"
+          if [ "$bytes" -gt 1048576 ]; then
+            echo "::error::sdist is $bytes bytes (>1 MiB) — check [tool.hatch.build.targets.sdist] in pyproject.toml"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ (github.event_name == 'release' || inputs.target == 'pypi') && 'pypi' || 'testpypi' }}
+    permissions:
+      id-token: write        # the OIDC token; this is what replaces the API token
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to TestPyPI
+        if: github.event_name == 'workflow_dispatch' && inputs.target == 'testpypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+      - name: Publish to PyPI
+        if: github.event_name == 'release' || inputs.target == 'pypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
