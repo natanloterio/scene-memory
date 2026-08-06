@@ -1,0 +1,909 @@
+{
+ "quando": "2026-08-05",
+ "modelo": "gemma4:12b",
+ "mini_coref": {
+  "relatorio": [
+   {
+    "turno": 1,
+    "fatos": [
+     [
+      "mariana costa",
+      "projeto iniciado",
+      "atlas"
+     ],
+     [
+      "projeto atlas",
+      "orçamento",
+      "100 mil dólares"
+     ]
+    ],
+    "contaminadas": [],
+    "ops": [],
+    "delta_texto_livre": "none"
+   },
+   {
+    "turno": 2,
+    "fatos": [
+     [
+      "projeto atlas",
+      "orçamento",
+      "acréscimo de outros 50 mil dólares"
+     ]
+    ],
+    "contaminadas": [],
+    "ops": [],
+    "delta_texto_livre": ""
+   }
+  ],
+  "cena": {
+   "mariana costa|projeto iniciado": {
+    "sujeito": "mariana costa",
+    "relacao": "projeto iniciado",
+    "valores": [
+     {
+      "valor": "atlas",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas. O projeto Atlas tem um orçamento de 100 mil dólares."
+     }
+    ]
+   },
+   "projeto atlas|orçamento": {
+    "sujeito": "projeto atlas",
+    "relacao": "orçamento",
+    "valores": [
+     {
+      "valor": "100 mil dólares",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas. O projeto Atlas tem um orçamento de 100 mil dólares."
+     },
+     {
+      "valor": "acréscimo de outros 50 mil dólares",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Aquele projeto recebeu um acréscimo de outros 50 mil dólares."
+     }
+    ]
+   }
+  }
+ },
+ "atlas": {
+  "relatorio": [
+   {
+    "turno": 1,
+    "fatos": [
+     [
+      "mariana costa",
+      "projeto iniciado",
+      "atlas"
+     ],
+     [
+      "atlas",
+      "data de início",
+      "12 de março de 2026"
+     ],
+     [
+      "atlas",
+      "objetivo",
+      "desenvolver uma plataforma para organizar documentos técnicos de engenharia"
+     ],
+     [
+      "mariana costa",
+      "cargo no projeto atlas",
+      "gerente do projeto"
+     ],
+     [
+      "lucas almeida",
+      "cargo no projeto atlas",
+      "engenheiro de software"
+     ],
+     [
+      "sofia ribeiro",
+      "cargo no projeto atlas",
+      "cientista de dados"
+     ],
+     [
+      "pedro martins",
+      "cargo no projeto atlas",
+      "designer ux"
+     ],
+     [
+      "atlas",
+      "orçamento inicial",
+      "r$ 850.000"
+     ],
+     [
+      "atlas",
+      "orçamento para desenvolvimento",
+      "r$ 450.000"
+     ],
+     [
+      "atlas",
+      "orçamento para infraestrutura",
+      "r$ 200.000"
+     ],
+     [
+      "atlas",
+      "orçamento para pesquisa",
+      "r$ 120.000"
+     ],
+     [
+      "atlas",
+      "orçamento para marketing",
+      "r$ 80.000"
+     ],
+     [
+      "mariana costa",
+      "preferência de reunião",
+      "terças-feiras às 9h"
+     ],
+     [
+      "mariana costa",
+      "restrição de reunião",
+      "evita reuniões na última semana de cada mês"
+     ],
+     [
+      "lucas almeida",
+      "linguagens preferenciais",
+      "python e rust"
+     ],
+     [
+      "lucas almeida",
+      "uso de go em novos projetos",
+      "não utiliza go em novos projetos"
+     ],
+     [
+      "sofia ribeiro",
+      "linguagens utilizadas",
+      "python e r"
+     ],
+     [
+      "sofia ribeiro",
+      "responsabilidade no projeto",
+      "modelos de classificação de documentos"
+     ],
+     [
+      "pedro martins",
+      "ferramentas utilizadas",
+      "figma e adobe illustrator"
+     ]
+    ],
+    "contaminadas": [],
+    "ops": [],
+    "delta_texto_livre": "none"
+   },
+   {
+    "turno": 2,
+    "fatos": [
+     [
+      "pedro martins",
+      "status no projeto",
+      "deixou o projeto"
+     ],
+     [
+      "ana beatriz",
+      "cargo no projeto atlas",
+      "especialista em ux"
+     ],
+     [
+      "empresa",
+      "aporte adicional aprovado",
+      "r$ 60.000"
+     ],
+     [
+      "reserva para despesas inesperadas",
+      "valor inicial",
+      "r$ 60.000"
+     ],
+     [
+      "atlas",
+      "orçamento para marketing",
+      "r$ 110.000"
+     ],
+     [
+      "reserva para despesas inesperados",
+      "valor após retirada de r$ 30.000",
+      "r$ 30.000"
+     ],
+     [
+      "lucas almeida",
+      "responsabilidade no projeto",
+      "liderar o desenvolvimento do backend"
+     ],
+     [
+      "mariana costa",
+      "preferência de reunião",
+      "quartas-feiras às 10h"
+     ],
+     [
+      "ana beatriz",
+      "especialidade",
+      "ux"
+     ],
+     [
+      "ana beatriz",
+      "cargo no projeto atlas",
+      "substituiu pedro martins"
+     ],
+     [
+      "reserva para despesas inesperados",
+      "valor após retirada de marketing",
+      "r$ 30.000"
+     ]
+    ],
+    "contaminadas": [],
+    "ops": [],
+    "delta_texto_livre": ""
+   },
+   {
+    "turno": 3,
+    "fatos": [
+     [
+      "sofia ribeiro",
+      "responsabilidade no projeto",
+      "modelos de classificação de documentos e liderar também a equipe de ia"
+     ],
+     [
+      "ana beatriz",
+      "ação realizada",
+      "criou o novo sistema de identidade visual"
+     ],
+     [
+      "atlas",
+      "orçamento para infraestrutura",
+      "r$ 170.000"
+     ],
+     [
+      "atlas",
+      "orçamento para pesquisa",
+      "r$ 150.000"
+     ],
+     [
+      "lucas almeida",
+      "uso de go em novos projetos",
+      "não utiliza go em novos projetos"
+     ],
+     [
+      "lucas almeida",
+      "uso de go em sistemas legados",
+      "começou a utilizar go, mas apenas para manutenção de sistemas legados"
+     ],
+     [
+      "lucas almeida",
+      "linguagens preferenciais",
+      "python e rust"
+     ]
+    ],
+    "contaminadas": [],
+    "ops": [],
+    "delta_texto_livre": ""
+   },
+   {
+    "turno": 4,
+    "fatos": [
+     [
+      "atlas",
+      "nome interno do módulo principal",
+      "atlas nexus"
+     ],
+     [
+      "mariana costa",
+      "decisão sobre documentos classificados como \"confidencial\"",
+      "deverão permanecer armazenados por 10 anos"
+     ],
+     [
+      "mariana costa",
+      "decisão sobre documentos \"públicos\"",
+      "serão armazenados por apenas 3 anos"
+     ],
+     [
+      "ana beatriz",
+      "quem ela responde diretamente",
+      "mariana"
+     ],
+     [
+      "carlos menezes",
+      "cargo",
+      "engenheiro devops"
+     ],
+     [
+      "carlos menezes",
+      "ferramentas utilizadas",
+      "terraform, docker e kubernetes"
+     ]
+    ],
+    "contaminadas": [],
+    "ops": [],
+    "delta_texto_livre": "none"
+   },
+   {
+    "turno": 5,
+    "fatos": [
+     [
+      "lucas almeida",
+      "férias",
+      "entre 10 e 24 de julho"
+     ],
+     [
+      "carlos menezes",
+      "liderança técnica temporária",
+      "durante esse período [10 e 24 de julho]"
+     ],
+     [
+      "carlos menezes",
+      "função após o retorno de lucas",
+      "voltou exclusivamente para devops"
+     ],
+     [
+      "mariana costa",
+      "decisão sobre reuniões estratégicas",
+      "nenhuma reunião estratégica poderá ocorrer durante férias de qualquer líder técnico"
+     ]
+    ],
+    "contaminadas": [],
+    "ops": [],
+    "delta_texto_livre": "none"
+   }
+  ],
+  "cena": {
+   "mariana costa|projeto iniciado": {
+    "sujeito": "mariana costa",
+    "relacao": "projeto iniciado",
+    "valores": [
+     {
+      "valor": "atlas",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "atlas|data de início": {
+    "sujeito": "atlas",
+    "relacao": "data de início",
+    "valores": [
+     {
+      "valor": "12 de março de 2026",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "atlas|objetivo": {
+    "sujeito": "atlas",
+    "relacao": "objetivo",
+    "valores": [
+     {
+      "valor": "desenvolver uma plataforma para organizar documentos técnicos de engenharia",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "mariana costa|cargo no projeto atlas": {
+    "sujeito": "mariana costa",
+    "relacao": "cargo no projeto atlas",
+    "valores": [
+     {
+      "valor": "gerente do projeto",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "lucas almeida|cargo no projeto atlas": {
+    "sujeito": "lucas almeida",
+    "relacao": "cargo no projeto atlas",
+    "valores": [
+     {
+      "valor": "engenheiro de software",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "sofia ribeiro|cargo no projeto atlas": {
+    "sujeito": "sofia ribeiro",
+    "relacao": "cargo no projeto atlas",
+    "valores": [
+     {
+      "valor": "cientista de dados",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "pedro martins|cargo no projeto atlas": {
+    "sujeito": "pedro martins",
+    "relacao": "cargo no projeto atlas",
+    "valores": [
+     {
+      "valor": "designer ux",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "atlas|orçamento inicial": {
+    "sujeito": "atlas",
+    "relacao": "orçamento inicial",
+    "valores": [
+     {
+      "valor": "r$ 850.000",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "atlas|orçamento para desenvolvimento": {
+    "sujeito": "atlas",
+    "relacao": "orçamento para desenvolvimento",
+    "valores": [
+     {
+      "valor": "r$ 450.000",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "atlas|orçamento para infraestrutura": {
+    "sujeito": "atlas",
+    "relacao": "orçamento para infraestrutura",
+    "valores": [
+     {
+      "valor": "r$ 200.000",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     },
+     {
+      "valor": "r$ 170.000",
+      "turno": 3,
+      "derivado": false,
+      "origem": "Em maio de 2026:  Sofia passou a liderar também a equipe de IA.  Ana Beatriz criou o novo sistema de identidade visual. "
+     }
+    ]
+   },
+   "atlas|orçamento para pesquisa": {
+    "sujeito": "atlas",
+    "relacao": "orçamento para pesquisa",
+    "valores": [
+     {
+      "valor": "r$ 120.000",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     },
+     {
+      "valor": "r$ 150.000",
+      "turno": 3,
+      "derivado": false,
+      "origem": "Em maio de 2026:  Sofia passou a liderar também a equipe de IA.  Ana Beatriz criou o novo sistema de identidade visual. "
+     }
+    ]
+   },
+   "atlas|orçamento para marketing": {
+    "sujeito": "atlas",
+    "relacao": "orçamento para marketing",
+    "valores": [
+     {
+      "valor": "r$ 80.000",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     },
+     {
+      "valor": "r$ 110.000",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "mariana costa|preferência de reunião": {
+    "sujeito": "mariana costa",
+    "relacao": "preferência de reunião",
+    "valores": [
+     {
+      "valor": "terças-feiras às 9h",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     },
+     {
+      "valor": "quartas-feiras às 10h",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "mariana costa|restrição de reunião": {
+    "sujeito": "mariana costa",
+    "relacao": "restrição de reunião",
+    "valores": [
+     {
+      "valor": "evita reuniões na última semana de cada mês",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "lucas almeida|linguagens preferenciais": {
+    "sujeito": "lucas almeida",
+    "relacao": "linguagens preferenciais",
+    "valores": [
+     {
+      "valor": "python e rust",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     },
+     {
+      "valor": "python e rust",
+      "turno": 3,
+      "derivado": false,
+      "origem": "Em maio de 2026:  Sofia passou a liderar também a equipe de IA.  Ana Beatriz criou o novo sistema de identidade visual. "
+     }
+    ]
+   },
+   "lucas almeida|uso de go em novos projetos": {
+    "sujeito": "lucas almeida",
+    "relacao": "uso de go em novos projetos",
+    "valores": [
+     {
+      "valor": "não utiliza go em novos projetos",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     },
+     {
+      "valor": "não utiliza go em novos projetos",
+      "turno": 3,
+      "derivado": false,
+      "origem": "Em maio de 2026:  Sofia passou a liderar também a equipe de IA.  Ana Beatriz criou o novo sistema de identidade visual. "
+     }
+    ]
+   },
+   "sofia ribeiro|linguagens utilizadas": {
+    "sujeito": "sofia ribeiro",
+    "relacao": "linguagens utilizadas",
+    "valores": [
+     {
+      "valor": "python e r",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "sofia ribeiro|responsabilidade no projeto": {
+    "sujeito": "sofia ribeiro",
+    "relacao": "responsabilidade no projeto",
+    "valores": [
+     {
+      "valor": "modelos de classificação de documentos",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     },
+     {
+      "valor": "modelos de classificação de documentos e liderar também a equipe de ia",
+      "turno": 3,
+      "derivado": false,
+      "origem": "Em maio de 2026:  Sofia passou a liderar também a equipe de IA.  Ana Beatriz criou o novo sistema de identidade visual. "
+     }
+    ]
+   },
+   "pedro martins|ferramentas utilizadas": {
+    "sujeito": "pedro martins",
+    "relacao": "ferramentas utilizadas",
+    "valores": [
+     {
+      "valor": "figma e adobe illustrator",
+      "turno": 1,
+      "derivado": false,
+      "origem": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataform"
+     }
+    ]
+   },
+   "pedro martins|status no projeto": {
+    "sujeito": "pedro martins",
+    "relacao": "status no projeto",
+    "valores": [
+     {
+      "valor": "deixou o projeto",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "ana beatriz|cargo no projeto atlas": {
+    "sujeito": "ana beatriz",
+    "relacao": "cargo no projeto atlas",
+    "valores": [
+     {
+      "valor": "especialista em ux",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     },
+     {
+      "valor": "substituiu pedro martins",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "empresa|aporte adicional aprovado": {
+    "sujeito": "empresa",
+    "relacao": "aporte adicional aprovado",
+    "valores": [
+     {
+      "valor": "r$ 60.000",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "reserva para despesas inesperadas|valor inicial": {
+    "sujeito": "reserva para despesas inesperadas",
+    "relacao": "valor inicial",
+    "valores": [
+     {
+      "valor": "r$ 60.000",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "reserva para despesas inesperados|valor após retirada de r$ 30.000": {
+    "sujeito": "reserva para despesas inesperados",
+    "relacao": "valor após retirada de r$ 30.000",
+    "valores": [
+     {
+      "valor": "r$ 30.000",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "lucas almeida|responsabilidade no projeto": {
+    "sujeito": "lucas almeida",
+    "relacao": "responsabilidade no projeto",
+    "valores": [
+     {
+      "valor": "liderar o desenvolvimento do backend",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "ana beatriz|especialidade": {
+    "sujeito": "ana beatriz",
+    "relacao": "especialidade",
+    "valores": [
+     {
+      "valor": "ux",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "reserva para despesas inesperados|valor após retirada de marketing": {
+    "sujeito": "reserva para despesas inesperados",
+    "relacao": "valor após retirada de marketing",
+    "valores": [
+     {
+      "valor": "r$ 30.000",
+      "turno": 2,
+      "derivado": false,
+      "origem": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em U"
+     }
+    ]
+   },
+   "ana beatriz|ação realizada": {
+    "sujeito": "ana beatriz",
+    "relacao": "ação realizada",
+    "valores": [
+     {
+      "valor": "criou o novo sistema de identidade visual",
+      "turno": 3,
+      "derivado": false,
+      "origem": "Em maio de 2026:  Sofia passou a liderar também a equipe de IA.  Ana Beatriz criou o novo sistema de identidade visual. "
+     }
+    ]
+   },
+   "lucas almeida|uso de go em sistemas legados": {
+    "sujeito": "lucas almeida",
+    "relacao": "uso de go em sistemas legados",
+    "valores": [
+     {
+      "valor": "começou a utilizar go, mas apenas para manutenção de sistemas legados",
+      "turno": 3,
+      "derivado": false,
+      "origem": "Em maio de 2026:  Sofia passou a liderar também a equipe de IA.  Ana Beatriz criou o novo sistema de identidade visual. "
+     }
+    ]
+   },
+   "atlas|nome interno do módulo principal": {
+    "sujeito": "atlas",
+    "relacao": "nome interno do módulo principal",
+    "valores": [
+     {
+      "valor": "atlas nexus",
+      "turno": 4,
+      "derivado": false,
+      "origem": "Em junho de 2026:  O nome interno do módulo principal passou de Atlas Core para Atlas Nexus.  Mariana decidiu que docume"
+     }
+    ]
+   },
+   "mariana costa|decisão sobre documentos classificados como \"confidencial\"": {
+    "sujeito": "mariana costa",
+    "relacao": "decisão sobre documentos classificados como \"confidencial\"",
+    "valores": [
+     {
+      "valor": "deverão permanecer armazenados por 10 anos",
+      "turno": 4,
+      "derivado": false,
+      "origem": "Em junho de 2026:  O nome interno do módulo principal passou de Atlas Core para Atlas Nexus.  Mariana decidiu que docume"
+     }
+    ]
+   },
+   "mariana costa|decisão sobre documentos \"públicos\"": {
+    "sujeito": "mariana costa",
+    "relacao": "decisão sobre documentos \"públicos\"",
+    "valores": [
+     {
+      "valor": "serão armazenados por apenas 3 anos",
+      "turno": 4,
+      "derivado": false,
+      "origem": "Em junho de 2026:  O nome interno do módulo principal passou de Atlas Core para Atlas Nexus.  Mariana decidiu que docume"
+     }
+    ]
+   },
+   "ana beatriz|quem ela responde diretamente": {
+    "sujeito": "ana beatriz",
+    "relacao": "quem ela responde diretamente",
+    "valores": [
+     {
+      "valor": "mariana",
+      "turno": 4,
+      "derivado": false,
+      "origem": "Em junho de 2026:  O nome interno do módulo principal passou de Atlas Core para Atlas Nexus.  Mariana decidiu que docume"
+     }
+    ]
+   },
+   "carlos menezes|cargo": {
+    "sujeito": "carlos menezes",
+    "relacao": "cargo",
+    "valores": [
+     {
+      "valor": "engenheiro devops",
+      "turno": 4,
+      "derivado": false,
+      "origem": "Em junho de 2026:  O nome interno do módulo principal passou de Atlas Core para Atlas Nexus.  Mariana decidiu que docume"
+     }
+    ]
+   },
+   "carlos menezes|ferramentas utilizadas": {
+    "sujeito": "carlos menezes",
+    "relacao": "ferramentas utilizadas",
+    "valores": [
+     {
+      "valor": "terraform, docker e kubernetes",
+      "turno": 4,
+      "derivado": false,
+      "origem": "Em junho de 2026:  O nome interno do módulo principal passou de Atlas Core para Atlas Nexus.  Mariana decidiu que docume"
+     }
+    ]
+   },
+   "lucas almeida|férias": {
+    "sujeito": "lucas almeida",
+    "relacao": "férias",
+    "valores": [
+     {
+      "valor": "entre 10 e 24 de julho",
+      "turno": 5,
+      "derivado": false,
+      "origem": "Em julho de 2026:  Lucas tirou férias entre 10 e 24 de julho.  Durante esse período Carlos assumiu temporariamente a lid"
+     }
+    ]
+   },
+   "carlos menezes|liderança técnica temporária": {
+    "sujeito": "carlos menezes",
+    "relacao": "liderança técnica temporária",
+    "valores": [
+     {
+      "valor": "durante esse período [10 e 24 de julho]",
+      "turno": 5,
+      "derivado": false,
+      "origem": "Em julho de 2026:  Lucas tirou férias entre 10 e 24 de julho.  Durante esse período Carlos assumiu temporariamente a lid"
+     }
+    ]
+   },
+   "carlos menezes|função após o retorno de lucas": {
+    "sujeito": "carlos menezes",
+    "relacao": "função após o retorno de lucas",
+    "valores": [
+     {
+      "valor": "voltou exclusivamente para devops",
+      "turno": 5,
+      "derivado": false,
+      "origem": "Em julho de 2026:  Lucas tirou férias entre 10 e 24 de julho.  Durante esse período Carlos assumiu temporariamente a lid"
+     }
+    ]
+   },
+   "mariana costa|decisão sobre reuniões estratégicas": {
+    "sujeito": "mariana costa",
+    "relacao": "decisão sobre reuniões estratégicas",
+    "valores": [
+     {
+      "valor": "nenhuma reunião estratégica poderá ocorrer durante férias de qualquer líder técnico",
+      "turno": 5,
+      "derivado": false,
+      "origem": "Em julho de 2026:  Lucas tirou férias entre 10 e 24 de julho.  Durante esse período Carlos assumiu temporariamente a lid"
+     }
+    ]
+   }
+  },
+  "resposta_final": "atlas orçamento para desenvolvimento: r$ 450.000\natlas orçamento para infraestrutura: r$ 170.000\natlas orçamento para pesquisa: r$ 150.000\natlas orçamento para marketing: r$ 110.000\nreserva para despesas inesperados valor após retirada de marketing: r$ 30.000\n\nTotal: 910.000",
+  "resposta_bruta": "atlas orçamento para desenvolvimento: r$ 450.000\natlas orçamento para infraestrutura: r$ 170.000\natlas orçamento para pesquisa: r$ 150.000\natlas orçamento para marketing: r$ 110.000\nreserva para despesas inesperados valor após retirada de marketing: r$ 30.000\n\nTotal: r$ 910.000"
+ },
+ "barras": {
+  "F1_delta_intra_turno": {
+   "passou": false,
+   "slots_reserva": {
+    "reserva para despesas inesperadas|valor inicial": "r$ 60.000",
+    "reserva para despesas inesperados|valor após retirada de r$ 30.000": "r$ 30.000",
+    "reserva para despesas inesperados|valor após retirada de marketing": "r$ 30.000"
+   }
+  },
+  "F2_delta_inter_turno": {
+   "passou": false,
+   "slots": {
+    "projeto atlas|orçamento": [
+     "100 mil dólares",
+     "acréscimo de outros 50 mil dólares"
+    ]
+   }
+  },
+  "F3_regressao_extracao": {
+   "passou": true,
+   "fatos_turno_1": 19,
+   "barra_fatos": ">= 16 (19 no v4, -3)",
+   "contaminadas": 0
+  },
+  "F4_fim_a_fim": {
+   "passou": true,
+   "total_lido": 910000
+  },
+  "F5_dito_vence": {
+   "passou": true,
+   "pesquisa": 150000,
+   "marketing": 110000
+  },
+  "nota_ops_espurios_aplicados": {
+   "quantos": 0,
+   "ops": [],
+   "nota_vermelha_se": "> 2 (previsão, risco 2)"
+  }
+ }
+}
