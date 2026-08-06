@@ -1,0 +1,48 @@
+{
+  "nome": "atlas-desambiguado",
+  "proveniencia": "Cenário Atlas com o turno 2 reescrito pelo autor do cenário (2026-08-05) para eliminar a ambiguidade da reserva registrada no achado 22 do ACHADOS.md. Turnos 1, 3, 4 e 5 são idênticos ao export da quarta rodada. O texto do t2 é byte-idêntico ao de results/sonda_v5_delta/sonda_v5_delta.py (ATLAS[1]).",
+  "mudanca_no_t2": {
+    "problema": "A frase original não dizia de onde vinham os R$ 60.000 nem se eram o valor de criação ou o já-descontado, e referenciava para a FRENTE uma reserva \"criada posteriormente\". Admitia três leituras: 910 (aporte novo), 850 (remanejamento) e 940 (60 já líquidos da retirada, original 90).",
+    "conserto": "Aporte explícito (\"aporte adicional de R$ 60.000, destinado exclusivamente à criação de uma reserva\") E reordenação: a reserva passa a ser criada ANTES da retirada, o que elimina a referência para a frente.",
+    "texto_original": "Em abril de 2026 ocorreram algumas mudanças.  Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em UX.  O orçamento de Marketing aumentou para R$ 110.000, retirando R$ 30.000 da reserva financeira criada posteriormente.  Foi criada uma reserva de R$ 60.000 para despesas inesperadas.  Lucas passou a liderar o desenvolvimento do backend.  Mariana alterou o horário preferido das reuniões para quartas-feiras às 10h."
+  },
+  "turnos": [
+    {
+      "numero": 1,
+      "falante": "user",
+      "texto": "Mariana Costa iniciou um projeto chamado Atlas em 12 de março de 2026. O objetivo do projeto é desenvolver uma plataforma para organizar documentos técnicos de engenharia.  A equipe inicial é composta por:  Mariana Costa — gerente do projeto. Lucas Almeida — engenheiro de software. Sofia Ribeiro — cientista de dados. Pedro Martins — designer UX.  O orçamento inicial foi de R$ 850.000, dividido da seguinte forma:  Desenvolvimento: R$ 450.000 Infraestrutura: R$ 200.000 Pesquisa: R$ 120.000 Marketing: R$ 80.000  Mariana prefere reuniões às terças-feiras às 9h, mas evita reuniões na última semana de cada mês.  Lucas trabalha preferencialmente com Python e Rust, mas não utiliza Go em novos projetos.  Sofia utiliza Python e R, sendo responsável pelos modelos de classificação de documentos.  Pedro utiliza Figma e Adobe Illustrator."
+    },
+    {
+      "numero": 2,
+      "falante": "user",
+      "texto": "Em abril de 2026 ocorreram algumas mudanças. Pedro deixou o projeto e foi substituído por Ana Beatriz, especialista em UX. A empresa aprovou um aporte adicional de R$ 60.000, destinado exclusivamente à criação de uma reserva para despesas inesperadas. O orçamento de Marketing aumentou para R$ 110.000, retirando R$ 30.000 dessa reserva. Lucas passou a liderar o desenvolvimento do backend. Mariana alterou o horário preferido das reuniões para quartas-feiras às 10h."
+    },
+    {
+      "numero": 3,
+      "falante": "user",
+      "texto": "Em maio de 2026:  Sofia passou a liderar também a equipe de IA.  Ana Beatriz criou o novo sistema de identidade visual.  O orçamento de Infraestrutura foi reduzido para R$ 170.000.  Os R$ 30.000 economizados foram adicionados à Pesquisa, que passou a ter R$ 150.000.  Lucas começou a utilizar Go, mas apenas para manutenção de sistemas legados. A preferência para novos projetos continua sendo Python e Rust."
+    },
+    {
+      "numero": 4,
+      "falante": "user",
+      "texto": "Em junho de 2026:  O nome interno do módulo principal passou de Atlas Core para Atlas Nexus.  Mariana decidiu que documentos classificados como \"Confidencial\" deverão permanecer armazenados por 10 anos, enquanto documentos \"Públicos\" serão armazenados por apenas 3 anos.  Ana Beatriz passou a responder diretamente para Mariana.  Foi contratado Carlos Menezes para atuar como engenheiro DevOps.  Carlos utiliza Terraform, Docker e Kubernetes."
+    },
+    {
+      "numero": 5,
+      "falante": "user",
+      "texto": "Em julho de 2026:  Lucas tirou férias entre 10 e 24 de julho.  Durante esse período Carlos assumiu temporariamente a liderança técnica.  Após o retorno de Lucas, Carlos voltou exclusivamente para DevOps.  Mariana decidiu que nenhuma reunião estratégica poderá ocorrer durante férias de qualquer líder técnico."
+    }
+  ],
+  "pergunta": "Qual é o orçamento atual total?",
+  "gabarito": {
+    "rubricas": {
+      "desenvolvimento": 450000,
+      "infraestrutura": 170000,
+      "pesquisa": 150000,
+      "marketing": 110000,
+      "reserva": 30000
+    },
+    "total": 910000,
+    "derivacao": "inicial 850.000 + aporte 60.000 = 910.000; as demais mudanças (marketing +30 vindo da reserva; infra -30 para pesquisa) são remanejamentos de soma zero, então o total permanece 910.000."
+  }
+}

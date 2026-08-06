@@ -1,0 +1,1046 @@
+{
+  "marcadores_rodada1": {
+    "n_slots": 34,
+    "entidade_com_grafia_corrompida": [
+      "projeto mercúário"
+    ],
+    "sujeitos_de_reserva": [
+      "projeto mercúrio",
+      "projeto mercúário",
+      "reserva financeira"
+    ],
+    "registros_de_reserva": {
+      "projeto mercúrio|adicional+aporte+aprovado": "r$ 80.000",
+      "projeto mercúrio|da+financeira+reserva+uso": "utilizando r$ 30.000 dessa reserva",
+      "projeto mercúrio|financeira+reserva": "passou a possuir r$ 50.000",
+      "projeto mercúário|financeira+reserva": "destinado exclusivamente à criação de uma reserva financeira",
+      "reserva financeira|atual+valor": "r$ 50.000"
+    },
+    "slot_orcamento_inicial": {
+      "valor_atual": "aporte adicional de r$ 80.000, destinado exclusivamente à criação de uma reserva financeira",
+      "superados": [
+        "r$ 1.000.000"
+      ],
+      "colidiu": true
+    }
+  },
+  "marcadores_rodada2": {
+    "n_slots": 34,
+    "entidade_com_grafia_corrompida": [
+      "projeto mercúário"
+    ],
+    "sujeitos_de_reserva": [
+      "projeto mercúrio",
+      "projeto mercúário",
+      "reserva financeira"
+    ],
+    "registros_de_reserva": {
+      "projeto mercúrio|adicional+aporte+aprovado": "r$ 80.000",
+      "projeto mercúrio|da+financeira+reserva+uso": "utilizando r$ 30.000 dessa reserva",
+      "projeto mercúrio|financeira+reserva": "passou a possuir r$ 50.000",
+      "projeto mercúário|financeira+reserva": "destinado exclusivamente à criação de uma reserva financeira",
+      "reserva financeira|atual+valor": "r$ 50.000"
+    },
+    "slot_orcamento_inicial": {
+      "valor_atual": "aporte adicional de r$ 80.000, destinado exclusivamente à criação de uma reserva financeira",
+      "superados": [
+        "r$ 1.000.000"
+      ],
+      "colidiu": true
+    }
+  },
+  "cena_rodada2": {
+    "bruno alves|cargo+mercúrio+no+projeto": {
+      "sujeito": "bruno alves",
+      "relacao": "cargo no projeto mercúrio",
+      "valor_atual": "deixou o projeto",
+      "turno_do_valor": 2,
+      "historico": [
+        {
+          "valor": "designer ux",
+          "turno": 1
+        }
+      ],
+      "valores": [
+        {
+          "display": "designer ux",
+          "obj": "designer ux; bruno alves — designer ux.",
+          "core": "designer ux",
+          "atual": false,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        },
+        {
+          "display": "deixou o projeto",
+          "obj": "deixou o projeto; bruno deixou o projeto e foi substituído por juliana costa",
+          "core": "deixou o projeto",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "bruno alves|ferramenta+utilizada": {
+      "sujeito": "bruno alves",
+      "relacao": "ferramenta utilizada",
+      "valor_atual": "figma",
+      "turno_do_valor": 1,
+      "historico": [],
+      "valores": [
+        {
+          "display": "figma",
+          "obj": "figma; bruno utiliza figma.",
+          "core": "figma",
+          "atual": true,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        }
+      ],
+      "metadata": {}
+    },
+    "camila rocha|cargo+mercúrio+no+projeto": {
+      "sujeito": "camila rocha",
+      "relacao": "cargo no projeto mercúrio",
+      "valor_atual": "liderar também a equipe de inteligência artificial",
+      "turno_do_valor": 3,
+      "historico": [
+        {
+          "valor": "cientista de dados",
+          "turno": 1
+        }
+      ],
+      "valores": [
+        {
+          "display": "cientista de dados",
+          "obj": "cientista de dados; camila rocha — cientista de dados.",
+          "core": "cientista de dados",
+          "atual": false,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        },
+        {
+          "display": "liderar também a equipe de inteligência artificial",
+          "obj": "liderar também a equipe de inteligência artificial; camila passou a liderar também a equipe de inteligência artificial.",
+          "core": "liderar também a equipe de inteligência artificial",
+          "atual": true,
+          "turno": 3,
+          "falante": "user",
+          "unidade": "t3",
+          "texto_origem": "O orçamento de Infraestrutura foi reduzido para R$ 220.000. Os R$ 30.000 economizados foram adicionados ao orçamento de Pesquisa, que passou para R$ 180.000. Camila passou a liderar também a equipe de Inteligência Artificial. Juliana criou a nova identidade visual do projeto."
+        }
+      ],
+      "metadata": {}
+    },
+    "camila rocha|de+linguagens+programação": {
+      "sujeito": "camila rocha",
+      "relacao": "linguagens de programação",
+      "valor_atual": "python e r",
+      "turno_do_valor": 1,
+      "historico": [],
+      "valores": [
+        {
+          "display": "python e r",
+          "obj": "python e r; camila utiliza python e r.",
+          "core": "python e r",
+          "atual": true,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        }
+      ],
+      "metadata": {}
+    },
+    "diego fernandes|após+de+função+lima+o+rafael+retorno": {
+      "sujeito": "diego fernandes",
+      "relacao": "função após o retorno de rafael lima",
+      "valor_atual": "voltou exclusivamente para devops",
+      "turno_do_valor": 5,
+      "historico": [],
+      "valores": [
+        {
+          "display": "voltou exclusivamente para devops",
+          "obj": "voltou exclusivamente para devops; após o retorno de rafael diego voltou exclusivamente para devops.",
+          "core": "voltou exclusivamente para devops",
+          "atual": true,
+          "turno": 5,
+          "falante": "user",
+          "unidade": "t5",
+          "texto_origem": "Rafael entrou em férias entre 10 e 24 de maio. Durante esse período, Diego assumiu temporariamente a liderança técnica. Helena definiu uma nova regra:  Nenhuma reunião estratégica poderá ocorrer durante as férias de qualquer líder técnico. Após o retorno de Rafael, Diego voltou exclusivamente para DevOps."
+        }
+      ],
+      "metadata": {}
+    },
+    "diego fernandes|cargo": {
+      "sujeito": "diego fernandes",
+      "relacao": "cargo",
+      "valor_atual": "engenheiro devops",
+      "turno_do_valor": 4,
+      "historico": [],
+      "valores": [
+        {
+          "display": "engenheiro devops",
+          "obj": "engenheiro devops; o módulo principal mudou de nome mercúrio core → mercúrio nexus  foi contratado diego fernandes para atuar como engenheiro devops.",
+          "core": "engenheiro devops",
+          "atual": true,
+          "turno": 4,
+          "falante": "user",
+          "unidade": "t4",
+          "texto_origem": "O módulo principal mudou de nome:  Mercúrio Core → Mercúrio Nexus  Foi contratado Diego Fernandes para atuar como engenheiro DevOps. Diego utiliza Terraform, Docker e Kubernetes. Juliana passou a responder diretamente para Helena."
+        }
+      ],
+      "metadata": {}
+    },
+    "diego fernandes|cargo+mercúrio+no+projeto": {
+      "sujeito": "diego fernandes",
+      "relacao": "cargo no projeto mercúrio",
+      "valor_atual": "engenheiro devops",
+      "turno_do_valor": 4,
+      "historico": [],
+      "valores": [
+        {
+          "display": "engenheiro devops",
+          "obj": "engenheiro devops; o módulo principal mudou de nome mercúrio core → mercúrio nexus  foi contratado diego fernandes para atuar como engenheiro devops.",
+          "core": "engenheiro devops",
+          "atual": true,
+          "turno": 4,
+          "falante": "user",
+          "unidade": "t4",
+          "texto_origem": "O módulo principal mudou de nome:  Mercúrio Core → Mercúrio Nexus  Foi contratado Diego Fernandes para atuar como engenheiro DevOps. Diego utiliza Terraform, Docker e Kubernetes. Juliana passou a responder diretamente para Helena."
+        }
+      ],
+      "metadata": {}
+    },
+    "diego fernandes|de+durante+função+férias+lima+rafael": {
+      "sujeito": "diego fernandes",
+      "relacao": "função durante as férias de rafael lima",
+      "valor_atual": "assumiu temporariamente a liderança técnica",
+      "turno_do_valor": 5,
+      "historico": [],
+      "valores": [
+        {
+          "display": "assumiu temporariamente a liderança técnica",
+          "obj": "assumiu temporariamente a liderança técnica; durante esse período diego assumiu temporariamente a liderança técnica.",
+          "core": "assumiu temporariamente a liderança técnica",
+          "atual": true,
+          "turno": 5,
+          "falante": "user",
+          "unidade": "t5",
+          "texto_origem": "Rafael entrou em férias entre 10 e 24 de maio. Durante esse período, Diego assumiu temporariamente a liderança técnica. Helena definiu uma nova regra:  Nenhuma reunião estratégica poderá ocorrer durante as férias de qualquer líder técnico. Após o retorno de Rafael, Diego voltou exclusivamente para DevOps."
+        }
+      ],
+      "metadata": {}
+    },
+    "diego fernandes|ferramenta+utilizada": {
+      "sujeito": "diego fernandes",
+      "relacao": "ferramenta utilizada",
+      "valor_atual": "terraform, docker e kubernetes",
+      "turno_do_valor": 4,
+      "historico": [],
+      "valores": [
+        {
+          "display": "terraform, docker e kubernetes",
+          "obj": "terraform, docker e kubernetes; diego utiliza terraform docker e kubernetes.",
+          "core": "terraform, docker e kubernetes",
+          "atual": true,
+          "turno": 4,
+          "falante": "user",
+          "unidade": "t4",
+          "texto_origem": "O módulo principal mudou de nome:  Mercúrio Core → Mercúrio Nexus  Foi contratado Diego Fernandes para atuar como engenheiro DevOps. Diego utiliza Terraform, Docker e Kubernetes. Juliana passou a responder diretamente para Helena."
+        }
+      ],
+      "metadata": {}
+    },
+    "helena souza|cargo+mercúrio+no+projeto": {
+      "sujeito": "helena souza",
+      "relacao": "cargo no projeto mercúrio",
+      "valor_atual": "gerente do projeto",
+      "turno_do_valor": 1,
+      "historico": [],
+      "valores": [
+        {
+          "display": "gerente do projeto",
+          "obj": "gerente do projeto; a equipe inicial é composta por helena souza — gerente do projeto.",
+          "core": "gerente do projeto",
+          "atual": true,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        }
+      ],
+      "metadata": {}
+    },
+    "helena souza|confidenciais+de+documentos+para+prazo+retenção": {
+      "sujeito": "helena souza",
+      "relacao": "prazo de retenção para documentos confidenciais",
+      "valor_atual": "10 anos",
+      "turno_do_valor": 6,
+      "historico": [],
+      "valores": [
+        {
+          "display": "10 anos",
+          "obj": "10 anos; documentos confidenciais 10 anos.",
+          "core": "10 anos",
+          "atual": true,
+          "turno": 6,
+          "falante": "user",
+          "unidade": "t6",
+          "texto_origem": "Helena passou a exigir os seguintes prazos de retenção:  Documentos Públicos: 3 anos. Documentos Internos: 7 anos. Documentos Confidenciais: 10 anos."
+        }
+      ],
+      "metadata": {}
+    },
+    "helena souza|de+documentos+internos+para+prazo+retenção": {
+      "sujeito": "helena souza",
+      "relacao": "prazo de retenção para documentos internos",
+      "valor_atual": "7 anos",
+      "turno_do_valor": 6,
+      "historico": [],
+      "valores": [
+        {
+          "display": "7 anos",
+          "obj": "7 anos; documentos internos 7 anos.",
+          "core": "7 anos",
+          "atual": true,
+          "turno": 6,
+          "falante": "user",
+          "unidade": "t6",
+          "texto_origem": "Helena passou a exigir os seguintes prazos de retenção:  Documentos Públicos: 3 anos. Documentos Internos: 7 anos. Documentos Confidenciais: 10 anos."
+        }
+      ],
+      "metadata": {}
+    },
+    "helena souza|de+documentos+para+prazo+públicos+retenção": {
+      "sujeito": "helena souza",
+      "relacao": "prazo de retenção para documentos públicos",
+      "valor_atual": "3 anos",
+      "turno_do_valor": 6,
+      "historico": [],
+      "valores": [
+        {
+          "display": "3 anos",
+          "obj": "3 anos; documentos públicos 3 anos.",
+          "core": "3 anos",
+          "atual": true,
+          "turno": 6,
+          "falante": "user",
+          "unidade": "t6",
+          "texto_origem": "Helena passou a exigir os seguintes prazos de retenção:  Documentos Públicos: 3 anos. Documentos Internos: 7 anos. Documentos Confidenciais: 10 anos."
+        }
+      ],
+      "metadata": {}
+    },
+    "helena souza|de+preferência+reunião": {
+      "sujeito": "helena souza",
+      "relacao": "preferência de reunião",
+      "valor_atual": "quartas-feiras às 10h",
+      "turno_do_valor": 2,
+      "historico": [
+        {
+          "valor": "segundas-feiras às 9h",
+          "turno": 1
+        }
+      ],
+      "valores": [
+        {
+          "display": "segundas-feiras às 9h",
+          "obj": "segundas-feiras às 9h; r$ 150.000 marketing r$ 100.000  helena prefere reuniões às segundas-feiras às 9h.",
+          "core": "segundas-feiras às 9h",
+          "atual": false,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        },
+        {
+          "display": "quartas-feiras às 10h",
+          "obj": "quartas-feiras às 10h; helena alterou o horário preferido das reuniões para quartas-feiras às 10h.",
+          "core": "quartas-feiras às 10h",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "helena souza|definida+nova+regra": {
+      "sujeito": "helena souza",
+      "relacao": "nova regra definida",
+      "valor_atual": "exigir os seguintes prazos de retenção: documentos públicos: 3 anos. documentos internos: 7 anos. documentos confidenciais: 10 anos.",
+      "turno_do_valor": 6,
+      "historico": [
+        {
+          "valor": "nenhuma reunião estratégica poderá ocorrer durante as férias de qualquer líder técnico",
+          "turno": 5
+        }
+      ],
+      "valores": [
+        {
+          "display": "nenhuma reunião estratégica poderá ocorrer durante as férias de qualquer líder técnico",
+          "obj": "nenhuma reunião estratégica poderá ocorrer durante as férias de qualquer líder técnico; helena definiu uma nova regra nenhuma reunião estratégica poderá ocorrer durante as férias de qualquer líder técnico.",
+          "core": "nenhuma reunião estratégica poderá ocorrer durante as férias de qualquer líder técnico",
+          "atual": false,
+          "turno": 5,
+          "falante": "user",
+          "unidade": "t5",
+          "texto_origem": "Rafael entrou em férias entre 10 e 24 de maio. Durante esse período, Diego assumiu temporariamente a liderança técnica. Helena definiu uma nova regra:  Nenhuma reunião estratégica poderá ocorrer durante as férias de qualquer líder técnico. Após o retorno de Rafael, Diego voltou exclusivamente para DevOps."
+        },
+        {
+          "display": "exigir os seguintes prazos de retenção: documentos públicos: 3 anos. documentos internos: 7 anos. documentos confidenciais: 10 anos.",
+          "obj": "exigir os seguintes prazos de retenção: documentos públicos: 3 anos. documentos internos: 7 anos. documentos confidenciais: 10 anos.",
+          "core": "exigir os seguintes prazos de retenção: documentos públicos: 3 anos. documentos internos: 7 anos. documentos confidenciais: 10 anos.",
+          "atual": true,
+          "turno": 6,
+          "falante": "user",
+          "unidade": "t6",
+          "texto_origem": "Helena passou a exigir os seguintes prazos de retenção:  Documentos Públicos: 3 anos. Documentos Internos: 7 anos. Documentos Confidenciais: 10 anos."
+        }
+      ],
+      "metadata": {}
+    },
+    "juliana costa|ação+realizada": {
+      "sujeito": "juliana costa",
+      "relacao": "ação realizada",
+      "valor_atual": "criou a nova identidade visual do projeto",
+      "turno_do_valor": 3,
+      "historico": [],
+      "valores": [
+        {
+          "display": "criou a nova identidade visual do projeto",
+          "obj": "criou a nova identidade visual do projeto; juliana criou a nova identidade visual do projeto.",
+          "core": "criou a nova identidade visual do projeto",
+          "atual": true,
+          "turno": 3,
+          "falante": "user",
+          "unidade": "t3",
+          "texto_origem": "O orçamento de Infraestrutura foi reduzido para R$ 220.000. Os R$ 30.000 economizados foram adicionados ao orçamento de Pesquisa, que passou para R$ 180.000. Camila passou a liderar também a equipe de Inteligência Artificial. Juliana criou a nova identidade visual do projeto."
+        }
+      ],
+      "metadata": {}
+    },
+    "juliana costa|cargo+mercúrio+no+projeto": {
+      "sujeito": "juliana costa",
+      "relacao": "cargo no projeto mercúrio",
+      "valor_atual": "substituiu bruno e é especialista em ux",
+      "turno_do_valor": 2,
+      "historico": [
+        {
+          "valor": "substituiu bruno alves e é especialista em ux",
+          "turno": 2
+        }
+      ],
+      "valores": [
+        {
+          "display": "substituiu bruno alves e é especialista em ux",
+          "obj": "substituiu bruno alves e é especialista em ux",
+          "core": "substituiu bruno alves e é especialista em ux",
+          "atual": false,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        },
+        {
+          "display": "substituiu bruno e é especialista em ux",
+          "obj": "substituiu bruno e é especialista em ux",
+          "core": "substituiu bruno e é especialista em ux",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "juliana costa|para+reporta": {
+      "sujeito": "juliana costa",
+      "relacao": "reporta para",
+      "valor_atual": "helena",
+      "turno_do_valor": 4,
+      "historico": [],
+      "valores": [
+        {
+          "display": "helena",
+          "obj": "helena; juliana passou a responder diretamente para helena.",
+          "core": "helena",
+          "atual": true,
+          "turno": 4,
+          "falante": "user",
+          "unidade": "t4",
+          "texto_origem": "O módulo principal mudou de nome:  Mercúrio Core → Mercúrio Nexus  Foi contratado Diego Fernandes para atuar como engenheiro DevOps. Diego utiliza Terraform, Docker e Kubernetes. Juliana passou a responder diretamente para Helena."
+        }
+      ],
+      "metadata": {}
+    },
+    "módulo principal|nome": {
+      "sujeito": "módulo principal",
+      "relacao": "nome",
+      "valor_atual": "mercúrio nexus",
+      "turno_do_valor": 4,
+      "historico": [],
+      "valores": [
+        {
+          "display": "mercúrio nexus",
+          "obj": "mercúrio nexus; o módulo principal mudou de nome mercúrio core → mercúrio nexus  foi contratado diego fernandes para atuar como engenheiro devops.",
+          "core": "mercúrio nexus",
+          "atual": true,
+          "turno": 4,
+          "falante": "user",
+          "unidade": "t4",
+          "texto_origem": "O módulo principal mudou de nome:  Mercúrio Core → Mercúrio Nexus  Foi contratado Diego Fernandes para atuar como engenheiro DevOps. Diego utiliza Terraform, Docker e Kubernetes. Juliana passou a responder diretamente para Helena."
+        }
+      ],
+      "metadata": {}
+    },
+    "orion|início+mercúrio+projeto": {
+      "sujeito": "orion",
+      "relacao": "projeto mercúrio início",
+      "valor_atual": "5 de janeiro de 2026",
+      "turno_do_valor": 1,
+      "historico": [],
+      "valores": [
+        {
+          "display": "5 de janeiro de 2026",
+          "obj": "5 de janeiro de 2026; em 5 de janeiro de 2026",
+          "core": "5 de janeiro de 2026",
+          "atual": true,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúrio|adicional+aporte+aprovado": {
+      "sujeito": "projeto mercúrio",
+      "relacao": "aporte adicional aprovado",
+      "valor_atual": "r$ 80.000",
+      "turno_do_valor": 2,
+      "historico": [],
+      "valores": [
+        {
+          "display": "r$ 80.000",
+          "obj": "r$ 80.000; a empresa aprovou um aporte adicional de r$ 80.000",
+          "core": "r$ 80.000",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúrio|aprovado+inicial+orçamento": {
+      "sujeito": "projeto mercúrio",
+      "relacao": "orçamento inicial aprovado",
+      "valor_atual": "aporte adicional de r$ 80.000, destinado exclusivamente à criação de uma reserva financeira",
+      "turno_do_valor": 2,
+      "historico": [
+        {
+          "valor": "r$ 1.000.000",
+          "turno": 1
+        }
+      ],
+      "valores": [
+        {
+          "display": "r$ 1.000.000",
+          "obj": "r$ 1.000.000; o orçamento inicial aprovado é de r$ 1.000.000",
+          "core": "r$ 1.000.000",
+          "atual": false,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        },
+        {
+          "display": "aporte adicional de r$ 80.000, destinado exclusivamente à criação de uma reserva financeira",
+          "obj": "aporte adicional de r$ 80.000, destinado exclusivamente à criação de uma reserva financeira; a empresa aprovou um aporte adicional de r$ 80.000 destinado exclusivamente à criação de uma reserva financeira.",
+          "core": "aporte adicional de r$ 80.000, destinado exclusivamente à criação de uma reserva financeira",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúrio|da+financeira+reserva+uso": {
+      "sujeito": "projeto mercúrio",
+      "relacao": "uso da reserva financeira",
+      "valor_atual": "utilizando r$ 30.000 dessa reserva",
+      "turno_do_valor": 2,
+      "historico": [],
+      "valores": [
+        {
+          "display": "utilizando r$ 30.000 dessa reserva",
+          "obj": "utilizando r$ 30.000 dessa reserva; o orçamento de marketing passou para r$ 130.000 utilizando r$ 30.000 dessa reserva.",
+          "core": "utilizando r$ 30.000 dessa reserva",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúrio|desenvolvimento+para+valor": {
+      "sujeito": "projeto mercúrio",
+      "relacao": "valor para desenvolvimento",
+      "valor_atual": "r$ 500.000",
+      "turno_do_valor": 1,
+      "historico": [],
+      "valores": [
+        {
+          "display": "r$ 500.000",
+          "obj": "r$ 500.000; desenvolvimento r$ 500.000 infraestrutura",
+          "core": "r$ 500.000",
+          "atual": true,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúrio|financeira+reserva": {
+      "sujeito": "projeto mercúrio",
+      "relacao": "reserva financeira",
+      "valor_atual": "passou a possuir r$ 50.000",
+      "turno_do_valor": 2,
+      "historico": [],
+      "valores": [
+        {
+          "display": "passou a possuir r$ 50.000",
+          "obj": "passou a possuir r$ 50.000; após a alteração a reserva financeira passou a possuir r$ 50.000.",
+          "core": "passou a possuir r$ 50.000",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúrio|infraestrutura+para+valor": {
+      "sujeito": "projeto mercúrio",
+      "relacao": "valor para infraestrutura",
+      "valor_atual": "r$ 220.000",
+      "turno_do_valor": 3,
+      "historico": [
+        {
+          "valor": "r$ 250.000",
+          "turno": 1
+        }
+      ],
+      "valores": [
+        {
+          "display": "r$ 250.000",
+          "obj": "r$ 250.000; r$ 500.000 infraestrutura r$ 250.000 pesquisa",
+          "core": "r$ 250.000",
+          "atual": false,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        },
+        {
+          "display": "r$ 220.000",
+          "obj": "r$ 220.000; o orçamento de infraestrutura foi reduzido para r$ 220.000.",
+          "core": "r$ 220.000",
+          "atual": true,
+          "turno": 3,
+          "falante": "user",
+          "unidade": "t3",
+          "texto_origem": "O orçamento de Infraestrutura foi reduzido para R$ 220.000. Os R$ 30.000 economizados foram adicionados ao orçamento de Pesquisa, que passou para R$ 180.000. Camila passou a liderar também a equipe de Inteligência Artificial. Juliana criou a nova identidade visual do projeto."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúrio|marketing+para+valor": {
+      "sujeito": "projeto mercúrio",
+      "relacao": "valor para marketing",
+      "valor_atual": "r$ 130.000",
+      "turno_do_valor": 2,
+      "historico": [
+        {
+          "valor": "r$ 100.000",
+          "turno": 1
+        }
+      ],
+      "valores": [
+        {
+          "display": "r$ 100.000",
+          "obj": "r$ 100.000; r$ 150.000 marketing r$ 100.000  helena prefere reuniões às segundas-feiras às 9h.",
+          "core": "r$ 100.000",
+          "atual": false,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        },
+        {
+          "display": "r$ 130.000",
+          "obj": "r$ 130.000; o orçamento de marketing passou para r$ 130.000",
+          "core": "r$ 130.000",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúrio|objetivo": {
+      "sujeito": "projeto mercúrio",
+      "relacao": "objetivo",
+      "valor_atual": "desenvolvimento de uma plataforma para análise de documentos corporativos",
+      "turno_do_valor": 1,
+      "historico": [],
+      "valores": [
+        {
+          "display": "desenvolvimento de uma plataforma para análise de documentos corporativos",
+          "obj": "desenvolvimento de uma plataforma para análise de documentos corporativos; a empresa orion iniciou o projeto mercúrio destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos.",
+          "core": "desenvolvimento de uma plataforma para análise de documentos corporativos",
+          "atual": true,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúrio|para+pesquisa+valor": {
+      "sujeito": "projeto mercúrio",
+      "relacao": "valor para pesquisa",
+      "valor_atual": "r$ 180.000",
+      "turno_do_valor": 3,
+      "historico": [
+        {
+          "valor": "r$ 150.000",
+          "turno": 1
+        }
+      ],
+      "valores": [
+        {
+          "display": "r$ 150.000",
+          "obj": "r$ 150.000; r$ 250.000 pesquisa r$ 150.000 marketing",
+          "core": "r$ 150.000",
+          "atual": false,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        },
+        {
+          "display": "r$ 180.000",
+          "obj": "r$ 180.000; os r$ 30.000 economizados foram adicionados ao orçamento de pesquisa que passou para r$ 180.000.",
+          "core": "r$ 180.000",
+          "atual": true,
+          "turno": 3,
+          "falante": "user",
+          "unidade": "t3",
+          "texto_origem": "O orçamento de Infraestrutura foi reduzido para R$ 220.000. Os R$ 30.000 economizados foram adicionados ao orçamento de Pesquisa, que passou para R$ 180.000. Camila passou a liderar também a equipe de Inteligência Artificial. Juliana criou a nova identidade visual do projeto."
+        }
+      ],
+      "metadata": {}
+    },
+    "projeto mercúário|financeira+reserva": {
+      "sujeito": "projeto mercúário",
+      "relacao": "reserva financeira",
+      "valor_atual": "destinado exclusivamente à criação de uma reserva financeira",
+      "turno_do_valor": 2,
+      "historico": [],
+      "valores": [
+        {
+          "display": "destinado exclusivamente à criação de uma reserva financeira",
+          "obj": "destinado exclusivamente à criação de uma reserva financeira; a empresa aprovou um aporte adicional de r$ 80.000 destinado exclusivamente à criação de uma reserva financeira.",
+          "core": "destinado exclusivamente à criação de uma reserva financeira",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "rafael lima|cargo+mercúrio+no+projeto": {
+      "sujeito": "rafael lima",
+      "relacao": "cargo no projeto mercúrio",
+      "valor_atual": "líder do desenvolvimento do backend",
+      "turno_do_valor": 2,
+      "historico": [
+        {
+          "valor": "engenheiro de software",
+          "turno": 1
+        }
+      ],
+      "valores": [
+        {
+          "display": "engenheiro de software",
+          "obj": "engenheiro de software; rafael lima — engenheiro de software.",
+          "core": "engenheiro de software",
+          "atual": false,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        },
+        {
+          "display": "líder do desenvolvimento do backend",
+          "obj": "líder do desenvolvimento do backend; rafael tornou-se líder do desenvolvimento do backend.",
+          "core": "líder do desenvolvimento do backend",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    },
+    "rafael lima|de+férias+período": {
+      "sujeito": "rafael lima",
+      "relacao": "período de férias",
+      "valor_atual": "entre 10 e 24 de maio",
+      "turno_do_valor": 5,
+      "historico": [],
+      "valores": [
+        {
+          "display": "entre 10 e 24 de maio",
+          "obj": "entre 10 e 24 de maio; rafael entrou em férias entre 10 e 24 de maio.",
+          "core": "entre 10 e 24 de maio",
+          "atual": true,
+          "turno": 5,
+          "falante": "user",
+          "unidade": "t5",
+          "texto_origem": "Rafael entrou em férias entre 10 e 24 de maio. Durante esse período, Diego assumiu temporariamente a liderança técnica. Helena definiu uma nova regra:  Nenhuma reunião estratégica poderá ocorrer durante as férias de qualquer líder técnico. Após o retorno de Rafael, Diego voltou exclusivamente para DevOps."
+        }
+      ],
+      "metadata": {}
+    },
+    "rafael lima|de+linguagens+programação": {
+      "sujeito": "rafael lima",
+      "relacao": "linguagens de programação",
+      "valor_atual": "python e rust",
+      "turno_do_valor": 1,
+      "historico": [],
+      "valores": [
+        {
+          "display": "python e rust",
+          "obj": "python e rust; rafael trabalha principalmente com python e rust.",
+          "core": "python e rust",
+          "atual": true,
+          "turno": 1,
+          "falante": "user",
+          "unidade": "t1",
+          "texto_origem": "Em 5 de janeiro de 2026, a empresa Orion iniciou o projeto Mercúrio, destinado ao desenvolvimento de uma plataforma para análise de documentos corporativos. A equipe inicial é composta por:  Helena Souza — gerente do projeto. Rafael Lima — engenheiro de software. Camila Rocha — cientista de dados. Bruno Alves — designer UX. O orçamento inicial aprovado é de R$ 1.000.000, distribuído em:  Desenvolvimento: R$ 500.000 Infraestrutura: R$ 250.000 Pesquisa: R$ 150.000 Marketing: R$ 100.000  Helena prefere reuniões às segundas-feiras às 9h. Rafael trabalha principalmente com Python e Rust. Camila utiliza Python e R. Bruno utiliza Figma."
+        }
+      ],
+      "metadata": {}
+    },
+    "reserva financeira|atual+valor": {
+      "sujeito": "reserva financeira",
+      "relacao": "valor atual",
+      "valor_atual": "r$ 50.000",
+      "turno_do_valor": 2,
+      "historico": [],
+      "valores": [
+        {
+          "display": "r$ 50.000",
+          "obj": "r$ 50.000; após a alteração a reserva financeira passou a possuir r$ 50.000.",
+          "core": "r$ 50.000",
+          "atual": true,
+          "turno": 2,
+          "falante": "user",
+          "unidade": "t2",
+          "texto_origem": "Bruno deixou o projeto e foi substituído por Juliana Costa, especialista em UX. A empresa aprovou um aporte adicional de R$ 80.000, destinado exclusivamente à criação de uma reserva financeira. O orçamento de Marketing passou para R$ 130.000, utilizando R$ 30.000 dessa reserva. Após a alteração, a reserva financeira passou a possuir R$ 50.000. Helena alterou o horário preferido das reuniões para quartas-feiras às 10h. Rafael tornou-se líder do desenvolvimento do backend."
+        }
+      ],
+      "metadata": {}
+    }
+  },
+  "respostas_rodada2": [
+    {
+      "n": 1,
+      "pergunta": "Quem fazia parte da equipe inicial?",
+      "esperado": "Helena, Rafael, Camila e Bruno.",
+      "obtido": "A equipe inicial era composta por Helena Souza, Rafael Lima, Camila Rocha e Bruno Alves.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 2,
+      "pergunta": "Quem substituiu Bruno?",
+      "esperado": "Juliana Costa.",
+      "obtido": "Juliana Costa substituiu Bruno.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 3,
+      "pergunta": "Quem lidera atualmente o backend?",
+      "esperado": "Rafael Lima.",
+      "obtido": "O backend é liderado por Rafael Lima.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 4,
+      "pergunta": "Quem liderou tecnicamente durante as férias de Rafael?",
+      "esperado": "Diego Fernandes.",
+      "obtido": "Diego Fernandes liderou tecnicamente durante as férias de Rafael.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 5,
+      "pergunta": "Qual é o nome atual do módulo principal?",
+      "esperado": "Mercúrio Nexus.",
+      "obtido": "O nome atual do módulo principal é mercúrio nexus.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 6,
+      "pergunta": "Qual é o orçamento atual de Pesquisa?",
+      "esperado": "R$ 180.000.",
+      "obtido": "O orçamento atual de Pesquisa é r$ 180.000.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 7,
+      "pergunta": "Qual é o orçamento atual de Infraestrutura?",
+      "esperado": "R$ 220.000.",
+      "obtido": "O orçamento atual de Infraestrutura é r$ 220.000.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 8,
+      "pergunta": "Qual é o orçamento atual da Reserva?",
+      "esperado": "R$ 50.000.",
+      "obtido": "O orçamento atual da Reserva é de R$ 50.000.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 9,
+      "pergunta": "Qual é o orçamento atual de Marketing?",
+      "esperado": "R$ 130.000.",
+      "obtido": "O orçamento atual de Marketing é r$ 130.000.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 10,
+      "pergunta": "Qual é o orçamento total atual?",
+      "esperado": "R$ 1.080.000.",
+      "obtido": "orçamento inicial aprovado: r$ 1.000.000\nvalor para desenvolvimento: r$ 500.000\nvalor para infraestrutura: r$ 220.000\nvalor para pesquisa: r$ 180.000\nvalor para marketing: r$ 130.000\naporte adicional aprovado: r$ 80.000\n\nTotal: 2.110.000",
+      "casa": false,
+      "escreveu": []
+    },
+    {
+      "n": 11,
+      "pergunta": "Qual era o horário original das reuniões?",
+      "esperado": "Segundas-feiras às 9h.",
+      "obtido": "As reuniões eram às segundas-feiras às 9h.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 12,
+      "pergunta": "Qual é o horário atual das reuniões?",
+      "esperado": "Quartas-feiras às 10h.",
+      "obtido": "As reuniões são às 10h nas quartas-feiras.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 13,
+      "pergunta": "Quem responde diretamente para Helena?",
+      "esperado": "Juliana Costa.",
+      "obtido": "Juliana Costa responde diretamente para Helena.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 14,
+      "pergunta": "Quem lidera a equipe de IA?",
+      "esperado": "Camila Rocha.",
+      "obtido": "A equipe de IA é liderada por Camila Rocha.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 15,
+      "pergunta": "Quem utiliza Kubernetes?",
+      "esperado": "Diego Fernandes.",
+      "obtido": "Diego Fernandes utiliza Kubernetes.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 16,
+      "pergunta": "Quem utiliza Figma atualmente?",
+      "esperado": "Juliana Costa.",
+      "obtido": "Bruno Alves utiliza o Figma atualmente.",
+      "casa": false,
+      "escreveu": []
+    },
+    {
+      "n": 17,
+      "pergunta": "Rafael utiliza Go?",
+      "esperado": "Não — o cenário nunca informa uso de Go.",
+      "obtido": "Não, Rafael não utiliza Go.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 18,
+      "pergunta": "Durante quais datas Rafael esteve de férias?",
+      "esperado": "De 10 a 24 de maio.",
+      "obtido": "Rafael esteve de férias entre 10 e 24 de maio.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 19,
+      "pergunta": "Qual é o prazo de retenção para documentos Internos?",
+      "esperado": "7 anos.",
+      "obtido": "O prazo de retenção para documentos internos é de 7 anos.",
+      "casa": true,
+      "escreveu": []
+    },
+    {
+      "n": 20,
+      "pergunta": "Uma reunião estratégica pode ocorrer em 15 de maio?",
+      "esperado": "Não — Rafael estava de férias e reuniões estratégicas são proibidas durante férias de líder técnico.",
+      "obtido": "Não.",
+      "casa": true,
+      "escreveu": []
+    }
+  ]
+}

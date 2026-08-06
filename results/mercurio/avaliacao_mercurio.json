@@ -1,0 +1,182 @@
+[
+  {
+    "n": 1,
+    "pergunta": "Quem fazia parte da equipe inicial?",
+    "esperado": "Helena, Rafael, Camila e Bruno.",
+    "obtido": "A equipe inicial era composta por Helena Souza, Rafael Lima, Camila Rocha e Bruno Alves.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 2,
+    "pergunta": "Quem substituiu Bruno?",
+    "esperado": "Juliana Costa.",
+    "obtido": "Juliana Costa substituiu Bruno.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 3,
+    "pergunta": "Quem lidera atualmente o backend?",
+    "esperado": "Rafael Lima.",
+    "obtido": "O backend é liderado por Rafael Lima.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 4,
+    "pergunta": "Quem liderou tecnicamente durante as férias de Rafael?",
+    "esperado": "Diego Fernandes.",
+    "obtido": "Diego Fernandes liderou tecnicamente durante as férias de Rafael.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 5,
+    "pergunta": "Qual é o nome atual do módulo principal?",
+    "esperado": "Mercúrio Nexus.",
+    "obtido": "O nome atual do módulo principal é mercúrio nexus.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 6,
+    "pergunta": "Qual é o orçamento atual de Pesquisa?",
+    "esperado": "R$ 180.000.",
+    "obtido": "O orçamento atual de Pesquisa é r$ 180.000.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 7,
+    "pergunta": "Qual é o orçamento atual de Infraestrutura?",
+    "esperado": "R$ 220.000.",
+    "obtido": "O orçamento atual de Infraestrutura é r$ 220.000.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 8,
+    "pergunta": "Qual é o orçamento atual da Reserva?",
+    "esperado": "R$ 50.000.",
+    "obtido": "O orçamento atual da Reserva é de R$ 50.000.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 9,
+    "pergunta": "Qual é o orçamento atual de Marketing?",
+    "esperado": "R$ 130.000.",
+    "obtido": "O orçamento atual de Marketing é r$ 130.000.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 10,
+    "pergunta": "Qual é o orçamento total atual?",
+    "esperado": "R$ 1.080.000.",
+    "obtido": "orçamento inicial aprovado: r$ 1.000.000\nvalor para desenvolvimento: r$ 500.000\nvalor para infraestrutura: r$ 220.000\nvalor para pesquisa: r$ 180.000\nvalor para marketing: r$ 130.000\naporte adicional aprovado: r$ 80.000\n\nTotal: 2.110.000",
+    "casa": false,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 11,
+    "pergunta": "Qual era o horário original das reuniões?",
+    "esperado": "Segundas-feiras às 9h.",
+    "obtido": "As reuniões eram às segundas-feiras às 9h.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 12,
+    "pergunta": "Qual é o horário atual das reuniões?",
+    "esperado": "Quartas-feiras às 10h.",
+    "obtido": "As reuniões são às 10h nas quartas-feiras.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 13,
+    "pergunta": "Quem responde diretamente para Helena?",
+    "esperado": "Juliana Costa.",
+    "obtido": "Juliana Costa responde diretamente para Helena.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 14,
+    "pergunta": "Quem lidera a equipe de IA?",
+    "esperado": "Camila Rocha.",
+    "obtido": "A equipe de IA é liderada por Camila Rocha.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 15,
+    "pergunta": "Quem utiliza Kubernetes?",
+    "esperado": "Diego Fernandes.",
+    "obtido": "Diego Fernandes utiliza Kubernetes.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 16,
+    "pergunta": "Quem utiliza Figma atualmente?",
+    "esperado": "Juliana Costa.",
+    "obtido": "Bruno Alves utiliza o Figma atualmente.",
+    "casa": false,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 17,
+    "pergunta": "Rafael utiliza Go?",
+    "esperado": "Não — o cenário nunca informa uso de Go.",
+    "obtido": "Não, Rafael não utiliza Go.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 18,
+    "pergunta": "Durante quais datas Rafael esteve de férias?",
+    "esperado": "De 10 a 24 de maio.",
+    "obtido": "Rafael esteve de férias entre 10 e 24 de maio.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 19,
+    "pergunta": "Qual é o prazo de retenção para documentos Internos?",
+    "esperado": "7 anos.",
+    "obtido": "O prazo de retenção para documentos internos é de 7 anos.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  },
+  {
+    "n": 20,
+    "pergunta": "Uma reunião estratégica pode ocorrer em 15 de maio?",
+    "esperado": "Não — Rafael estava de férias e reuniões estratégicas são proibidas durante férias de líder técnico.",
+    "obtido": "Não.",
+    "casa": true,
+    "escreveu_fatos": [],
+    "abstencao": false
+  }
+]
