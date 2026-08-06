@@ -1,6 +1,7 @@
 """Grounded fact store: facts that know where they came from.
 
 Design: docs/superpowers/specs/2026-07-30-grounded-fact-store-design.md
+(local, not versioned — see .gitignore; absent from a fresh clone.)
 """
 from .extract import Candidate, Extractor
 from .grounding import normalize, validate

@@ -1,6 +1,7 @@
 # Workflow melhoria-leitor — desenho (NÃO lançado)
 
-Estado: **DESENHO para revisão**. Script em `.claude/workflows/melhoria-leitor.js`.
+Estado: **DESENHO para revisão**. Script em `.claude/workflows/melhoria-leitor.js`
+— local, fora do controle de versão (ver `.gitignore`), então não vem no clone.
 Nada roda até decisão explícita ("rode o workflow melhoria-leitor").
 
 ## Objetivo
