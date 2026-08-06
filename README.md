@@ -164,7 +164,7 @@ you, written down in the same detail as the wins.
 
 ```bash
 python3 tests/test_core.py                     # core tests, no LLM
-python3 -m pytest tests/ -q                    # full suite (446 tests)
+python3 -m pytest tests/ -q                    # full suite (475 tests)
 
 # retrieval baselines (no LLM):
 python3 -m scene_memory.cli run --dataset lme_ku_s --retriever bm25 grep vector --k 1 5
@@ -190,7 +190,8 @@ on demand.
 | `results/extractor_experiment/` | the routed benchmark system, canonical state with guard, single verification pass, and the full campaign report |
 | `docs/research-journey.md` | **the paper**: the complete research journey, stage by stage, with every measurement, falsification and retraction ([PT original](docs/research-journey.pt.md)) |
 | `docs/journey.html` | the journey as a navigable page (charts + glossary) |
-| `tests/` | 446 tests, no network required |
+| `tests/` | 475 tests, no network required |
+| `CONTRIBUTING.md` | the seven open findings, the frozen-protocol rule, three ways in |
 
 ## Limits
 
@@ -225,6 +226,15 @@ instruments, ten falsifications, one retraction) is in
 [`results/extractor_experiment/RELATORIO_ARQUITETURAS.md`](results/extractor_experiment/RELATORIO_ARQUITETURAS.md).
 The campaign report is in Portuguese; the commit history narrates the same
 story with predictions committed before every measurement.
+
+## Contributing
+
+[`CONTRIBUTING.md`](CONTRIBUTING.md) has the seven open findings in a table with
+the shape of the work for each, the frozen-protocol rule, and what a change has
+to look like to be believable here. Three ways in, by effort: run the live demo
+and report what breaks; take an open finding; or replicate where these numbers
+explicitly do not claim to hold — another language, another model, another
+domain. A clean negative result gets published as one.
 
 ## License
 

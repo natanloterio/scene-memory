@@ -12,8 +12,8 @@ results/*.json
 
 # dados baixados/caches (reproduzíveis via eval/fetch_*.py e re-indexação)
 data
-.claude/worktrees/
 results/extractor_experiment/cache-*/
 
-# planos e specs de trabalho — ficam locais
+# planos, specs e ferramental de trabalho — ficam locais
 docs/superpowers/
+.claude/
