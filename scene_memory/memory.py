@@ -139,7 +139,7 @@ class SceneMemory:
         assistant_version / assistant_gate: a composição por falante (§3c). Ver
         `_scene_for`. `assistant_version=None` desliga."""
         if client is None:
-            raise ValueError("SceneMemory precisa de um cliente de extração")
+            raise ValueError("SceneMemory needs an extraction client")
         check_client(client, "client")
         if select_client is not None:
             check_client(select_client, "select_client")
@@ -181,13 +181,13 @@ class SceneMemory:
         """
         if self._cache_dir is None:
             raise RuntimeError(
-                "esta memória é de leitura (`for_scene`): não há cache nem "
-                "extração, então o turno não teria onde entrar")
+                "this memory is read-only (`for_scene`): there is no cache and no "
+                "extraction, so the turn would have nowhere to go")
         clean = (text or "").strip()
         if not clean:
-            raise ValueError("turno vazio: não há o que extrair")
+            raise ValueError("empty turn: nothing to extract")
         if speaker not in ("user", "assistant"):
-            raise ValueError(f"speaker deve ser 'user' ou 'assistant', não {speaker!r}")
+            raise ValueError(f"speaker must be 'user' or 'assistant', not {speaker!r}")
 
         spoken = split_utterance(clean, self._client if arbitrate else None)
         number = len(self._turns) + 1
@@ -263,7 +263,7 @@ class SceneMemory:
         """
         clean = (question or "").strip()
         if not clean:
-            raise ValueError("pergunta vazia")
+            raise ValueError("empty question")
         incluir = wants_assistant_facts(clean) if gate_assistant else True
         # `render_scene` e `scene_rows` têm de receber a MESMA cena e o MESMO
         # `include_assistant` — senão os índices citados apontam para fatos
@@ -365,7 +365,7 @@ class SceneMemory:
         """
         clean = (question or "").strip()
         if not clean:
-            raise ValueError("pergunta vazia")
+            raise ValueError("empty question")
         if not self._scene.slots:
             return Recollection(value=None, matched=None, slot=None, turn=None)
 

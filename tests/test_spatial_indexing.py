@@ -49,17 +49,18 @@ class TestSpatialIndexing(unittest.TestCase):
     """Test spatial indexing integration."""
 
     def test_spatial_index_creation(self):
-        """Test creation of spatial index."""
-        # This would test the integration with the scene memory system
-        # For now, we just verify the modules can be imported
-        try:
-            from scene_memory.scene.spatial_index import SpatialSlotMixin
-            from scene_memory.scene.spatial_example import SpatialIndex, SpatialSlotCandidate
-            success = True
-        except ImportError:
-            success = False
-        
-        self.assertTrue(success, "Failed to import spatial indexing modules")
+        """The spatial mixin still imports.
+
+        This used to also import SpatialIndex/SpatialSlotCandidate from
+        scene_memory.scene.spatial_example. That module was the only place
+        those two names ever existed, nothing in the package imported it, and
+        the one branch that named SpatialSlotCandidate looked for it in
+        spatial_index instead — where it was never defined. Module deleted;
+        this test now asserts what actually ships.
+        """
+        from scene_memory.scene.spatial_index import SpatialSlotMixin
+
+        self.assertTrue(callable(getattr(SpatialSlotMixin, "__init__", None)))
 
 if __name__ == "__main__":
     unittest.main()

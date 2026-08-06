@@ -101,9 +101,9 @@ def _arbitrate(text: str, client) -> Utterance:
     budget = getattr(client, "num_predict", None)
     if budget is not None and budget < MIN_ARBITER_BUDGET:
         raise ValueError(
-            f"cliente com num_predict={budget} truncaria a separação; o árbitro "
-            f"copia o turno em duas linhas e precisa de pelo menos "
-            f"{MIN_ARBITER_BUDGET}. Passe um cliente de geração, não o de extração.")
+            f"client with num_predict={budget} would truncate the split; the arbiter "
+            f"copies the turn across two lines and needs at least "
+            f"{MIN_ARBITER_BUDGET}. Pass a generation client, not the extraction one.")
 
     try:
         answer = client.complete(_ARBITER_SYSTEM, text) or ""

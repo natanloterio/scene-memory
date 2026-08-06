@@ -59,6 +59,6 @@ def check_client(client: object, role: str = "cliente") -> None:
         faltando.append("model: str")
     if faltando:
         raise TypeError(
-            f"{role} não cumpre o contrato de LLMClient — falta: "
-            f"{', '.join(faltando)}. Ver scene_memory/client.py; qualquer objeto "
-            f"com esses dois membros serve, não é preciso herdar de nada.")
+            f"{role} does not meet the LLMClient contract — missing: "
+            f"{', '.join(faltando)}. See scene_memory/client.py; any object with "
+            f"those two members works, you do not need to inherit from anything.")

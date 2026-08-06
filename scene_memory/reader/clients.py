@@ -133,9 +133,9 @@ def register_client(scheme: str, factory) -> None:
     devolve um cliente que cumpra o contrato de LLMClient.
     """
     if not scheme or ":" in scheme:
-        raise ValueError(f"esquema inválido: {scheme!r} (sem ':' e não vazio)")
+        raise ValueError(f"invalid scheme: {scheme!r} (must be non-empty and contain no ':')")
     if not callable(factory):
-        raise TypeError(f"factory de {scheme!r} precisa ser chamável")
+        raise TypeError(f"factory for {scheme!r} must be callable")
     _PROVIDERS[scheme] = factory
 
 
@@ -166,10 +166,10 @@ def request_fingerprint(client, system: str, user: str) -> str:
     construir = getattr(client, "_build_payload", None)
     if not callable(construir):
         raise TypeError(
-            f"{type(client).__name__} não expõe `_build_payload`, então não há "
-            f"como derivar uma chave de cache do pedido real. Exponha-o — cachear "
-            f"com chave montada à mão é o defeito que esta função existe para "
-            f"impedir.")
+            f"{type(client).__name__} does not expose `_build_payload`, so there is no "
+            f"way to derive a cache key from the real request. Expose it — caching "
+            f"under a hand-built key is exactly the defect this function exists "
+            f"to prevent.")
     corpo = {
         # O nome do modelo nem sempre está no corpo (no Vertex ele vai na URL).
         "modelo": getattr(client, "name", None) or getattr(client, "model", ""),
@@ -196,16 +196,16 @@ def set_token_budget(client, max_tokens: int):
     if max_tokens is None:
         return client
     if not isinstance(max_tokens, int) or max_tokens <= 0:
-        raise ValueError(f"max_tokens deve ser inteiro positivo, não {max_tokens!r}")
+        raise ValueError(f"max_tokens must be a positive integer, not {max_tokens!r}")
     for atributo in _TOKEN_BUDGET_ATTRS:
         if hasattr(client, atributo):
             setattr(client, atributo, max_tokens)
             return client
     raise TypeError(
-        f"{type(client).__name__} não expõe teto de saída "
-        f"({' nem '.join(_TOKEN_BUDGET_ATTRS)}), então max_tokens={max_tokens} "
-        f"seria ignorado em silêncio — e resposta truncada sem aviso é o defeito "
-        f"que este parâmetro evita. Exponha um dos dois ou omita max_tokens.")
+        f"{type(client).__name__} exposes no output ceiling "
+        f"({' nor '.join(_TOKEN_BUDGET_ATTRS)}), so max_tokens={max_tokens} "
+        f"would be silently ignored — and a truncated answer with no warning is "
+        f"the defect this parameter prevents. Expose one of the two or omit it.")
 
 
 def make_client(spec: str, *, max_tokens: int | None = None):
@@ -228,6 +228,6 @@ def make_client(spec: str, *, max_tokens: int | None = None):
         client = _PROVIDERS[kind](model)
     else:
         conhecidos = ", ".join(sorted({"ollama", "openai", "echo", *_PROVIDERS}))
-        raise ValueError(f"unknown client spec {spec!r} (conhecidos: {conhecidos}; "
-                         f"registre o seu com register_client)")
+        raise ValueError(f"unknown client spec {spec!r} (known: {conhecidos}; "
+                         f"register yours with register_client)")
     return set_token_budget(client, max_tokens)

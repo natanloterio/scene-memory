@@ -1,9 +1,31 @@
 [project]
 name = "scene-memory"
-version = "0.0.0"
-description = "Scene-Layer Memory — MVP + benchmark harness for LLM-agent long-term memory"
+version = "0.1.0"
+description = "Conversational agent memory as versioned slots: knows which version of a fact still holds, and which ones it superseded"
+readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []                     # Stage 0 is pure stdlib, runs offline
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Natan Loterio", email = "natanloterio@gmail.com" }]
+keywords = ["llm", "memory", "agents", "conversational-memory", "ollama", "longmemeval"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []                     # the core is pure stdlib and runs offline
+
+[project.urls]
+Homepage = "https://github.com/natanloterio/scene-memory"
+Repository = "https://github.com/natanloterio/scene-memory"
+Documentation = "https://github.com/natanloterio/scene-memory/blob/master/docs/research-journey.md"
+Issues = "https://github.com/natanloterio/scene-memory/issues"
 
 [project.optional-dependencies]
 # Stage 0.5+: real embedder + LLM providers for end-to-end answer accuracy

@@ -79,13 +79,13 @@ def test_registro_recusa_esquema_ou_factory_invalidos():
         try:
             register_client(esquema, lambda modelo: None)
         except ValueError as erro:
-            assert "esquema" in str(erro)
+            assert "invalid scheme" in str(erro)
         else:
             raise AssertionError("esperava ValueError para esquema inválido")
     try:
         register_client("x", "não chamável")
     except TypeError as erro:
-        assert "chamável" in str(erro)
+        assert "must be callable" in str(erro)
     else:
         raise AssertionError("esperava TypeError para factory não chamável")
 
@@ -128,7 +128,7 @@ def test_provedor_sem_teto_erra_em_vez_de_ignorar():
     try:
         make_client("semteto:x", max_tokens=200)
     except TypeError as erro:
-        assert "truncada" in str(erro) or "silêncio" in str(erro)
+        assert "truncated" in str(erro) or "silently ignored" in str(erro)
     else:
         raise AssertionError("esperava TypeError para provedor sem teto")
 

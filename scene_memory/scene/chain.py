@@ -172,83 +172,23 @@ def _choose(slots: list[Slot], remaining: set[str],
     if not live:
         return None, "stop", []
 
-    # Apply spatial indexing optimizations if available
-    if spatial_index:
-        from .spatial_index import SpatialSlotCandidate
-        candidates = []
-
-        # Score slots using multiple criteria
-        for slot in live:
-            # Original lexical overlap score
-            lexical_score = len(canon.canon_relation(slot.relation) & remaining)
-
-            # Spatial/contextual scoring
-            spatial_score = 0.0
-            metadata_score = 0.0
-
-            # If we have vector embeddings, compute similarity
-            if slot.key in spatial_index.slot_vectors and hasattr(spatial_index, 'find_similar_slots'):
-                # This would be enhanced with actual query vector in practice
-                query_tokens = list(remaining)
-                if query_tokens:
-                    # Simple approximation - in practice, use actual query embedding
-                    query_vector = np.zeros(128)
-                    for i, token in enumerate(query_tokens):
-                        if i < 128:
-                            query_vector[i] = hash(token) % 1000 / 1000.0
-                    # Compute similarity with slot vector
-                    slot_vector = spatial_index.slot_vectors[slot.key]
-                    if np.linalg.norm(query_vector) > 0 and np.linalg.norm(slot_vector) > 0:
-                        spatial_score = np.dot(query_vector, slot_vector) / (
-                            np.linalg.norm(query_vector) * np.linalg.norm(slot_vector)
-                        )
-
-            # Metadata relevance scoring
-            if filters:
-                # Count how many filter criteria are matched
-                matched_filters = 0
-                total_filters = len(filters)
-                for filter_key, filter_value in filters.items():
-                    if filter_key in slot.metadata:
-                        slot_value = slot.metadata[filter_key]
-                        if isinstance(filter_value, set) and slot_value in filter_value:
-                            matched_filters += 1
-                        elif isinstance(filter_value, (list, tuple)) and slot_value in filter_value:
-                            matched_filters += 1
-                        elif callable(filter_value) and filter_value(slot_value):
-                            matched_filters += 1
-                        elif slot_value == filter_value:
-                            matched_filters += 1
-                if total_filters > 0:
-                    metadata_score = matched_filters / total_filters
-
-            # Create spatial candidate with combined scoring
-            candidate = SpatialSlotCandidate(
-                slot=slot,
-                spatial_score=lexical_score + spatial_score,  # Combined lexical and spatial
-                context_score=0.0,  # Could be enhanced with contextual features
-                metadata_score=metadata_score
-            )
-            candidates.append(candidate)
-
-        # Sort by total score (enhanced with spatial/contextual scoring)
-        candidates.sort(key=lambda c: c.total_score, reverse=True)
-        top_score = candidates[0].total_score if candidates else 0
-
-        if top_score > 0:
-            winners = [c.slot for c in candidates if c.total_score == top_score]
-            if len(winners) == 1:
-                return winners[0], "signal+spatial", []  # Enhanced decision marker
-            return None, "ambiguous+spatial", winners  # Enhanced ambiguity marker
-    else:
-        # Original scoring logic
-        scored = [(len(canon.canon_relation(s.relation) & remaining), s) for s in live]
-        top = max(score for score, _ in scored)
-        if top > 0:
-            winners = [s for score, s in scored if score == top]
-            if len(winners) == 1:
-                return winners[0], "signal", []
-            return None, "ambiguous", winners
+    # There was an `if spatial_index:` branch here, with vector scoring and a
+    # SpatialSlotCandidate ranking. It was dead-on-arrival, in two independent
+    # ways: it imported SpatialSlotCandidate from .spatial_index, which never
+    # defined that name (it lived only in the spatial_example module), so any
+    # truthy spatial_index raised ImportError before reaching the scoring; and
+    # the scoring itself called np.zeros/np.linalg.norm/np.dot while chain.py
+    # never imported numpy. Nothing in the package or the tests ever passed
+    # spatial_index, so it never ran. Removed rather than repaired — the scene
+    # matches paraphrases WITHOUT embeddings, and repairing it would mean
+    # writing new code and measuring it, not shipping it.
+    scored = [(len(canon.canon_relation(s.relation) & remaining), s) for s in live]
+    top = max(score for score, _ in scored)
+    if top > 0:
+        winners = [s for score, s in scored if score == top]
+        if len(winners) == 1:
+            return winners[0], "signal", []
+        return None, "ambiguous", winners
 
     # hop escondido (padrão q58): só com fan-out 1, wh-type insatisfeito E
     # sinal ainda não consumido na pergunta — sem sobra de sinal, a pergunta

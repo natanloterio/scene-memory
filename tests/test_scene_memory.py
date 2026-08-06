@@ -120,7 +120,7 @@ def test_answer_valida_pergunta_vazia():
     try:
         _memoria(_ClienteQueAcusa()).answer("   ")
     except ValueError as erro:
-        assert "vazia" in str(erro)
+        assert "empty question" in str(erro)
     else:
         raise AssertionError("esperava ValueError para pergunta vazia")
 
@@ -138,7 +138,7 @@ def test_valida_entradas_na_fronteira():
         try:
             memoria.remember(vazio)
         except ValueError as erro:
-            assert "vazio" in str(erro)
+            assert "empty turn" in str(erro)
         else:
             raise AssertionError("esperava ValueError para turno vazio")
     try:
@@ -150,7 +150,7 @@ def test_valida_entradas_na_fronteira():
     try:
         memoria._ask("  ")
     except ValueError as erro:
-        assert "vazia" in str(erro)
+        assert "empty question" in str(erro)
     else:
         raise AssertionError("esperava ValueError para pergunta vazia")
 
@@ -159,7 +159,7 @@ def test_precisa_de_cliente():
     try:
         SceneMemory(Path(tempfile.mkdtemp()), None)
     except ValueError as erro:
-        assert "cliente" in str(erro)
+        assert "extraction client" in str(erro)
     else:
         raise AssertionError("esperava ValueError sem cliente")
 
