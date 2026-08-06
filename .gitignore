@@ -17,3 +17,4 @@ results/extractor_experiment/cache-*/
 # planos, specs e ferramental de trabalho — ficam locais
 docs/superpowers/
 .claude/
+docs/workflow-*
