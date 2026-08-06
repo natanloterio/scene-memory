@@ -14,3 +14,6 @@ results/*.json
 data
 .claude/worktrees/
 results/extractor_experiment/cache-*/
+
+# planos e specs de trabalho — ficam locais
+docs/superpowers/
