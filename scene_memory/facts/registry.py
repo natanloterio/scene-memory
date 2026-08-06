@@ -5,7 +5,7 @@ decides, because only the host knows its domain.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from types import MappingProxyType
 from typing import Mapping
 
@@ -47,8 +47,15 @@ class RelationRegistry:
     The default backing store is a MappingProxyType, not a dict: `frozen=True`
     stops `registry.specs = {}` but does NOT stop `registry.specs[k] = v`, so a
     plain dict default would leave every default-constructed registry mutable
-    in place — and every lineage starts from one."""
-    specs: Mapping[str, RelationSpec] = _EMPTY
+    in place — and every lineage starts from one.
+
+    It has to arrive through `default_factory`, not as a bare default: Python
+    3.11 rejects any dataclass default whose `__hash__` is None, and
+    mappingproxy's is. 3.12 and 3.13 accept it, which is why this never showed
+    up locally — `requires-python = ">=3.11"` was a promise nothing checked
+    until CI ran the suite on 3.11. The factory returns the same `_EMPTY`
+    singleton, so nothing about the immutability argument above changes."""
+    specs: Mapping[str, RelationSpec] = field(default_factory=lambda: _EMPTY)
 
     def spec(self, relation: str) -> RelationSpec:
         return self.specs.get(_key(relation), DEFAULT_SPEC)

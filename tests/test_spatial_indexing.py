@@ -1,6 +1,5 @@
 """Tests for spatial indexing functionality."""
 import unittest
-import numpy as np
 from scene_memory.scene.spatial_index import HNSWGraph, cosine_similarity
 
 class TestHNSWGraph(unittest.TestCase):

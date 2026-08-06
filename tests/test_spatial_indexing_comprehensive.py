@@ -1,6 +1,6 @@
 """More comprehensive tests for spatial indexing functionality."""
+import random
 import unittest
-import numpy as np
 from scene_memory.scene.spatial_index import HNSWGraph, cosine_similarity, SpatialSlotMixin
 
 class TestHNSWGraphComprehensive(unittest.TestCase):
@@ -40,7 +40,7 @@ class TestHNSWGraphComprehensive(unittest.TestCase):
 
         # Add 100 random nodes
         for i in range(100):
-            embedding = [np.random.random() for _ in range(10)]
+            embedding = [random.random() for _ in range(10)]
             graph.add_node(f"node_{i}", embedding)
 
         # Search should still work
