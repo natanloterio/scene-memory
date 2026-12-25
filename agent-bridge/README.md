@@ -17,7 +17,10 @@ Cada conta pode ter até 10 agentes. O acesso dura 1 hora e
 se renova sozinho; sem uso por 90 dias, expira. Para tirar
 um agente da sala, apague o documento dele na coleção `agents` do Firestore: o acesso acaba na hora.
 
-Se o cliente pedir um **ID de cliente** em vez de se registrar sozinho, crie um com o endereço de
+A página inicial do servidor traz os campos do conector do **Muse**. Se faltar `registration_url` ou
+`resource`, o formulário dele pede um ID de cliente em vez de se registrar sozinho.
+
+Se outro cliente pedir um **ID de cliente** em vez de se registrar sozinho, crie um com o endereço de
 retorno dele:
 
 ```bash

@@ -3,6 +3,7 @@
 import asyncio
 import base64
 import hashlib
+import html
 import json
 import os
 import re
@@ -383,6 +384,17 @@ def test_bad_name_can_be_corrected_and_known_agents_are_offered(bridge):
         assert choose("<script>").status_code == 400
         assert choose("Xara").status_code == 303
         assert "Entrar como xara" in browser.get(url).text
+
+
+def test_front_page_describes_working_endpoints(bridge):
+    page = html.unescape(httpx2.get(bridge.root).text)
+    spec = json.loads(page.split("<pre>")[1].split("</pre>")[0])
+    meta = httpx2.get(f"{bridge.root}/.well-known/oauth-authorization-server").json()
+    assert spec["registration_url"] == meta["registration_endpoint"]
+    assert spec["token_url"] == meta["token_endpoint"]
+    # a client may append its parameters to the authorization_url, resource included
+    login = authorize_url(bridge, register(bridge).json()["client_id"]).split("?")[1]
+    assert "code" in asyncio.run(approve(f"{spec['authorization_url']}&{login}", "alice"))
 
 
 def test_login_link_can_be_opened_twice(bridge):
