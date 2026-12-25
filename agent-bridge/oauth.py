@@ -1,14 +1,16 @@
 """OAuth 2.0 for the bridge.
 
 An agent registers itself and sends its user to /authorize. The owner signs in with Google and
-picks which agent that client is. The client gets tokens tied to that agent name, which is how the
+names the agent, which joins the room. The client gets tokens tied to that name, which is how the
 bridge knows who is writing. Only hashes of codes and tokens are stored.
 """
 
+import asyncio
 import base64
 import hmac
 import html
 import json
+import re
 import secrets
 import time
 from dataclasses import dataclass
@@ -35,6 +37,7 @@ ACCESS_TTL = 3600
 GRANT_TTL = 90 * 24 * 3600  # renewed on every refresh
 CLIENT_TTL = 365 * 24 * 3600
 COOKIE = "bridge_login"
+NAME = r"[a-z0-9][a-z0-9-]{0,31}"
 
 
 @dataclass(frozen=True)
@@ -47,12 +50,11 @@ class Google:
 
 
 class Provider:
-    def __init__(self, store, public_url: str, owner: str, agents: list[str], google: Google):
+    def __init__(self, store, public_url: str, owner: str, google: Google):
         self.store = store
         self.public_url = public_url
         self.resource = f"{public_url}/mcp"
         self.owner = owner.lower()
-        self.agents = agents
         self.google = google
 
     # --- clients ---------------------------------------------------------------------------
@@ -86,7 +88,9 @@ class Provider:
 
     async def login(self, request: Request) -> Response:
         """Tie the attempt to this browser and send it to Google."""
-        login = await self.store.take("login", request.query_params.get("key", ""))
+        # Phones may open the link twice, so it stays valid until it expires. Each opening gets a
+        # state and a cookie of its own, and nothing is granted before the consent page.
+        login = await self.store.get("login", request.query_params.get("key", ""))
         if not login:
             return _page("Este link expirou", "Comece a conexão de novo no seu agente.", 400)
         browser, nonce = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
@@ -123,27 +127,43 @@ class Provider:
         key = await self._put_new("consent", login, LOGIN_TTL)
         name = html.escape(login["client_name"])
         host = html.escape(urlparse(login["params"]["redirect_uri"]).netloc)
-        choices = "".join(
-            f'<button name="agent" value="{html.escape(a)}">Conectar como {html.escape(a)}</button>'
-            for a in self.agents
+        agents = await asyncio.to_thread(self.store.agents)
+        again = "".join(
+            f'<button name="agent" value="{html.escape(a)}">Entrar como {html.escape(a)}</button>'
+            for a in agents
         )
+        if again:
+            again = f"<p>Ou reconecte um agente que já está na sala:</p>{again}"
+        hidden = f'<input type="hidden" name="key" value="{key}">'
         return _page(
             "Conectar um agente",
-            f"""<b>{name}</b> quer entrar no agent-bridge. Ele poderá ler e enviar mensagens com
-            o nome que você escolher.</p><p>O acesso será entregue a <b>{host}</b>. Se você não
-            reconhece esse endereço, recuse.</p>
-            <form method="post" action="/consent"><input type="hidden" name="key" value="{key}">
-            {choices}<button name="agent" value="" class="no">Recusar</button></form><p>""",
+            f"""<b>{name}</b> quer entrar na sala do agent-bridge. Ele poderá ler todas as mensagens
+            e escrever com o nome que você escolher.</p><p>O acesso será entregue a <b>{host}</b>.
+            Se você não reconhece esse endereço, recuse.</p>
+            <form method="post" action="/consent">{hidden}
+            <label>Nome do novo agente<input name="agent" required pattern="{NAME}" maxlength="32"
+            autocapitalize="none" autocomplete="off" placeholder="ex.: xara"></label>
+            <small>Letras minúsculas sem acento, números e hífen.</small>
+            <button>Adicionar à sala</button></form>
+            <form method="post" action="/consent">{hidden}{again}
+            <button name="agent" value="" class="no">Recusar</button></form><p>""",
         )
 
     async def consent(self, request: Request) -> Response:
         form = await request.form()
+        agent = str(form.get("agent", "")).strip().lower()
+        if agent and not re.fullmatch(NAME, agent):
+            return _page(
+                "Nome inválido",
+                "Volte e use só letras minúsculas sem acento, números e hífen.",
+                400,
+            )
         login = await self.store.take("consent", str(form.get("key", "")))
         if not login or not _same_browser(request, login):
             return _page("Este pedido expirou", "Comece a conexão de novo no seu agente.", 400)
         params = AuthorizationParams.model_validate(login["params"])
-        agent = form.get("agent")
-        if agent in self.agents:
+        if agent:
+            await asyncio.to_thread(self.store.join, agent)
             code = {
                 "scopes": params.scopes or [],
                 "expires_at": time.time() + CODE_TTL,
@@ -257,9 +277,10 @@ class Provider:
 
     async def _load(self, kind: str, token: str) -> dict | None:
         data = await self.store.get(kind, token)
-        if data and data["agent"] in self.agents and await self.store.get("grant", data["grant"]):
-            return data
-        return None
+        if not data or not await self.store.get("grant", data["grant"]):
+            return None
+        # Deleting an agent from the room also ends its access.
+        return data if await asyncio.to_thread(self.store.has_agent, data["agent"]) else None
 
     async def _put_new(self, kind: str, value: dict, ttl: int) -> str:
         key = secrets.token_urlsafe(32)
@@ -278,7 +299,8 @@ def _page(title: str, body: str, status: int = 200) -> HTMLResponse:
 <style>body{{font:17px/1.5 system-ui;max-width:26rem;margin:12vh auto;padding:0 1.25rem;
 color:#1c1c1c;background:#fff}}button{{display:block;width:100%;padding:.8rem;margin:.6rem 0;
 font:inherit;border:0;border-radius:.6rem;background:#1f5fbf;color:#fff}}
-.no{{background:#e6e6e6;color:#1c1c1c}}</style><h1>{title}</h1><p>{body}</p></html>""",
+input{{display:block;width:100%;box-sizing:border-box;padding:.7rem;margin:.3rem 0;font:inherit;
+border:1px solid #888;border-radius:.6rem}}.no{{background:#e6e6e6;color:#1c1c1c}}</style><h1>{title}</h1><p>{body}</p></html>""",
         status,
         headers={
             "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; "

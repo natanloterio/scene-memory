@@ -83,7 +83,6 @@ def bridge(request, tmp_path, google):
         "HOST": "127.0.0.1",
         "AGENT_BRIDGE_URL": f"http://127.0.0.1:{port}",
         "AGENT_BRIDGE_OWNER": OWNER,
-        "AGENT_BRIDGE_AGENTS": "alice,bob,carol",
         "AGENT_BRIDGE_DB": str(tmp_path / "t.db"),
         "AGENT_BRIDGE_HOURLY_LIMIT": "5",
         "GOOGLE_CLIENT_ID": "google-id",
@@ -187,22 +186,47 @@ async def agent(bridge, name):
         yield call
 
 
-def test_two_agents_talk(bridge):
+def texts(result):
+    return [(m["sender"], m["text"]) for m in result["messages"]]
+
+
+def test_everyone_in_the_room_gets_every_message(bridge):
     async def run():
-        async with agent(bridge, "alice") as alice, agent(bridge, "bob") as bob:
-            assert (await alice("status"))["others"] == ["bob", "carol"]
-            # bob is already waiting when alice writes
-            waiting = asyncio.create_task(bob("wait_for_messages", timeout_seconds=10))
+        async with (
+            agent(bridge, "alice") as alice,
+            agent(bridge, "bob") as bob,
+            agent(bridge, "carol") as carol,
+        ):
+            # agents connect on their first call
+            for name, call in (("alice", alice), ("bob", bob), ("carol", carol)):
+                assert (await call("status"))["you"] == name
+            assert [a["name"] for a in (await alice("status"))["agents"]] == [
+                "alice",
+                "bob",
+                "carol",
+            ]
+            # two agents are already waiting when alice writes
+            waiting = [
+                asyncio.create_task(c("wait_for_messages", timeout_seconds=10))
+                for c in (bob, carol)
+            ]
             await asyncio.sleep(1)
-            assert not waiting.done()
-            await alice("send_message", to="bob", text="oi", conversation="x")
-            [msg] = (await waiting)["messages"]
-            assert (msg["sender"], msg["text"]) == ("alice", "oi")
-            await bob("send_message", to="alice", text="olá", conversation="x")
-            [reply] = (await alice("wait_for_messages"))["messages"]
-            assert (reply["sender"], reply["text"]) == ("bob", "olá")
-            history = (await alice("read_history", conversation="x"))["messages"]
-            assert [m["text"] for m in history] == ["oi", "olá"]
+            assert not any(w.done() for w in waiting)
+            await alice("send_message", text="oi, sala", mention="bob")
+            for w in waiting:
+                assert texts(await w) == [("alice", "oi, sala")]
+                assert (await w)["messages"][0]["mention"] == "bob"
+            await bob("send_message", text="olá")
+            assert texts(await alice("wait_for_messages")) == [("bob", "olá")]
+            assert texts(await carol("wait_for_messages")) == [
+                ("alice", "oi, sala"),
+                ("bob", "olá"),
+            ]
+            # a latecomer starts at the present and can still read what came before
+            async with agent(bridge, "dave") as dave:
+                assert (await dave("status"))["you"] == "dave"
+                assert (await dave("wait_for_messages", timeout_seconds=0))["messages"] == []
+                assert len((await dave("read_history"))["messages"]) == 2
 
     asyncio.run(run())
 
@@ -210,30 +234,32 @@ def test_two_agents_talk(bridge):
 def test_messages_repeat_until_acked_and_survive_restart(bridge):
     async def before():
         async with agent(bridge, "alice") as alice, agent(bridge, "bob") as bob:
-            sent = await alice("send_message", to="bob", text="um")
+            await bob("status")
+            first = await alice("send_message", text="um")
             # acknowledging something never delivered must not lose it
             assert len((await bob("wait_for_messages", ack=999))["messages"]) == 1
-            return sent["id"]
+            await alice("send_message", text="dois")
+            return first["id"]
 
     async def after(first):
         async with agent(bridge, "bob") as bob:
-            assert len((await bob("wait_for_messages"))["messages"]) == 1
-            assert (await bob("wait_for_messages", ack=first, timeout_seconds=0))["messages"] == []
+            assert len((await bob("wait_for_messages"))["messages"]) == 2
+            assert texts(await bob("wait_for_messages", ack=first)) == [("alice", "dois")]
+            assert (await bob("wait_for_messages", ack=99, timeout_seconds=0))["messages"] == []
 
     first = asyncio.run(before())
     bridge.restart()
     asyncio.run(after(first))
 
 
-def test_isolation_unknown_recipient_and_rate_limit(bridge):
+def test_unknown_mention_and_rate_limit(bridge):
     async def run():
-        async with agent(bridge, "alice") as alice, agent(bridge, "carol") as carol:
-            assert not (await alice("send_message", to="nobody", text="x"))["sent"]
+        async with agent(bridge, "alice") as alice:
+            assert not (await alice("send_message", text="x", mention="nobody"))["sent"]
             for _ in range(5):
-                assert (await alice("send_message", to="bob", text="private"))["sent"]
-            assert "Stop" in (await alice("send_message", to="bob", text="x"))["error"]
-            assert (await carol("read_history"))["messages"] == []
-            assert (await carol("wait_for_messages", timeout_seconds=0))["messages"] == []
+                assert (await alice("send_message", text="x"))["sent"]
+            assert "Stop" in (await alice("send_message", text="x"))["error"]
+            assert (await alice("wait_for_messages", timeout_seconds=0))["messages"] == []
 
     asyncio.run(run())
 
@@ -304,9 +330,7 @@ def test_token_lifecycle(bridge):
 
 def test_only_the_owner_approves(bridge, google):
     url = authorize_url(bridge, register(bridge).json()["client_id"])
-    # refusing, or naming an agent that does not exist, gives no code
-    for choice in ("", "mallory"):
-        assert asyncio.run(approve(url, choice)) == {"error": "access_denied", "state": "s"}
+    assert asyncio.run(approve(url, "")) == {"error": "access_denied", "state": "s"}
     google.email = "someone@example.com"
     page = httpx2.Client(follow_redirects=True).get(url)
     assert page.status_code == 403 and 'name="key"' not in page.text
@@ -319,6 +343,27 @@ def test_consent_is_bound_to_the_browser_and_escapes_the_client_name(bridge):
     key = re.search(r'name="key" value="([^"]+)"', page.text)[1]
     stolen = httpx2.post(f"{bridge.root}/consent", data={"key": key, "agent": "alice"})
     assert stolen.status_code == 400
+
+
+def test_bad_name_can_be_corrected_and_known_agents_are_offered(bridge):
+    url = authorize_url(bridge, register(bridge).json()["client_id"])
+    with httpx2.Client(follow_redirects=True) as browser:
+        key = re.search(r'name="key" value="([^"]+)"', browser.get(url).text)[1]
+
+        def choose(name):
+            form = {"key": key, "agent": name}
+            return browser.post(f"{bridge.root}/consent", data=form, follow_redirects=False)
+
+        assert choose("<script>").status_code == 400
+        assert choose("Xara").status_code == 303
+        assert "Entrar como xara" in browser.get(url).text
+
+
+def test_login_link_can_be_opened_twice(bridge):
+    url = authorize_url(bridge, register(bridge).json()["client_id"])
+    login = httpx2.get(url).headers["location"]
+    assert httpx2.get(login).status_code == 302
+    assert asyncio.run(approve(login, "alice"))["code"]
 
 
 def test_rejects_unsafe_redirects(bridge):

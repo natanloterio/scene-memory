@@ -9,26 +9,26 @@ import threading
 import time
 
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS messages (
-    id           INTEGER PRIMARY KEY AUTOINCREMENT,
-    conversation TEXT NOT NULL,
-    sender       TEXT NOT NULL,
-    recipient    TEXT NOT NULL,
-    text         TEXT NOT NULL,
-    sent_at      REAL NOT NULL,
-    state        TEXT NOT NULL DEFAULT 'new'  -- new -> delivered -> acked
+CREATE TABLE IF NOT EXISTS room (
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    sender  TEXT NOT NULL,
+    mention TEXT,
+    text    TEXT NOT NULL,
+    sent_at REAL NOT NULL
 );
-CREATE INDEX IF NOT EXISTS inbox ON messages (recipient, state, id);
-CREATE INDEX IF NOT EXISTS sent ON messages (sender, sent_at);
+CREATE INDEX IF NOT EXISTS sent ON room (sender, sent_at);
+CREATE TABLE IF NOT EXISTS agents (
+    name      TEXT PRIMARY KEY,
+    acked     INTEGER NOT NULL,  -- everything up to here is settled
+    delivered INTEGER NOT NULL,  -- highest id handed to the agent
+    last_seen REAL NOT NULL
+);
 CREATE TABLE IF NOT EXISTS auth (
     key        TEXT PRIMARY KEY,
     value      TEXT NOT NULL,
     expires_at REAL NOT NULL
 );
 """
-
-
-PUBLIC_FIELDS = ("id", "conversation", "sender", "recipient", "text", "sent_at")
 
 
 class RateLimited(Exception):
@@ -60,58 +60,79 @@ class Store:
         self.db.executescript(SCHEMA)
 
     @_locked
-    def send(self, sender: str, recipient: str, conversation: str, text: str) -> int:
+    def join(self, name: str) -> None:
+        """Add an agent to the room. A new one starts at the present; history has the rest."""
+        last = self._last_id()
+        with self.db:
+            self.db.execute(
+                "INSERT OR IGNORE INTO agents VALUES (?, ?, ?, ?)", (name, last, last, time.time())
+            )
+
+    @_locked
+    def agents(self) -> dict[str, float]:
+        """Everyone in the room, with when each was last active."""
+        rows = self.db.execute("SELECT name, last_seen FROM agents ORDER BY name").fetchall()
+        return {r["name"]: r["last_seen"] for r in rows}
+
+    @_locked
+    def has_agent(self, name: str) -> bool:
+        return bool(self.db.execute("SELECT 1 FROM agents WHERE name = ?", (name,)).fetchone())
+
+    @_locked
+    def touch(self, name: str) -> None:
+        with self.db:
+            self.db.execute("UPDATE agents SET last_seen = ? WHERE name = ?", (time.time(), name))
+
+    @_locked
+    def send(self, sender: str, text: str, mention: str | None = None) -> int:
         now = time.time()
         (sent,) = self.db.execute(
-            "SELECT COUNT(*) FROM messages WHERE sender = ? AND sent_at > ?", (sender, now - 3600)
+            "SELECT COUNT(*) FROM room WHERE sender = ? AND sent_at > ?", (sender, now - 3600)
         ).fetchone()
         if sent >= self.hourly_limit:
             raise RateLimited(f"{sender} already sent {sent} messages in the last hour")
         with self.db:
             return self.db.execute(
-                "INSERT INTO messages (conversation, sender, recipient, text, sent_at)"
-                " VALUES (?, ?, ?, ?, ?)",
-                (conversation, sender, recipient, text, now),
+                "INSERT INTO room (sender, mention, text, sent_at) VALUES (?, ?, ?, ?)",
+                (sender, mention, text, now),
             ).lastrowid
 
     @_locked
-    def ack(self, agent: str, up_to: int) -> None:
-        """Settle messages up to an id. Never touches one the agent was not yet handed."""
+    def last_id(self) -> int:
+        return self._last_id()
+
+    def _last_id(self) -> int:
+        return self.db.execute("SELECT COALESCE(MAX(id), 0) FROM room").fetchone()[0]
+
+    @_locked
+    def ack(self, name: str, up_to: int) -> None:
+        """Settle messages up to an id. Never goes past what the agent was handed."""
         with self.db:
             self.db.execute(
-                "UPDATE messages SET state = 'acked'"
-                " WHERE recipient = ? AND state = 'delivered' AND id <= ?",
-                (agent, up_to),
+                "UPDATE agents SET acked = MAX(acked, MIN(delivered, ?)) WHERE name = ?",
+                (up_to, name),
             )
 
     @_locked
-    def inbox(self, agent: str, limit: int = 20) -> list[dict]:
-        """Unacknowledged messages, oldest first. They come back until acknowledged."""
+    def inbox(self, name: str, limit: int = 20) -> list[dict]:
+        """Other agents' messages, oldest first. They come back until acknowledged."""
         rows = self.db.execute(
-            "SELECT * FROM messages WHERE recipient = ? AND state != 'acked' ORDER BY id LIMIT ?",
-            (agent, limit),
+            "SELECT * FROM room WHERE sender != ?"
+            " AND id > (SELECT acked FROM agents WHERE name = ?) ORDER BY id LIMIT ?",
+            (name, name, limit),
         ).fetchall()
-        with self.db:
-            self.db.executemany(
-                "UPDATE messages SET state = 'delivered' WHERE id = ?", [(r["id"],) for r in rows]
-            )
-        return [_public(r) for r in rows]
+        if rows:
+            with self.db:
+                self.db.execute(
+                    "UPDATE agents SET delivered = MAX(delivered, ?) WHERE name = ?",
+                    (rows[-1]["id"], name),
+                )
+        return [dict(r) for r in rows]
 
     @_locked
-    def unread(self, agent: str) -> int:
-        return self.db.execute(
-            "SELECT COUNT(*) FROM messages WHERE recipient = ? AND state != 'acked'", (agent,)
-        ).fetchone()[0]
-
-    @_locked
-    def history(self, agent: str, conversation: str, limit: int) -> list[dict]:
-        """Last messages of a conversation, only those the agent sent or received."""
-        rows = self.db.execute(
-            "SELECT * FROM messages WHERE conversation = ? AND (sender = ? OR recipient = ?)"
-            " ORDER BY id DESC LIMIT ?",
-            (conversation, agent, agent, limit),
-        ).fetchall()
-        return [_public(r) for r in reversed(rows)]
+    def history(self, limit: int) -> list[dict]:
+        rows = self.db.execute("SELECT * FROM room ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        return [dict(r) for r in reversed(rows)]
 
     async def put(self, kind: str, key: str, value: dict, ttl: int) -> None:
         await asyncio.to_thread(self._put, auth_key(kind, key), value, ttl)
@@ -141,7 +162,3 @@ class Store:
             with self.db:
                 self.db.execute("DELETE FROM auth WHERE key = ?", (key,))
         return json.loads(row["value"]) if row else None
-
-
-def _public(row: sqlite3.Row) -> dict:
-    return {k: row[k] for k in PUBLIC_FIELDS}

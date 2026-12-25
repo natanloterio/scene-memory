@@ -1,28 +1,50 @@
 """Message and OAuth storage for the agent bridge on Firestore, for when the local disk is not durable.
 
-Same interface as store.Store. `history` needs the composite index created in deploy.sh.
+Same interface as store.Store. No composite index is needed.
 """
 
 import asyncio
 import time
 from datetime import UTC, datetime, timedelta
 
+from google.api_core.exceptions import AlreadyExists
 from google.cloud import firestore
 from google.cloud.firestore import FieldFilter
-from store import PUBLIC_FIELDS, RateLimited, auth_key
+from store import RateLimited, auth_key
 
 
 class FirestoreStore:
-    poll_seconds = 2.0  # every look at an empty inbox is a billed read
+    poll_seconds = 2.0  # every look for news is a billed read
 
     def __init__(self, database: str, hourly_limit: int = 60, client=None):
         self.hourly_limit = hourly_limit
         self.db = client or firestore.Client(database=database)
-        self.messages = self.db.collection("messages")
+        self.room = self.db.collection("room")
+        self.members = self.db.collection("agents")
         # One document hands out ids and counts recent sends, so both are atomic.
         self.counter = self.db.collection("meta").document("counter")
 
-    def send(self, sender: str, recipient: str, conversation: str, text: str) -> int:
+    def join(self, name: str) -> None:
+        """Add an agent to the room. A new one starts at the present; history has the rest."""
+        last = self.last_id()
+        try:
+            self.members.document(name).create(
+                {"acked": last, "delivered": last, "last_seen": time.time()}
+            )
+        except AlreadyExists:
+            pass
+
+    def agents(self) -> dict[str, float]:
+        """Everyone in the room, with when each was last active."""
+        return {d.id: d.get("last_seen") for d in self.members.get()}
+
+    def has_agent(self, name: str) -> bool:
+        return self.members.document(name).get().exists
+
+    def touch(self, name: str) -> None:
+        self.members.document(name).update({"last_seen": time.time()})
+
+    def send(self, sender: str, text: str, mention: str | None = None) -> int:
         now = time.time()
 
         @firestore.transactional
@@ -34,59 +56,57 @@ class FirestoreStore:
                 raise RateLimited(f"{sender} already sent {len(recent)} messages in the last hour")
             new_id = state.get("last_id", 0) + 1
             tx.set(self.counter, {"last_id": new_id, "sent": sent | {sender: [*recent, now]}})
-            tx.create(
-                self.messages.document(f"{new_id:012d}"),
-                {
-                    "id": new_id,
-                    "conversation": conversation,
-                    "sender": sender,
-                    "recipient": recipient,
-                    "participants": [sender, recipient],
-                    "text": text,
-                    "sent_at": now,
-                    "acked": False,
-                    "delivered": False,
-                },
-            )
+            message = {
+                "id": new_id,
+                "sender": sender,
+                "mention": mention,
+                "text": text,
+                "sent_at": now,
+            }
+            tx.create(self.room.document(f"{new_id:012d}"), message)
             return new_id
 
         return run(self.db.transaction())
 
-    def _pending(self, agent: str):
-        # Results come in document-name order, which is id order.
-        return self.messages.where(filter=FieldFilter("recipient", "==", agent)).where(
-            filter=FieldFilter("acked", "==", False)
-        )
+    def last_id(self) -> int:
+        return (self.counter.get().to_dict() or {}).get("last_id", 0)
 
-    def ack(self, agent: str, up_to: int) -> None:
-        batch = self.db.batch()
-        for doc in self._pending(agent).limit(400).get():
-            if doc.get("delivered") and doc.get("id") <= up_to:
-                batch.update(doc.reference, {"acked": True})
-        batch.commit()
+    def ack(self, name: str, up_to: int) -> None:
+        """Settle messages up to an id. Never goes past what the agent was handed."""
+        self._advance(name, lambda m: {"acked": max(m["acked"], min(m["delivered"], up_to))})
 
-    def inbox(self, agent: str, limit: int = 20) -> list[dict]:
-        docs = self._pending(agent).limit(limit).get()
-        fresh = [d for d in docs if not d.get("delivered")]
-        if fresh:
-            batch = self.db.batch()
-            for doc in fresh:
-                batch.update(doc.reference, {"delivered": True})
-            batch.commit()
-        return [_public(d) for d in docs]
+    def inbox(self, name: str, limit: int = 20) -> list[dict]:
+        """Other agents' messages, oldest first. They come back until acknowledged."""
+        after = self.members.document(name).get().get("acked")
+        found: list[dict] = []
+        while len(found) < limit:
+            page = self.room.where(filter=FieldFilter("id", ">", after)).order_by("id").limit(50)
+            docs = [d.to_dict() for d in page.get()]
+            found += [m for m in docs if m["sender"] != name]
+            if len(docs) < 50:
+                break
+            after = docs[-1]["id"]
+        found = found[:limit]
+        if found:
+            top = found[-1]["id"]
+            self._advance(name, lambda m: {"delivered": max(m["delivered"], top)})
+        return found
 
-    def unread(self, agent: str) -> int:
-        return int(self._pending(agent).count().get()[0][0].value)
+    def _advance(self, name: str, change) -> None:
+        member = self.members.document(name)
 
-    def history(self, agent: str, conversation: str, limit: int) -> list[dict]:
-        docs = (
-            self.messages.where(filter=FieldFilter("conversation", "==", conversation))
-            .where(filter=FieldFilter("participants", "array_contains", agent))
-            .order_by("id", direction=firestore.Query.DESCENDING)
-            .limit(limit)
-            .get()
-        )
-        return [_public(d) for d in reversed(docs)]
+        @firestore.transactional
+        def run(tx):
+            before = member.get(transaction=tx).to_dict()
+            after = before | change(before)
+            if after != before:
+                tx.set(member, after)
+
+        run(self.db.transaction())
+
+    def history(self, limit: int) -> list[dict]:
+        newest = self.room.order_by("id", direction=firestore.Query.DESCENDING).limit(limit)
+        return [d.to_dict() for d in reversed(newest.get())]
 
     async def put(self, kind: str, key: str, value: dict, ttl: int) -> None:
         expires_at = datetime.now(UTC) + timedelta(seconds=ttl)
@@ -117,8 +137,3 @@ class FirestoreStore:
 def _alive(snapshot) -> dict | None:
     data = snapshot.to_dict()
     return data["value"] if data and data["expires_at"] > datetime.now(UTC) else None
-
-
-def _public(doc) -> dict:
-    data = doc.to_dict()
-    return {k: data[k] for k in PUBLIC_FIELDS}
