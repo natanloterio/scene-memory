@@ -1,6 +1,9 @@
-"""Message storage for the agent bridge (SQLite)."""
+"""Message and OAuth storage for the agent bridge (SQLite)."""
 
+import asyncio
 import functools
+import hashlib
+import json
 import sqlite3
 import threading
 import time
@@ -17,6 +20,11 @@ CREATE TABLE IF NOT EXISTS messages (
 );
 CREATE INDEX IF NOT EXISTS inbox ON messages (recipient, state, id);
 CREATE INDEX IF NOT EXISTS sent ON messages (sender, sent_at);
+CREATE TABLE IF NOT EXISTS auth (
+    key        TEXT PRIMARY KEY,
+    value      TEXT NOT NULL,
+    expires_at REAL NOT NULL
+);
 """
 
 
@@ -25,6 +33,11 @@ PUBLIC_FIELDS = ("id", "conversation", "sender", "recipient", "text", "sent_at")
 
 class RateLimited(Exception):
     pass
+
+
+def auth_key(kind: str, key: str) -> str:
+    """Codes and tokens are looked up by hash, so the database never holds a usable one."""
+    return f"{kind}-{hashlib.sha256(key.encode()).hexdigest()}"
 
 
 def _locked(method):
@@ -99,6 +112,35 @@ class Store:
             (conversation, agent, agent, limit),
         ).fetchall()
         return [_public(r) for r in reversed(rows)]
+
+    async def put(self, kind: str, key: str, value: dict, ttl: int) -> None:
+        await asyncio.to_thread(self._put, auth_key(kind, key), value, ttl)
+
+    async def get(self, kind: str, key: str) -> dict | None:
+        return await asyncio.to_thread(self._get, auth_key(kind, key), False)
+
+    async def take(self, kind: str, key: str) -> dict | None:
+        """Read and delete in one step: only one caller gets the value."""
+        return await asyncio.to_thread(self._get, auth_key(kind, key), True)
+
+    @_locked
+    def _put(self, key: str, value: dict, ttl: int) -> None:
+        now = time.time()
+        with self.db:
+            self.db.execute("DELETE FROM auth WHERE expires_at < ?", (now,))
+            self.db.execute(
+                "INSERT OR REPLACE INTO auth VALUES (?, ?, ?)", (key, json.dumps(value), now + ttl)
+            )
+
+    @_locked
+    def _get(self, key: str, delete: bool) -> dict | None:
+        row = self.db.execute(
+            "SELECT value FROM auth WHERE key = ? AND expires_at > ?", (key, time.time())
+        ).fetchone()
+        if delete:
+            with self.db:
+                self.db.execute("DELETE FROM auth WHERE key = ?", (key,))
+        return json.loads(row["value"]) if row else None
 
 
 def _public(row: sqlite3.Row) -> dict:

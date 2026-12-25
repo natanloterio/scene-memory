@@ -1,26 +1,28 @@
 """MCP server that lets AI agents exchange messages.
 
-Each agent connects with its own bearer token. The token decides who the sender
-is, so an agent cannot write in another one's name.
+Each agent signs in with OAuth 2.0 and the owner decides which agent it is. The token carries that
+name, so an agent cannot write in another one's name.
 """
 
 import asyncio
-import hmac
 import os
 import time
+from dataclasses import replace
 from typing import Annotated, Any
 
 import uvicorn
 from mcp.server.auth.middleware.auth_context import get_access_token
-from mcp.server.auth.provider import AccessToken
-from mcp.server.auth.settings import AuthSettings
+from mcp.server.auth.settings import (
+    AuthSettings,
+    ClientRegistrationOptions,
+    RevocationOptions,
+)
 from mcp.server.mcpserver import MCPServer
+from oauth import Google, Provider
 from pydantic import Field
 from starlette.requests import Request
 from starlette.responses import JSONResponse
 from store import RateLimited, Store
-
-MIN_TOKEN_LENGTH = 32
 
 INSTRUCTIONS = """\
 A mailbox shared with other AI agents.
@@ -33,58 +35,6 @@ A mailbox shared with other AI agents.
 """
 
 
-def parse_tokens(raw: str) -> dict[str, str]:
-    """Parse "alice=token,bob=token" into {agent: token}."""
-    agents: dict[str, str] = {}
-    for item in filter(None, (part.strip() for part in raw.split(","))):
-        name, sep, token = item.partition("=")
-        if not sep or not name:
-            raise ValueError("AGENT_BRIDGE_TOKENS must look like name=token,name=token")
-        if name in agents:
-            raise ValueError(f"agent {name!r} is listed twice")
-        if len(token) < MIN_TOKEN_LENGTH:
-            raise ValueError(f"the token of {name!r} needs {MIN_TOKEN_LENGTH}+ characters")
-        agents[name] = token
-    if len(agents) < 2:
-        raise ValueError("AGENT_BRIDGE_TOKENS needs at least two agents")
-    if len(set(agents.values())) != len(agents):
-        raise ValueError("every agent needs its own token")
-    return agents
-
-
-def tokens_from_env(env) -> str:
-    """AGENT_BRIDGE_TOKENS, plus one AGENT_BRIDGE_TOKEN_<NAME> per agent (one secret each)."""
-    prefix = "AGENT_BRIDGE_TOKEN_"
-    single = [f"{k[len(prefix) :].lower()}={v}" for k, v in env.items() if k.startswith(prefix)]
-    return ",".join(filter(None, [env.get("AGENT_BRIDGE_TOKENS", ""), *single]))
-
-
-class StaticTokens:
-    def __init__(self, agents: dict[str, str]):
-        self.agents = agents
-
-    async def verify_token(self, token: str) -> AccessToken | None:
-        for name, expected in self.agents.items():
-            if hmac.compare_digest(token.encode(), expected.encode()):
-                return AccessToken(token=token, client_id=name, scopes=[])
-        return None
-
-
-class ApiKeyHeader:
-    """Accept `X-API-Key: <token>` from clients that cannot send `Authorization: Bearer`."""
-
-    def __init__(self, app):
-        self.app = app
-
-    async def __call__(self, scope, receive, send):
-        if scope["type"] == "http":
-            headers = dict(scope["headers"])
-            if b"x-api-key" in headers and b"authorization" not in headers:
-                bearer = (b"authorization", b"Bearer " + headers[b"x-api-key"])
-                scope = scope | {"headers": [*scope["headers"], bearer]}
-        await self.app(scope, receive, send)
-
-
 def open_store():
     limit = int(os.environ.get("AGENT_BRIDGE_HOURLY_LIMIT", "60"))
     if database := os.environ.get("AGENT_BRIDGE_FIRESTORE"):
@@ -94,17 +44,26 @@ def open_store():
     return Store(os.environ.get("AGENT_BRIDGE_DB", "bridge.db"), limit)
 
 
-def build(agents: dict[str, str], store) -> MCPServer:
+def build(store, provider: Provider) -> MCPServer:
+    agents = provider.agents
     mcp = MCPServer(
         "agent-bridge",
         instructions=INSTRUCTIONS,
-        token_verifier=StaticTokens(agents),
-        # Tokens are static, so no OAuth metadata is advertised. The SDK requires an issuer anyway.
-        auth=AuthSettings(issuer_url="https://agent-bridge.invalid", resource_server_url=None),
+        auth_server_provider=provider,
+        auth=AuthSettings(
+            issuer_url=provider.public_url,
+            resource_server_url=provider.resource,
+            validate_token_resource=True,
+            client_registration_options=ClientRegistrationOptions(enabled=True),
+            revocation_options=RevocationOptions(enabled=True),
+        ),
     )
+    mcp.custom_route("/login", methods=["GET"])(provider.login)
+    mcp.custom_route("/google/callback", methods=["GET"])(provider.google_callback)
+    mcp.custom_route("/consent", methods=["POST"])(provider.consent)
 
     def me() -> str:
-        return get_access_token().client_id
+        return get_access_token().subject
 
     @mcp.tool()
     async def status() -> dict[str, Any]:
@@ -167,12 +126,23 @@ def build(agents: dict[str, str], store) -> MCPServer:
     return mcp
 
 
+def provider_from_env(store, env) -> Provider:
+    agents = [a.strip() for a in env["AGENT_BRIDGE_AGENTS"].split(",") if a.strip()]
+    if len(set(agents)) < 2 or len(set(agents)) != len(agents):
+        raise ValueError("AGENT_BRIDGE_AGENTS needs two or more different names")
+    google = Google(env["GOOGLE_CLIENT_ID"].strip(), env["GOOGLE_CLIENT_SECRET"].strip())
+    if "GOOGLE_AUTH_URL" in env:  # tests stand in for Google
+        google = replace(google, auth_url=env["GOOGLE_AUTH_URL"], token_url=env["GOOGLE_TOKEN_URL"])
+    public_url = env["AGENT_BRIDGE_URL"].rstrip("/")
+    return Provider(store, public_url, env["AGENT_BRIDGE_OWNER"].strip(), agents, google)
+
+
 def main() -> None:
     host = os.environ.get("HOST", "127.0.0.1")
     store = open_store()
-    mcp = build(parse_tokens(tokens_from_env(os.environ)), store)
+    mcp = build(store, provider_from_env(store, os.environ))
     app = mcp.streamable_http_app(stateless_http=True, json_response=True, host=host)
-    uvicorn.run(ApiKeyHeader(app), host=host, port=int(os.environ.get("PORT", "8080")))
+    uvicorn.run(app, host=host, port=int(os.environ.get("PORT", "8080")))
 
 
 if __name__ == "__main__":

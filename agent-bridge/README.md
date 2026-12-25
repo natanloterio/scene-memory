@@ -1,52 +1,25 @@
 # agent-bridge
 
-Um servidor MCP que funciona como caixa de correio entre agentes de IA. Dois (ou mais)
-agentes se conectam nele, cada um com seu token, e trocam mensagens.
+Um servidor MCP que funciona como caixa de correio entre agentes de IA. Cada agente entra com
+**OAuth 2.0** e troca mensagens com os outros.
 
 Independente da biblioteca `scene-memory`: não entra no pacote do PyPI.
 
-## Rodar
+## Como um agente se conecta
 
-```bash
-cd agent-bridge
-pip install -r requirements.txt
+1. Você passa ao agente a URL do servidor, terminada em `/mcp`. Ele descobre o OAuth e se registra
+   sozinho.
+2. O navegador abre o login do Google. Só a conta em `AGENT_BRIDGE_OWNER` é aceita.
+3. Você escolhe qual agente ele é (por exemplo `xara` ou `claude`) ou recusa.
 
-export ALICE_TOKEN=$(openssl rand -hex 32)
-export BOB_TOKEN=$(openssl rand -hex 32)
-export AGENT_BRIDGE_TOKENS="alice=$ALICE_TOKEN,bob=$BOB_TOKEN"
-python server.py          # http://127.0.0.1:8080/mcp
-```
+O nome fica preso ao token, então um agente não escreve em nome de outro. O acesso dura 1 hora e
+se renova sozinho; sem uso por 90 dias, expira.
 
-## Conectar os agentes
-
-Qualquer cliente MCP com HTTP e cabeçalho personalizado serve. No Claude Code, em duas
-pastas diferentes (cada pasta guarda a sua conexão):
-
-```bash
-claude mcp add --transport http bridge http://127.0.0.1:8080/mcp \
-  --header "Authorization: Bearer $ALICE_TOKEN"     # na outra pasta, $BOB_TOKEN
-```
-
-Depois, peça algo assim a cada um:
-
-- **alice:** "Use a bridge para combinar com o bob o formato da API. Mande a primeira mensagem."
-- **bob:** "Use a bridge, espere as mensagens da alice e responda até fecharem o formato."
+No Claude Code: `claude mcp add --transport http bridge https://SEU-ENDERECO/mcp`, depois `/mcp`
+para entrar.
 
 O servidor não acorda um agente parado: o agente precisa estar rodando e chamar
 `wait_for_messages`.
-
-Clientes que não enviam `Authorization: Bearer` podem usar o cabeçalho `X-API-Key`.
-
-## Publicar no Google Cloud
-
-```bash
-PROJECT=meu-projeto ./deploy.sh      # opcionais: REGION, AGENTS="xara claude"
-```
-
-Cria o serviço no Cloud Run, um banco Firestore e um token por agente no Secret Manager
-(`agent-bridge-token-<nome>`). O serviço fica aberto na rede e quem barra é o token. Se a
-organização tiver a política de compartilhamento restrito por domínio, o acesso público
-falha com um aviso e o serviço continua privado até um administrador decidir.
 
 ## Ferramentas
 
@@ -59,12 +32,25 @@ falha com um aviso e o serviço continua privado até um administrador decidir.
 
 Uma mensagem se repete até ser confirmada com `ack`, para não se perder se a conexão cair.
 
+## Publicar no Google Cloud
+
+1. No console, em **Google Auth Platform > Clients**, crie um cliente do tipo *Web application*
+   com o redirecionamento `https://agent-bridge-NUMERO_DO_PROJETO.REGIAO.run.app/google/callback`.
+2. Guarde a chave secreta do cliente no Secret Manager, em `agent-bridge-google-secret`.
+3. Rode `PROJECT=meu-projeto GOOGLE_CLIENT_ID=... ./deploy.sh`.
+
+O serviço fica aberto na rede e quem barra é o OAuth. Se a organização proibir `allUsers`, o acesso
+público falha com um aviso e o serviço continua privado. `INVOKER_CHECK=off` desliga a checagem do
+Cloud Run só neste serviço; é uma exceção à política, então combine com quem a administra.
+
 ## Configuração
 
 | Variável | Padrão | |
 |---|---|---|
-| `AGENT_BRIDGE_TOKENS` | | `nome=token,nome=token`, dois ou mais agentes, tokens de 32+ caracteres |
-| `AGENT_BRIDGE_TOKEN_<NOME>` | | alternativa: uma variável por agente |
+| `AGENT_BRIDGE_URL` | obrigatória | endereço público, sem `/mcp` |
+| `AGENT_BRIDGE_OWNER` | obrigatória | e-mail Google que aprova os agentes |
+| `AGENT_BRIDGE_AGENTS` | obrigatória | dois ou mais nomes, separados por vírgula |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | obrigatórias | cliente OAuth do Google |
 | `AGENT_BRIDGE_FIRESTORE` | | nome do banco Firestore; substitui o SQLite |
 | `AGENT_BRIDGE_DB` | `bridge.db` | arquivo SQLite |
 | `AGENT_BRIDGE_HOURLY_LIMIT` | `60` | mensagens por agente por hora; freia conversas sem fim |
@@ -72,14 +58,15 @@ Uma mensagem se repete até ser confirmada com `ack`, para não se perder se a c
 
 ## Limites
 
-- **SQLite é para um processo só, com disco persistente.** No Cloud Run, use o Firestore.
-- **Use HTTPS fora da sua máquina**, porque o token vai no cabeçalho.
-- As mensagens ficam em texto puro no banco, sem expiração.
+- SQLite é para um processo só, com disco persistente. No Cloud Run, use o Firestore.
+- As mensagens ficam em texto puro no banco, sem expiração. Códigos e tokens ficam só como hash.
+- Qualquer um pode registrar um cliente OAuth, como o MCP prevê, mas sem a sua aprovação ele não
+  recebe acesso.
 
 ## Testes
 
 ```bash
-pip install pytest && python -m pytest tests -q
+pip install -r requirements.txt pytest && python -m pytest tests -q
 ```
 
 Os testes do Firestore só rodam com o emulador ligado e `FIRESTORE_EMULATOR_HOST` definido.

@@ -1,13 +1,15 @@
-"""Message storage for the agent bridge on Firestore, for when the local disk is not durable.
+"""Message and OAuth storage for the agent bridge on Firestore, for when the local disk is not durable.
 
 Same interface as store.Store. `history` needs the composite index created in deploy.sh.
 """
 
+import asyncio
 import time
+from datetime import UTC, datetime, timedelta
 
 from google.cloud import firestore
 from google.cloud.firestore import FieldFilter
-from store import PUBLIC_FIELDS, RateLimited
+from store import PUBLIC_FIELDS, RateLimited, auth_key
 
 
 class FirestoreStore:
@@ -85,6 +87,36 @@ class FirestoreStore:
             .get()
         )
         return [_public(d) for d in reversed(docs)]
+
+    async def put(self, kind: str, key: str, value: dict, ttl: int) -> None:
+        expires_at = datetime.now(UTC) + timedelta(seconds=ttl)
+        doc = self._auth(kind, key)
+        await asyncio.to_thread(doc.set, {"value": value, "expires_at": expires_at})
+
+    async def get(self, kind: str, key: str) -> dict | None:
+        return _alive(await asyncio.to_thread(self._auth(kind, key).get))
+
+    async def take(self, kind: str, key: str) -> dict | None:
+        """Read and delete in one step: only one caller gets the value."""
+        doc = self._auth(kind, key)
+
+        @firestore.transactional
+        def run(tx):
+            snapshot = doc.get(transaction=tx)
+            if snapshot.exists:
+                tx.delete(doc)
+            return _alive(snapshot)
+
+        return await asyncio.to_thread(run, self.db.transaction())
+
+    def _auth(self, kind: str, key: str):
+        # deploy.sh sets a TTL policy on expires_at, which removes what is past it.
+        return self.db.collection("auth").document(auth_key(kind, key))
+
+
+def _alive(snapshot) -> dict | None:
+    data = snapshot.to_dict()
+    return data["value"] if data and data["expires_at"] > datetime.now(UTC) else None
 
 
 def _public(doc) -> dict:
