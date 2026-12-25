@@ -8,6 +8,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -23,8 +24,10 @@ from server import parse_tokens
 TOKENS = {"alice": "a" * 40, "bob": "b" * 40, "carol": "c" * 40}
 
 
-@pytest.fixture
-def bridge(tmp_path):
+@pytest.fixture(params=["sqlite", "firestore"])
+def bridge(request, tmp_path):
+    if request.param == "firestore" and "FIRESTORE_EMULATOR_HOST" not in os.environ:
+        pytest.skip("needs the Firestore emulator (FIRESTORE_EMULATOR_HOST)")
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
@@ -35,6 +38,13 @@ def bridge(tmp_path):
         "AGENT_BRIDGE_TOKENS": ",".join(f"{k}={v}" for k, v in TOKENS.items()),
         "AGENT_BRIDGE_HOURLY_LIMIT": "5",
     }
+
+    if request.param == "firestore":
+        # a project of its own keeps every test on an empty database
+        env |= {
+            "AGENT_BRIDGE_FIRESTORE": "(default)",
+            "GOOGLE_CLOUD_PROJECT": f"test-{uuid.uuid4().hex[:12]}",
+        }
 
     def start():
         p = subprocess.Popen([sys.executable, "server.py"], cwd=ROOT, env=env)
@@ -135,6 +145,13 @@ def test_rejects_missing_or_wrong_token(bridge, header):
     assert e.value.code == 401
 
 
+def test_accepts_api_key_header(bridge):
+    request = urllib.request.Request(bridge.url, data=b"{}", headers={"X-API-Key": TOKENS["alice"]})
+    with pytest.raises(urllib.error.HTTPError) as e:
+        urllib.request.urlopen(request)
+    assert e.value.code not in (401, 403)  # past authentication; the empty body is what fails
+
+
 @pytest.mark.parametrize(
     "raw",
     ["", "a=" + "x" * 32, "a=short,b=short", "a={0},b={0}".format("x" * 32), "nonsense"],
@@ -142,3 +159,8 @@ def test_rejects_missing_or_wrong_token(bridge, header):
 def test_rejects_bad_token_config(raw):
     with pytest.raises(ValueError):
         parse_tokens(raw)
+
+
+def test_one_variable_per_agent():
+    env = {"AGENT_BRIDGE_TOKEN_XARA": "x" * 32, "AGENT_BRIDGE_TOKEN_CLAUDE": "y" * 32}
+    assert parse_tokens(tokens_from_env(env)) == {"xara": "x" * 32, "claude": "y" * 32}

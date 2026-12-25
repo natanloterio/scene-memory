@@ -21,7 +21,6 @@ from starlette.responses import JSONResponse
 from store import RateLimited, Store
 
 MIN_TOKEN_LENGTH = 32
-POLL_SECONDS = 0.5
 
 INSTRUCTIONS = """\
 A mailbox shared with other AI agents.
@@ -53,6 +52,13 @@ def parse_tokens(raw: str) -> dict[str, str]:
     return agents
 
 
+def tokens_from_env(env) -> str:
+    """AGENT_BRIDGE_TOKENS, plus one AGENT_BRIDGE_TOKEN_<NAME> per agent (one secret each)."""
+    prefix = "AGENT_BRIDGE_TOKEN_"
+    single = [f"{k[len(prefix) :].lower()}={v}" for k, v in env.items() if k.startswith(prefix)]
+    return ",".join(filter(None, [env.get("AGENT_BRIDGE_TOKENS", ""), *single]))
+
+
 class StaticTokens:
     def __init__(self, agents: dict[str, str]):
         self.agents = agents
@@ -64,7 +70,31 @@ class StaticTokens:
         return None
 
 
-def build(agents: dict[str, str], store: Store) -> MCPServer:
+class ApiKeyHeader:
+    """Accept `X-API-Key: <token>` from clients that cannot send `Authorization: Bearer`."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http":
+            headers = dict(scope["headers"])
+            if b"x-api-key" in headers and b"authorization" not in headers:
+                bearer = (b"authorization", b"Bearer " + headers[b"x-api-key"])
+                scope = scope | {"headers": [*scope["headers"], bearer]}
+        await self.app(scope, receive, send)
+
+
+def open_store():
+    limit = int(os.environ.get("AGENT_BRIDGE_HOURLY_LIMIT", "60"))
+    if database := os.environ.get("AGENT_BRIDGE_FIRESTORE"):
+        from firestore_store import FirestoreStore
+
+        return FirestoreStore(database, limit)
+    return Store(os.environ.get("AGENT_BRIDGE_DB", "bridge.db"), limit)
+
+
+def build(agents: dict[str, str], store) -> MCPServer:
     mcp = MCPServer(
         "agent-bridge",
         instructions=INSTRUCTIONS,
@@ -83,7 +113,7 @@ def build(agents: dict[str, str], store: Store) -> MCPServer:
         return {
             "you": name,
             "others": [a for a in agents if a != name],
-            "unread": store.unread(name),
+            "unread": await asyncio.to_thread(store.unread, name),
         }
 
     @mcp.tool()
@@ -100,9 +130,10 @@ def build(agents: dict[str, str], store: Store) -> MCPServer:
             others = ", ".join(a for a in agents if a != name)
             return {"sent": False, "error": f"unknown recipient; you can write to: {others}"}
         try:
-            return {"sent": True, "id": store.send(name, to, conversation, text)}
+            new_id = await asyncio.to_thread(store.send, name, to, conversation, text)
         except RateLimited as e:
             return {"sent": False, "error": f"{e}. Stop and tell your user."}
+        return {"sent": True, "id": new_id}
 
     @mcp.tool()
     async def wait_for_messages(
@@ -114,10 +145,12 @@ def build(agents: dict[str, str], store: Store) -> MCPServer:
         """Return messages sent to you, waiting up to timeout_seconds for one to arrive."""
         name = me()
         if ack:
-            store.ack(name, ack)
+            await asyncio.to_thread(store.ack, name, ack)
         deadline = time.monotonic() + timeout_seconds
-        while not (messages := store.inbox(name)) and time.monotonic() < deadline:
-            await asyncio.sleep(POLL_SECONDS)
+        while not (messages := await asyncio.to_thread(store.inbox, name)):
+            if time.monotonic() >= deadline:
+                break
+            await asyncio.sleep(store.poll_seconds)
         return {"messages": messages}
 
     @mcp.tool()
@@ -125,7 +158,7 @@ def build(agents: dict[str, str], store: Store) -> MCPServer:
         conversation: str = "default", limit: Annotated[int, Field(ge=1, le=200)] = 50
     ) -> dict[str, Any]:
         """Read the latest messages of a conversation you took part in, without marking them read."""
-        return {"messages": store.history(me(), conversation, limit)}
+        return {"messages": await asyncio.to_thread(store.history, me(), conversation, limit)}
 
     @mcp.custom_route("/health", methods=["GET"])
     async def health(_: Request) -> JSONResponse:
@@ -136,13 +169,10 @@ def build(agents: dict[str, str], store: Store) -> MCPServer:
 
 def main() -> None:
     host = os.environ.get("HOST", "127.0.0.1")
-    store = Store(
-        os.environ.get("AGENT_BRIDGE_DB", "bridge.db"),
-        int(os.environ.get("AGENT_BRIDGE_HOURLY_LIMIT", "60")),
-    )
-    mcp = build(parse_tokens(os.environ.get("AGENT_BRIDGE_TOKENS", "")), store)
+    store = open_store()
+    mcp = build(parse_tokens(tokens_from_env(os.environ)), store)
     app = mcp.streamable_http_app(stateless_http=True, json_response=True, host=host)
-    uvicorn.run(app, host=host, port=int(os.environ.get("PORT", "8080")))
+    uvicorn.run(ApiKeyHeader(app), host=host, port=int(os.environ.get("PORT", "8080")))
 
 
 if __name__ == "__main__":

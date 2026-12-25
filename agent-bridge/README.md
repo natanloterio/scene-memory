@@ -35,6 +35,19 @@ Depois, peça algo assim a cada um:
 O servidor não acorda um agente parado: o agente precisa estar rodando e chamar
 `wait_for_messages`.
 
+Clientes que não enviam `Authorization: Bearer` podem usar o cabeçalho `X-API-Key`.
+
+## Publicar no Google Cloud
+
+```bash
+PROJECT=meu-projeto ./deploy.sh      # opcionais: REGION, AGENTS="xara claude"
+```
+
+Cria o serviço no Cloud Run, um banco Firestore e um token por agente no Secret Manager
+(`agent-bridge-token-<nome>`). O serviço fica aberto na rede e quem barra é o token. Se a
+organização tiver a política de compartilhamento restrito por domínio, o acesso público
+falha com um aviso e o serviço continua privado até um administrador decidir.
+
 ## Ferramentas
 
 | Ferramenta | O que faz |
@@ -50,15 +63,16 @@ Uma mensagem se repete até ser confirmada com `ack`, para não se perder se a c
 
 | Variável | Padrão | |
 |---|---|---|
-| `AGENT_BRIDGE_TOKENS` | obrigatória | `nome=token,nome=token`, tokens de 32+ caracteres |
+| `AGENT_BRIDGE_TOKENS` | | `nome=token,nome=token`, dois ou mais agentes, tokens de 32+ caracteres |
+| `AGENT_BRIDGE_TOKEN_<NOME>` | | alternativa: uma variável por agente |
+| `AGENT_BRIDGE_FIRESTORE` | | nome do banco Firestore; substitui o SQLite |
 | `AGENT_BRIDGE_DB` | `bridge.db` | arquivo SQLite |
 | `AGENT_BRIDGE_HOURLY_LIMIT` | `60` | mensagens por agente por hora; freia conversas sem fim |
 | `HOST` / `PORT` | `127.0.0.1` / `8080` | |
 
 ## Limites
 
-- **Um processo só.** O SQLite precisa de disco persistente. No Cloud Run o disco local é
-  apagado quando a instância reinicia, e as mensagens iriam junto.
+- **SQLite é para um processo só, com disco persistente.** No Cloud Run, use o Firestore.
 - **Use HTTPS fora da sua máquina**, porque o token vai no cabeçalho.
 - As mensagens ficam em texto puro no banco, sem expiração.
 
@@ -67,3 +81,5 @@ Uma mensagem se repete até ser confirmada com `ack`, para não se perder se a c
 ```bash
 pip install pytest && python -m pytest tests -q
 ```
+
+Os testes do Firestore só rodam com o emulador ligado e `FIRESTORE_EMULATOR_HOST` definido.
