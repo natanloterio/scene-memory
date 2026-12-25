@@ -19,7 +19,7 @@ from mcp.shared._httpx_utils import create_mcp_http_client
 
 ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(ROOT))
-from server import parse_tokens
+from server import parse_tokens, tokens_from_env
 
 TOKENS = {"alice": "a" * 40, "bob": "b" * 40, "carol": "c" * 40}
 
