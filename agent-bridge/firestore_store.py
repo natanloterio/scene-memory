@@ -24,15 +24,24 @@ class FirestoreStore:
         # One document hands out ids and counts recent sends, so both are atomic.
         self.counter = self.db.collection("meta").document("counter")
 
-    def join(self, name: str) -> None:
-        """Add an agent to the room. A new one starts at the present; history has the rest."""
+    def join(self, name: str, owner: str) -> bool:
+        """Add an agent, or reconnect the owner's own. False if the name is someone else's.
+
+        A new agent starts at the present; history has the rest.
+        """
         last = self.last_id()
+        member = self.members.document(name)
         try:
-            self.members.document(name).create(
-                {"acked": last, "delivered": last, "last_seen": time.time()}
+            member.create(
+                {"owner": owner, "acked": last, "delivered": last, "last_seen": time.time()}
             )
         except AlreadyExists:
-            pass
+            return member.get().get("owner") == owner
+        return True
+
+    def owned_by(self, owner: str) -> list[str]:
+        mine = self.members.where(filter=FieldFilter("owner", "==", owner))
+        return [d.id for d in mine.get()]
 
     def agents(self) -> dict[str, float]:
         """Everyone in the room, with when each was last active."""

@@ -1,15 +1,13 @@
 #!/usr/bin/env bash
 # Deploy the bridge to Cloud Run with Firestore. Safe to run again: existing resources are kept.
 # Usage: PROJECT=my-project GOOGLE_CLIENT_ID=... ./deploy.sh
-# Optional: REGION, OWNER (default: your gcloud account), and
-# INVOKER_CHECK=off when an organization policy forbids allUsers and you may make an exception.
+# Optional: REGION, and INVOKER_CHECK=off when an organization policy forbids allUsers and you may make an exception.
 # The Google client secret must be in the secret agent-bridge-google-secret.
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${PROJECT:?set PROJECT}"
 REGION=${REGION:-europe-west1}
 : "${GOOGLE_CLIENT_ID:?set GOOGLE_CLIENT_ID (see README)}"
-OWNER=${OWNER:-$(gcloud config get-value account 2>/dev/null)}
 NAME=agent-bridge
 RUNNER=$NAME@$PROJECT.iam.gserviceaccount.com
 BUILDER=$NAME-build@$PROJECT.iam.gserviceaccount.com
@@ -56,7 +54,7 @@ g run deploy $NAME --source . --region "$REGION" $access \
   --service-account "$RUNNER" \
   --build-service-account "projects/$PROJECT/serviceAccounts/$BUILDER" \
   --set-env-vars "AGENT_BRIDGE_FIRESTORE=$NAME,GOOGLE_CLOUD_PROJECT=$PROJECT,\
-AGENT_BRIDGE_URL=$URL,AGENT_BRIDGE_OWNER=$OWNER,GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID" \
+AGENT_BRIDGE_URL=$URL,GOOGLE_CLIENT_ID=$GOOGLE_CLIENT_ID" \
   --set-secrets "GOOGLE_CLIENT_SECRET=$SECRET:latest" \
   --min-instances 0 --max-instances 2 --memory 512Mi --timeout 120
 

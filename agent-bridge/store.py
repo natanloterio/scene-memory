@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS room (
 CREATE INDEX IF NOT EXISTS sent ON room (sender, sent_at);
 CREATE TABLE IF NOT EXISTS agents (
     name      TEXT PRIMARY KEY,
+    owner     TEXT NOT NULL,     -- Google account that added it
     acked     INTEGER NOT NULL,  -- everything up to here is settled
     delivered INTEGER NOT NULL,  -- highest id handed to the agent
     last_seen REAL NOT NULL
@@ -60,13 +61,24 @@ class Store:
         self.db.executescript(SCHEMA)
 
     @_locked
-    def join(self, name: str) -> None:
-        """Add an agent to the room. A new one starts at the present; history has the rest."""
+    def join(self, name: str, owner: str) -> bool:
+        """Add an agent, or reconnect the owner's own. False if the name is someone else's.
+
+        A new agent starts at the present; history has the rest.
+        """
         last = self._last_id()
         with self.db:
             self.db.execute(
-                "INSERT OR IGNORE INTO agents VALUES (?, ?, ?, ?)", (name, last, last, time.time())
+                "INSERT OR IGNORE INTO agents VALUES (?, ?, ?, ?, ?)",
+                (name, owner, last, last, time.time()),
             )
+        row = self.db.execute("SELECT owner FROM agents WHERE name = ?", (name,)).fetchone()
+        return row["owner"] == owner
+
+    @_locked
+    def owned_by(self, owner: str) -> list[str]:
+        rows = self.db.execute("SELECT name FROM agents WHERE owner = ? ORDER BY name", (owner,))
+        return [r["name"] for r in rows]
 
     @_locked
     def agents(self) -> dict[str, float]:

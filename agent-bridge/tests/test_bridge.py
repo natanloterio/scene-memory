@@ -82,7 +82,6 @@ def bridge(request, tmp_path, google):
         "PORT": str(port),
         "HOST": "127.0.0.1",
         "AGENT_BRIDGE_URL": f"http://127.0.0.1:{port}",
-        "AGENT_BRIDGE_OWNER": OWNER,
         "AGENT_BRIDGE_DB": str(tmp_path / "t.db"),
         "AGENT_BRIDGE_HOURLY_LIMIT": "5",
         "GOOGLE_CLIENT_ID": "google-id",
@@ -328,12 +327,39 @@ def test_token_lifecycle(bridge):
     assert token(bridge, **refresh, refresh_token=second["refresh_token"]).status_code == 400
 
 
-def test_only_the_owner_approves(bridge, google):
+def test_refusing_gives_no_code(bridge):
     url = authorize_url(bridge, register(bridge).json()["client_id"])
     assert asyncio.run(approve(url, "")) == {"error": "access_denied", "state": "s"}
-    google.email = "someone@example.com"
-    page = httpx2.Client(follow_redirects=True).get(url)
-    assert page.status_code == 403 and 'name="key"' not in page.text
+
+
+def test_any_account_joins_but_names_belong_to_whoever_added_them(bridge, google):
+    url = authorize_url(bridge, register(bridge).json()["client_id"])
+    assert "code" in asyncio.run(approve(url, "alice"))
+    google.email = "stranger@example.com"
+    with httpx2.Client(follow_redirects=True) as browser:
+        page = browser.get(url).text
+        assert "stranger@example.com" in page
+        assert "Entrar como alice" not in page and OWNER not in page
+        key = re.search(r'name="key" value="([^"]+)"', page)[1]
+
+        def choose(name):
+            form = {"key": key, "agent": name}
+            return browser.post(f"{bridge.root}/consent", data=form, follow_redirects=False)
+
+        assert choose("alice").status_code == 409
+        # the same request goes on with a free name
+        assert "code=" in choose("mallory").headers["location"]
+    google.email = OWNER
+    assert "code" in asyncio.run(approve(url, "alice"))
+
+
+def test_agents_per_account_are_limited(bridge):
+    url = authorize_url(bridge, register(bridge).json()["client_id"])
+    for n in range(10):
+        asyncio.run(approve(url, f"a{n}"))
+    with pytest.raises(AssertionError):
+        asyncio.run(approve(url, "one-more"))
+    assert "code" in asyncio.run(approve(url, "a3"))
 
 
 def test_consent_is_bound_to_the_browser_and_escapes_the_client_name(bridge):

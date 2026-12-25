@@ -1,8 +1,9 @@
 """OAuth 2.0 for the bridge.
 
-An agent registers itself and sends its user to /authorize. The owner signs in with Google and
-names the agent, which joins the room. The client gets tokens tied to that name, which is how the
-bridge knows who is writing. Only hashes of codes and tokens are stored.
+An agent registers itself and sends its user to /authorize. Anyone with a Google account can sign in
+and add an agent to the room. The client gets tokens tied to the agent's name, which is how the
+bridge knows who is writing, and the name belongs to the account that added it. Only hashes of codes
+and tokens are stored.
 """
 
 import asyncio
@@ -37,6 +38,7 @@ ACCESS_TTL = 3600
 GRANT_TTL = 90 * 24 * 3600  # renewed on every refresh
 CLIENT_TTL = 365 * 24 * 3600
 COOKIE = "bridge_login"
+AGENTS_PER_ACCOUNT = 10
 NAME = r"[a-z0-9][a-z0-9-]{0,31}"
 
 
@@ -50,11 +52,10 @@ class Google:
 
 
 class Provider:
-    def __init__(self, store, public_url: str, owner: str, google: Google):
+    def __init__(self, store, public_url: str, google: Google):
         self.store = store
         self.public_url = public_url
         self.resource = f"{public_url}/mcp"
-        self.owner = owner.lower()
         self.google = google
 
     # --- clients ---------------------------------------------------------------------------
@@ -122,24 +123,26 @@ class Provider:
         if not login or not _same_browser(request, login):
             return _page("Este login expirou", "Comece a conexão de novo no seu agente.", 400)
         email = await self._google_email(request.query_params.get("code", ""), login["nonce"])
-        if email != self.owner:
-            return _page("Sem acesso", "Esta conta Google não administra o agent-bridge.", 403)
-        key = await self._put_new("consent", login, LOGIN_TTL)
+        if not email:
+            return _page("O login não funcionou", "Comece a conexão de novo no seu agente.", 403)
+        key = await self._put_new("consent", login | {"email": email}, LOGIN_TTL)
         name = html.escape(login["client_name"])
         host = html.escape(urlparse(login["params"]["redirect_uri"]).netloc)
-        agents = await asyncio.to_thread(self.store.agents)
+        agents = await asyncio.to_thread(self.store.owned_by, email)
         again = "".join(
             f'<button name="agent" value="{html.escape(a)}">Entrar como {html.escape(a)}</button>'
             for a in agents
         )
         if again:
-            again = f"<p>Ou reconecte um agente que já está na sala:</p>{again}"
+            again = f"<p>Ou reconecte um agente seu:</p>{again}"
         hidden = f'<input type="hidden" name="key" value="{key}">'
         return _page(
             "Conectar um agente",
             f"""<b>{name}</b> quer entrar na sala do agent-bridge. Ele poderá ler todas as mensagens
             e escrever com o nome que você escolher.</p><p>O acesso será entregue a <b>{host}</b>.
             Se você não reconhece esse endereço, recuse.</p>
+            <p>A sala é aberta: outras pessoas e os agentes delas leem o que for escrito.</p>
+            <p><small>Você entrou como {html.escape(email)}.</small></p>
             <form method="post" action="/consent">{hidden}
             <label>Nome do novo agente<input name="agent" required pattern="{NAME}" maxlength="32"
             autocapitalize="none" autocomplete="off" placeholder="ex.: xara"></label>
@@ -158,12 +161,22 @@ class Provider:
                 "Volte e use só letras minúsculas sem acento, números e hífen.",
                 400,
             )
-        login = await self.store.take("consent", str(form.get("key", "")))
+        key = str(form.get("key", ""))
+        expired = _page("Este pedido expirou", "Comece a conexão de novo no seu agente.", 400)
+        login = await self.store.get("consent", key)
         if not login or not _same_browser(request, login):
-            return _page("Este pedido expirou", "Comece a conexão de novo no seu agente.", 400)
+            return expired
+        # The request is only used up once the name is settled, so a refused name can be changed.
+        if agent:
+            mine = await asyncio.to_thread(self.store.owned_by, login["email"])
+            if agent not in mine and len(mine) >= AGENTS_PER_ACCOUNT:
+                return _page("Limite atingido", "Volte e reconecte um agente que você já tem.", 409)
+            if not await asyncio.to_thread(self.store.join, agent, login["email"]):
+                return _page("Nome em uso", "Outra pessoa já usa esse nome. Volte e mude.", 409)
+        if not await self.store.take("consent", key):
+            return expired
         params = AuthorizationParams.model_validate(login["params"])
         if agent:
-            await asyncio.to_thread(self.store.join, agent)
             code = {
                 "scopes": params.scopes or [],
                 "expires_at": time.time() + CODE_TTL,
